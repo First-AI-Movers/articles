@@ -25,6 +25,8 @@ from urllib.parse import urlparse
 from xml.dom.minidom import parseString
 from xml.etree.ElementTree import Element, SubElement, register_namespace, tostring
 
+import machine_view
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_DIR = REPO_ROOT / "articles"
 SITE_BASE = "https://articles.firstaimovers.com"
@@ -101,6 +103,12 @@ def build_index():
             "funnel_stage": meta.get("funnel_stage"),
             "canonical_url": meta.get("canonical_url"),
         }
+        # Where the archive HTML page and its Markdown sidecar are served from.
+        # build_site writes the sidecar for every article it renders a page for.
+        location = entry["slug"] or entry["folder"]
+        if location:
+            entry["archive_url"] = machine_view.archive_url_for(location, SITE_BASE)
+            entry["markdown_url"] = machine_view.markdown_url_for(location, SITE_BASE)
         if meta.get("series") is not None:
             entry["series"] = meta["series"]
         if meta.get("series_order") is not None:
@@ -358,6 +366,17 @@ def _truncate(text, max_len):
     return cut.rstrip(",.;:") + "…"
 
 
+def _read_public_article(md_path):
+    """Read an article.md as the public archive shows it.
+
+    Every public representation (HTML page, Markdown sidecar, feeds, llms corpus,
+    summaries) reads the source through here, so none of them republishes a
+    third-party pre-signed URL and they keep agreeing. The source file is not
+    rewritten.
+    """
+    return machine_view.public_markdown(md_path.read_text(encoding="utf-8", errors="replace"))
+
+
 def _strip_front_matter(text):
     if text.startswith("---"):
         parts = text.split("---", 2)
@@ -394,7 +413,7 @@ def _extract_summary(folder, title, published_date):
     fallback = f"{title} — by Dr. Hernani Costa, First AI Movers ({published_date})."
     if not md.exists():
         return fallback
-    text = _strip_front_matter(md.read_text(encoding="utf-8", errors="replace"))
+    text = _strip_front_matter(_read_public_article(md))
 
     m = TLDR_BLOCKQUOTE_RE.search(text)
     if m:
@@ -591,7 +610,7 @@ def build_llms_full(index):
         if not folder or not md_path.exists():
             skipped += 1
             continue
-        body = md_path.read_text(encoding="utf-8", errors="replace")
+        body = _read_public_article(md_path)
         body = _strip_leading_h1(_strip_front_matter(body).lstrip())
 
         canonical_raw = a.get("canonical_url") or ""
@@ -678,8 +697,9 @@ def build_llms_index(index):
         f"- Machine-readable catalog: {SITE_BASE}/index.json\n"
         f"- Atom feed: {SITE_BASE}/feed.xml\n\n"
         "Each entry below is one article: title, canonical URL, raw-Markdown\n"
-        "archive URL, publication date, topics, optional DOI/series, and a\n"
-        "short summary. Articles are listed newest-first.\n\n"
+        "archive URL, Markdown machine-view URL (front matter plus body),\n"
+        "publication date, topics, optional DOI/series, and a short summary.\n"
+        "Articles are listed newest-first.\n\n"
         "---\n"
     )
 
@@ -726,6 +746,9 @@ def build_llms_index(index):
             block_lines.append(f"- Canonical: {canonical}")
         if archive_url:
             block_lines.append(f"- Archive: {archive_url}")
+        markdown_url = a.get("markdown_url")
+        if markdown_url:
+            block_lines.append(f"- Markdown: {markdown_url}")
         if topics_line:
             block_lines.append(f"- Topics: {topics_line}")
         if a.get("doi"):
@@ -818,7 +841,7 @@ def build_llms_recent(index):
         if not folder or not md_path.exists():
             skipped += 1
             continue
-        body = md_path.read_text(encoding="utf-8", errors="replace")
+        body = _read_public_article(md_path)
         body = _strip_leading_h1(_strip_front_matter(body).lstrip())
 
         canonical_raw = a.get("canonical_url") or ""
@@ -1084,6 +1107,18 @@ def _parse_errata_for_article(folder: str):
     return published
 
 
+def _load_article_metadata(folder: str):
+    """Parse articles/<folder>/metadata.json; {} when absent or malformed."""
+    path = ARTICLES_DIR / folder / "metadata.json"
+    if not folder or not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"), strict=False)
+    except (json.JSONDecodeError, OSError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
 def _series_context_for_article(article, series_registry, all_articles):
     """Return series navigation context for a single article.
 
@@ -1217,7 +1252,7 @@ def _extract_tldr(folder):
     md = ARTICLES_DIR / folder / "article.md"
     if not md.exists():
         return None
-    text = _strip_front_matter(md.read_text(encoding="utf-8", errors="replace"))
+    text = _strip_front_matter(_read_public_article(md))
 
     m = TLDR_BLOCKQUOTE_RE.search(text)
     if m:
@@ -1607,7 +1642,7 @@ def build_site(index):
         if not md_path.exists():
             print(f"[site] warning: missing article.md for {a.get('folder')}; skipping local page", file=sys.stderr)
             continue
-        md_text = md_path.read_text(encoding="utf-8", errors="replace")
+        md_text = _read_public_article(md_path)
         body_html = _render_markdown(md_text)
         body_html, toc_headings = _inject_heading_ids(body_html)
         reading_time = _reading_time(md_text)
@@ -1619,9 +1654,33 @@ def build_site(index):
         errata_entries = _parse_errata_for_article(a.get("folder", ""))
         citation_ctx = _citation_context_for_article(a.get("folder", ""), citation_graph)
         slug = a.get("slug", a.get("folder", ""))
+        # Machine view: articles/<slug>/index.md, from article.md + metadata.json only.
+        location = a.get("slug") or a.get("folder", "")
+        article_meta = {
+            "published_date": a["published_date"], "topics": a.get("topics"),
+            "tags": a.get("tags"), "doi": a.get("doi"),
+            **_load_article_metadata(a.get("folder", "")),
+        }
+        date_modified = machine_view.modified_date(article_meta, errata_entries)
+        sidecar = machine_view.build_sidecar(
+            article_meta,
+            md_text,
+            title=a["title"],
+            canonical_url=a["canonical_url"],
+            slug_or_folder=location,
+            errata_entries=errata_entries,
+            outgoing_citations=citation_ctx.get("outgoing", []),
+            outgoing_truncated=citation_ctx.get("outgoing_truncated", False),
+            site_base=SITE_BASE,
+        )
+        sidecar_out = staging / local_path.lstrip("/") / "index.md"
+        sidecar_out.parent.mkdir(parents=True, exist_ok=True)
+        sidecar_out.write_bytes(sidecar.encode("utf-8"))
         _render("article.html.j2", output_relpath,
                 title=a["title"],
                 slug=slug,
+                markdown_url=machine_view.markdown_url_for(location, SITE_BASE),
+                date_modified=date_modified,
                 published_date=a["published_date"],
                 author=a.get("author", "Dr. Hernani Costa"),
                 canonical_url=a["canonical_url"],
@@ -1663,6 +1722,7 @@ def build_site(index):
                     title=tinfo.get("title", a["title"]),
                     slug=slug,
                     lang=lang_code,
+                    date_modified=date_modified,
                     published_date=a["published_date"],
                     author=a.get("author", "Dr. Hernani Costa"),
                     canonical_url=a["canonical_url"],

@@ -140,5 +140,85 @@ SAMPLE_LLMS_TXT = """> The canonical, open-access text archive of all First AI M
 
 
 # =========================================================================
+# Machine view (per-article Markdown sidecar) fixtures
+# =========================================================================
+
+# Internal values that metadata.json carries and no public machine view may show.
+MV_AIRTABLE_RECORD_ID = "recQ7xT2mKpLw9ZaB"
+MV_PUBLICATION_RECEIPT = {
+    "kind": "HASHNODE_POST",
+    "post_id": "69dd08bcbab12525ab53aab3",
+    "url": "https://radar.firstaimovers.com/machine-view-plain",
+    "canonical_match": True,
+    "verified_at": "2026-09-18T12:28:24Z",
+}
+MV_SITE_BASE = "https://articles.firstaimovers.com"
+
+# One paragraph, a heading list, a link, a table and a presigned third-party embed.
+MV_PRESIGNED_AUDIO = (
+    '<audio controls id="beehiiv-audio-tts-id"><source '
+    'src="https://example-bucket.s3.amazonaws.com/tts/a.mp3?X-Amz-Algorithm=AWS4-HMAC-SHA256'
+    '&X-Amz-Credential=AKIAEXAMPLEEXAMPLE%2F20260112%2Fus-east-1%2Fs3%2Faws4_request'
+    '&X-Amz-Signature=0123456789abcdef" type="audio/mpeg"/>Your browser does not support audio.</audio>'
+)
+MV_ARTICLE_BODY = (
+    "# Machine View Fixture\n\n"
+    "The first paragraph links to [an example](https://example.com/a).\n\n"
+    "## Section Two\n\n"
+    "| Column A | Column B |\n|---|---|\n| 1 | 2 |\n\n"
+    "The closing paragraph stays unchanged.\n"
+)
+MV_ERRATUM_TEXT = (
+    "# Errata\n\n"
+    "## 2026-05-10 — Source link updated\n\n"
+    "Type: source-update\n"
+    "Status: published\n"
+    "Editor: Dr. Hernani Costa\n\n"
+    "The original link no longer resolved.\n\n"
+    "## 2026-04-20 — Earlier note\n\n"
+    "Type: clarification\n"
+    "Status: published\n"
+    "Editor: Dr. Hernani Costa\n\n"
+    "Wording clarified.\n\n"
+    "## 2026-07-01 — Draft not yet published\n\n"
+    "Type: correction\n"
+    "Status: draft\n"
+    "Editor: Dr. Hernani Costa\n\n"
+    "Not public.\n"
+)
+
+
+def mv_article_spec(slug, **overrides):
+    """One synthetic article: metadata.json fields (with private ones) and article.md."""
+    folder = f"2026-04-01-{slug}"
+    meta = {
+        "id": MV_AIRTABLE_RECORD_ID,
+        "title": f"Fixture {slug}",
+        "slug": slug,
+        "folder": folder,
+        "published_date": "2026-04-01",
+        "author": "Dr. Hernani Costa",
+        "author_url": "https://drhernanicosta.com",
+        "company": "First AI Movers",
+        "company_url": "https://firstaimovers.com",
+        "canonical_url": f"https://radar.firstaimovers.com/{slug}",
+        "tags": ["AI strategy"],
+        "topics": ["AI Strategy"],
+        "funnel_stage": "middle",
+        "status": "published",
+        "publication_receipt": MV_PUBLICATION_RECEIPT,
+    }
+    body = overrides.pop("body", MV_ARTICLE_BODY)
+    errata = overrides.pop("errata", None)
+    meta.update(overrides)
+    md = (
+        f'---\ntitle: "{meta["title"]}"\nauthor: "Dr. Hernani Costa"\n'
+        f'canonical_url: "{meta["canonical_url"]}"\npublished_date: "{meta["published_date"]}"\n'
+        f'license: "CC BY 4.0"\n---\n{body}'
+    )
+    return {"folder": folder, "meta": meta, "article_md": md, "errata": errata}
+
+
+# =========================================================================
 # Tests: rebuild_index.py logic
 # =========================================================================

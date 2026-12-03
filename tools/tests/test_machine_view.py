@@ -1,0 +1,556 @@
+#!/usr/bin/env python3
+"""Tests for machine_view: the per-article Markdown sidecar and its HTML/index wiring.
+
+Four acceptance layers (Discovery, Retrieval, Understanding, Integrity) run over a
+small synthetic archive built by the real build functions, plus unit tests of the
+pure helpers in tools/machine_view.py.
+"""
+
+import json
+import re
+import shutil
+from html.parser import HTMLParser
+from pathlib import Path
+
+import pytest
+
+from _fixtures import *
+
+import machine_view as mv
+
+REAL_ROOT = Path(__file__).resolve().parents[2]
+FIXTURE_ERRATA_DATE = "2026-05-10"  # newest *published* erratum in MV_ERRATUM_TEXT
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+def _rebuild_module():
+    pytest.importorskip("jinja2")
+    pytest.importorskip("markdown")
+    import rebuild_local
+    return rebuild_local
+
+
+def _split_sidecar(text):
+    """Return (front_matter_dict, body) of a sidecar."""
+    yaml = pytest.importorskip("yaml")
+    assert text.startswith("---\n"), "sidecar must open with a front matter block"
+    end = text.index("\n---\n", 4)
+    return yaml.safe_load(text[4:end]), text[end + len("\n---\n"):].lstrip("\n")
+
+
+class _Collector(HTMLParser):
+    """Text, headings, link targets and table count of one element's subtree."""
+
+    def __init__(self, root_class=None):
+        super().__init__(convert_charrefs=True)
+        self.root_class = root_class
+        self.depth = 0
+        self.text = []
+        self.headings = []
+        self.hrefs = []
+        self.tables = 0
+        self._heading = None
+
+    _VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "wbr"}
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if self.root_class and not self.depth:
+            if self.root_class in (a.get("class") or "").split():
+                self.depth = 1
+            return
+        if self.root_class and tag not in self._VOID:
+            self.depth += 1
+        if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            self._heading = [tag, []]
+        if tag == "a" and a.get("href"):
+            self.hrefs.append(a["href"])
+        if tag == "table":
+            self.tables += 1
+
+    def handle_endtag(self, tag):
+        if tag in self._VOID:
+            return
+        if self.root_class:
+            if not self.depth:
+                return
+            self.depth -= 1
+            if not self.depth:
+                return
+        if self._heading and tag == self._heading[0]:
+            self.headings.append((tag, " ".join("".join(self._heading[1]).split())))
+            self._heading = None
+
+    def handle_data(self, data):
+        if self.root_class and not self.depth:
+            return
+        self.text.append(data)
+        if self._heading:
+            self._heading[1].append(data)
+
+    @property
+    def normalized_text(self):
+        return " ".join("".join(self.text).split())
+
+
+def _collect(html, root_class=None):
+    c = _Collector(root_class)
+    c.feed(html)
+    return c
+
+
+def _jsonld(page):
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL)
+    assert m, "article page must carry JSON-LD"
+    return json.loads(m.group(1))
+
+
+class _Archive:
+    """A built synthetic archive: tmp repo root, index, site dir."""
+
+    def __init__(self, module, monkeypatch, root):
+        self.m = module
+        self.monkeypatch = monkeypatch
+        self.root = root
+        self.site = root / "site"
+
+    def write(self, specs):
+        root = self.root
+        for sub in ("articles", "templates", "static"):
+            (root / sub).mkdir(exist_ok=True)
+        shutil.copytree(REAL_ROOT / "templates", root / "templates", dirs_exist_ok=True)
+        shutil.copytree(REAL_ROOT / "static", root / "static", dirs_exist_ok=True)
+        shutil.copy(REAL_ROOT / "hernanicosta.json", root / "hernanicosta.json")
+        for spec in specs:
+            d = root / "articles" / spec["folder"]
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "metadata.json").write_text(json.dumps(spec["meta"]), encoding="utf-8")
+            (d / "article.md").write_text(spec["article_md"], encoding="utf-8")
+            if spec["errata"]:
+                (d / "errata.md").write_text(spec["errata"], encoding="utf-8")
+        return self
+
+    def rebuild(self):
+        m = self.m
+        for name, value in (
+            ("REPO_ROOT", self.root),
+            ("ARTICLES_DIR", self.root / "articles"),
+            ("SITE_DIR", self.site),
+            ("TEMPLATE_DIR", self.root / "templates"),
+            ("STATIC_DIR", self.root / "static"),
+            ("CITATION_GRAPH_PATH", self.root / "citation_graph.json"),
+        ):
+            self.monkeypatch.setattr(m, name, value)
+        index = m.build_index()
+        m.build_sitemap(index)
+        m.build_llms_full(index)
+        m.build_llms_index(index)
+        m.build_site(index)
+        self.index = index
+        return self
+
+    def read(self, rel):
+        return (self.site / rel).read_text(encoding="utf-8")
+
+    def sidecar(self, slug):
+        return self.read(f"articles/{slug}/index.md")
+
+    def page(self, slug):
+        return self.read(f"articles/{slug}/index.html")
+
+
+def _build(monkeypatch, tmp_path, *specs):
+    return _Archive(_rebuild_module(), monkeypatch, tmp_path).write(specs).rebuild()
+
+
+@pytest.fixture
+def plain(monkeypatch, tmp_path):
+    """Archive with: no errata, an erratum, an updated_date, both, and empty topics."""
+    return _build(
+        monkeypatch, tmp_path,
+        mv_article_spec("plain"),
+        mv_article_spec("with-erratum", errata=MV_ERRATUM_TEXT),
+        mv_article_spec("with-update", updated_date="2026-06-01"),
+        mv_article_spec("with-both", errata=MV_ERRATUM_TEXT, updated_date="2026-03-01"),
+        mv_article_spec("no-topics", topics=[]),
+        mv_article_spec("with-doi", doi="10.5281/zenodo.1234567"),
+    )
+
+
+SLUGS = ["plain", "with-erratum", "with-update", "with-both", "no-topics", "with-doi"]
+
+
+# ---------------------------------------------------------------------------
+# Layer 1: Discovery
+# ---------------------------------------------------------------------------
+class TestDiscovery:
+    @pytest.mark.parametrize("slug", SLUGS)
+    def test_one_markdown_alternate_and_one_canonical(self, plain, slug):
+        page = plain.page(slug)
+        alternates = re.findall(r'<link rel="alternate" type="text/markdown"[^>]*>', page)
+        assert len(alternates) == 1
+        assert f'href="{MV_SITE_BASE}/articles/{slug}/index.md"' in alternates[0]
+        canonicals = re.findall(r'<link rel="canonical"[^>]*>', page)
+        assert canonicals == [f'<link rel="canonical" href="https://radar.firstaimovers.com/{slug}">']
+
+    @pytest.mark.parametrize("slug", SLUGS)
+    def test_open_md_link_next_to_archive_notice(self, plain, slug):
+        page = plain.page(slug)
+        notice = re.search(r'<p class="archive-notice">(.*?)</p>', page, re.DOTALL).group(1)
+        assert "Archive copy" in notice
+        assert re.search(
+            rf'<a [^>]*href="{re.escape(MV_SITE_BASE)}/articles/{slug}/index\.md"[^>]*>Open \.md</a>', notice)
+
+    def test_index_json_entries_carry_archive_and_markdown_urls(self, plain):
+        entries = json.loads((plain.root / "index.json").read_text(encoding="utf-8"))["articles"]
+        assert len(entries) == len(SLUGS)
+        for e in entries:
+            assert e["archive_url"] == f"{MV_SITE_BASE}/articles/{e['slug']}/"
+            assert e["markdown_url"] == f"{MV_SITE_BASE}/articles/{e['slug']}/index.md"
+
+    def test_every_index_markdown_url_exists_in_built_site(self, plain):
+        entries = json.loads((plain.root / "index.json").read_text(encoding="utf-8"))["articles"]
+        for e in entries:
+            rel = e["markdown_url"].removeprefix(MV_SITE_BASE + "/")
+            assert (plain.site / rel).is_file(), rel
+
+    def test_sitemap_lists_no_article_page_and_no_markdown_file(self, plain):
+        xml = (plain.root / "sitemap.xml").read_text(encoding="utf-8")
+        assert "/articles/" not in xml
+        assert ".md" not in xml
+
+    def test_llms_index_rows_gain_markdown_url(self, plain):
+        text = (plain.root / "llms-index.txt").read_text(encoding="utf-8")
+        for slug in SLUGS:
+            assert f"- Markdown: {MV_SITE_BASE}/articles/{slug}/index.md" in text
+
+    def test_translated_pages_do_not_claim_an_english_markdown_alternate(self, monkeypatch, tmp_path):
+        spec = mv_article_spec("translated")
+        a = _Archive(_rebuild_module(), monkeypatch, tmp_path).write([spec])
+        d = tmp_path / "articles" / spec["folder"]
+        (d / "translations.json").write_text(json.dumps(
+            {"de": {"status": "published", "title": "Übersetzt", "approval_method": "human",
+                    "ai_generated": False}}), encoding="utf-8")
+        (d / "article.de.md").write_text("---\ntitle: x\n---\n# Übersetzt\n\nText.\n", encoding="utf-8")
+        a.rebuild()
+        assert 'type="text/markdown"' not in a.read("de/articles/translated/index.html")
+        assert 'type="text/markdown"' in a.page("translated")
+        assert not (a.site / "de" / "articles" / "translated" / "index.md").exists()
+
+
+class TestRepositoryDiscoveryFiles:
+    """The committed llms.txt, which the build patches but does not regenerate."""
+
+    def test_llms_txt_describes_the_markdown_url_pattern(self):
+        text = (REAL_ROOT / "llms.txt").read_text(encoding="utf-8")
+        assert "/articles/{slug}/index.md" in text
+        assert "markdown_url" in text
+
+    def test_llms_txt_no_longer_states_a_stale_corpus_size(self):
+        text = (REAL_ROOT / "llms.txt").read_text(encoding="utf-8")
+        assert "7 MB" not in text
+
+
+# ---------------------------------------------------------------------------
+# Layer 2: Retrieval
+# ---------------------------------------------------------------------------
+class TestRetrieval:
+    @pytest.mark.parametrize("slug", SLUGS)
+    def test_sidecar_exists_is_utf8_with_parseable_front_matter(self, plain, slug):
+        raw = (plain.site / "articles" / slug / "index.md").read_bytes()
+        text = raw.decode("utf-8")
+        fm, _ = _split_sidecar(text)
+        assert fm["title"] == f"Fixture {slug}"
+
+    @pytest.mark.parametrize("slug", SLUGS)
+    def test_sidecar_body_equals_article_body(self, plain, slug):
+        spec = mv_article_spec(slug)
+        _, body = _split_sidecar(plain.sidecar(slug))
+        expected = spec["article_md"].split("---\n", 2)[2].strip("\n")
+        assert body.startswith(expected)
+
+    def test_sidecar_body_is_exactly_the_article_body_when_nothing_is_appended(self, plain):
+        spec = mv_article_spec("plain")
+        _, body = _split_sidecar(plain.sidecar("plain"))
+        assert body == spec["article_md"].split("---\n", 2)[2].strip("\n") + "\n"
+
+    def test_two_builds_are_byte_identical(self, plain):
+        first = {p.relative_to(plain.site): p.read_bytes() for p in plain.site.glob("articles/*/index.md")}
+        assert len(first) == len(SLUGS)
+        plain.rebuild()
+        second = {p.relative_to(plain.site): p.read_bytes() for p in plain.site.glob("articles/*/index.md")}
+        assert first == second
+
+    def test_non_ascii_title_survives_as_utf8(self, monkeypatch, tmp_path):
+        a = _build(monkeypatch, tmp_path, mv_article_spec("umlaut", title="Größe: „Ärger“ — 日本語"))
+        fm, _ = _split_sidecar(a.sidecar("umlaut"))
+        assert fm["title"] == "Größe: „Ärger“ — 日本語"
+
+
+# ---------------------------------------------------------------------------
+# Layer 3: Understanding
+# ---------------------------------------------------------------------------
+class TestUnderstanding:
+    @pytest.mark.parametrize("slug", SLUGS)
+    def test_front_matter_keys_within_allow_list_and_required_present(self, plain, slug):
+        fm, _ = _split_sidecar(plain.sidecar(slug))
+        assert set(fm) <= set(mv.ALLOWED_KEYS)
+        assert set(mv.REQUIRED_KEYS) <= set(fm)
+        assert fm["license"] == "CC BY 4.0"
+        assert fm["license_url"] == "https://creativecommons.org/licenses/by/4.0/"
+        assert fm["language"] == "en"
+        assert fm["canonical_url"] == f"https://radar.firstaimovers.com/{slug}"
+        assert fm["archive_url"] == f"{MV_SITE_BASE}/articles/{slug}/"
+        assert fm["markdown_url"] == f"{MV_SITE_BASE}/articles/{slug}/index.md"
+        assert fm["author_orcid"] == "https://orcid.org/0000-0002-6813-4641"
+        assert fm["publisher"] == "First AI Movers"
+
+    def test_doi_only_when_present(self, plain):
+        assert "doi" not in _split_sidecar(plain.sidecar("plain"))[0]
+        assert _split_sidecar(plain.sidecar("with-doi"))[0]["doi"] == "10.5281/zenodo.1234567"
+
+    @pytest.mark.parametrize("slug", SLUGS)
+    def test_jsonld_agrees_with_sidecar(self, plain, slug):
+        fm, _ = _split_sidecar(plain.sidecar(slug))
+        ld = _jsonld(plain.page(slug))
+        assert ld["datePublished"] == str(fm["date_published"])
+        assert ld["url"] == fm["canonical_url"]
+        assert ld["license"] == fm["license_url"]
+        assert ld["mainEntityOfPage"]["@id"] == fm["canonical_url"]
+        assert ld.get("dateModified") == (str(fm["date_modified"]) if "date_modified" in fm else None)
+
+    @pytest.mark.parametrize("slug,expected", [
+        ("plain", None),
+        ("with-erratum", FIXTURE_ERRATA_DATE),
+        ("with-update", "2026-06-01"),
+        ("with-both", FIXTURE_ERRATA_DATE),   # the newer of erratum and updated_date
+        ("no-topics", None),
+    ])
+    def test_date_modified_present_exactly_when_real(self, plain, slug, expected):
+        fm, _ = _split_sidecar(plain.sidecar(slug))
+        ld = _jsonld(plain.page(slug))
+        if expected is None:
+            assert "date_modified" not in fm
+            assert "dateModified" not in ld
+        else:
+            assert str(fm["date_modified"]) == expected
+            assert ld["dateModified"] == expected
+
+    def test_a_draft_erratum_never_sets_date_modified(self, plain):
+        # MV_ERRATUM_TEXT holds a later, unpublished (draft) entry dated 2026-07-01.
+        assert "2026-07-01" not in plain.sidecar("with-erratum")
+        assert "2026-07-01" not in plain.page("with-erratum")
+
+    def test_article_section_omitted_when_topics_empty(self, plain):
+        assert "articleSection" not in _jsonld(plain.page("no-topics"))
+        assert _jsonld(plain.page("plain"))["articleSection"] == ["AI Strategy"]
+        assert _split_sidecar(plain.sidecar("no-topics"))[0]["topics"] == []
+
+    def test_visible_dates_are_time_elements(self, plain):
+        page = plain.page("with-erratum")
+        assert '<time datetime="2026-04-01">2026-04-01</time>' in page
+        assert f'<time datetime="{FIXTURE_ERRATA_DATE}">{FIXTURE_ERRATA_DATE}</time>' in page
+        meta = re.search(r'<p class="meta">(.*?)</p>', page, re.DOTALL).group(1)
+        assert "<time" in meta
+
+    def test_jsonld_url_with_query_string_stays_valid_json(self, monkeypatch, tmp_path):
+        url = "https://medium.com/@firstaimovers/q?source=rss&utm=a"
+        a = _build(monkeypatch, tmp_path, mv_article_spec("ampersand", canonical_url=url))
+        ld = _jsonld(a.page("ampersand"))
+        assert ld["url"] == url and ld["mainEntityOfPage"]["@id"] == url
+
+    def test_corrections_are_appended_to_the_sidecar(self, plain):
+        _, body = _split_sidecar(plain.sidecar("with-erratum"))
+        assert "## Corrections and editorial notes" in body
+        assert "### Source link updated" in body
+        assert "The original link no longer resolved." in body
+        assert "Wording clarified." in body
+        assert "Not public." not in body
+        assert "## Corrections" not in _split_sidecar(plain.sidecar("plain"))[1]
+
+    def test_in_archive_references_are_appended_when_the_page_shows_them(self, monkeypatch, tmp_path):
+        a, b = mv_article_spec("citing"), mv_article_spec("cited", title="Cited [One]")
+        arch = _Archive(_rebuild_module(), monkeypatch, tmp_path).write([a, b])
+        graph = {
+            "nodes": [{"folder": b["folder"], "slug": "cited", "title": "Cited [One]",
+                       "published_date": "2026-04-01"},
+                      {"folder": a["folder"], "slug": "citing", "title": "Fixture citing",
+                       "published_date": "2026-04-01"}],
+            "edges": [{"source_folder": a["folder"], "target_folder": b["folder"],
+                       "matched_url": "https://radar.firstaimovers.com/cited", "anchor_text": "c"}],
+        }
+        (tmp_path / "citation_graph.json").write_text(json.dumps(graph), encoding="utf-8")
+        arch.rebuild()
+        _, body = _split_sidecar(arch.sidecar("citing"))
+        assert "## References in this archive" in body
+        assert f"- [Cited \\[One\\]]({MV_SITE_BASE}/articles/cited/) — 2026-04-01" in body
+        assert "References in this archive" in arch.page("citing")
+        assert "References in this archive" not in arch.sidecar("cited")
+
+
+# ---------------------------------------------------------------------------
+# Layer 4: Integrity
+# ---------------------------------------------------------------------------
+class TestIntegrity:
+    @pytest.mark.parametrize("slug", ["plain", "no-topics"])
+    def test_html_body_and_sidecar_body_agree(self, plain, slug):
+        m = plain.m
+        html = _collect(plain.page(slug), "article-body")
+        _, body = _split_sidecar(plain.sidecar(slug))
+        rendered = _collect(m._render_markdown(body))
+        assert html.normalized_text == rendered.normalized_text
+        assert html.headings == rendered.headings
+        assert html.hrefs == rendered.hrefs
+        assert html.tables == rendered.tables == 1
+
+    def test_sidecar_and_page_agree_when_the_source_has_a_presigned_embed(self, monkeypatch, tmp_path):
+        body = MV_ARTICLE_BODY + "\n" + MV_PRESIGNED_AUDIO + "\n\nAfter the embed.\n"
+        a = _build(monkeypatch, tmp_path, mv_article_spec("embed", body=body))
+        html = _collect(a.page("embed"), "article-body")
+        _, sbody = _split_sidecar(a.sidecar("embed"))
+        assert html.normalized_text == _collect(a.m._render_markdown(sbody)).normalized_text
+        assert "After the embed." in sbody
+
+    def test_no_internal_field_reaches_a_sidecar(self, plain):
+        for slug in SLUGS:
+            text = plain.sidecar(slug)
+            assert MV_AIRTABLE_RECORD_ID not in text
+            assert not re.search(r"\brec(?=[A-Za-z0-9]{0,13}[0-9A-Z])[A-Za-z0-9]{14}\b", text)
+            for forbidden in ("publication_receipt", "post_id", "funnel_stage",
+                              MV_PUBLICATION_RECEIPT["post_id"], "HASHNODE_POST", "verified_at"):
+                assert forbidden not in text, forbidden
+
+    def test_no_presigned_url_or_non_public_host_in_a_sidecar_or_page(self, monkeypatch, tmp_path):
+        body = MV_ARTICLE_BODY + "\n" + MV_PRESIGNED_AUDIO + "\n"
+        a = _build(monkeypatch, tmp_path, mv_article_spec("embed", body=body))
+        for text in (a.sidecar("embed"), a.page("embed")):
+            assert not re.search(r"X-Amz-(Signature|Credential|Algorithm)|AKIA[A-Z0-9]{8,}", text)
+            assert not re.search(
+                r"https?://(localhost|127\.|10\.|192\.168\.|[^/\s\"')]*\.(internal|local|ts\.net)\b)", text)
+
+    def test_editing_one_paragraph_changes_sidecar_and_llms_corpus_in_one_rebuild(self, monkeypatch, tmp_path):
+        spec = mv_article_spec("edit")
+        arch = _build(monkeypatch, tmp_path, spec)
+        before_sidecar = arch.sidecar("edit")
+        before_full = (tmp_path / "llms-full.txt").read_text(encoding="utf-8")
+        path = tmp_path / "articles" / spec["folder"] / "article.md"
+        path.write_text(path.read_text(encoding="utf-8").replace(
+            "The closing paragraph stays unchanged.", "The closing paragraph was edited."), encoding="utf-8")
+        arch.rebuild()
+        assert arch.sidecar("edit") != before_sidecar
+        assert "The closing paragraph was edited." in arch.sidecar("edit")
+        full = (tmp_path / "llms-full.txt").read_text(encoding="utf-8")
+        assert full != before_full and "The closing paragraph was edited." in full
+
+    def test_build_never_modifies_the_article_source(self, monkeypatch, tmp_path):
+        spec = mv_article_spec("source", body=MV_ARTICLE_BODY + "\n" + MV_PRESIGNED_AUDIO + "\n")
+        arch = _build(monkeypatch, tmp_path, spec)
+        src = (tmp_path / "articles" / spec["folder"] / "article.md").read_text(encoding="utf-8")
+        assert src == spec["article_md"]
+        assert arch.sidecar("source")  # exists
+
+
+# ---------------------------------------------------------------------------
+# The real archive (every committed article), built once
+# ---------------------------------------------------------------------------
+@pytest.fixture(scope="module")
+def real_site(tmp_path_factory):
+    m = _rebuild_module()
+    out = tmp_path_factory.mktemp("real-site") / "site"
+    index = json.loads((REAL_ROOT / "index.json").read_text(encoding="utf-8"))
+    mp = pytest.MonkeyPatch()
+    try:
+        mp.setattr(m, "SITE_DIR", out)
+        m.build_site(index)
+    finally:
+        mp.undo()
+    return out, index["articles"]
+
+
+class TestRealArchive:
+    def test_every_committed_article_has_a_valid_allow_listed_sidecar(self, real_site):
+        site, articles = real_site
+        assert len(articles) > 900
+        for e in articles:
+            assert e["markdown_url"] == f"{MV_SITE_BASE}/articles/{e['slug']}/index.md"
+            text = (site / "articles" / e["slug"] / "index.md").read_bytes().decode("utf-8")
+            fm, _ = _split_sidecar(text)
+            assert set(mv.REQUIRED_KEYS) <= set(fm) <= set(mv.ALLOWED_KEYS), e["slug"]
+            assert fm["markdown_url"] == e["markdown_url"] and fm["archive_url"] == e["archive_url"]
+            assert "date_modified" not in fm, "no committed article has an erratum or updated_date"
+
+    def test_no_internal_field_or_presigned_url_in_any_committed_sidecar(self, real_site):
+        site, articles = real_site
+        for e in articles:
+            text = (site / "articles" / e["slug"] / "index.md").read_text(encoding="utf-8")
+            meta = json.loads((REAL_ROOT / "articles" / e["folder"] / "metadata.json").read_text(
+                encoding="utf-8"), strict=False)
+            assert meta["id"] not in text, e["slug"]
+            assert not re.search(r"\brec(?=[A-Za-z0-9]{0,13}[0-9A-Z])[A-Za-z0-9]{14}\b", text), e["slug"]
+            assert "publication_receipt" not in text and "funnel_stage" not in text, e["slug"]
+            assert not re.search(r"X-Amz-(Signature|Credential)|AKIA[A-Z0-9]{12,}", text), e["slug"]
+
+    def test_every_committed_article_page_has_one_alternate_and_one_canonical(self, real_site):
+        site, articles = real_site
+        for e in articles:
+            page = (site / "articles" / e["slug"] / "index.html").read_text(encoding="utf-8")
+            assert len(re.findall(r'<link rel="alternate" type="text/markdown" href="[^"]+">', page)) == 1
+            assert len(re.findall(r'<link rel="canonical"', page)) == 1
+            ld = _jsonld(page)
+            assert "dateModified" not in ld
+            assert ld["mainEntityOfPage"]["@id"] == ld["url"]
+
+
+# ---------------------------------------------------------------------------
+# Pure helpers
+# ---------------------------------------------------------------------------
+class TestHelpers:
+    def test_real_modified_date_takes_the_newest_real_source(self):
+        assert mv.real_modified_date("2026-01-01", ["2026-02-01", "2026-03-01"], "2026-02-15") == "2026-03-01"
+        assert mv.real_modified_date("2026-01-01", [], "2026-02-15") == "2026-02-15"
+
+    def test_real_modified_date_absent_without_a_source(self):
+        assert mv.real_modified_date("2026-01-01") is None
+        assert mv.real_modified_date("2026-01-01", [], None) is None
+
+    def test_real_modified_date_ignores_malformed_and_pre_publication_dates(self):
+        assert mv.real_modified_date("2026-01-01", ["soon", "2025-12-31", None], "") is None
+
+    def test_same_day_erratum_is_a_real_modification(self):
+        assert mv.real_modified_date("2026-01-01", ["2026-01-01"]) == "2026-01-01"
+
+    def test_render_front_matter_rejects_keys_outside_the_allow_list(self):
+        with pytest.raises(ValueError):
+            mv.render_front_matter({"title": "x", "id": MV_AIRTABLE_RECORD_ID})
+
+    def test_front_matter_is_valid_yaml_for_hostile_values(self):
+        yaml = pytest.importorskip("yaml")
+        title = 'Quote " colon: hash # \\ line\u2028separator and\nnewline'
+        text = mv.render_front_matter({"title": title, "topics": ["a: b", "c"], "tags": []})
+        assert yaml.safe_load(text.split("---\n")[1]) == {
+            "title": title, "topics": ["a: b", "c"], "tags": []}
+
+    def test_public_markdown_scrubs_the_presigned_embed_only(self):
+        text = "before\n\n" + MV_PRESIGNED_AUDIO + "\n\nafter\n"
+        out = mv.public_markdown(text)
+        assert "X-Amz" not in out and "before" in out and "after" in out
+        assert mv.public_markdown(out) == out
+        assert mv.public_markdown(MV_ARTICLE_BODY) == MV_ARTICLE_BODY
+
+    def test_article_schema_declares_the_optional_updated_date(self):
+        schema = json.loads((REAL_ROOT / "tools" / "article_schema.json").read_text(encoding="utf-8"))
+        prop = schema["properties"]["updated_date"]
+        assert re.match(prop["pattern"], "2026-06-01") and not re.match(prop["pattern"], "June 2026")
+        assert "updated_date" not in schema["required"]
+
+    def test_llms_corpus_and_index_carry_no_presigned_url(self, monkeypatch, tmp_path):
+        body = MV_ARTICLE_BODY.replace("# Machine View Fixture\n\n", "# Machine View Fixture\n\n"
+                                       + MV_PRESIGNED_AUDIO + "\n\n")
+        a = _build(monkeypatch, tmp_path, mv_article_spec("leak", body=body))
+        for name in ("llms-full.txt", "llms-index.txt", "feed.xml"):
+            path = tmp_path / name
+            if path.exists():
+                assert "X-Amz" not in path.read_text(encoding="utf-8"), name
+        assert "X-Amz" not in a.page("leak")
