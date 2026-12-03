@@ -44,15 +44,19 @@ def _find_article_dirs():
             yield path
 
 
+def scrub_text(text: str) -> str:
+    """Return `text` with presigned-URL audio embeds replaced. Idempotent."""
+    # Try the specific Beehiiv pattern first, then generic fallback.
+    scrubbed = _BEEHIIV_AUDIO_RE.sub(REPLACEMENT, text)
+    if scrubbed == text:
+        scrubbed = _GENERIC_AUDIO_RE.sub(REPLACEMENT, text)
+    return scrubbed
+
+
 def _scrub_file(md_path: Path, dry_run: bool) -> bool:
     """Scrub a single article.md. Return True if changes were made."""
-    text = md_path.read_text(encoding="utf-8")
-    original = text
-
-    # Try the specific Beehiiv pattern first, then generic fallback.
-    text = _BEEHIIV_AUDIO_RE.sub(REPLACEMENT, text)
-    if text == original:
-        text = _GENERIC_AUDIO_RE.sub(REPLACEMENT, text)
+    original = md_path.read_text(encoding="utf-8")
+    text = scrub_text(original)
 
     changed = text != original
     if changed and not dry_run:

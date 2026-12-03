@@ -23,14 +23,15 @@
 {% block og_image %}{% if og_config and og_config.enabled %}{% set og_params = {"title": title, "topic": topics[0] if topics else None, "date": published_date, "author": author} %}<meta property="og:image" content="{{ og_config.base_url }}/article/{{ folder }}.png?v={{ og_config.version }}&{{ og_params|urlencode }}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{% endif %}{% endblock %}
 {% block twitter_card %}{% if og_config and og_config.enabled %}summary_large_image{% else %}summary{% endif %}{% endblock %}
 {% block head_extra %}
-<script type="application/ld+json">
+{% if markdown_url and (not lang or lang == 'en') %}<link rel="alternate" type="text/markdown" href="{{ markdown_url }}">
+{% endif %}<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": {{ title|tojson }},
   "datePublished": "{{ published_date }}",
-  "dateModified": "{{ published_date }}",
-  "author": {
+{% if date_modified %}  "dateModified": "{{ date_modified }}",
+{% endif %}  "author": {
     "@type": "Person",
     "name": "Dr. Hernani Costa",
     "url": "https://drhernanicosta.com",
@@ -42,12 +43,16 @@
     "url": "https://firstaimovers.com"
   },
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "url": "{{ canonical_url }}",
-  "isBasedOn": "{{ canonical_url }}",
+  "url": {{ canonical_url|tojson }},
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ canonical_url|tojson }}
+  },
+  "isBasedOn": {{ canonical_url|tojson }},
   "inLanguage": {{ (lang or 'en')|tojson }}{% if summary_short %},
   "description": {{ summary_short|tojson }}{% elif summary %},
-  "description": {{ summary|tojson }}{% endif %},
-  "articleSection": {{ (topics|list)|tojson }}{% if doi %},
+  "description": {{ summary|tojson }}{% endif %}{% if topics %},
+  "articleSection": {{ (topics|list)|tojson }}{% endif %}{% if doi %},
   "identifier": {
     "@type": "PropertyValue",
     "propertyID": "DOI",
@@ -84,7 +89,7 @@
 
 <article class="article-page">
   <header class="article-header">
-    <p class="archive-notice">Archive copy — <a href="{{ canonical_url }}" rel="noopener">read original at {{ canonical_host_label }}</a></p>
+    <p class="archive-notice">Archive copy — <a href="{{ canonical_url }}" rel="noopener">read original at {{ canonical_host_label }}</a>{% if markdown_url and (not lang or lang == 'en') %} · <a class="open-md" href="{{ markdown_url }}" type="text/markdown">Open .md</a>{% endif %}</p>
     {% if lang and lang != 'en' and translations and translations.get(lang) and translations[lang].get('ai_generated') %}
     <p class="ai-translation-notice" role="note">
       This page is an AI-generated translation of the original English article by Dr. Hernani Costa / First AI Movers.
@@ -93,7 +98,7 @@
     </p>
     {% endif %}
     <h1>{{ title }}</h1>
-    <p class="meta">{{ published_date }} · {{ author }} · Published on {{ canonical_host_label }} · {{ reading_time }} min read</p>
+    <p class="meta"><time datetime="{{ published_date }}">{{ published_date }}</time> · {{ author }} · Published on {{ canonical_host_label }} · {{ reading_time }} min read</p>
     {% if series %}
     <p class="series-chip" aria-label="Series">
       Part {{ series.order }} of {{ series.total }} in <strong>{{ series.title }}</strong>
@@ -127,7 +132,7 @@
     {% for ra in related_articles %}
     <article class="related-article">
       <h3><a href="{{ rel_root }}articles/{{ ra.slug }}/">{{ ra.title }}</a></h3>
-      <p class="related-meta">{{ ra.published_date }} · {{ ra.canonical_host_label }}</p>
+      <p class="related-meta"><time datetime="{{ ra.published_date }}">{{ ra.published_date }}</time> · {{ ra.canonical_host_label }}</p>
     </article>
     {% endfor %}
     {% if topics and topics[0] in topics_with_page %}
@@ -154,7 +159,7 @@
     <div class="erratum">
       <h3>{{ e.title }}</h3>
       <p class="erratum-meta">
-        <span class="erratum-date">{{ e.date }}</span>
+        <span class="erratum-date"><time datetime="{{ e.date }}">{{ e.date }}</time></span>
         <span class="erratum-type">{{ e.type.replace('-', ' ').title() }}</span>
         <span class="erratum-editor">Editor: {{ e.editor }}</span>
       </p>
@@ -195,7 +200,7 @@
       {% for c in outgoing_citations %}
       <li>
         <a href="{{ rel_root }}articles/{{ c.slug }}/">{{ c.title }}</a>
-        <span class="citation-meta">{{ c.published_date }}</span>
+        <span class="citation-meta"><time datetime="{{ c.published_date }}">{{ c.published_date }}</time></span>
       </li>
       {% endfor %}
     </ul>
@@ -212,7 +217,7 @@
       {% for c in incoming_citations %}
       <li>
         <a href="{{ rel_root }}articles/{{ c.slug }}/">{{ c.title }}</a>
-        <span class="citation-meta">{{ c.published_date }}</span>
+        <span class="citation-meta"><time datetime="{{ c.published_date }}">{{ c.published_date }}</time></span>
       </li>
       {% endfor %}
     </ul>
@@ -223,7 +228,7 @@
   {% endif %}
 
   <footer class="article-footer">
-    <p>Originally published on <a href="{{ canonical_url }}" rel="noopener">{{ canonical_host_label }}</a> · {{ published_date }}</p>
+    <p>Originally published on <a href="{{ canonical_url }}" rel="noopener">{{ canonical_host_label }}</a> · <time datetime="{{ published_date }}">{{ published_date }}</time></p>
     <p>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Archive maintained by <a href="https://firstaimovers.com">First AI Movers</a></p>
   </footer>
   {% include "partials/giscus.html.j2" %}

@@ -72,6 +72,28 @@ Jinja2 templates in `templates/`:
 
 Static assets in `static/` are copied verbatim.
 
+### Machine view (per-article Markdown)
+The same loop that renders each English article page writes `site/articles/<slug>/index.md`
+(`tools/machine_view.py`). It is a build output under `site/`, so nothing extra is committed,
+and GitHub Pages serves it as `text/markdown; charset=utf-8`.
+
+- **Source:** `article.md` and `metadata.json` only. The front matter is an explicit
+  allow-list (`machine_view.ALLOWED_KEYS`); the Airtable record id, `publication_receipt`
+  and every other internal field stay out by construction.
+- **Body:** the `article.md` body, unchanged, followed only by the published corrections and
+  the in-archive references when the HTML page shows them.
+- **Authority:** `canonical_url` is the off-site original and stays authoritative; the archive
+  HTML page is `noindex` and canonicalises there. The sidecar states both and its own URL.
+- **Discovery:** each page carries `<link rel="alternate" type="text/markdown">` and an
+  "Open .md" link; `index.json` entries carry `archive_url` and `markdown_url`; `llms-index.txt`
+  rows carry a `Markdown:` line; `llms.txt` describes the URL pattern. The sitemap lists no
+  article page and no `.md` file.
+- **`dateModified` is real or absent.** Its only sources are the newest published erratum date
+  and an optional `updated_date` (`YYYY-MM-DD`) in `metadata.json`. Never a git or build date.
+- **Public text:** every public representation reads the source through
+  `rebuild_local._read_public_article`, which removes third-party pre-signed URLs (the Beehiiv
+  audio embed) so the page, sidecar, feeds and llms corpus agree and none republishes one.
+
 ## CI/CD Workflows
 
 | Workflow | Trigger | Purpose |

@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Machine view of an article: the generated per-article Markdown sidecar.
+
+`rebuild_local.build_site` writes ``site/articles/<slug>/index.md`` for every
+English article from ``article.md`` and ``metadata.json`` only. The sidecar is a
+build output under ``site/`` (nothing committed), served by GitHub Pages as
+``text/markdown; charset=utf-8``.
+
+Design rules (see docs/ARCHITECTURE.md, "Machine view"):
+
+* The YAML front matter is an explicit allow-list (``ALLOWED_KEYS``). Fields are
+  named one by one; nothing is copied wholesale from ``metadata.json``, so the
+  Airtable record id, ``publication_receipt``, funnel stage and any future internal
+  field stay out by construction.
+* The body is the ``article.md`` body with its front matter stripped and nothing
+  else changed. Only the published corrections and the in-archive references,
+  when the HTML page shows them, are appended.
+* ``date_modified`` is real or absent: the newest published erratum date, or an
+  explicit ``updated_date`` in ``metadata.json``. Never a git or build date.
+* Output is a pure function of its inputs, so two builds give identical bytes.
+"""
+
+import json
+import re
+
+SITE_BASE = "https://articles.firstaimovers.com"
+
+DEFAULT_AUTHOR = "Dr. Hernani Costa"
+DEFAULT_AUTHOR_URL = "https://drhernanicosta.com"
+AUTHOR_ORCID_URL = "https://orcid.org/0000-0002-6813-4641"
+DEFAULT_PUBLISHER = "First AI Movers"
+DEFAULT_PUBLISHER_URL = "https://firstaimovers.com"
+LICENSE_NAME = "CC BY 4.0"
+LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
+LANGUAGE = "en"
+
+# The allow-list, in output order. Adding a key here is the only way a new field
+# reaches the public machine view.
+ALLOWED_KEYS = (
+    "title",
+    "author",
+    "author_url",
+    "author_orcid",
+    "publisher",
+    "publisher_url",
+    "canonical_url",
+    "archive_url",
+    "markdown_url",
+    "date_published",
+    "date_modified",
+    "license",
+    "license_url",
+    "language",
+    "topics",
+    "tags",
+    "doi",
+)
+# Present on every sidecar. `date_modified` and `doi` are conditional.
+REQUIRED_KEYS = tuple(k for k in ALLOWED_KEYS if k not in ("date_modified", "doi"))
+
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# U+0085, U+2028 and U+2029 are line breaks to a YAML reader even inside a
+# double-quoted scalar; escape them so the front matter stays one line per key.
+_YAML_LINE_BREAKS = {"\u0085": "\\u0085", "\u2028": "\\u2028", "\u2029": "\\u2029"}
+
+
+# ---------------------------------------------------------------------------
+# URLs
+# ---------------------------------------------------------------------------
+def archive_url_for(slug_or_folder, site_base=SITE_BASE):
+    """Absolute URL of the archive HTML page."""
+    return f"{site_base}/articles/{slug_or_folder}/"
+
+
+def markdown_url_for(slug_or_folder, site_base=SITE_BASE):
+    """Absolute URL of the Markdown sidecar."""
+    return f"{archive_url_for(slug_or_folder, site_base)}index.md"
+
+
+# ---------------------------------------------------------------------------
+# dateModified: real or absent
+# ---------------------------------------------------------------------------
+def real_modified_date(published_date, erratum_dates=(), updated_date=None):
+    """Return the newest real modification date as YYYY-MM-DD, or None.
+
+    Sources are only the dates of published errata and an explicit editorial
+    ``updated_date``. Malformed dates are ignored, and so is any date earlier than
+    the publication date (it cannot be a modification of this article).
+    """
+    candidates = [d for d in (*erratum_dates, updated_date) if isinstance(d, str) and _ISO_DATE_RE.match(d)]
+    if isinstance(published_date, str) and _ISO_DATE_RE.match(published_date):
+        candidates = [d for d in candidates if d >= published_date]
+    return max(candidates) if candidates else None
+
+
+def modified_date(meta, errata_entries=()):
+    """`real_modified_date` for one article's metadata and its published errata."""
+    return real_modified_date(
+        meta.get("published_date"),
+        [e.get("date") for e in errata_entries],
+        meta.get("updated_date"),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Public text
+# ---------------------------------------------------------------------------
+def public_markdown(md_text):
+    """The article source as the public archive shows it.
+
+    Removes third-party pre-signed URLs (the Beehiiv audio embed that carries AWS
+    credential material) so neither the HTML page nor the Markdown sidecar
+    republishes one. Used by both representations so they keep agreeing; the
+    source ``article.md`` is not rewritten.
+    """
+    from scrub_presigned_urls import scrub_text
+    return scrub_text(md_text)
+
+
+def _strip_front_matter(text):
+    if text.startswith("---"):
+        parts = text.split("---", 2)
+        if len(parts) >= 3:
+            return parts[2]
+    return text
+
+
+def article_body(md_text):
+    """The article.md body: front matter stripped, surrounding blank lines trimmed."""
+    return _strip_front_matter(md_text).strip("\n")
+
+
+# ---------------------------------------------------------------------------
+# Front matter
+# ---------------------------------------------------------------------------
+def _yaml_scalar(value):
+    text = json.dumps(str(value), ensure_ascii=False)
+    for ch, escaped in _YAML_LINE_BREAKS.items():
+        text = text.replace(ch, escaped)
+    return text
+
+
+def _yaml_list(key, values):
+    values = [v for v in values if isinstance(v, str) and v.strip()]
+    if not values:
+        return [f"{key}: []"]
+    return [f"{key}:"] + [f"  - {_yaml_scalar(v)}" for v in values]
+
+
+def render_front_matter(fields):
+    """Render the allow-listed fields as a YAML block. Unknown keys raise."""
+    unknown = sorted(set(fields) - set(ALLOWED_KEYS))
+    if unknown:
+        raise ValueError(f"front matter keys outside the allow-list: {unknown}")
+    lines = ["---"]
+    for key in ALLOWED_KEYS:
+        if key not in fields:
+            continue
+        value = fields[key]
+        if isinstance(value, (list, tuple)):
+            lines.extend(_yaml_list(key, value))
+        else:
+            lines.append(f"{key}: {_yaml_scalar(value)}")
+    lines.append("---")
+    return "\n".join(lines) + "\n"
+
+
+def build_front_matter_fields(meta, *, title, canonical_url, slug_or_folder, date_modified=None,
+                              site_base=SITE_BASE):
+    """Pick the allow-listed fields out of metadata.json. Nothing else is read."""
+    fields = {
+        "title": title,
+        "author": meta.get("author") or DEFAULT_AUTHOR,
+        "author_url": meta.get("author_url") or DEFAULT_AUTHOR_URL,
+        "author_orcid": AUTHOR_ORCID_URL,
+        "publisher": meta.get("company") or DEFAULT_PUBLISHER,
+        "publisher_url": meta.get("company_url") or DEFAULT_PUBLISHER_URL,
+        "canonical_url": canonical_url,
+        "archive_url": archive_url_for(slug_or_folder, site_base),
+        "markdown_url": markdown_url_for(slug_or_folder, site_base),
+        "date_published": meta.get("published_date") or "",
+    }
+    if date_modified:
+        fields["date_modified"] = date_modified
+    fields.update({
+        "license": LICENSE_NAME,
+        "license_url": LICENSE_URL,
+        "language": LANGUAGE,
+        "topics": list(meta.get("topics") or []),
+        "tags": list(meta.get("tags") or []),
+    })
+    if meta.get("doi"):
+        fields["doi"] = meta["doi"]
+    return fields
+
+
+# ---------------------------------------------------------------------------
+# Appended sections (only what the HTML page also shows)
+# ---------------------------------------------------------------------------
+def _link_text(text):
+    return str(text).replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
+
+
+def render_corrections(errata_entries):
+    """Published corrections, mirroring the page's 'Corrections and editorial notes'."""
+    if not errata_entries:
+        return ""
+    out = ["## Corrections and editorial notes", ""]
+    for e in errata_entries:
+        kind = (e.get("type") or "").replace("-", " ").title()
+        out.append(f"### {e.get('title', '')}")
+        out.append("")
+        out.append(f"{e.get('date', '')} · {kind} · Editor: {e.get('editor', '')}")
+        out.append("")
+        body = (e.get("body") or "").strip()
+        if body:
+            out.append(body)
+            out.append("")
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
+def render_references(outgoing, truncated=False, site_base=SITE_BASE):
+    """In-archive references, mirroring the page's 'References in this archive'."""
+    if not outgoing:
+        return ""
+    out = ["## References in this archive", ""]
+    for c in outgoing:
+        url = archive_url_for(c.get("slug", ""), site_base)
+        out.append(f"- [{_link_text(c.get('title', ''))}]({url}) — {c.get('published_date', '')}")
+    if truncated:
+        out.append("")
+        out.append(f"Showing first {len(outgoing)}.")
+    return "\n".join(out) + "\n"
+
+
+def build_sidecar(meta, md_text, *, title, canonical_url, slug_or_folder, errata_entries=(),
+                  outgoing_citations=(), outgoing_truncated=False, site_base=SITE_BASE):
+    """Return the full text of ``index.md`` for one article."""
+    date_modified = modified_date(meta, errata_entries)
+    fields = build_front_matter_fields(
+        meta, title=title, canonical_url=canonical_url, slug_or_folder=slug_or_folder,
+        date_modified=date_modified, site_base=site_base)
+    parts = [render_front_matter(fields), "\n", article_body(public_markdown(md_text)), "\n"]
+    corrections = render_corrections(errata_entries)
+    if corrections:
+        parts += ["\n", corrections]
+    references = render_references(outgoing_citations, outgoing_truncated, site_base)
+    if references:
+        parts += ["\n", references]
+    return "".join(parts)
