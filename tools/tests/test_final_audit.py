@@ -81,3 +81,14 @@ def test_read_only_behavior():
 
     hashes_after = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths if p.exists()}
     assert hashes_before == hashes_after, "final_audit.py modified file content on disk"
+
+
+def test_expected_count_is_read_from_index_not_a_constant(tmp_path, monkeypatch):
+    sys.path.insert(0, str(REPO_ROOT / "tools"))
+    import final_audit
+
+    assert not hasattr(final_audit, "EXPECTED_ARTICLE_COUNT")
+    monkeypatch.setattr(final_audit, "REPO_ROOT", tmp_path)
+    assert final_audit.expected_article_count() is None
+    (tmp_path / "index.json").write_text('{"total_articles": 7}', encoding="utf-8")
+    assert final_audit.expected_article_count() == 7

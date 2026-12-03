@@ -155,10 +155,16 @@ class TestNormalizeGenerationDates:
         b = b'{\n  "last_updated": "2026-06-21",\n  "n": 1\n}'
         assert _n("index.json", a) == _n("index.json", b)
 
-    def test_readme_datemodified_is_normalized(self):
+    def test_readme_datemodified_is_a_content_date_and_not_normalized(self):
         a = b'"dateModified": "2026-06-06"'
         b = b'"dateModified": "2026-06-21"'
-        assert _n("README.md", a) == _n("README.md", b)
+        assert _n("README.md", a) != _n("README.md", b)
+
+    def test_citation_count_is_covered_by_the_drift_check(self):
+        assert "CITATION.cff" in ARTIFACTS
+        a = b'abstract: "Archive of 829 original articles."'
+        b = b'abstract: "Archive of 942 original articles."'
+        assert _n("CITATION.cff", a) != _n("CITATION.cff", b)
 
     def test_llms_generated_footer_is_normalized(self):
         a = b"# llms\n\n- Generated: 2026-06-06\n\nbody\n"

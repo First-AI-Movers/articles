@@ -20,8 +20,16 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_DIR = REPO_ROOT / "articles"
 
-# Expected article count at v1 freeze
-EXPECTED_ARTICLE_COUNT = 829
+
+
+def expected_article_count() -> int | None:
+    """The expected article count, read from the real source: index.json
+    `total_articles`. None when the index is missing or unreadable."""
+    try:
+        data = json.loads((REPO_ROOT / "index.json").read_text(encoding="utf-8"))
+        return int(data["total_articles"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
 
 
 def run_cmd(cmd: list[str], cwd: Path | None = None) -> tuple[int, str, str]:
@@ -47,8 +55,11 @@ def check_repo_structure() -> dict:
     folders = [d for d in ARTICLES_DIR.iterdir() if d.is_dir() and d.name != "__pycache__"]
     count = len(folders)
 
-    if count != EXPECTED_ARTICLE_COUNT:
-        warnings.append(f"Article count {count} != expected {EXPECTED_ARTICLE_COUNT}")
+    expected = expected_article_count()
+    if expected is None:
+        warnings.append("index.json total_articles unreadable; article count not cross-checked")
+    elif count != expected:
+        warnings.append(f"Article count {count} != index.json total_articles {expected}")
 
     missing_md = 0
     missing_meta = 0

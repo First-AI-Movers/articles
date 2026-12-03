@@ -218,7 +218,6 @@ def _month_span(date_min, date_max):
 def patch_readme(content, stats):
     total = stats["total"]
     topics = stats["topics_count"]
-    today_iso = str(date.today())
     span = _month_span(stats["date_min"], stats["date_max"])
 
     content = re.sub(
@@ -226,8 +225,11 @@ def patch_readme(content, stats):
         rf"\g<1>{total}\2", content)
     content = re.sub(r'"dateCreated":\s*"\d{4}-\d{2}-\d{2}"',
                      f'"dateCreated": "{stats["date_min"]}"', content)
-    content = re.sub(r'"dateModified":\s*"\d{4}-\d{2}-\d{2}"',
-                     f'"dateModified": "{today_iso}"', content)
+    # dateModified is a content date: the newest article's date, never the build
+    # date, so a rebuild with no content change leaves it untouched.
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(stats["date_max"])):
+        content = re.sub(r'"dateModified":\s*"\d{4}-\d{2}-\d{2}"',
+                         f'"dateModified": "{stats["date_max"]}"', content)
     content = re.sub(r'Articles-\d+-orange', f"Articles-{total}-orange", content)
     content = re.sub(r'— \d+ original articles on AI strategy',
                      f"— {total} original articles on AI strategy", content)
@@ -251,6 +253,17 @@ def patch_readme(content, stats):
     return content
 
 
+def patch_citation(content, stats):
+    """Derive the article count in the CITATION.cff abstract from the build.
+
+    Touches only the number in the abstract. `version` and `date-released` are
+    release facts that move with a release, never with a rebuild.
+    """
+    return re.sub(
+        r'^(abstract:\s*"[^"\n]*?)\d[\d,]*\+?( original articles)',
+        rf"\g<1>{stats['total']}\2", content, count=1, flags=re.M)
+
+
 def patch_llms(content, stats):
     content = re.sub(r'\d+ original articles on AI strategy',
                      f"{stats['total']} original articles on AI strategy", content)
@@ -266,7 +279,8 @@ def update_docs(index):
           f"range={stats['date_min']}..{stats['date_max']} "
           f"funnel={_funnel_summary(stats['funnel'])}")
     from _atomic_io import atomic_write_text
-    for filename, patcher in (("README.md", patch_readme), ("llms.txt", patch_llms)):
+    for filename, patcher in (("README.md", patch_readme), ("llms.txt", patch_llms),
+                              ("CITATION.cff", patch_citation)):
         path = REPO_ROOT / filename
         old = path.read_text(encoding="utf-8")
         new = patcher(old, stats)
