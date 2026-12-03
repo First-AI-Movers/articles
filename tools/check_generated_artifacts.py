@@ -16,7 +16,7 @@ from pathlib import Path
 
 # --- generation-timestamp normalization ---------------------------------------
 # rebuild_local.py stamps a *generation date* (`date.today()`) into a few fields:
-# index.json `last_updated`, README.md `dateModified`, the llms-*.txt `- Generated:`
+# index.json `last_updated`, the llms-*.txt `- Generated:`
 # footer, and the sitemap `<lastmod>` of the STATIC aggregate pages (homepage,
 # /about/, /topics/ — see build_sitemap()). These drift on every rebuild that lands
 # on a different calendar day, even with zero content change, which made the
@@ -43,8 +43,6 @@ def _normalize_generation_dates(name: str, data: bytes) -> bytes:
     diff does not register as drift. Content dates are left untouched."""
     if name == "index.json":
         data = re.sub(rb'("last_updated":\s*")' + _DATE + rb'(")', rb"\1" + _DATE_PLACEHOLDER + rb"\2", data)
-    elif name == "README.md":
-        data = re.sub(rb'("dateModified":\s*")' + _DATE + rb'(")', rb"\1" + _DATE_PLACEHOLDER + rb"\2", data)
     elif name in ("llms.txt", "llms-index.txt", "llms-full.txt", "llms-recent.txt"):
         data = re.sub(rb"(?m)^(- Generated: )" + _DATE + rb"[ \t]*$", rb"\1" + _DATE_PLACEHOLDER, data)
     elif name == "sitemap.xml":
@@ -63,7 +61,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # then docs whose stats reference them, then export artifacts that consume them).
 #
 # rebuild_local.py owns: index.json, sitemap.xml, feed.xml, feed.json,
-#   llms.txt, llms-full.txt, llms-recent.txt, README.md
+#   llms.txt, llms-full.txt, llms-recent.txt, README.md, CITATION.cff (abstract count)
 # export_mcp_data.py owns: mcp-server/src/generated/archive-data.json
 #
 # Each of those rebuild tools is invoked by check_artifacts() in turn so the
@@ -80,6 +78,7 @@ ARTIFACTS = [
     "llms-full.txt",
     "llms-recent.txt",
     "README.md",
+    "CITATION.cff",
     "mcp-server/src/generated/archive-data.json",
 ]
 

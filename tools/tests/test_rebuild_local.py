@@ -162,20 +162,81 @@ class TestRebuildLocalDocs:
         assert "**105** canonical topics" in new_content
         assert "unique topic tags" not in new_content  # old label fully migrated
 
-    def test_patch_readme_always_touches_date_modified(self):
-        """Even when article-count fields match, dateModified should be re-stamped."""
-        stats = self._stats(total=648, tags_count=3147, topics_count=100,
-                            funnel={"top": 221, "middle": 423, "bottom": 4},
-                            date_max="2026-04-04")
+    def test_patch_readme_date_modified_is_newest_article_date(self):
+        """dateModified is a content date (newest article), never the build date."""
+        stats = self._stats(date_max="2026-04-04")
         new_content = self._mod().patch_readme(SAMPLE_README, stats)
-        assert "648 original articles" in new_content
-        # dateModified is always updated to today
-        assert '"dateModified": "2026-04-05"' not in new_content
+        assert '"dateModified": "2026-04-04"' in new_content
+        assert f'"dateModified": "{date.today()}"' not in new_content
+
+    def test_patch_readme_date_modified_is_stable_across_rebuilds(self):
+        """No content change -> a second patch is a no-op, whatever day it runs."""
+        m = self._mod()
+        stats = self._stats(date_max="2026-04-04")
+        once = m.patch_readme(SAMPLE_README, stats)
+        assert m.patch_readme(once, stats) == once
+
+    def test_patch_readme_keeps_date_modified_when_no_dates(self):
+        new_content = self._mod().patch_readme(SAMPLE_README, self._stats(date_max="unknown"))
+        assert '"dateModified": "2026-04-05"' in new_content
 
     def test_patch_llms_updates_count(self):
         new_content = self._mod().patch_llms(SAMPLE_LLMS_TXT, self._stats(funnel={}))
         assert "700 original articles" in new_content
         assert new_content != SAMPLE_LLMS_TXT
+
+
+SAMPLE_CITATION = """cff-version: 1.2.0
+title: "First AI Movers — Article Archive"
+abstract: "Canonical, open-access archive of 829+ original articles on AI strategy, EU AI Act compliance. Written by Dr. Hernani Costa, PhD."
+version: "1.0.0"
+date-released: "2026-05-03"
+"""
+
+
+def _article_index(n):
+    return {"articles": [{"title": f"A{i}", "tags": [], "topics": [], "funnel_stage": "top",
+                          "published_date": "2026-05-01"} for i in range(n)]}
+
+
+class TestCitationCount:
+    """The CITATION.cff abstract count is derived by the build, never hand-kept."""
+
+    def _mod(self):
+        import rebuild_local
+        return rebuild_local
+
+    def test_patch_citation_writes_total_and_leaves_release_facts(self):
+        m = self._mod()
+        out = m.patch_citation(SAMPLE_CITATION, m.compute_stats(_article_index(942)))
+        assert "archive of 942 original articles on AI strategy" in out
+        assert "829" not in out
+        assert 'version: "1.0.0"' in out
+        assert 'date-released: "2026-05-03"' in out
+
+    def test_patch_citation_is_idempotent(self):
+        m = self._mod()
+        stats = m.compute_stats(_article_index(7))
+        once = m.patch_citation(SAMPLE_CITATION, stats)
+        assert m.patch_citation(once, stats) == once
+
+    def test_update_docs_fixture_with_n_articles_yields_n_and_second_rebuild_is_idempotent(
+            self, monkeypatch, tmp_path):
+        m = self._mod()
+        monkeypatch.setattr(m, "REPO_ROOT", tmp_path)
+        (tmp_path / "README.md").write_text(SAMPLE_README, encoding="utf-8")
+        (tmp_path / "llms.txt").write_text(SAMPLE_LLMS_TXT, encoding="utf-8")
+        cff = tmp_path / "CITATION.cff"
+        cff.write_text(SAMPLE_CITATION, encoding="utf-8")
+        index = _article_index(13)
+
+        m.update_docs(index)
+        first = {n: (tmp_path / n).read_bytes() for n in ("README.md", "llms.txt", "CITATION.cff")}
+        assert "archive of 13 original articles" in cff.read_text(encoding="utf-8")
+
+        m.update_docs(index)
+        second = {n: (tmp_path / n).read_bytes() for n in first}
+        assert second == first
 
 
 # =========================================================================
