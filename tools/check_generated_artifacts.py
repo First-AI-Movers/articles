@@ -83,6 +83,12 @@ ARTIFACTS = [
 ]
 
 
+# Rewritten by rebuild_local.py but not compared here yet: the ingestion workflows
+# do not carry it in their pull requests, so comparing it would fail every one of
+# them. It is still backed up and restored so this check leaves the tree unchanged.
+RESTORE_ONLY = ["citation_graph.json"]
+
+
 def check_artifacts(repo_root: Path, rebuild_cmd: list[str] | None = None) -> tuple[int, list[str]]:
     """Check whether committed generated artifacts are current.
 
@@ -95,7 +101,7 @@ def check_artifacts(repo_root: Path, rebuild_cmd: list[str] | None = None) -> tu
     backups: dict[str, bytes] = {}
     try:
         # Backup current artifacts
-        for name in ARTIFACTS:
+        for name in ARTIFACTS + RESTORE_ONLY:
             path = repo_root / name
             if path.exists():
                 backups[name] = path.read_bytes()

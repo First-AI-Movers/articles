@@ -645,6 +645,23 @@ class TestRebuildIntegration:
 class TestDocs:
     """Documentation existence and content tests."""
 
+    def test_rebuild_refreshes_the_graph_before_the_site_is_built(self, monkeypatch, tmp_path):
+        """A graph regenerated only by hand goes stale; the rebuild owns it now."""
+        pytest.importorskip("jinja2")
+        import build_citation_graph
+        import rebuild_local
+
+        graph = {"version": 1, "nodes": [], "edges": [],
+                 "stats": {"node_count": 0, "edge_count": 0, "articles_with_outgoing": 0, "articles_with_incoming": 0}}
+        monkeypatch.setattr(build_citation_graph, "build_graph", lambda: graph)
+        monkeypatch.setattr(rebuild_local, "CITATION_GRAPH_PATH", tmp_path / "citation_graph.json")
+        rebuild_local.refresh_citation_graph()
+        assert json.loads((tmp_path / "citation_graph.json").read_text(encoding="utf-8")) == graph
+
+        source = Path(rebuild_local.__file__).read_text(encoding="utf-8")
+        entry = source[source.index('if __name__ == "__main__":'):]
+        assert entry.index("build_index()") < entry.index("refresh_citation_graph()") < entry.index("build_site(idx)")
+
     def test_citation_graph_doc_exists(self):
         path = Path(__file__).resolve().parents[2] / "docs" / "CITATION_GRAPH.md"
         assert path.exists()
