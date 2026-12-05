@@ -52,12 +52,17 @@ ALLOWED_KEYS = (
     "license",
     "license_url",
     "language",
+    "translation_of",
+    "original_markdown_url",
+    "ai_translated",
     "topics",
     "tags",
     "doi",
 )
+# Only on the sidecar of a translated page.
+TRANSLATION_KEYS = ("translation_of", "original_markdown_url", "ai_translated")
 # Present on every sidecar. `date_modified` and `doi` are conditional.
-REQUIRED_KEYS = tuple(k for k in ALLOWED_KEYS if k not in ("date_modified", "doi"))
+REQUIRED_KEYS = tuple(k for k in ALLOWED_KEYS if k not in ("date_modified", "doi") + TRANSLATION_KEYS)
 
 _ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # U+0085, U+2028 and U+2029 are line breaks to a YAML reader even inside a
@@ -76,6 +81,16 @@ def archive_url_for(slug_or_folder, site_base=SITE_BASE):
 def markdown_url_for(slug_or_folder, site_base=SITE_BASE):
     """Absolute URL of the Markdown sidecar."""
     return f"{archive_url_for(slug_or_folder, site_base)}index.md"
+
+
+def translation_url_for(lang, slug_or_folder, site_base=SITE_BASE):
+    """Absolute URL of a translated article page."""
+    return f"{site_base}/{lang}/articles/{slug_or_folder}/"
+
+
+def translation_markdown_url_for(lang, slug_or_folder, site_base=SITE_BASE):
+    """Absolute URL of a translated page's Markdown sidecar."""
+    return f"{translation_url_for(lang, slug_or_folder, site_base)}index.md"
 
 
 # ---------------------------------------------------------------------------
@@ -233,6 +248,8 @@ def render_front_matter(fields):
         value = fields[key]
         if isinstance(value, (list, tuple)):
             lines.extend(_yaml_list(key, value))
+        elif isinstance(value, bool):
+            lines.append(f"{key}: {'true' if value else 'false'}")
         else:
             lines.append(f"{key}: {_yaml_scalar(value)}")
     lines.append("---")
@@ -321,6 +338,38 @@ def build_sidecar(meta, md_text, *, title, canonical_url, slug_or_folder, errata
     references = render_references(outgoing_citations, outgoing_truncated, site_base)
     if references:
         parts += ["\n", references]
+    return "".join(parts)
+
+
+def build_translation_sidecar(meta, md_text, *, lang, title, canonical_url, slug_or_folder,
+                              ai_generated=False, errata_entries=(), site_base=SITE_BASE):
+    """Return the full text of ``index.md`` for one translated page.
+
+    The translated page is its own canonical, so `canonical_url` and `archive_url`
+    both name it and `language` is the translation's. The English original stays one
+    hop away: `translation_of` is its canonical URL, `original_markdown_url` its
+    Markdown. `ai_translated` repeats the notice the page shows. Corrections are
+    kept because the page shows them; the in-archive reference list is the English
+    page's and is not repeated here.
+    """
+    fields = build_front_matter_fields(
+        meta, title=title, canonical_url=canonical_url, slug_or_folder=slug_or_folder,
+        date_modified=modified_date(meta, errata_entries), site_base=site_base)
+    page_url = translation_url_for(lang, slug_or_folder, site_base)
+    fields.update({
+        "canonical_url": page_url,
+        "archive_url": page_url,
+        "markdown_url": translation_markdown_url_for(lang, slug_or_folder, site_base),
+        "language": lang,
+        "translation_of": canonical_url,
+        "original_markdown_url": markdown_url_for(slug_or_folder, site_base),
+    })
+    if ai_generated:
+        fields["ai_translated"] = True
+    parts = [render_front_matter(fields), "\n", article_body(public_markdown(md_text, canonical_url)), "\n"]
+    corrections = render_corrections(errata_entries)
+    if corrections:
+        parts += ["\n", corrections]
     return "".join(parts)
 
 

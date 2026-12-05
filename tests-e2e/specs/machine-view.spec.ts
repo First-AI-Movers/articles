@@ -92,3 +92,28 @@ test.describe('Human / Machine view control', () => {
     expect(bodyWidth).toBeLessThanOrEqual(viewportWidth + 1);
   });
 });
+
+test.describe('Machine view on a translated page', () => {
+  test('shows the translation\'s own Markdown, in its language, naming the English original', async ({ page }) => {
+    const index = await (await page.request.get('/index.json')).json();
+    const entries = Array.isArray(index) ? index : index.articles;
+    const article = entries.find((a: any) => a.translations && Object.keys(a.translations).length > 0);
+    expect(article, 'the archive has at least one translated article').toBeTruthy();
+    const lang = Object.keys(article.translations)[0];
+    const path = `/${lang}/articles/${article.slug}/`;
+
+    await page.goto(path);
+    await expect(page.locator('link[rel="alternate"][type="text/markdown"]'))
+      .toHaveAttribute('href', new RegExp(`${path}index\\.md$`));
+    await page.getByRole('button', { name: 'Machine' }).click();
+    const text = page.locator('#machine-view-text');
+    await expect(text).toContainText(`language: "${lang}"`);
+    await expect(text).toContainText('translation_of:');
+    await expect(text).toContainText(`original_markdown_url: "`);
+    await expect(page.locator('.article-body')).toBeHidden();
+
+    const served = await page.request.get(`${path}index.md`);
+    expect(served.status()).toBe(200);
+    expect((await text.textContent())!.trim()).toBe((await served.text()).trim());
+  });
+});

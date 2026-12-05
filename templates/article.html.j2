@@ -23,7 +23,7 @@
 {% block og_image %}{% if og_config and og_config.enabled %}{% set og_params = {"title": title, "topic": topics[0] if topics else None, "date": published_date, "author": author} %}<meta property="og:image" content="{{ og_config.base_url }}/article/{{ folder }}.png?v={{ og_config.version }}&{{ og_params|urlencode }}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{% endif %}{% endblock %}
 {% block twitter_card %}{% if og_config and og_config.enabled %}summary_large_image{% else %}summary{% endif %}{% endblock %}
 {% block head_extra %}
-{% if markdown_url and (not lang or lang == 'en') %}<link rel="alternate" type="text/markdown" href="{{ markdown_url }}">
+{% if markdown_url %}<link rel="alternate" type="text/markdown" href="{{ markdown_url }}">
 {% endif %}<script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,7 +89,7 @@
 
 <article class="article-page">
   <header class="article-header">
-    <p class="archive-notice">Archive copy — <a href="{{ canonical_url }}" rel="noopener">read original at {{ canonical_host_label }}</a>{% if markdown_url and (not lang or lang == 'en') %} · <a class="open-md" href="{{ markdown_url }}" type="text/markdown">Open .md</a>{% endif %}</p>
+    <p class="archive-notice">Archive copy — <a href="{{ canonical_url }}" rel="noopener">read original at {{ canonical_host_label }}</a>{% if markdown_url %} · <a class="open-md" href="{{ markdown_url }}" type="text/markdown">Open .md</a>{% endif %}</p>
     {% if lang and lang != 'en' and translations and translations.get(lang) and translations[lang].get('ai_generated') %}
     <p class="ai-translation-notice" role="note">
       This page is an AI-generated translation of the original English article by Dr. Hernani Costa / First AI Movers.
@@ -109,7 +109,7 @@
       {% for t in topics %}{% if t in topics_with_page %}<a href="{{ rel_root }}topics/{{ topic_slug(t) }}/">{{ t }}</a>{% else %}<span>{{ t }}</span>{% endif %}{% endfor %}
     </div>
     {% endif %}
-    {% if markdown_url and (not lang or lang == 'en') %}
+    {% if markdown_url %}
     <div class="view-switch" id="view-switch" role="group" aria-label="Page view" data-markdown-url="{{ markdown_url }}" hidden>
       <button type="button" class="view-switch-btn" id="view-human" aria-pressed="true">Human</button>
       <button type="button" class="view-switch-btn" id="view-machine" aria-pressed="false" aria-controls="machine-view">Machine</button>
@@ -117,9 +117,9 @@
     {% endif %}
   </header>
 
-  {% if markdown_url and (not lang or lang == 'en') %}
+  {% if markdown_url %}
   <section class="machine-view" id="machine-view" aria-label="Machine view: Markdown" hidden>
-    <p class="machine-view-note">Machine view — the same article as clean Markdown with metadata. The canonical original is named in the front matter; this page is an archive copy.</p>
+    <p class="machine-view-note">Machine view — the same article as clean Markdown with metadata. {% if lang and lang != 'en' %}This is a translation; the front matter names the English original and its Markdown.{% else %}The canonical original is named in the front matter; this page is an archive copy.{% endif %}</p>
     <div class="machine-view-actions">
       <button type="button" class="view-switch-btn" id="copy-markdown">Copy Markdown</button>
       <a class="open-md" href="{{ markdown_url }}" type="text/markdown">Open .md</a>
@@ -253,7 +253,7 @@
 </article>
 {% endblock %}
 
-{% block scripts %}{% if markdown_url and (not lang or lang == 'en') %}
+{% block scripts %}{% if markdown_url %}
 <script>
 (function() {
   var sw = document.getElementById('view-switch');

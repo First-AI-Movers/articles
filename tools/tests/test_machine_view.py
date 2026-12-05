@@ -228,18 +228,50 @@ class TestDiscovery:
         for slug in SLUGS:
             assert f"- Markdown: {MV_SITE_BASE}/articles/{slug}/index.md" in text
 
-    def test_translated_pages_do_not_claim_an_english_markdown_alternate(self, monkeypatch, tmp_path):
+    def _translated(self, monkeypatch, tmp_path, ai_generated):
         spec = mv_article_spec("translated")
         a = _Archive(_rebuild_module(), monkeypatch, tmp_path).write([spec])
         d = tmp_path / "articles" / spec["folder"]
         (d / "translations.json").write_text(json.dumps(
             {"de": {"status": "published", "title": "Übersetzt", "approval_method": "human",
-                    "ai_generated": False}}), encoding="utf-8")
-        (d / "article.de.md").write_text("---\ntitle: x\n---\n# Übersetzt\n\nText.\n", encoding="utf-8")
+                    "ai_generated": ai_generated}}), encoding="utf-8")
+        (d / "article.de.md").write_text(
+            "---\ntitle: x\n---\n# Übersetzt\n\nText mit [Link](/p/anderes).\n", encoding="utf-8")
         a.rebuild()
-        assert 'type="text/markdown"' not in a.read("de/articles/translated/index.html")
-        assert 'type="text/markdown"' in a.page("translated")
-        assert not (a.site / "de" / "articles" / "translated" / "index.md").exists()
+        return a
+
+    def test_translated_page_links_its_own_markdown_not_the_english_one(self, monkeypatch, tmp_path):
+        a = self._translated(monkeypatch, tmp_path, ai_generated=False)
+        de = a.read("de/articles/translated/index.html")
+        own = f"{MV_SITE_BASE}/de/articles/translated/index.md"
+        assert f'<link rel="alternate" type="text/markdown" href="{own}">' in de
+        assert f'href="{MV_SITE_BASE}/articles/translated/index.md"' not in de
+        assert f'href="{MV_SITE_BASE}/articles/translated/index.md"' in a.page("translated")
+
+    def test_translated_sidecar_describes_the_translation(self, monkeypatch, tmp_path):
+        a = self._translated(monkeypatch, tmp_path, ai_generated=True)
+        fm, body = _split_sidecar(a.read("de/articles/translated/index.md"))
+        english, _ = _split_sidecar(a.sidecar("translated"))
+        page = f"{MV_SITE_BASE}/de/articles/translated/"
+        assert set(mv.REQUIRED_KEYS) <= set(fm) <= set(mv.ALLOWED_KEYS)
+        assert fm["title"] == "Übersetzt"
+        assert fm["language"] == "de"
+        assert fm["canonical_url"] == fm["archive_url"] == page
+        assert fm["markdown_url"] == page + "index.md"
+        assert fm["translation_of"] == english["canonical_url"]
+        assert fm["original_markdown_url"] == english["markdown_url"]
+        assert fm["ai_translated"] is True
+        assert fm["date_published"] == english["date_published"]
+        assert body.startswith("# Übersetzt")
+        assert "title: x" not in body
+        # Links resolve the same way as on the English sidecar.
+        assert "](/p/anderes)" not in body and "/p/anderes)" in body
+
+    def test_human_translation_is_not_marked_ai_translated(self, monkeypatch, tmp_path):
+        a = self._translated(monkeypatch, tmp_path, ai_generated=False)
+        fm, _ = _split_sidecar(a.read("de/articles/translated/index.md"))
+        assert "ai_translated" not in fm
+        assert not set(mv.TRANSLATION_KEYS) & set(_split_sidecar(a.sidecar("translated"))[0])
 
 
 class TestRepositoryDiscoveryFiles:
@@ -772,7 +804,7 @@ class TestInteractionMarkup:
         assert "fetch(" in page
         assert body not in page.split('id="machine-view-text"', 1)[1].split("</pre>", 1)[0]
 
-    def test_translated_page_has_no_control(self, monkeypatch, tmp_path):
+    def test_translated_page_has_the_control_for_its_own_markdown(self, monkeypatch, tmp_path):
         spec = mv_article_spec("translated")
         a = _Archive(_rebuild_module(), monkeypatch, tmp_path).write([spec])
         d = tmp_path / "articles" / spec["folder"]
@@ -782,4 +814,7 @@ class TestInteractionMarkup:
         (d / "article.de.md").write_text("---\ntitle: x\n---\n# Übersetzt\n\nText.\n", encoding="utf-8")
         a.rebuild()
         de = a.read("de/articles/translated/index.html")
-        assert "view-switch" not in de and "machine-view" not in de
+        assert f'data-markdown-url="{MV_SITE_BASE}/de/articles/translated/index.md"' in de
+        assert 'id="view-machine"' in de and 'id="machine-view-text"' in de
+        assert "This is a translation" in de
+        assert "This is a translation" not in a.page("translated")
