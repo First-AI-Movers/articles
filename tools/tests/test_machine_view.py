@@ -554,3 +554,55 @@ class TestHelpers:
             if path.exists():
                 assert "X-Amz" not in path.read_text(encoding="utf-8"), name
         assert "X-Amz" not in a.page("leak")
+
+
+# ---------------------------------------------------------------------------
+# Layer 4: Interaction (the build side; the live control is in tests-e2e)
+# ---------------------------------------------------------------------------
+class TestInteractionMarkup:
+    @pytest.mark.parametrize("slug", SLUGS)
+    def test_switch_is_a_labelled_group_of_two_pressed_state_buttons(self, plain, slug):
+        page = plain.page(slug)
+        group = re.search(r'<div class="view-switch"[^>]*>(.*?)</div>', page, re.DOTALL)
+        assert group, "article page must carry the Human/Machine control"
+        head = re.search(r'<div class="view-switch"[^>]*>', page).group(0)
+        assert 'role="group"' in head and 'aria-label="Page view"' in head
+        assert f'data-markdown-url="{MV_SITE_BASE}/articles/{slug}/index.md"' in head
+        buttons = re.findall(r"<button [^>]*>", group.group(1))
+        assert len(buttons) == 2
+        assert all('type="button"' in b and "aria-pressed=" in b for b in buttons)
+        assert 'aria-pressed="true"' in buttons[0] and ">Human<" in group.group(1)
+
+    @pytest.mark.parametrize("slug", SLUGS)
+    def test_control_is_hidden_until_script_runs_so_no_script_readers_keep_the_link(self, plain, slug):
+        page = plain.page(slug)
+        assert re.search(r'<div class="view-switch"[^>]* hidden>', page)
+        assert re.search(r'<section class="machine-view"[^>]* hidden>', page)
+        assert re.search(r'<a class="open-md" href="[^"]*/index\.md"', page)
+
+    @pytest.mark.parametrize("slug", SLUGS)
+    def test_machine_panel_carries_copy_and_open_actions_and_a_status_region(self, plain, slug):
+        page = plain.page(slug)
+        panel = re.search(r'<section class="machine-view".*?</section>', page, re.DOTALL).group(0)
+        assert "Copy Markdown" in panel and "Open .md" in panel
+        assert 'role="status"' in panel and 'aria-live="polite"' in panel
+        assert 'id="machine-view-text"' in panel and 'tabindex="0"' in panel
+
+    @pytest.mark.parametrize("slug", SLUGS)
+    def test_machine_text_is_fetched_not_duplicated_into_the_page(self, plain, slug):
+        page = plain.page(slug)
+        body = plain.sidecar(slug).split("\n---\n", 1)[1].strip()
+        assert "fetch(" in page
+        assert body not in page.split('id="machine-view-text"', 1)[1].split("</pre>", 1)[0]
+
+    def test_translated_page_has_no_control(self, monkeypatch, tmp_path):
+        spec = mv_article_spec("translated")
+        a = _Archive(_rebuild_module(), monkeypatch, tmp_path).write([spec])
+        d = tmp_path / "articles" / spec["folder"]
+        (d / "translations.json").write_text(json.dumps(
+            {"de": {"status": "published", "title": "Übersetzt", "approval_method": "human",
+                    "ai_generated": False}}), encoding="utf-8")
+        (d / "article.de.md").write_text("---\ntitle: x\n---\n# Übersetzt\n\nText.\n", encoding="utf-8")
+        a.rebuild()
+        de = a.read("de/articles/translated/index.html")
+        assert "view-switch" not in de and "machine-view" not in de

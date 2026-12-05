@@ -109,7 +109,25 @@
       {% for t in topics %}{% if t in topics_with_page %}<a href="{{ rel_root }}topics/{{ topic_slug(t) }}/">{{ t }}</a>{% else %}<span>{{ t }}</span>{% endif %}{% endfor %}
     </div>
     {% endif %}
+    {% if markdown_url and (not lang or lang == 'en') %}
+    <div class="view-switch" id="view-switch" role="group" aria-label="Page view" data-markdown-url="{{ markdown_url }}" hidden>
+      <button type="button" class="view-switch-btn" id="view-human" aria-pressed="true">Human</button>
+      <button type="button" class="view-switch-btn" id="view-machine" aria-pressed="false" aria-controls="machine-view">Machine</button>
+    </div>
+    {% endif %}
   </header>
+
+  {% if markdown_url and (not lang or lang == 'en') %}
+  <section class="machine-view" id="machine-view" aria-label="Machine view: Markdown" hidden>
+    <p class="machine-view-note">Machine view — the same article as clean Markdown with metadata. The canonical original is named in the front matter; this page is an archive copy.</p>
+    <div class="machine-view-actions">
+      <button type="button" class="view-switch-btn" id="copy-markdown">Copy Markdown</button>
+      <a class="open-md" href="{{ markdown_url }}" type="text/markdown">Open .md</a>
+      <span id="machine-view-status" class="machine-view-status" role="status" aria-live="polite"></span>
+    </div>
+    <pre class="machine-view-text" id="machine-view-text" tabindex="0" aria-label="Article Markdown"></pre>
+  </section>
+  {% endif %}
 
   {% if toc_headings|length >= 2 %}
   <nav class="toc" aria-label="Table of contents">
@@ -234,3 +252,59 @@
   {% include "partials/giscus.html.j2" %}
 </article>
 {% endblock %}
+
+{% block scripts %}{% if markdown_url and (not lang or lang == 'en') %}
+<script>
+(function() {
+  var sw = document.getElementById('view-switch');
+  var panel = document.getElementById('machine-view');
+  if (!sw || !panel) return;
+  var page = sw.closest('article');
+  var human = document.getElementById('view-human');
+  var machine = document.getElementById('view-machine');
+  var text = document.getElementById('machine-view-text');
+  var copyBtn = document.getElementById('copy-markdown');
+  var status = document.getElementById('machine-view-status');
+  var path = new URL(sw.getAttribute('data-markdown-url'), location.href).pathname;
+  var loaded = null;
+  function say(msg) { status.textContent = msg; }
+  function load() {
+    if (loaded) return loaded;
+    say('Loading Markdown…');
+    loaded = fetch(path, { headers: { Accept: 'text/markdown' } }).then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function(t) { text.textContent = t; say(''); return t; })
+      .catch(function() { loaded = null; say('The Markdown could not be loaded. Use Open .md.'); return ''; });
+    return loaded;
+  }
+  function show(view) {
+    var isMachine = view === 'machine';
+    page.setAttribute('data-view', view);
+    panel.hidden = !isMachine;
+    human.setAttribute('aria-pressed', String(!isMachine));
+    machine.setAttribute('aria-pressed', String(isMachine));
+    if (isMachine) load();
+    if (history.replaceState) {
+      history.replaceState(null, '', isMachine ? '#machine-view' : location.pathname + location.search);
+    }
+  }
+  human.addEventListener('click', function() { show('human'); });
+  machine.addEventListener('click', function() { show('machine'); });
+  copyBtn.addEventListener('click', function() {
+    load().then(function(t) {
+      if (!t) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function() { say('Markdown copied.'); },
+          function() { say('Copy failed. Select the text instead.'); });
+      } else { say('Copy is unavailable here. Select the text instead.'); }
+    });
+  });
+  window.addEventListener('hashchange', function() {
+    if (location.hash === '#machine-view') show('machine');
+  });
+  sw.hidden = false;
+  show(location.hash === '#machine-view' ? 'machine' : 'human');
+})();
+</script>
+{% endif %}{% endblock %}
