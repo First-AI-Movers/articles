@@ -294,6 +294,33 @@ When write mode is enabled and ingestion fails:
 - Check the Actions tab for the `Ingest articles from Airtable` (E20a) or `Ingest Airtable dispatch` (E20b) workflow.
 - Errors include Airtable API failures, schema validation failures, and duplicate title blocks.
 
+## Publisher coverage audit
+
+The reconciliation compares the source base with the archive, so it cannot see a post
+that was published without a source record, or one whose record lacks a required field
+(the ingestion skips an incomplete record quietly). Both leave the archive behind the
+publishers while every check stays green.
+
+`tools/audit_publisher_coverage.py` asks the publishers instead. It reads the public
+sitemaps of the Radar and newsletter sites, sets aside every post the archive already
+holds (by canonical URL, slug or title), and reports posts published in the last 180
+days that are still absent after a three-day grace period.
+
+```bash
+python3 tools/audit_publisher_coverage.py          # report
+python3 tools/audit_publisher_coverage.py --json
+```
+
+- It is read-only and needs no credential: public pages only, no write to the archive,
+  the source base or a publisher.
+- It never adds an article. A reported post needs a complete source record (the daily
+  ingestion then archives it) or an editorial decision to leave it out.
+- A sitemap or page that cannot be read is reported as unread, never counted as
+  "nothing missing".
+- With `--route-issue` (for CI) it keeps one issue, `Publisher coverage: published posts
+  missing from the archive`, in step with the result: opened or refreshed while posts are
+  missing, closed once none are.
+
 ## Security
 
 - The Airtable PAT is stored as a GitHub Encrypted Secret — never committed.
