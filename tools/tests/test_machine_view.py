@@ -398,8 +398,10 @@ class TestIntegrity:
     def test_html_body_and_sidecar_body_agree(self, plain, slug):
         m = plain.m
         html = _collect(plain.page(slug), "article-body")
-        _, body = _split_sidecar(plain.sidecar(slug))
-        rendered = _collect(m._render_markdown(body))
+        front, body = _split_sidecar(plain.sidecar(slug))
+        # The page shows the title once, in its header: a body heading that repeats it is
+        # not rendered a second time, and that is the only difference between the views.
+        rendered = _collect(m._single_page_h1(m._render_markdown(body), front["title"]))
         assert html.normalized_text == rendered.normalized_text
         assert html.headings == rendered.headings
         assert html.hrefs == rendered.hrefs

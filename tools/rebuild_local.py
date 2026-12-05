@@ -14,11 +14,13 @@ Usage:
     python3 tools/rebuild_local.py
 """
 
+import html
 import json
 import os
 import re
 import shutil
 import sys
+import unicodedata
 from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlparse
@@ -1353,6 +1355,31 @@ def _reading_time(md_text):
     return max(1, round(words / _READING_WPM))
 
 
+_BODY_H1_RE = re.compile(r"<h1(\s[^>]*)?>(.*?)</h1>", re.IGNORECASE | re.DOTALL)
+
+
+def _heading_key(text):
+    """A heading reduced to its letters and digits, for comparing it with the title."""
+    plain = html.unescape(re.sub(r"<[^>]+>", "", text or ""))
+    return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", plain)).casefold()
+
+
+def _single_page_h1(body_html, title):
+    """Leave the page template's ``<h1>`` as the only one on an article page.
+
+    Many article bodies open with their own title as a Markdown ``#`` heading, so the
+    rendered page carried the title twice, both as ``<h1>``. A body ``<h1>`` that opens
+    the body and repeats the page title is dropped; every other body ``<h1>`` becomes an
+    ``<h2>``. This shapes the HTML page only: ``article.md``, the Markdown sidecar and
+    the llms corpus are unchanged.
+    """
+    title_key = _heading_key(title)
+    lead = _BODY_H1_RE.match(body_html.lstrip())
+    if lead and title_key and _heading_key(lead.group(2)) == title_key:
+        body_html = body_html.lstrip()[lead.end():].lstrip()
+    return _BODY_H1_RE.sub(lambda m: f"<h2{m.group(1) or ''}>{m.group(2)}</h2>", body_html)
+
+
 def _inject_heading_ids(body_html):
     """Add id attributes to h2/h3 tags and return (modified_html, headings_list).
 
@@ -1657,7 +1684,7 @@ def build_site(index):
             print(f"[site] warning: missing article.md for {a.get('folder')}; skipping local page", file=sys.stderr)
             continue
         md_text = _read_public_article(md_path)
-        body_html = _render_markdown(md_text)
+        body_html = _single_page_h1(_render_markdown(md_text), a["title"])
         body_html, toc_headings = _inject_heading_ids(body_html)
         reading_time = _reading_time(md_text)
         related = _related_articles_for_article(a, articles, limit=3)
@@ -1728,7 +1755,7 @@ def build_site(index):
                 print(f"[site] warning: missing {tmd_path.name} for {a.get('folder')}; skipping {lang_code} page", file=sys.stderr)
                 continue
             tmd_text = tmd_path.read_text(encoding="utf-8", errors="replace")
-            tbody_html = _render_markdown(tmd_text)
+            tbody_html = _single_page_h1(_render_markdown(tmd_text), tinfo.get("title", a["title"]))
             tbody_html, ttoc_headings = _inject_heading_ids(tbody_html)
             treading_time = _reading_time(tmd_text)
             toutput_relpath = f"{lang_code}/articles/{slug}/index.html"
