@@ -1,0 +1,8 @@
+# Findings the secret scanner ignores, one gitleaks fingerprint per line
+# (commit:file:rule:line). A fingerprint names one finding in one commit, so
+# nothing else in that file, rule or commit is exempted.
+#
+# A synthetic test-fixture value that only looked like a record id. It was never
+# a credential and the fixture no longer uses it; the full-history scan still
+# reads the commit that introduced it.
+cbc1b71c66b8ae6ea5f288e2c5316c99ce1d56ec:tools/tests/_fixtures.py:airtable-api-key:147
