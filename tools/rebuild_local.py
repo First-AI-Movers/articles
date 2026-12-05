@@ -451,6 +451,8 @@ def _extract_summary(folder, title, published_date):
     for block in re.split(r"\n\n+", text):
         if _looks_like_prose(block):
             cleaned = re.sub(r"\[\s*\]\(<[^>]+>\)", "", block).strip()
+            # A summary is plain text: keep a link's text, drop its destination.
+            cleaned = re.sub(r"\[([^\[\]]+)\]\((?:<[^<>]*>|[^()\s]*)\)", r"\1", cleaned)
             return _truncate(" ".join(cleaned.split()), SUMMARY_MAX_CHARS)
 
     return fallback

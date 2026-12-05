@@ -636,6 +636,25 @@ class TestHelpers:
         assert "[a](https://radar.firstaimovers.com/x)" in out and "[b](https://www.example.com)" in out
         assert mv.resolve_links(out, "https://radar.firstaimovers.com/a") == out
 
+    def test_backslash_escaped_links_become_links_again(self):
+        text = ("answers from \\[ChatGPT]\\(<https://www.firstaimovers.com/archive?tags=OpenAI&utm=x>), "
+                "\\[\\_info@firstaimovers.com\\_\\]\\(<mailto:info@firstaimovers.com>) "
+                "and \\[nothing here]\\().\n")
+        out = mv.resolve_links(text, "")
+        assert out == ("answers from [ChatGPT](<https://www.firstaimovers.com/archive?tags=OpenAI&utm=x>), "
+                       "[_info@firstaimovers.com_](<mailto:info@firstaimovers.com>) and nothing here.\n")
+        assert mv.resolve_links(out, "") == out
+        html = _rebuild_module()._render_markdown(out)
+        assert '<a href="https://www.firstaimovers.com/archive?tags=OpenAI&amp;utm=x">ChatGPT</a>' in html
+        assert "](" not in html and "\\" not in html
+
+    @pytest.mark.parametrize("line", [
+        "an escaped bracket \\[note\\] with no link", "\\[text]\\(<not-a-url>)", "snake\\_case stays",
+        "```\n\\[code]\\(<https://example.com>)\n```",
+    ])
+    def test_other_escapes_are_left_alone(self, line):
+        assert mv.resolve_links(line + "\n", "") == line + "\n"
+
     def test_a_root_relative_link_without_an_https_canonical_is_kept(self):
         assert mv.resolve_links("[a](/x)\n", "") == "[a](/x)\n"
         assert mv.resolve_links("[a](/x)\n", "http://example.com/a") == "[a](/x)\n"

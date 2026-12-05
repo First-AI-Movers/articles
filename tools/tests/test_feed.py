@@ -76,6 +76,20 @@ class TestBuildFeed:
                  "pass the 80-character filter and look like real article content.")
         assert m._looks_like_prose(block) is True
 
+    def test_prose_summary_is_plain_text_without_link_syntax(self, monkeypatch, tmp_path):
+        m = self._mod()
+        monkeypatch.setattr(m, "ARTICLES_DIR", tmp_path)
+        folder = tmp_path / "2026-04-01-links"
+        folder.mkdir()
+        (folder / "article.md").write_text(
+            "On November 5th, \\[McKinsey]\\(<https://example.com/report?a=1&b=2>) published a report, and "
+            "[another source](https://example.org/x) agreed with most of it. Here is what that means for a "
+            "small company deciding where to start with AI this quarter.\n",
+            encoding="utf-8")
+        summary = m._extract_summary("2026-04-01-links", "Links", "2026-04-01")
+        assert summary.startswith("On November 5th, McKinsey published a report, and another source agreed")
+        assert "](" not in summary and "example." not in summary and "\\" not in summary
+
     def test_tldr_blockquote_regex_matches_standard_format(self):
         m = self._mod()
         text = "# Title\n\n> **TL;DR:** Summary of the article here.\n\nBody content."
