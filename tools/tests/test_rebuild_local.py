@@ -724,6 +724,40 @@ class TestSocialFooter:
         assert "name=\"twitter:image\"" not in home
 
 
+class TestSiteOmitsMetadataJson:
+    """The built site serves article.md but never the raw metadata.json (internal ids)."""
+
+    def test_site_copy_omits_metadata_json(self, monkeypatch, tmp_path):
+        pytest.importorskip("jinja2")
+        pytest.importorskip("markdown")
+        import rebuild_local as m
+
+        real_root = Path(__file__).resolve().parents[2]
+        folder = tmp_path / "articles" / "2026-01-01-sample"
+        folder.mkdir(parents=True)
+        (folder / "article.md").write_text("# Sample\n\nBody.\n", encoding="utf-8")
+        (folder / "metadata.json").write_text(
+            '{"id": "recINTERNAL", "slug": "sample"}', encoding="utf-8"
+        )
+        (tmp_path / "templates").mkdir()
+        (tmp_path / "static").mkdir()
+        shutil.copytree(real_root / "templates", tmp_path / "templates", dirs_exist_ok=True)
+        shutil.copytree(real_root / "static", tmp_path / "static", dirs_exist_ok=True)
+        shutil.copy(real_root / "hernanicosta.json", tmp_path / "hernanicosta.json")
+
+        monkeypatch.setattr(m, "REPO_ROOT", tmp_path)
+        monkeypatch.setattr(m, "ARTICLES_DIR", tmp_path / "articles")
+        monkeypatch.setattr(m, "SITE_DIR", tmp_path / "site")
+        monkeypatch.setattr(m, "TEMPLATE_DIR", tmp_path / "templates")
+        monkeypatch.setattr(m, "STATIC_DIR", tmp_path / "static")
+        m.build_site({"articles": []})
+
+        served = tmp_path / "site" / "articles" / "2026-01-01-sample"
+        assert (served / "article.md").is_file()
+        assert not (served / "metadata.json").exists()
+        assert not list((tmp_path / "site").rglob("metadata.json"))
+
+
 # =========================================================================
 # Tests: rebuild_local.py per-article HTML pages (E6)
 # =========================================================================
