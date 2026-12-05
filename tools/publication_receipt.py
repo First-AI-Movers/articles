@@ -25,8 +25,9 @@ rejection. The Hashnode GraphQL API is deliberately not used: since 2026-05-13 e
 request against it requires a paid plan, and the public surfaces are sufficient.
 
 Read budget: the sitemap index and its pages are fetched at most once per
-``Verifier`` (<= 21 requests) and cached, including a failed fetch so a broken
-sitemap is not hammered; post pages are fetched only for candidates of the record
+``Verifier`` (<= 61 requests) and cached, including a failed fetch so a broken
+sitemap is not hammered; an index with more pages than the bound is unavailable,
+never read in part; post pages are fetched only for candidates of the record
 being decided (at most ``MAX_CANDIDATES``). Callers decide archive presence BEFORE
 asking for a receipt: the gate governs admission, never retention, so a record the
 archive already holds is never looked up. Unit tests inject a fake ``fetch``; the
@@ -68,7 +69,7 @@ CLASS_UNVERIFIABLE = "receipt_unverifiable"
 ALL_CLASSES = (CLASS_ELIGIBLE, CLASS_EXCLUDED, CLASS_RIGHTS_DENIED, CLASS_NO_RECEIPT,
                CLASS_UNVERIFIABLE)
 
-SITEMAP_MAX_PAGES = 20      # + the index = at most 21 sitemap requests per verifier
+SITEMAP_MAX_PAGES = 60      # + the index = at most 61 sitemap requests per verifier
 MAX_CANDIDATES = 3          # post pages fetched per record, at most
 USER_AGENT = ("Mozilla/5.0 (compatible; first-ai-movers-archive/1.0; "
               "+https://github.com/First-AI-Movers/articles)")
@@ -173,8 +174,12 @@ class Verifier:
             if "<sitemapindex" not in text:
                 self._sitemap = locs
                 return self._sitemap
+            if len(locs) > SITEMAP_MAX_PAGES:
+                # A partial listing would make posts on the unread pages look
+                # unpublished. Unavailable is retried; truncated would be silent.
+                return None
             urls: list[str] = []
-            for child in locs[:SITEMAP_MAX_PAGES]:
+            for child in locs:
                 status, text = self._get(child)
                 if status != 200:
                     return None

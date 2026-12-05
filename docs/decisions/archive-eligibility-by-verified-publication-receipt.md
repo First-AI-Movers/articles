@@ -123,7 +123,8 @@ answer "why is this here?" without re-reading the source:
 
 ### Read budget and determinism
 
-- Sitemap: ≤ 21 requests per run, cached in-run. Post pages: **one request per
+- Sitemap: ≤ 61 requests per run, cached in-run. An index with more pages than
+  that is treated as unavailable (`receipt_unverifiable`), never read in part. Post pages: **one request per
   candidate** (new or missing record), never per row of the table. The weekly
   reconciler classifies presence from the sitemap and confirms only
   `eligible_missing` candidates page-by-page.
@@ -182,7 +183,7 @@ fallback taken silently.
 | Dimension | Impact | Notes |
 |---|---|---|
 | Cost | ~ | none recurring; the paid API is explicitly not required |
-| Latency | - | +≤ 21 sitemap requests and one page request per candidate per run — seconds inside the current daily run |
+| Latency | - | +≤ 61 sitemap requests and one page request per candidate per run — seconds inside the current daily run |
 | Observability | + | counts gain `receipt_hashnode`, `receipt_source_url`, `receipt_unverifiable`, `canonical_drift`, `excluded`; each archived article records its receipt |
 | Security | ~ | public reads only; no credential leaves the workflow; publisher rate limits respected by budget, not by retries |
 | Scalability | + | one sitemap read scales with the publication; page reads scale with new work, not with the archive |
