@@ -426,6 +426,18 @@ class TestArticleEnhancements:
         assert headings[0]["text"] == "Section with code"
         assert 'id="section-with-code"' in new_html
 
+    def test_inject_heading_ids_decodes_entities_and_folds_accents(self):
+        m = self._mod()
+        html = ("<h2>Pitfalls &amp; Power Prompts</h2>"
+                "<h2>Le problème d&#x27;architecture des modèles</h2>"
+                "<h3>Über Größe</h3>")
+        _, headings = m._inject_heading_ids(html)
+        assert [h["id"] for h in headings] == [
+            "pitfalls-power-prompts",
+            "le-probleme-d-architecture-des-modeles",
+            "uber-grosse",
+        ]
+
     def test_inject_heading_ids_returns_empty_for_no_headings(self):
         m = self._mod()
         html = "<p>No headings here</p>"

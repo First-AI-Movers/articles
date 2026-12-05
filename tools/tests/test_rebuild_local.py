@@ -1411,7 +1411,7 @@ class TestInPageAnchors:
             '<h2>4. Custom GPTs: Automate Tedious, Repetitive Tasks</h2>'
             '<h2>FAQ: Common Pitfalls &amp; Power Prompts</h2>')
         assert 'href="#4-custom-gpts-automate-tedious-repetitive-tasks"' in out
-        assert 'href="#faq-common-pitfalls-amp-power-prompts"' in out
+        assert 'href="#faq-common-pitfalls-power-prompts"' in out
         for fragment in re.findall(r'href="#([^"]+)"', out):
             assert f'id="{fragment}"' in out
 

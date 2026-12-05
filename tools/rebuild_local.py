@@ -1402,7 +1402,12 @@ def _inject_heading_ids(body_html):
     seen_ids = set()
 
     def _slugify_id(text):
-        base = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+        # The heading text is HTML: decode entities (`&amp;`, `&#x27;`) so they do not
+        # leak into the id as `amp` or `x27`, and fold accented letters to their base
+        # letter so a translated heading keeps its words (`modèles` -> `modeles`).
+        folded = unicodedata.normalize("NFKD", html.unescape(text))
+        folded = "".join(ch for ch in folded if not unicodedata.combining(ch))
+        base = re.sub(r"[^a-z0-9]+", "-", folded.casefold()).strip("-")
         if not base:
             base = "heading"
         uid = base
