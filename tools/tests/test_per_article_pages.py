@@ -355,6 +355,41 @@ class TestArticleEnhancements:
         text = "word " * 350  # 350 words = 1.75 min -> rounds to 2
         assert m._reading_time(text) == 2
 
+    # --- One <h1> per article page ----------------------------------------
+
+    def test_body_title_heading_is_dropped_when_it_repeats_the_page_title(self):
+        m = self._mod()
+        body = m._render_markdown("# Agents \u2014 Don\u2019t Wait\n\nFirst paragraph.\n\n## Section\n")
+        out = m._single_page_h1(body, "Agents - Don't Wait")
+        assert "<h1" not in out
+        assert out.startswith("<p>First paragraph.</p>")
+        assert "<h2>Section</h2>" in out
+
+    def test_other_body_h1_is_demoted_not_dropped(self):
+        m = self._mod()
+        body = m._render_markdown("# The Original Headline\n\nText.\n\n# A Second Part\n")
+        out = m._single_page_h1(body, "A Different Page Title")
+        assert "<h1" not in out
+        assert "<h2>The Original Headline</h2>" in out
+        assert "<h2>A Second Part</h2>" in out
+
+    def test_heading_text_inside_code_is_left_alone(self):
+        m = self._mod()
+        body = m._render_markdown("Intro.\n\n```\n# a shell comment\n```\n")
+        assert m._single_page_h1(body, "Any Title") == body
+
+    def test_built_article_page_has_exactly_one_h1(self, monkeypatch, tmp_path):
+        """The fixture body opens with its own title, as many archive articles do."""
+        index = self._synthetic_index(1)
+        article = index["articles"][0]
+        site = self._run(monkeypatch, tmp_path, index)
+        page = (site / "articles" / article["slug"] / "index.html").read_text(encoding="utf-8")
+        assert len(re.findall(r"<h1[\s>]", page)) == 1
+        assert f"<h1>{article['title']}</h1>" in page
+        # The Markdown machine view keeps the article text as written.
+        sidecar = (site / "articles" / article["slug"] / "index.md").read_text(encoding="utf-8")
+        assert f"# {article['title']}" in sidecar
+
     # --- TOC / heading IDs -------------------------------------------------
 
     def test_inject_heading_ids_adds_ids(self):
