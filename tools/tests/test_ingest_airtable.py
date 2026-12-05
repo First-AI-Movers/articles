@@ -547,6 +547,26 @@ class TestAirtableIngestion:
         errors, warnings = ingest_airtable._validate_payload(payload, schema)
         assert any("slug" in e for e in errors)
 
+    def test_invalid_record_log_names_populated_fields_and_never_a_value(self, capsys):
+        import ingest_airtable
+        record = {"id": "rec1", "fields": {
+            "Headline": "A private working title", "Content HTML": "<p>draft body</p>",
+            "Pub Date": "2026-01-01", "Notes": "", "tags": [], "GUID": None}}
+        schema = {"required": ["title", "slug", "published_date", "canonical_url", "article_markdown"], "properties": {}}
+        counters = {"seen": 0, "created": 0, "skipped": 0, "invalid": 0}
+        ingest_airtable._ingest_from([record], schema, dry_run=True, allow_no_status_gate=True,
+                                     max_created=5, counters=counters)
+        err = capsys.readouterr().err
+        assert counters["invalid"] == 1
+        assert "[INVALID] rec1: " in err and "Missing required field: title" in err
+        assert "(populated fields: Content HTML, Pub Date; 1 other)" in err
+        assert "Headline" not in err, "a field this tool does not map is counted, not named"
+        assert "private working title" not in err and "draft body" not in err
+
+    def test_populated_field_names_of_an_empty_record(self):
+        import ingest_airtable
+        assert ingest_airtable._populated_field_names({"id": "rec1"}) == "none; 0 other"
+
     # --- Workflow tests ---------------------------------------------------
 
     def test_ingest_workflow_exists(self):
