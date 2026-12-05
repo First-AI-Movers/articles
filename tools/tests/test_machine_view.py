@@ -471,6 +471,73 @@ def real_site(tmp_path_factory):
     return out, index["articles"]
 
 
+class TestTopicSidecars:
+    """The Markdown view of the topic hubs: /topics/index.md and /topics/<slug>/index.md."""
+
+    COLLECTION_KEYS = ["title", "publisher", "publisher_url", "archive_url", "markdown_url",
+                       "article_count", "latest_article_date", "license", "license_url", "language"]
+    HUB = "topics/ai-strategy/index.md"   # five fixture articles carry "AI Strategy"
+
+    def test_hub_sidecar_front_matter_is_the_allow_list(self, plain):
+        front, body = _split_sidecar(plain.read(self.HUB))
+        assert list(front) == self.COLLECTION_KEYS
+        assert front["title"] == "AI Strategy" and front["article_count"] == 5
+        assert front["archive_url"] == f"{MV_SITE_BASE}/topics/ai-strategy/"
+        assert front["markdown_url"] == f"{MV_SITE_BASE}/topics/ai-strategy/index.md"
+        assert front["latest_article_date"] == "2026-04-01"
+        assert body.startswith("# AI Strategy\n")
+
+    def test_hub_sidecar_lists_every_article_with_its_three_urls(self, plain):
+        _, body = _split_sidecar(plain.read(self.HUB))
+        assert "## Articles (5)" in body
+        for slug in SLUGS:
+            line = (f"- [Fixture {slug}]({MV_SITE_BASE}/articles/{slug}/) — 2026-04-01 · "
+                    f"[Markdown]({MV_SITE_BASE}/articles/{slug}/index.md) · "
+                    f"[Original](https://radar.firstaimovers.com/{slug})")
+            assert (line in body) == (slug != "no-topics")
+
+    def test_hub_page_and_sidecar_agree_and_the_page_links_the_sidecar(self, plain):
+        page = plain.read("topics/ai-strategy/index.html")
+        alternates = re.findall(r'<link rel="alternate" type="text/markdown"[^>]*>', page)
+        assert alternates == [f'<link rel="alternate" type="text/markdown" href="{MV_SITE_BASE}/topics/ai-strategy/index.md">']
+        _, body = _split_sidecar(plain.read(self.HUB))
+        assert "Articles (5)" in page
+        for slug in SLUGS:
+            assert (f"Fixture {slug}" in page) == (f"[Fixture {slug}]" in body)
+
+    def test_topics_index_sidecar_lists_the_hubs_and_is_linked(self, plain):
+        front, body = _split_sidecar(plain.read("topics/index.md"))
+        assert list(front) == [k for k in self.COLLECTION_KEYS if k != "latest_article_date"]
+        assert front["article_count"] == 6
+        assert f"- [AI Strategy]({MV_SITE_BASE}/topics/ai-strategy/index.md) — 5 articles" in body
+        page = plain.read("topics/index.html")
+        assert f'<link rel="alternate" type="text/markdown" href="{MV_SITE_BASE}/topics/index.md">' in page
+
+    def test_no_internal_field_reaches_a_topic_sidecar(self, plain):
+        for rel in (self.HUB, "topics/index.md"):
+            text = plain.read(rel)
+            assert MV_AIRTABLE_RECORD_ID not in text
+            assert MV_PUBLICATION_RECEIPT["post_id"] not in text
+            assert "funnel" not in text and "status" not in text
+
+    def test_intro_related_topics_and_awkward_titles(self):
+        text = mv.build_topic_sidecar(
+            "Topic: A", "topic-a",
+            [{"title": "Brackets [and] more", "slug": "one", "published_date": "2026-05-02",
+              "canonical_url": "https://radar.firstaimovers.com/one"}],
+            intro={"lede": "The lede.", "key_themes": ["First theme"], "why_it_matters": "Because."},
+            related=[("Topic B", "topic-b")])
+        front, body = _split_sidecar(text)
+        assert front["title"] == "Topic: A" and front["latest_article_date"] == "2026-05-02"
+        assert "The lede.\n\n## Key themes\n\n- First theme\n\n## Why it matters\n\nBecause.\n" in body
+        assert "- [Brackets \\[and\\] more](" in body
+        assert body.endswith(f"## Related topics\n\n- [Topic B]({MV_SITE_BASE}/topics/topic-b/index.md)\n")
+
+    def test_a_hub_without_an_intro_or_related_topics_has_only_its_articles(self):
+        _, body = _split_sidecar(mv.build_topic_sidecar("Plain", "plain", []))
+        assert body == "# Plain\n\n## Articles (0)\n"
+
+
 class TestRealArchive:
     def test_every_committed_article_has_a_valid_allow_listed_sidecar(self, real_site):
         site, articles = real_site

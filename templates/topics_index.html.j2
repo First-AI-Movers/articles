@@ -3,6 +3,7 @@
 {% block description %}Browse all {{ topic_entries|length }} canonical topics covered in the First AI Movers article archive — {{ topics_with_page|length }} topic hub pages linking to {{ stats.total }} articles on AI strategy, governance, and agentic systems.{% endblock %}
 
 {% block head_extra %}
+<link rel="alternate" type="text/markdown" href="{{ markdown_url }}">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

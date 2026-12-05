@@ -303,3 +303,79 @@ def build_sidecar(meta, md_text, *, title, canonical_url, slug_or_folder, errata
     if references:
         parts += ["\n", references]
     return "".join(parts)
+
+
+# ---------------------------------------------------------------------------
+# Topic hubs: the Markdown view of /topics/ and /topics/<slug>/
+# ---------------------------------------------------------------------------
+def topics_index_url(site_base=SITE_BASE):
+    """Absolute URL of the topics index HTML page."""
+    return f"{site_base}/topics/"
+
+
+def topic_url_for(topic_slug, site_base=SITE_BASE):
+    """Absolute URL of one topic hub HTML page."""
+    return f"{site_base}/topics/{topic_slug}/"
+
+
+def _collection_front_matter(title, archive_url, article_count, latest_article_date):
+    fields = {
+        "title": title,
+        "publisher": DEFAULT_PUBLISHER,
+        "publisher_url": DEFAULT_PUBLISHER_URL,
+        "archive_url": archive_url,
+        "markdown_url": f"{archive_url}index.md",
+        "article_count": article_count,
+    }
+    if latest_article_date:
+        fields["latest_article_date"] = latest_article_date
+    fields.update({"license": LICENSE_NAME, "license_url": LICENSE_URL, "language": LANGUAGE})
+    lines = ["---"]
+    for key, value in fields.items():
+        lines.append(f"{key}: {value}" if isinstance(value, int) else f"{key}: {_yaml_scalar(value)}")
+    lines.append("---")
+    return "\n".join(lines) + "\n"
+
+
+def build_topic_sidecar(topic, topic_slug, articles, *, intro=None, related=(), site_base=SITE_BASE):
+    """Return the text of ``topics/<slug>/index.md``: the hub page as Markdown.
+
+    ``articles`` are the hub's index entries, newest first. Each is listed with its
+    archive page, its Markdown sidecar and its canonical original, so a reader that
+    starts here reaches every article of the topic without parsing HTML. ``related``
+    is ``(name, slug)`` pairs of other topics that have a hub.
+    """
+    intro = intro or {}
+    latest = articles[0].get("published_date", "") if articles else ""
+    out = [_collection_front_matter(topic, topic_url_for(topic_slug, site_base), len(articles), latest),
+           f"# {topic}", ""]
+    if intro.get("lede"):
+        out += [intro["lede"], ""]
+    if intro.get("key_themes"):
+        out += ["## Key themes", ""] + [f"- {theme}" for theme in intro["key_themes"]] + [""]
+    if intro.get("why_it_matters"):
+        out += ["## Why it matters", "", intro["why_it_matters"], ""]
+    out += [f"## Articles ({len(articles)})", ""]
+    for a in articles:
+        location = a.get("slug") or a.get("folder", "")
+        out.append(
+            f"- [{_link_text(a.get('title', ''))}]({archive_url_for(location, site_base)}) — "
+            f"{a.get('published_date', '')} · [Markdown]({markdown_url_for(location, site_base)}) · "
+            f"[Original]({a.get('canonical_url', '')})")
+    if related:
+        out += ["", "## Related topics", ""]
+        out += [f"- [{_link_text(name)}]({topic_url_for(slug, site_base)}index.md)" for name, slug in related]
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
+def build_topics_index_sidecar(topics, article_count, *, site_base=SITE_BASE):
+    """Return the text of ``topics/index.md``: every topic that has a hub page.
+
+    ``topics`` is ``(name, slug, article_count)`` triples.
+    """
+    out = [_collection_front_matter("All Topics", topics_index_url(site_base), article_count, ""),
+           "# All Topics", "",
+           f"{len(topics)} topic hubs. Each links to a Markdown page that lists the topic's articles.", ""]
+    out += [f"- [{_link_text(name)}]({topic_url_for(slug, site_base)}index.md) — {count} articles"
+            for name, slug, count in topics]
+    return "\n".join(out) + "\n"

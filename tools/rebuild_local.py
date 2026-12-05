@@ -1630,7 +1630,18 @@ def build_site(index):
     _render("home.html.j2", "index.html", latest=latest)
 
     # Topics index
-    _render("topics_index.html.j2", "topics/index.html", topic_entries=topic_entries)
+    _render("topics_index.html.j2", "topics/index.html", topic_entries=topic_entries,
+            markdown_url=machine_view.topics_index_url(SITE_BASE) + "index.md")
+
+    def _write_markdown(relpath, text):
+        out = staging / relpath
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(text.encode("utf-8"))
+
+    # Machine view of the topics index: every topic that has a hub page.
+    _write_markdown("topics/index.md", machine_view.build_topics_index_sidecar(
+        [(e["name"], e["slug"], e["count"]) for e in topic_entries if e["slug"]],
+        stats["total"], site_base=SITE_BASE))
 
     # Per-topic pages (only topics with >= threshold)
     topic_pages = 0
@@ -1649,7 +1660,13 @@ def build_site(index):
         _render("topic.html.j2", f"topics/{slug}/index.html",
                 topic=topic, articles=topic_articles, related_topics=related,
                 topic_intro=intro, quick_reads=quick_reads,
-                series_in_topic=series_in_topic)
+                series_in_topic=series_in_topic,
+                markdown_url=machine_view.topic_url_for(slug, SITE_BASE) + "index.md")
+        # Machine view of the hub: intro plus every article with its Markdown URL.
+        _write_markdown(f"topics/{slug}/index.md", machine_view.build_topic_sidecar(
+            topic, slug, topic_articles, intro=intro,
+            related=[(rt, _slugify(rt)) for rt in related if rt in topics_with_page],
+            site_base=SITE_BASE))
         topic_pages += 1
         if intro:
             topic_pages_with_intro += 1

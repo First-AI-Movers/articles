@@ -93,6 +93,12 @@ and GitHub Pages serves it as `text/markdown; charset=utf-8`.
 - **Public text:** every public representation reads the source through
   `rebuild_local._read_public_article`, which removes third-party pre-signed URLs (the Beehiiv
   audio embed) so the page, sidecar, feeds and llms corpus agree and none republishes one.
+- **Topic hubs:** the build also writes `site/topics/index.md` and one
+  `site/topics/<slug>/index.md` per hub page (`machine_view.build_topic_sidecar`): the topic's
+  introduction and every article in it, each with its archive page, its Markdown sidecar and
+  its canonical original. Each hub page links its sidecar with `rel="alternate"`, and `llms.txt`
+  names `/topics/index.md` as the entry point, so the archive can be walked by subject in
+  Markdown alone. The front matter is a fixed list of public fields, built from the index.
 
 ## CI/CD Workflows
 
