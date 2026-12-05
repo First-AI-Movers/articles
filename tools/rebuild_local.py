@@ -1783,15 +1783,31 @@ def build_site(index):
             if not tmd_path.exists():
                 print(f"[site] warning: missing {tmd_path.name} for {a.get('folder')}; skipping {lang_code} page", file=sys.stderr)
                 continue
-            tmd_text = tmd_path.read_text(encoding="utf-8", errors="replace")
+            tmd_text = _read_public_article(tmd_path)
             tbody_html = _single_page_h1(_render_markdown(tmd_text), tinfo.get("title", a["title"]))
             tbody_html, ttoc_headings = _inject_heading_ids(tbody_html)
             treading_time = _reading_time(tmd_text)
             toutput_relpath = f"{lang_code}/articles/{slug}/index.html"
+            # Machine view of the translation: <lang>/articles/<slug>/index.md.
+            tsidecar = machine_view.build_translation_sidecar(
+                article_meta,
+                tmd_text,
+                lang=lang_code,
+                title=tinfo.get("title", a["title"]),
+                canonical_url=a["canonical_url"],
+                slug_or_folder=slug,
+                ai_generated=bool(tinfo.get("ai_generated")),
+                errata_entries=errata_entries,
+                site_base=SITE_BASE,
+            )
+            tsidecar_out = staging / lang_code / "articles" / slug / "index.md"
+            tsidecar_out.parent.mkdir(parents=True, exist_ok=True)
+            tsidecar_out.write_bytes(tsidecar.encode("utf-8"))
             _render("article.html.j2", toutput_relpath,
                     title=tinfo.get("title", a["title"]),
                     slug=slug,
                     lang=lang_code,
+                    markdown_url=machine_view.translation_markdown_url_for(lang_code, slug, SITE_BASE),
                     date_modified=date_modified,
                     published_date=a["published_date"],
                     author=a.get("author", "Dr. Hernani Costa"),

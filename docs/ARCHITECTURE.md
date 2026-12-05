@@ -99,6 +99,12 @@ and GitHub Pages serves it as `text/markdown; charset=utf-8`.
   its canonical original. Each hub page links its sidecar with `rel="alternate"`, and `llms.txt`
   names `/topics/index.md` as the entry point, so the archive can be walked by subject in
   Markdown alone. The front matter is a fixed list of public fields, built from the index.
+- **Translated pages:** each published translation gets `site/<lang>/articles/<slug>/index.md`
+  (`machine_view.build_translation_sidecar`) and the same Human/Machine control. The translated
+  page is its own canonical, so the sidecar's `canonical_url` and `archive_url` name it and
+  `language` is the translation's; `translation_of` gives the English original,
+  `original_markdown_url` its Markdown, and `ai_translated: true` repeats the notice shown on
+  machine-translated pages. A translated page never links the English sidecar as its own.
 
 ## CI/CD Workflows
 
