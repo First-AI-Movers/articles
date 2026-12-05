@@ -293,6 +293,24 @@ class TestDeepLQuotaGuardrails:
         assert usage["character_count"] == 119940
         assert usage["character_limit"] == 1000000
 
+    def test_deepl_translation_is_stored_without_quote_entities(self, monkeypatch):
+        mod = self._import_module()
+        import requests
+
+        class FakeResp:
+            status_code = 200
+            def json(self):
+                return {"translations": [{"text": (
+                    "# L&#x27;IA en pratique\n\nUn contrat d&#x27;exécution &quot;bien formé&quot;.\n\n"
+                    "```\nprint(&#x27;code&#x27;)\n```\n")}]}
+
+        monkeypatch.setenv("DEEPL_API_KEY", "placeholder")
+        monkeypatch.setattr(requests, "post", lambda url, headers, data, timeout: FakeResp())
+        text = mod._provider_deepl("# AI in practice\n\nA contract.\n", "fr")
+        assert text.startswith("# L'IA en pratique\n")
+        assert 'Un contrat d\'exécution "bien formé".' in text
+        assert "print(&#x27;code&#x27;)" in text
+
     def test_deepl_budget_passes_when_remaining_is_sufficient(self, monkeypatch):
         mod = self._import_module()
         monkeypatch.setattr(mod, "fetch_deepl_usage", lambda k, b: {"character_count": 100000, "character_limit": 1000000})

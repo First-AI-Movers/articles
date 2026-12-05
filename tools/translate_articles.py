@@ -430,7 +430,11 @@ def _provider_deepl(article_text, lang, model=None):
             translated_parts.append(translated_text)
             break  # success, move to next chunk
 
-    return "\n\n".join(translated_parts)
+    # The request uses HTML tag handling, so the service returns apostrophes and
+    # quotation marks as entities (l&#x27;IA). Markdown is not HTML: store the
+    # characters, so the translation file reads the same as its rendered page.
+    from machine_view import decode_quote_entities
+    return decode_quote_entities("\n\n".join(translated_parts))
 
 
 PROVIDERS = {
