@@ -132,7 +132,8 @@ def public_markdown(md_text, canonical_url=""):
     rewritten.
     """
     from scrub_presigned_urls import scrub_text
-    return resolve_links(keep_literal_list_lines(strip_conversion_residue(scrub_text(md_text))), canonical_url)
+    text = keep_literal_list_lines(strip_conversion_residue(scrub_text(md_text)))
+    return resolve_links(decode_quote_entities(text), canonical_url)
 
 
 # The tail of an image tag whose start was lost when the article was converted:
@@ -168,6 +169,36 @@ def keep_literal_list_lines(md_text):
         if not line.endswith("  ") and not line.endswith("\\"):
             lines[i] = line.rstrip() + "  "
     return "\n".join(lines)
+
+
+# Apostrophes and quotation marks that a translation service returned as HTML
+# entities. `&amp;` is decoded only where the result cannot start another entity.
+_QUOTE_ENTITY_RE = re.compile(r"&(?:#x27|#39|apos|quot);|&amp;(?!#?\w+;)")
+_CODE_SPAN_RE = re.compile(r"(`+[^`]*`+)")
+_QUOTE_ENTITIES = {"&#x27;": "'", "&#39;": "'", "&apos;": "'", "&quot;": '"', "&amp;": "&"}
+
+
+def decode_quote_entities(md_text):
+    """Turn ``&#x27;``, ``&quot;`` and ``&amp;`` in prose back into the characters.
+
+    Machine-translated articles came back with apostrophes and quotation marks as
+    HTML entities (``d&#x27;architecture``). A browser decodes them, so the HTML page
+    reads correctly, but the Markdown view showed them as written. They are decoded
+    here so every representation carries the same text. Fenced code and inline code
+    spans are left alone, because an entity there may be the subject.
+    """
+    if "&" not in md_text:
+        return md_text
+    out, fenced = [], False
+    for line in md_text.split("\n"):
+        if _FENCE_RE.match(line.lstrip()):
+            fenced = not fenced
+        elif not fenced and "&" in line:
+            line = "".join(
+                part if part.startswith("`") else _QUOTE_ENTITY_RE.sub(lambda m: _QUOTE_ENTITIES[m.group(0)], part)
+                for part in _CODE_SPAN_RE.split(line))
+        out.append(line)
+    return "\n".join(out)
 
 
 def strip_conversion_residue(md_text):

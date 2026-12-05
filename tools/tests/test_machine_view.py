@@ -784,6 +784,21 @@ class TestHelpers:
         # Applying the filter twice changes nothing more.
         assert mv.keep_literal_list_lines("\n".join(out)) == "\n".join(out)
 
+    def test_quote_entities_in_prose_are_decoded(self):
+        src = "\n".join([
+            "Le contrat d&#x27;exécution, dit &quot;bien formé&quot;, R&amp;D &#39;ok&#39;.",
+            "Escaped on purpose: &amp;lt; and &amp;#x27; and &lt;tag&gt; and &nbsp;.",
+            "Inline `&#x27;` stays, the rest of this line is decoded: &quot;.",
+            "```",
+            "&#x27;code&#x27; &amp; more",
+            "```",
+        ])
+        out = mv.public_markdown(src).split("\n")
+        assert out[0] == "Le contrat d'exécution, dit \"bien formé\", R&D 'ok'."
+        assert out[1] == "Escaped on purpose: &amp;lt; and &amp;#x27; and &lt;tag&gt; and &nbsp;."
+        assert out[2] == "Inline `&#x27;` stays, the rest of this line is decoded: \"."
+        assert out[4] == "&#x27;code&#x27; &amp; more"
+
     def test_backslash_escaped_links_become_links_again(self):
         text = ("answers from \\[ChatGPT]\\(<https://www.firstaimovers.com/archive?tags=OpenAI&utm=x>), "
                 "\\[\\_info@firstaimovers.com\\_\\]\\(<mailto:info@firstaimovers.com>) "
