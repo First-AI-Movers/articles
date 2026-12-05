@@ -6,7 +6,9 @@ small synthetic archive built by the real build functions, plus unit tests of th
 pure helpers in tools/machine_view.py.
 """
 
+import html as html_lib
 import json
+import os
 import re
 import shutil
 from html.parser import HTMLParser
@@ -570,6 +572,53 @@ class TestRealArchive:
             ld = _jsonld(page)
             assert "dateModified" not in ld
             assert ld["mainEntityOfPage"]["@id"] == ld["url"]
+
+    def test_every_built_article_page_has_exactly_one_h1(self, real_site):
+        site, _ = real_site
+        pages = list(site.glob("articles/*/index.html")) + list(site.glob("*/articles/*/index.html"))
+        assert len(pages) > 900
+        for page in pages:
+            assert len(re.findall(r"<h1[\s>]", page.read_text(encoding="utf-8"))) == 1, page
+
+    def test_internal_links_of_the_built_site_resolve(self, real_site):
+        """Every internal href or src in a built page leads to a file the site has.
+
+        Three links in two old article bodies are malformed in the source text and
+        need an editorial correction; they are the only ones allowed to stay broken.
+        """
+        site, _ = real_site
+        known_malformed = {"<a href=", "httpshttps://docs.crewai.com/en/introduction"}
+        broken = {}
+        for page in site.rglob("*.html"):
+            text = page.read_text(encoding="utf-8", errors="replace")
+            for raw in re.findall(r'<(?:a|img|link|script|source)\b[^>]*?(?:href|src)="([^"]*)"', text):
+                href = html_lib.unescape(raw).split("#")[0].split("?")[0]
+                if not href or href in known_malformed:
+                    continue
+                if href.startswith(("http://", "https://")):
+                    if not href.startswith(MV_SITE_BASE):
+                        continue
+                    href = href[len(MV_SITE_BASE):] or "/"
+                elif href.startswith(("mailto:", "data:", "javascript:", "tel:", "//")):
+                    continue
+                target = (site / href.lstrip("/")) if href.startswith("/") else (page.parent / href)
+                target = Path(os.path.normpath(target))
+                if not (target.is_file() or (target / "index.html").is_file()):
+                    broken.setdefault(href, str(page.relative_to(site)))
+        assert broken == {}, broken
+
+    def test_every_topic_hub_has_a_sidecar_that_lists_all_its_articles(self, real_site):
+        site, _ = real_site
+        _, index_body = _split_sidecar((site / "topics" / "index.md").read_text(encoding="utf-8"))
+        hubs = sorted(p.parent for p in site.glob("topics/*/index.html"))
+        assert len(hubs) > 50
+        for hub in hubs:
+            front, body = _split_sidecar((hub / "index.md").read_text(encoding="utf-8"))
+            listed = re.findall(r"^- \[.*\]\(.*\) — \d{4}-\d{2}-\d{2} · \[Markdown\]\(.*\) · \[Original\]\(.*\)$", body, re.M)
+            assert front["article_count"] == len(listed) > 0, hub.name
+            assert f"{MV_SITE_BASE}/topics/{hub.name}/index.md" in index_body, hub.name
+            page = (hub / "index.html").read_text(encoding="utf-8")
+            assert f'type="text/markdown" href="{front["markdown_url"]}"' in page, hub.name
 
 
 # ---------------------------------------------------------------------------
