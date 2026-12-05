@@ -901,6 +901,8 @@ TOPIC_INTROS_PATH = REPO_ROOT / "tools" / "topic_intros.json"
 COMMENTS_CONFIG_PATH = REPO_ROOT / "tools" / "comments_config.json"
 OG_CONFIG_PATH = REPO_ROOT / "tools" / "og_config.json"
 CITATION_GRAPH_PATH = REPO_ROOT / "citation_graph.json"
+# The only files of an article folder the site serves: the article and its translations.
+SERVED_SOURCE_RE = re.compile(r"article(\.[a-z]{2})?\.md")
 MIN_ARTICLES_FOR_TOPIC_PAGE = 5
 HOME_LATEST_COUNT = 20
 RELATED_TOPICS_ON_TOPIC_PAGE = 6
@@ -1856,16 +1858,23 @@ def build_site(index):
             file=sys.stderr,
         )
 
-    # Copy the articles/ tree so the raw article.md files keep serving. metadata.json
-    # stays out of the site: it carries the internal record id and publication
-    # receipt, and its public fields are already in index.json and each page's
-    # JSON-LD and .md sidecar (agent-toolkit#25746, Integrity layer).
-    shutil.copytree(
-        REPO_ROOT / "articles",
-        staging / "articles",
-        dirs_exist_ok=True,
-        ignore=shutil.ignore_patterns("metadata.json"),
-    )
+    # Serve each article's source text at articles/<folder>/, where feed links and the
+    # MCP server's full-text fetch read it. Only the Markdown is served, and only as
+    # the archive publishes it (`machine_view.public_markdown`: no third-party
+    # pre-signed URL, links resolved), so this route agrees with the page, the
+    # sidecar and the llms corpus. Everything else in the folder stays out:
+    # metadata.json carries the internal record id and publication receipt, and
+    # translations.json is translation-workflow bookkeeping. Their public fields are
+    # already in index.json and each page (agent-toolkit#25746, Integrity layer).
+    for source_dir in sorted(p for p in (REPO_ROOT / "articles").iterdir() if p.is_dir()):
+        served_dir = staging / "articles" / source_dir.name
+        for md_path in sorted(source_dir.glob("article*.md")):
+            if not SERVED_SOURCE_RE.fullmatch(md_path.name):
+                continue
+            text = (_read_public_article(md_path) if md_path.name == "article.md"
+                    else machine_view.public_markdown(md_path.read_text(encoding="utf-8", errors="replace")))
+            served_dir.mkdir(parents=True, exist_ok=True)
+            (served_dir / md_path.name).write_bytes(text.encode("utf-8"))
 
     # Atomic swap: only now do we replace the real site/ dir with the freshly
     # built staging/. If anything above raised, staging is removed at the next

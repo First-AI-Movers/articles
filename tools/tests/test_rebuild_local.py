@@ -757,6 +757,44 @@ class TestSiteOmitsMetadataJson:
         assert not (served / "metadata.json").exists()
         assert not list((tmp_path / "site").rglob("metadata.json"))
 
+    def test_site_serves_only_the_public_markdown_of_an_article_folder(self, monkeypatch, tmp_path):
+        """The served source is the published text, and nothing else from the folder."""
+        pytest.importorskip("jinja2")
+        pytest.importorskip("markdown")
+        import rebuild_local as m
+        from _fixtures import MV_PRESIGNED_AUDIO
+
+        real_root = Path(__file__).resolve().parents[2]
+        folder = tmp_path / "articles" / "2026-01-01-sample"
+        folder.mkdir(parents=True)
+        (folder / "article.md").write_text(
+            "# Sample\n\nSee [the guide](/the-guide).\n\n" + MV_PRESIGNED_AUDIO + "\n\nAfter.\n", encoding="utf-8")
+        (folder / "article.fr.md").write_text("# Exemple\n\nCorps.\n", encoding="utf-8")
+        (folder / "metadata.json").write_text(
+            '{"slug": "sample", "canonical_url": "https://radar.firstaimovers.com/sample"}', encoding="utf-8")
+        (folder / "translations.json").write_text('{"fr": {"status": "published", "model": "x"}}', encoding="utf-8")
+        (folder / "notes.txt").write_text("working notes", encoding="utf-8")
+        (folder / "article.draft.md").write_text("# Draft\n", encoding="utf-8")
+        (tmp_path / "templates").mkdir()
+        (tmp_path / "static").mkdir()
+        shutil.copytree(real_root / "templates", tmp_path / "templates", dirs_exist_ok=True)
+        shutil.copytree(real_root / "static", tmp_path / "static", dirs_exist_ok=True)
+        shutil.copy(real_root / "hernanicosta.json", tmp_path / "hernanicosta.json")
+
+        monkeypatch.setattr(m, "REPO_ROOT", tmp_path)
+        monkeypatch.setattr(m, "ARTICLES_DIR", tmp_path / "articles")
+        monkeypatch.setattr(m, "SITE_DIR", tmp_path / "site")
+        monkeypatch.setattr(m, "TEMPLATE_DIR", tmp_path / "templates")
+        monkeypatch.setattr(m, "STATIC_DIR", tmp_path / "static")
+        m.build_site({"articles": []})
+
+        served = tmp_path / "site" / "articles" / "2026-01-01-sample"
+        assert sorted(p.name for p in served.iterdir()) == ["article.fr.md", "article.md"]
+        text = (served / "article.md").read_text(encoding="utf-8")
+        assert "X-Amz" not in text and "After." in text
+        assert "[the guide](https://radar.firstaimovers.com/the-guide)" in text
+        assert (served / "article.fr.md").read_text(encoding="utf-8") == "# Exemple\n\nCorps.\n"
+
 
 # =========================================================================
 # Tests: rebuild_local.py per-article HTML pages (E6)
