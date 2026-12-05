@@ -11,11 +11,16 @@ post URLs the archive does not hold (by canonical URL, by slug, then by title),
 reads each remaining page for its publication date and title, and reports the
 posts published inside the window that are still absent after a grace period.
 
+It also reports the reverse case: an archived article whose original is no longer
+listed by its publisher and whose canonical URL now answers 404 or 410. The
+archive page of such an article is `noindex` and names that URL as canonical, so
+once the original is gone the article cannot be found through search at all.
+
 It needs no credential and sends none. It never writes to the archive, the source
 base or a publisher, and it never adds an article: which posts belong in the
 archive is an editorial decision. With `--route-issue` it keeps exactly one open
-GitHub issue in step with the result (opened or refreshed while posts are
-missing, closed once none are), through the `gh` CLI and `GH_TOKEN`.
+GitHub issue in step with the result (opened or refreshed while either list has
+an entry, closed once both are empty), through the `gh` CLI and `GH_TOKEN`.
 
 Usage:
     python3 tools/audit_publisher_coverage.py              # human-readable report
@@ -48,8 +53,10 @@ WINDOW_DAYS = 180        # posts published longer ago than this are not reported
 GRACE_DAYS = 3           # a post this new may simply not have been ingested yet
 MAX_SITEMAP_PAGES = 60   # per publisher; a larger index is reported, never truncated
 MAX_PAGE_READS = 150     # post pages read per run; more candidates => `truncated`
+MAX_ORIGINAL_READS = 60  # canonical URLs absent from a sitemap, read per run
+GONE_STATUSES = (404, 410)
 
-ISSUE_TITLE = "Publisher coverage: published posts missing from the archive"
+ISSUE_TITLE = "Publisher coverage: the archive and its publishers disagree"
 ISSUE_MARKER = "<!-- publisher-coverage-audit -->"
 RESULT_PREFIX = "PUBLISHER_COVERAGE_RESULT:"
 
@@ -143,6 +150,7 @@ def build_archive_identity(articles_dir: Path) -> dict:
     urls: set[str] = set()
     slugs: set[str] = set()
     titles: set[str] = set()
+    canonicals: list[str] = []
     for meta in sorted(articles_dir.glob("*/metadata.json")):
         try:
             data = json.loads(meta.read_text(encoding="utf-8"))
@@ -150,12 +158,13 @@ def build_archive_identity(articles_dir: Path) -> dict:
             continue
         if data.get("canonical_url"):
             urls.add(ing._normalize_canonical_url(data["canonical_url"]).lower())
+            canonicals.append(str(data["canonical_url"]).strip())
         if data.get("slug"):
             slugs.add(str(data["slug"]).strip().lower())
         title = ing._normalize_title(data.get("title", ""))
         if title:
             titles.add(title)
-    return {"urls": urls, "slugs": slugs, "titles": titles}
+    return {"urls": urls, "slugs": slugs, "titles": titles, "canonicals": canonicals}
 
 
 def _slug_of(url: str) -> str:
@@ -175,8 +184,10 @@ def audit(fetch, archive: dict, *, today: date, publishers=PUBLISHERS, window_da
     """Compare the publishers' sitemaps with the archive. Returns the report dict.
 
     `missing` lists posts published inside the window, older than the grace period,
-    that the archive holds by neither canonical URL, slug nor title. A sitemap that
-    cannot be read puts its host in `unread_hosts` and contributes nothing else.
+    that the archive holds by neither canonical URL, slug nor title. `gone` lists
+    archived articles whose canonical URL is on a host that was read, is not in that
+    host's sitemap, and answers 404 or 410. A sitemap that cannot be read puts its
+    host in `unread_hosts` and contributes nothing else.
     """
     window_start = today - timedelta(days=window_days)
     grace_start = today - timedelta(days=grace_days)
@@ -184,9 +195,10 @@ def audit(fetch, archive: dict, *, today: date, publishers=PUBLISHERS, window_da
         "window_start": window_start.isoformat(), "today": today.isoformat(),
         "hosts": [], "unread_hosts": [], "sitemap_posts": 0, "present": 0,
         "outside_window": 0, "pending": 0, "unread_pages": 0, "undated": 0,
-        "truncated": False, "missing": [],
+        "truncated": False, "missing": [], "gone": [],
     }
     candidates: list[str] = []
+    listed: dict[str, set[str]] = {}
     for publisher in publishers:
         try:
             entries = sitemap_entries(publisher, fetch)
@@ -195,6 +207,7 @@ def audit(fetch, archive: dict, *, today: date, publishers=PUBLISHERS, window_da
             continue
         report["hosts"].append(publisher.host)
         report["sitemap_posts"] += len(entries)
+        listed[publisher.host] = {ing._normalize_canonical_url(url).lower() for url, _ in entries}
         for url, lastmod in entries:
             if (ing._normalize_canonical_url(url).lower() in archive["urls"]
                     or _slug_of(url) in archive["slugs"]):
@@ -228,6 +241,25 @@ def audit(fetch, archive: dict, *, today: date, publishers=PUBLISHERS, window_da
         else:
             report["missing"].append({"url": url, "published": published.isoformat()})
     report["missing"].sort(key=lambda row: (row["published"], row["url"]), reverse=True)
+
+    # The reverse direction: originals the publisher no longer lists. Only these are
+    # read, so the cost is a handful of requests, not one per archived article.
+    unlisted = sorted({
+        url for url in archive.get("canonicals", ())
+        if (urlsplit(url).hostname or "").lower() in listed
+        and ing._normalize_canonical_url(url).lower() not in listed[(urlsplit(url).hostname or "").lower()]})
+    if len(unlisted) > MAX_ORIGINAL_READS:
+        report["truncated"] = True
+        unlisted = unlisted[:MAX_ORIGINAL_READS]
+    for url in unlisted:
+        try:
+            status, _ = fetch(url)
+        except receipts.FetchError:
+            status = 0
+        if status in GONE_STATUSES:
+            report["gone"].append({"url": url, "status": status})
+        elif status != 200:
+            report["unread_pages"] += 1
     return report
 
 
@@ -238,28 +270,45 @@ def conclusive(report: dict) -> bool:
 
 def issue_body(report: dict, run_url: str = "") -> str:
     """The issue text: counts and public URLs only."""
-    lines = [
-        ISSUE_MARKER,
-        "## Published posts missing from the archive",
-        "",
-        f"**{len(report['missing'])}** post(s) listed in a publisher sitemap and published since "
-        f"{report['window_start']} are not in the archive, by canonical URL, slug or title.",
-        "",
-        "The usual causes are a post published without a source record, or a source record that "
-        "lacks a required field (title, canonical URL, publication date or slug). Completing the "
-        "source record is enough: the daily ingestion then archives the post. A post that should "
-        "stay out of the archive needs an editorial decision, not a code change.",
-        "",
-        "| Published | Post |",
-        "|---|---|",
-    ]
-    lines += [f"| {row['published']} | {row['url']} |" for row in report["missing"]]
-    lines += [
-        "",
+    lines = [ISSUE_MARKER]
+    if report["missing"]:
+        lines += [
+            "## Published posts missing from the archive",
+            "",
+            f"**{len(report['missing'])}** post(s) listed in a publisher sitemap and published since "
+            f"{report['window_start']} are not in the archive, by canonical URL, slug or title.",
+            "",
+            "The usual causes are a post published without a source record, or a source record that "
+            "lacks a required field (title, canonical URL, publication date or slug). Completing the "
+            "source record is enough: the daily ingestion then archives the post. A post that should "
+            "stay out of the archive needs an editorial decision, not a code change.",
+            "",
+            "| Published | Post |",
+            "|---|---|",
+        ]
+        lines += [f"| {row['published']} | {row['url']} |" for row in report["missing"]]
+        lines.append("")
+    if report["gone"]:
+        lines += [
+            "## Archived articles whose original is gone",
+            "",
+            f"**{len(report['gone'])}** archived article(s) name a canonical URL that its publisher no "
+            "longer lists and that now answers 404 or 410.",
+            "",
+            "The archive page of each is `noindex` and points to that URL as canonical, so the article "
+            "cannot be found through search while the original is gone. Restore the original or "
+            "redirect its URL on the publisher. Canonical URLs in the archive are permanent and are "
+            "not edited to follow a rename.",
+            "",
+            "| Status | Canonical URL |",
+            "|---|---|",
+        ]
+        lines += [f"| {row['status']} | {row['url']} |" for row in report["gone"]]
+        lines.append("")
+    lines.append(
         f"Read: {', '.join(report['hosts']) or 'no publisher'} "
         f"({report['sitemap_posts']} posts listed, {report['present']} archived, "
-        f"{report['pending']} too new to judge).",
-    ]
+        f"{report['pending']} too new to judge).")
     if report["unread_hosts"]:
         lines.append("Could not read: " + ", ".join(h["host"] for h in report["unread_hosts"]) + ".")
     if report["truncated"] or report["unread_pages"] or report["undated"]:
@@ -268,8 +317,8 @@ def issue_body(report: dict, run_url: str = "") -> str:
             f"publication date{', candidate list truncated' if report['truncated'] else ''}.")
     lines += [
         "",
-        "This is a read-only signal from `tools/audit_publisher_coverage.py`. It refreshes when the "
-        "list changes and closes by itself once nothing is missing.",
+        "This is a read-only signal from `tools/audit_publisher_coverage.py`. It refreshes when a "
+        "list changes and closes by itself once both are empty.",
     ]
     if run_url:
         lines.append(f"\nLatest run: {run_url}")
@@ -284,6 +333,8 @@ def render_text(report: dict) -> str:
         "sitemap_posts", "present", "outside_window", "pending", "unread_pages", "undated", "truncated")))
     out.append(f"missing={len(report['missing'])}")
     out += [f"  {row['published']}  {row['url']}" for row in report["missing"]]
+    out.append(f"gone={len(report['gone'])}")
+    out += [f"  {row['status']}  {row['url']}" for row in report["gone"]]
     return "\n".join(out)
 
 
@@ -314,18 +365,20 @@ def open_issues(repo: str) -> list[dict]:
 
 
 def _table(body: str) -> list[str]:
-    return [line for line in (body or "").splitlines() if line.startswith("| 2")]
+    """The data rows of the issue's tables: what a refresh is decided on."""
+    return [line for line in (body or "").splitlines()
+            if line.startswith("| ") and not line.startswith(("| Published", "| Status"))]
 
 
 def route_issue(repo: str, report: dict, run_url: str = "") -> str:
     """Open, refresh or close the coverage issue. Returns the action taken."""
     existing = open_issues(repo)
-    if report["missing"]:
+    if report["missing"] or report["gone"]:
         body = issue_body(report, run_url)
         if not existing:
             _run_gh(["api", "-X", "POST", f"repos/{repo}/issues", "-f", f"title={ISSUE_TITLE}", "-f", f"body={body}"])
             return "opened"
-        # Refresh only when the list of posts changed, so a standing gap is one
+        # Refresh only when a list changed, so a standing gap is one
         # issue with one edit per change, not one per run.
         if _table(existing[0]["body"]) == _table(body):
             return "unchanged"
@@ -336,7 +389,8 @@ def route_issue(repo: str, report: dict, run_url: str = "") -> str:
     if not conclusive(report):
         # Nothing was found missing, but not everything was read: keep the signal.
         return "kept"
-    note = "Closed automatically: every post in the publisher sitemaps is in the archive."
+    note = ("Closed automatically: every post in the publisher sitemaps is in the archive "
+            "and no archived original is gone.")
     if run_url:
         note += f" Run: {run_url}"
     for row in existing:
@@ -380,7 +434,8 @@ def main(argv=None) -> int:
             # The audit result is already printed; a failed write is reported, never hidden.
             print(f"::error::could not route the coverage issue: {exc}", file=sys.stderr)
             return 1
-    print(f"{RESULT_PREFIX} missing={len(report['missing'])} conclusive={conclusive(report)} action={action}")
+    print(f"{RESULT_PREFIX} missing={len(report['missing'])} gone={len(report['gone'])} "
+          f"conclusive={conclusive(report)} action={action}")
     return 0
 
 

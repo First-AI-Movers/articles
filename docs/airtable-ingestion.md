@@ -317,9 +317,14 @@ python3 tools/audit_publisher_coverage.py --json
   ingestion then archives it) or an editorial decision to leave it out.
 - A sitemap or page that cannot be read is reported as unread, never counted as
   "nothing missing".
-- With `--route-issue` (for CI) it keeps one issue, `Publisher coverage: published posts
-  missing from the archive`, in step with the result: opened or refreshed while posts are
-  missing, closed once none are.
+- It also reports the reverse case: an archived article whose canonical URL its publisher
+  no longer lists and that now answers 404 or 410. That article's archive page is `noindex`
+  and names the dead URL as canonical, so it cannot be found through search until the
+  original is restored or redirected upstream. Canonical URLs in the archive are permanent
+  and are not edited to follow a rename.
+- With `--route-issue` (for CI) it keeps one issue, `Publisher coverage: the archive and its
+  publishers disagree`, in step with the result: opened or refreshed while either list has
+  an entry, closed once both are empty.
 - `.github/workflows/publisher-coverage.yml` runs it every Monday at 05:43 UTC, after the
   reconciliation, and on manual dispatch. The run stays green when posts are missing: the
   issue is the signal.
