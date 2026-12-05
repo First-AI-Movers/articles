@@ -196,6 +196,27 @@ class TestHashnodeReceipt:
         d = v.decide(HASHNODE_FIELDS, canonical_url=SOURCE, slug=STEM)
         assert d.klass == mod.CLASS_UNVERIFIABLE
 
+    def test_every_sitemap_page_is_read_including_the_last(self, mod):
+        """The publication's index grew past 20 pages; the post on the last page still resolves."""
+        children = [f"{PUB}/sitemap.xml?page={n}" for n in range(1, 22)]
+        pages = {f"{PUB}/sitemap.xml": (200, _sitemap_index(*children))}
+        pages.update({child: (200, _urlset(f"{PUB}/filler-{n}")) for n, child in enumerate(children)})
+        pages[children[-1]] = (200, _urlset(f"{PUB}/{STEM}"))
+        pages[f"{PUB}/{STEM}"] = (200, _page(POST_ID, SOURCE))
+        v, fetch = _verifier(mod, pages)
+        d = v.decide(HASHNODE_FIELDS, canonical_url=SOURCE, slug=STEM)
+        assert d.eligible and d.receipt["kind"] == mod.KIND_HASHNODE_POST
+        assert children[-1] in fetch.calls
+
+    def test_an_index_over_the_bound_is_unverifiable_not_read_in_part(self, mod, monkeypatch):
+        monkeypatch.setattr(mod, "SITEMAP_MAX_PAGES", 2)
+        children = [f"{PUB}/sitemap.xml?page={n}" for n in (1, 2, 3)]
+        pages = {f"{PUB}/sitemap.xml": (200, _sitemap_index(*children))}
+        pages.update({child: (200, _urlset(f"{PUB}/{STEM}")) for child in children})
+        v, fetch = _verifier(mod, pages)
+        assert v.decide(HASHNODE_FIELDS, canonical_url=SOURCE, slug=STEM).klass == mod.CLASS_UNVERIFIABLE
+        assert fetch.calls == [f"{PUB}/sitemap.xml"], "no page of an oversized index is fetched"
+
     def test_sitemap_unavailable_is_unverifiable_and_fetched_once(self, mod):
         pages = {f"{PUB}/sitemap.xml": mod.FetchError("dns")}
         v, fetch = _verifier(mod, pages)
@@ -314,14 +335,14 @@ class TestExclusionRightsAndBudget:
         assert len(sitemap_calls) == 2, "index + one page, once"
         assert v.requests_made == 4
 
-    def test_sitemap_index_page_cap(self, mod):
+    def test_sitemap_read_budget_is_the_index_plus_every_page(self, mod):
         children = [f"{PUB}/sitemap.xml?page={i}" for i in range(1, 30)]
         pages = {f"{PUB}/sitemap.xml": (200, _sitemap_index(*children))}
         for c in children:
             pages[c] = (200, _urlset(f"{PUB}/p{c[-2:]}"))
         v, fetch = _verifier(mod, pages)
-        v.sitemap_urls()
-        assert v.requests_made == 1 + mod.SITEMAP_MAX_PAGES
+        assert len(v.sitemap_urls()) == len(children)
+        assert v.requests_made == 1 + len(children) <= 1 + mod.SITEMAP_MAX_PAGES
 
     def test_all_classes_are_enumerated(self, mod):
         assert set(mod.ALL_CLASSES) == {"eligible", "excluded", "rights_denied", "no_receipt",
