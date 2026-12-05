@@ -320,6 +320,9 @@ python3 tools/audit_publisher_coverage.py --json
 - With `--route-issue` (for CI) it keeps one issue, `Publisher coverage: published posts
   missing from the archive`, in step with the result: opened or refreshed while posts are
   missing, closed once none are.
+- `.github/workflows/publisher-coverage.yml` runs it every Monday at 05:43 UTC, after the
+  reconciliation, and on manual dispatch. The run stays green when posts are missing: the
+  issue is the signal.
 
 ## Security
 
