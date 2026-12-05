@@ -132,7 +132,10 @@ def build_index():
                 for lang_code, tentry in tdata.items():
                     if isinstance(tentry, dict) and tentry.get("status") == "published":
                         published[lang_code] = {
-                            "title": tentry.get("title", ""),
+                            # A title is plain text. The translation service can return
+                            # it with HTML entities (l&#x27;IA), which a template would
+                            # then escape a second time and show literally.
+                            "title": html.unescape(tentry.get("title", "") or ""),
                             "approval_method": tentry.get("approval_method", "human"),
                             "ai_generated": tentry.get("ai_generated", False),
                         }

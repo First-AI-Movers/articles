@@ -20,6 +20,11 @@ class TestTranslateArticlesTool:
         spec.loader.exec_module(mod)
         return mod
 
+    def test_extracted_title_is_plain_text_without_html_entities(self):
+        mod = self._import_module()
+        assert mod._extract_title_from_body("# Le programme de l&#x27;IA\n\nCorps.\n") == "Le programme de l'IA"
+        assert mod._extract_title_from_body("Pas de titre.\n") == ""
+
     def _setup_article(self, tmp_path, mod, slug="test"):
         folder = "2026-04-01-test"
         (tmp_path / "articles" / folder).mkdir(parents=True)

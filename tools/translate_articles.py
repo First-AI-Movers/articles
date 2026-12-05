@@ -12,6 +12,7 @@ Usage:
 """
 
 import argparse
+import html
 import json
 import os
 import re
@@ -450,7 +451,8 @@ def _extract_title_from_body(body: str) -> str:
     """Extract H1 title from translated markdown body."""
     for line in body.splitlines():
         if line.startswith("# "):
-            return line[2:].strip()
+            # Plain text: the service can return entities (l&#x27;IA) in the heading.
+            return html.unescape(line[2:].strip())
     return ""
 
 

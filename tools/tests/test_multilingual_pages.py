@@ -103,6 +103,33 @@ class TestMultilingualPages:
         html = es_path.read_text(encoding="utf-8")
         assert "Artículo de prueba" in html
 
+    def test_translated_title_with_an_html_entity_is_shown_as_text(self, tmp_path, monkeypatch):
+        """A stored title like `l&#x27;IA` must read `l'IA` on the page, not show the entity."""
+        mod = self._import_rebuild()
+        monkeypatch.setattr(mod, "REPO_ROOT", tmp_path)
+        monkeypatch.setattr(mod, "ARTICLES_DIR", tmp_path / "articles")
+        monkeypatch.setattr(mod, "SITE_DIR", tmp_path / "site")
+        monkeypatch.setattr(mod, "TEMPLATE_DIR", REPO_ROOT / "templates")
+        monkeypatch.setattr(mod, "STATIC_DIR", REPO_ROOT / "static")
+        monkeypatch.setattr(mod, "TOPIC_INTROS_PATH", tmp_path / "tools" / "topic_intros.json")
+        monkeypatch.setattr(mod, "COMMENTS_CONFIG_PATH", tmp_path / "tools" / "comments_config.json")
+        monkeypatch.setattr(mod, "OG_CONFIG_PATH", tmp_path / "tools" / "og_config.json")
+        monkeypatch.setattr(mod, "CITATION_GRAPH_PATH", tmp_path / "citation_graph.json")
+
+        folder, _ = self._setup_article_with_translation(tmp_path, mod, status="published")
+        sidecar = tmp_path / "articles" / folder / "translations.json"
+        data = json.loads(sidecar.read_text(encoding="utf-8"))
+        data["es"]["title"] = "El programa de l&#x27;IA &amp; más"
+        sidecar.write_text(json.dumps(data), encoding="utf-8")
+
+        idx = mod.build_index()
+        assert idx["articles"][0]["translations"]["es"]["title"] == "El programa de l'IA & más"
+        mod.build_site(idx)
+
+        page = (tmp_path / "site" / "es" / "articles" / "test" / "index.html").read_text(encoding="utf-8")
+        assert "<h1>El programa de l&#39;IA &amp; más</h1>" in page
+        assert "&amp;#x27;" not in page and "&amp;amp;" not in page
+
     def test_english_archive_page_emits_no_hreflang_block(self, tmp_path, monkeypatch):
         """The English archive page is `noindex, follow` and canonicalises
         to the external `canonical_url`. Under the post-#216 contract it
