@@ -132,7 +132,7 @@ def public_markdown(md_text, canonical_url=""):
     rewritten.
     """
     from scrub_presigned_urls import scrub_text
-    return resolve_links(strip_conversion_residue(scrub_text(md_text)), canonical_url)
+    return resolve_links(keep_literal_list_lines(strip_conversion_residue(scrub_text(md_text))), canonical_url)
 
 
 # The tail of an image tag whose start was lost when the article was converted:
@@ -140,6 +140,34 @@ def public_markdown(md_text, canonical_url=""):
 _IMG_TAIL_RE = re.compile(r'^"\s+width="\d+%?"\s*/?>[ \t]*')
 # A link with neither text nor destination. It renders as an empty, focusable anchor.
 _VOID_LINK_RE = re.compile(r"\[\]\(\)")
+
+
+# A line that opens with a list marker written as text: an escaped Markdown marker
+# (`\\- `, `\\* `, `1\\. `) or a typed bullet (`• `, `– `).
+_LITERAL_ITEM_RE = re.compile(r"^(?:\\[-*+]|\d{1,3}\\\.|[•–▪◦►])\s")
+
+
+def keep_literal_list_lines(md_text):
+    """Keep a run of text-bullet lines on separate lines.
+
+    Where the original shows a list as plain lines separated by line breaks, the
+    converted source has them as consecutive lines with an escaped marker
+    (``\\- one`` / ``\\- two``). Markdown joins consecutive lines into one
+    paragraph, so the items ran together as ``- one - two``. A hard line break (two
+    trailing spaces) is added between two such lines. Lines already separated by a
+    blank line, real Markdown lists and fenced code are left alone.
+    """
+    lines = md_text.split("\n")
+    fenced = False
+    for i, line in enumerate(lines[:-1]):
+        if _FENCE_RE.match(line.lstrip()):
+            fenced = not fenced
+            continue
+        if fenced or not _LITERAL_ITEM_RE.match(line) or not _LITERAL_ITEM_RE.match(lines[i + 1]):
+            continue
+        if not line.endswith("  ") and not line.endswith("\\"):
+            lines[i] = line.rstrip() + "  "
+    return "\n".join(lines)
 
 
 def strip_conversion_residue(md_text):

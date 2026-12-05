@@ -747,6 +747,43 @@ class TestHelpers:
         src = 'He said "width matters" and set width="100%" in the template.\n\n[text]()\n'
         assert mv.strip_conversion_residue(src) == src
 
+    def test_runs_of_text_bullets_stay_on_separate_lines(self):
+        src = "\n".join([
+            "Intro line",
+            "\\- Invest in frameworks.",
+            "\\- Make learning agility an asset.",
+            "\\- Last one.",
+            "",
+            "1\\. First",
+            "2\\. Second",
+            "",
+            "• Homepage",
+            "• Pricing",
+            "",
+            "- a real list",
+            "- stays a list",
+            "",
+            "\\- alone",
+            "",
+            "```",
+            "\\- in code",
+            "\\- in code",
+            "```",
+        ])
+        out = mv.public_markdown(src).split("\n")
+        assert out[1].endswith("frameworks.  ") and out[2].endswith("asset.  ")
+        assert out[3] == "\\- Last one."
+        assert out[5] == "1\\. First  " and out[6] == "2\\. Second"
+        assert out[8] == "• Homepage  " and out[9] == "• Pricing"
+        assert out[11:13] == ["- a real list", "- stays a list"]
+        assert out[14] == "\\- alone"
+        assert out[17:19] == ["\\- in code", "\\- in code"]
+        html_out = _rebuild_module()._render_markdown("\n".join(out))
+        assert html_out.count("<br") == 4
+        assert "<li>a real list</li>" in html_out
+        # Applying the filter twice changes nothing more.
+        assert mv.keep_literal_list_lines("\n".join(out)) == "\n".join(out)
+
     def test_backslash_escaped_links_become_links_again(self):
         text = ("answers from \\[ChatGPT]\\(<https://www.firstaimovers.com/archive?tags=OpenAI&utm=x>), "
                 "\\[\\_info@firstaimovers.com\\_\\]\\(<mailto:info@firstaimovers.com>) "
