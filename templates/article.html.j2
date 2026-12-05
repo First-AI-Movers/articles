@@ -82,7 +82,7 @@
   <a href="{{ rel_root }}">Home</a>
   {% if topics %}
   / <a href="{{ rel_root }}topics/">Topics</a>
-  / <a href="{{ rel_root }}topics/{{ topic_slug(topics[0]) }}/">{{ topics[0] }}</a>
+  / {% if topics[0] in topics_with_page %}<a href="{{ rel_root }}topics/{{ topic_slug(topics[0]) }}/">{{ topics[0] }}</a>{% else %}{{ topics[0] }}{% endif %}
   {% endif %}
   / {{ title }}
 </nav>

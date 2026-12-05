@@ -541,6 +541,46 @@ class TestHelpers:
         assert mv.public_markdown(out) == out
         assert mv.public_markdown(MV_ARTICLE_BODY) == MV_ARTICLE_BODY
 
+    def test_root_relative_links_resolve_on_the_canonical_origin(self):
+        text = "See [the service](/page/service) and ![chart](/img/a.png \"A chart\").\n"
+        out = mv.resolve_links(text, "https://radar.firstaimovers.com/some-article")
+        assert out == ("See [the service](https://radar.firstaimovers.com/page/service) and "
+                       "![chart](https://radar.firstaimovers.com/img/a.png \"A chart\").\n")
+
+    def test_links_without_a_scheme_get_https(self):
+        text = "[a](www.example.com/x) [b](example.org) [c](firstaimovers.com/subscribe?x=1)\n"
+        assert mv.resolve_links(text, "") == (
+            "[a](https://www.example.com/x) [b](https://example.org) [c](https://firstaimovers.com/subscribe?x=1)\n")
+
+    def test_a_link_with_no_destination_keeps_its_text(self):
+        assert mv.resolve_links("Subscribe to [the newsletter](None) today.\n", "") == "Subscribe to the newsletter today.\n"
+
+    @pytest.mark.parametrize("line", [
+        "[a](https://example.com/x)", "[b](#section)", "[c](mailto:info@example.com)", "[d](//cdn.example.com/x.js)",
+        "[e](notes.md)", "[f](../other/)", "[g](image.png)", "plain text with a /slash and www.example.com",
+    ])
+    def test_other_links_are_left_alone(self, line):
+        assert mv.resolve_links(line + "\n", "https://radar.firstaimovers.com/a") == line + "\n"
+
+    def test_fenced_code_is_left_alone_and_resolving_twice_changes_nothing(self):
+        text = "[a](/x)\n\n```md\n[example](/x) [none](None)\n```\n\n[b](www.example.com)\n"
+        out = mv.resolve_links(text, "https://radar.firstaimovers.com/a")
+        assert "[example](/x) [none](None)" in out
+        assert "[a](https://radar.firstaimovers.com/x)" in out and "[b](https://www.example.com)" in out
+        assert mv.resolve_links(out, "https://radar.firstaimovers.com/a") == out
+
+    def test_a_root_relative_link_without_an_https_canonical_is_kept(self):
+        assert mv.resolve_links("[a](/x)\n", "") == "[a](/x)\n"
+        assert mv.resolve_links("[a](/x)\n", "http://example.com/a") == "[a](/x)\n"
+
+    def test_page_and_sidecar_resolve_links_the_same_way(self, monkeypatch, tmp_path):
+        body = MV_ARTICLE_BODY + "\nRead [the guide](/the-guide) or [subscribe](www.firstaimovers.com/subscribe).\n"
+        a = _build(monkeypatch, tmp_path, mv_article_spec("links", body=body))
+        for text in (a.page("links"), a.sidecar("links")):
+            assert "https://radar.firstaimovers.com/the-guide" in text
+            assert "https://www.firstaimovers.com/subscribe" in text
+        assert "](/the-guide)" not in a.sidecar("links") and 'href="/the-guide"' not in a.page("links")
+
     def test_article_schema_declares_the_optional_updated_date(self):
         schema = json.loads((REAL_ROOT / "tools" / "article_schema.json").read_text(encoding="utf-8"))
         prop = schema["properties"]["updated_date"]

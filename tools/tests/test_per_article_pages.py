@@ -533,6 +533,17 @@ class TestArticleEnhancements:
         m.build_site(index)
         return tmp_path / "site"
 
+    def test_breadcrumb_does_not_link_a_topic_that_has_no_hub_page(self, monkeypatch, tmp_path):
+        """One article is below the topic-page threshold, so its topic has no hub."""
+        site = self._run(monkeypatch, tmp_path, self._synthetic_index(1))
+        page = (site / "articles" / "article-0" / "index.html").read_text(encoding="utf-8")
+        crumb = page[page.index('class="breadcrumb"'):page.index("</nav>", page.index('class="breadcrumb"'))]
+        hrefs = re.findall(r'href="([^"]+)"', crumb)
+        assert hrefs, "the breadcrumb links at least Home"
+        for href in hrefs:
+            target = (site / "articles" / "article-0" / href).resolve()
+            assert (target / "index.html").exists() or target.exists(), f"breadcrumb link {href} leads nowhere"
+
     def test_article_page_has_breadcrumb(self, monkeypatch, tmp_path):
         site = self._run(monkeypatch, tmp_path, self._synthetic_index(1))
         page = (site / "articles" / "article-0" / "index.html").read_text(encoding="utf-8")
