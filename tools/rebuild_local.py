@@ -1804,8 +1804,16 @@ def build_site(index):
             file=sys.stderr,
         )
 
-    # Copy the full articles/ tree so raw .md and metadata.json keep serving.
-    shutil.copytree(REPO_ROOT / "articles", staging / "articles", dirs_exist_ok=True)
+    # Copy the articles/ tree so the raw article.md files keep serving. metadata.json
+    # stays out of the site: it carries the internal record id and publication
+    # receipt, and its public fields are already in index.json and each page's
+    # JSON-LD and .md sidecar (agent-toolkit#25746, Integrity layer).
+    shutil.copytree(
+        REPO_ROOT / "articles",
+        staging / "articles",
+        dirs_exist_ok=True,
+        ignore=shutil.ignore_patterns("metadata.json"),
+    )
 
     # Atomic swap: only now do we replace the real site/ dir with the freshly
     # built staging/. If anything above raised, staging is removed at the next
