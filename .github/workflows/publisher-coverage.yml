@@ -1,0 +1,55 @@
+# Publisher coverage audit — REPORT ONLY.
+#
+# WHAT GAP THIS FILLS. The Airtable reconciliation compares the source base with
+# the archive, so it cannot see a post that was published without a source record
+# or with an incomplete one. The archive can fall behind its publishers with every
+# check green. This job reads the publishers' public sitemaps once a week and
+# reports posts that are live but absent from the archive.
+#
+# WHAT IT DOES NOT DO. It adds no article, opens no pull request, and writes
+# nothing to the archive, the source base or a publisher. Which posts belong in
+# the archive is an editorial decision; this only makes the gap visible.
+#
+# NO SECRETS. It reads public pages only. The default GITHUB_TOKEN is the one
+# credential, used to keep a single issue in step with the result: opened or
+# refreshed while posts are missing, closed by this same job once none are.
+#
+# WHY IT EXITS GREEN WHEN POSTS ARE MISSING. The gap is reported through the
+# issue, not by failing the run. The run fails only when the audit itself could
+# not run or the issue could not be written.
+name: Publisher coverage audit
+
+on:
+  schedule:
+    - cron: "43 5 * * 1"   # Weekly, Monday 05:43 UTC (after the Airtable reconciliation)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: publisher-coverage
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: publisher-coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version-file: .python-version
+
+      - name: Install the HTTP client the audit needs
+        run: python3 -m pip install "$(grep -i '^requests' tools/requirements.txt)"
+
+      - name: Compare the publisher sitemaps with the archive and route the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/audit_publisher_coverage.py --summary-file "$GITHUB_STEP_SUMMARY" --route-issue
