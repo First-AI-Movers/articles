@@ -387,10 +387,15 @@ def _read_public_article(md_path):
 
     Every public representation (HTML page, Markdown sidecar, feeds, llms corpus,
     summaries) reads the source through here, so none of them republishes a
-    third-party pre-signed URL and they keep agreeing. The source file is not
-    rewritten.
+    third-party pre-signed URL, they resolve the article's links the same way, and
+    they keep agreeing. The source file is not rewritten.
     """
-    return machine_view.public_markdown(md_path.read_text(encoding="utf-8", errors="replace"))
+    try:
+        meta = json.loads((md_path.parent / "metadata.json").read_text(encoding="utf-8"))
+        canonical_url = meta.get("canonical_url", "") if isinstance(meta, dict) else ""
+    except (OSError, ValueError):
+        canonical_url = ""
+    return machine_view.public_markdown(md_path.read_text(encoding="utf-8", errors="replace"), canonical_url)
 
 
 def _strip_front_matter(text):

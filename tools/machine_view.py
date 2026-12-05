@@ -22,6 +22,7 @@ Design rules (see docs/ARCHITECTURE.md, "Machine view"):
 
 import json
 import re
+from urllib.parse import urlsplit
 
 SITE_BASE = "https://articles.firstaimovers.com"
 
@@ -105,16 +106,70 @@ def modified_date(meta, errata_entries=()):
 # ---------------------------------------------------------------------------
 # Public text
 # ---------------------------------------------------------------------------
-def public_markdown(md_text):
+def public_markdown(md_text, canonical_url=""):
     """The article source as the public archive shows it.
 
     Removes third-party pre-signed URLs (the Beehiiv audio embed that carries AWS
     credential material) so neither the HTML page nor the Markdown sidecar
-    republishes one. Used by both representations so they keep agreeing; the
-    source ``article.md`` is not rewritten.
+    republishes one, and, when the article's canonical URL is given, makes its
+    links resolvable from the archive (`resolve_links`). Used by every public
+    representation so they keep agreeing; the source ``article.md`` is not
+    rewritten.
     """
     from scrub_presigned_urls import scrub_text
-    return scrub_text(md_text)
+    return resolve_links(scrub_text(md_text), canonical_url)
+
+
+# A Markdown inline link destination: `](destination)` or `](destination "title")`.
+_LINK_DEST_RE = re.compile(r"\]\((?P<dest>[^()\s]+)(?P<rest>\s+\"[^\"]*\")?\)")
+_EMPTY_LINK_RE = re.compile(r"\[(?P<text>[^\[\]]*)\]\(None\)")
+_BARE_HOST_RE = re.compile(
+    r"^(?:www\.[a-z0-9-]+(?:\.[a-z0-9-]+)+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|net|io|ai|eu|nl))(?:[/?#].*)?$",
+    re.IGNORECASE)
+_FENCE_RE = re.compile(r"^(```|~~~)")
+
+
+def _origin(url):
+    parts = urlsplit(url or "")
+    return f"https://{parts.netloc}" if parts.scheme == "https" and parts.netloc else ""
+
+
+def resolve_links(md_text, canonical_url):
+    """Make an article's links work from the archive, without changing where they lead.
+
+    An article is written for its original site, so some links only resolve there:
+
+    * a root-relative link (``/page/about``) points at the original site; it is
+      made absolute on the canonical URL's origin instead of this archive's;
+    * a link written without a scheme (``www.example.com/x``) is read by a browser
+      as a relative path; it gets ``https://``;
+    * a link with no destination at all (``[text](None)``) is reduced to its text.
+
+    Fenced code blocks are left alone. Links that already carry a scheme, anchors
+    and ``mailto:`` links are untouched.
+    """
+    origin = _origin(canonical_url)
+
+    def destination(match):
+        dest = match.group("dest")
+        if dest.startswith("/") and not dest.startswith("//"):
+            if not origin:
+                return match.group(0)
+            dest = origin + dest
+        elif _BARE_HOST_RE.match(dest):
+            dest = "https://" + dest
+        else:
+            return match.group(0)
+        return f"]({dest}{match.group('rest') or ''})"
+
+    out, fenced = [], False
+    for line in md_text.split("\n"):
+        if _FENCE_RE.match(line.lstrip()):
+            fenced = not fenced
+        elif not fenced and "](" in line:
+            line = _LINK_DEST_RE.sub(destination, _EMPTY_LINK_RE.sub(lambda m: m.group("text"), line))
+        out.append(line)
+    return "\n".join(out)
 
 
 def _strip_front_matter(text):
@@ -240,7 +295,7 @@ def build_sidecar(meta, md_text, *, title, canonical_url, slug_or_folder, errata
     fields = build_front_matter_fields(
         meta, title=title, canonical_url=canonical_url, slug_or_folder=slug_or_folder,
         date_modified=date_modified, site_base=site_base)
-    parts = [render_front_matter(fields), "\n", article_body(public_markdown(md_text)), "\n"]
+    parts = [render_front_matter(fields), "\n", article_body(public_markdown(md_text, canonical_url)), "\n"]
     corrections = render_corrections(errata_entries)
     if corrections:
         parts += ["\n", corrections]
