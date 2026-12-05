@@ -1432,6 +1432,43 @@ def _inject_heading_ids(body_html):
     return new_html, headings
 
 
+_FRAGMENT_HREF_RE = re.compile(r'href="#([^"]+)"')
+# Shorter than this, a truncated fragment could match a heading by accident.
+_FRAGMENT_KEY_MIN = 8
+
+
+def _fragment_key(text):
+    """Letters and digits only: how a fragment and a heading are compared."""
+    return re.sub(r"[^a-z0-9]+", "", html.unescape(text).lower())
+
+
+def _repair_fragment_links(body_html, headings):
+    """Point a dead in-page link at the heading it was written for.
+
+    A table of contents imported from the original site keeps that site's anchors,
+    which were cut off after about 35 characters and split words differently
+    (`#4-custom-gp-ts-automate-tedious-rep`). When such a fragment matches no id on
+    the page but is the start of exactly one heading, the link is rewritten to that
+    heading's id. Anything ambiguous or unmatched is left as it is.
+    """
+    ids = {h["id"] for h in headings}
+    keys = [(_fragment_key(h["text"]), h["id"]) for h in headings]
+
+    def _replace(m):
+        fragment = html.unescape(m.group(1))
+        if fragment in ids:
+            return m.group(0)
+        key = _fragment_key(fragment)
+        if len(key) < _FRAGMENT_KEY_MIN:
+            return m.group(0)
+        matches = {hid for hkey, hid in keys if hkey.startswith(key)}
+        if len(matches) != 1:
+            return m.group(0)
+        return f'href="#{matches.pop()}"'
+
+    return _FRAGMENT_HREF_RE.sub(_replace, body_html)
+
+
 def _related_articles_for_article(target, all_articles, limit=3):
     """Return up to `limit` related articles ranked by topic overlap.
 
@@ -1715,6 +1752,7 @@ def build_site(index):
         md_text = _read_public_article(md_path)
         body_html = _single_page_h1(_render_markdown(md_text), a["title"])
         body_html, toc_headings = _inject_heading_ids(body_html)
+        body_html = _repair_fragment_links(body_html, toc_headings)
         reading_time = _reading_time(md_text)
         related = _related_articles_for_article(a, articles, limit=3)
         local_path = a.get("local_path", _article_local_path(a))
@@ -1786,6 +1824,7 @@ def build_site(index):
             tmd_text = _read_public_article(tmd_path)
             tbody_html = _single_page_h1(_render_markdown(tmd_text), tinfo.get("title", a["title"]))
             tbody_html, ttoc_headings = _inject_heading_ids(tbody_html)
+            tbody_html = _repair_fragment_links(tbody_html, ttoc_headings)
             treading_time = _reading_time(tmd_text)
             toutput_relpath = f"{lang_code}/articles/{slug}/index.html"
             # Machine view of the translation: <lang>/articles/<slug>/index.md.
