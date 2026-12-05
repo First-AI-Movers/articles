@@ -72,20 +72,21 @@ class TestCheckGeneratedArtifacts:
 
         assert (tmp_path / "README.md").read_text(encoding="utf-8") == original
 
-    def test_citation_graph_is_restored_but_not_compared(self, tmp_path):
-        """The rebuild rewrites the graph; ingestion pull requests do not carry it yet."""
+    def test_a_stale_citation_graph_is_drift_and_is_restored(self, tmp_path):
+        """The rebuild owns the graph, and ingestion pull requests carry it."""
+        assert "citation_graph.json" in ARTIFACTS
         cmd = self._fake_rebuild_script(
             tmp_path,
             "import pathlib; pathlib.Path('citation_graph.json').write_text('fresh\\n')",
         )
         self._write_artifacts(tmp_path)
         graph = tmp_path / "citation_graph.json"
-        graph.write_text("committed\n", encoding="utf-8")
+        committed = graph.read_text(encoding="utf-8")
 
         code, messages = check_artifacts(tmp_path, rebuild_cmd=cmd)
 
-        assert (code, messages) == (0, [])
-        assert graph.read_text(encoding="utf-8") == "committed\n"
+        assert code == 1 and any("citation_graph.json" in m for m in messages)
+        assert graph.read_text(encoding="utf-8") == committed
 
     def test_site_dir_is_ignored(self, tmp_path):
         """Changes inside gitignored site/ do not count as drift."""
