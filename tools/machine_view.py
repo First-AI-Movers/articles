@@ -132,7 +132,39 @@ def public_markdown(md_text, canonical_url=""):
     rewritten.
     """
     from scrub_presigned_urls import scrub_text
-    return resolve_links(scrub_text(md_text), canonical_url)
+    return resolve_links(strip_conversion_residue(scrub_text(md_text)), canonical_url)
+
+
+# The tail of an image tag whose start was lost when the article was converted:
+# `" width="100%">` at the start of a line, sometimes followed by real text.
+_IMG_TAIL_RE = re.compile(r'^"\s+width="\d+%?"\s*/?>[ \t]*')
+# A link with neither text nor destination. It renders as an empty, focusable anchor.
+_VOID_LINK_RE = re.compile(r"\[\]\(\)")
+
+
+def strip_conversion_residue(md_text):
+    """Drop two leftovers of the HTML-to-Markdown conversion that are not content.
+
+    * ``" width="100%">`` at the start of a line is the end of an image tag whose
+      beginning is gone. Shown as text it means nothing, and directly above a
+      ``---`` rule it turns into a heading. The fragment is removed; text after it
+      on the same line stays.
+    * ``[]()`` is a link with no text and no destination. It is removed.
+
+    Fenced code blocks are left alone. Nothing else on the line changes.
+    """
+    if '" width="' not in md_text and "[]()" not in md_text:
+        return md_text
+    out, fenced = [], False
+    for line in md_text.split("\n"):
+        if _FENCE_RE.match(line.lstrip()):
+            fenced = not fenced
+        elif not fenced:
+            cleaned = _VOID_LINK_RE.sub("", _IMG_TAIL_RE.sub("", line))
+            if cleaned != line:
+                line = cleaned.rstrip()
+        out.append(line)
+    return "\n".join(out)
 
 
 # A Markdown inline link destination: `](destination)` or `](destination "title")`.

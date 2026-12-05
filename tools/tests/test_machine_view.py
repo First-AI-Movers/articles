@@ -717,6 +717,36 @@ class TestHelpers:
         assert "[a](https://radar.firstaimovers.com/x)" in out and "[b](https://www.example.com)" in out
         assert mv.resolve_links(out, "https://radar.firstaimovers.com/a") == out
 
+    def test_image_tag_remnants_and_void_links_are_removed(self):
+        src = "\n".join([
+            "My setup, with three monitors.",
+            "",
+            '" width="100%">',
+            "---",
+            "",
+            '" width="100%">Watch: []()',
+            "• Homepage: []() ",
+            "A [real link](https://example.com) and an image ![](https://example.com/a.png).",
+            "```",
+            '" width="100%">',
+            "[]()",
+            "```",
+        ])
+        out = mv.public_markdown(src).split("\n")
+        assert out[2] == "" and out[3] == "---"
+        assert out[5] == "Watch:"
+        assert out[6] == "• Homepage:"
+        assert out[7] == "A [real link](https://example.com) and an image ![](https://example.com/a.png)."
+        assert out[9:11] == ['" width="100%">', "[]()"]
+        # The remnant no longer becomes a heading above the rule.
+        rebuild = _rebuild_module()
+        assert "<h2" not in rebuild._render_markdown("\n".join(out))
+        assert 'href=""' not in rebuild._render_markdown("\n".join(out))
+
+    def test_text_without_residue_is_returned_unchanged(self):
+        src = 'He said "width matters" and set width="100%" in the template.\n\n[text]()\n'
+        assert mv.strip_conversion_residue(src) == src
+
     def test_backslash_escaped_links_become_links_again(self):
         text = ("answers from \\[ChatGPT]\\(<https://www.firstaimovers.com/archive?tags=OpenAI&utm=x>), "
                 "\\[\\_info@firstaimovers.com\\_\\]\\(<mailto:info@firstaimovers.com>) "
