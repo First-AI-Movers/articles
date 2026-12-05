@@ -127,11 +127,21 @@ _BARE_HOST_RE = re.compile(
     r"^(?:www\.[a-z0-9-]+(?:\.[a-z0-9-]+)+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|net|io|ai|eu|nl))(?:[/?#].*)?$",
     re.IGNORECASE)
 _FENCE_RE = re.compile(r"^(```|~~~)")
+# A link whose Markdown syntax was backslash-escaped when the article was converted:
+# `\[text]\(<https://example.com>)`. It renders as literal brackets and a bare URL.
+_ESCAPED_LINK_RE = re.compile(
+    r"\\\[(?P<text>[^\[\]\n]+?)\\?\]\\\(<(?P<url>(?:https?://|mailto:)[^<>\s]+)>\)")
+_ESCAPED_EMPTY_LINK_RE = re.compile(r"\\\[(?P<text>[^\[\]\n]+?)\\?\]\\\(\)")
 
 
 def _origin(url):
     parts = urlsplit(url or "")
     return f"https://{parts.netloc}" if parts.scheme == "https" and parts.netloc else ""
+
+
+def _restore_escaped_link(match):
+    # The destination keeps its angle brackets, so a URL with parentheses stays whole.
+    return f"[{match.group('text').replace(chr(92) + '_', '_')}](<{match.group('url')}>)"
 
 
 def resolve_links(md_text, canonical_url):
@@ -144,6 +154,11 @@ def resolve_links(md_text, canonical_url):
     * a link written without a scheme (``www.example.com/x``) is read by a browser
       as a relative path; it gets ``https://``;
     * a link with no destination at all (``[text](None)``) is reduced to its text.
+
+    Some articles were converted with their link syntax backslash-escaped
+    (``\\[text]\\(<https://example.com>)``), which renders as literal brackets
+    beside a bare URL where the original has a link. Those become links again;
+    the same form with an empty destination is reduced to its text.
 
     Fenced code blocks are left alone. Links that already carry a scheme, anchors
     and ``mailto:`` links are untouched.
@@ -166,8 +181,12 @@ def resolve_links(md_text, canonical_url):
     for line in md_text.split("\n"):
         if _FENCE_RE.match(line.lstrip()):
             fenced = not fenced
-        elif not fenced and "](" in line:
-            line = _LINK_DEST_RE.sub(destination, _EMPTY_LINK_RE.sub(lambda m: m.group("text"), line))
+        elif not fenced:
+            if "\\[" in line:
+                line = _ESCAPED_LINK_RE.sub(_restore_escaped_link, line)
+                line = _ESCAPED_EMPTY_LINK_RE.sub(lambda m: m.group("text").replace("\\_", "_"), line)
+            if "](" in line:
+                line = _LINK_DEST_RE.sub(destination, _EMPTY_LINK_RE.sub(lambda m: m.group("text"), line))
         out.append(line)
     return "\n".join(out)
 
