@@ -450,6 +450,41 @@ h2.articles-heading {
 }
 .archive-notice a { color: var(--accent); text-decoration: none; }
 .archive-notice a:hover { text-decoration: underline; }
+/* Human / Machine view control (Agent-Ready Web). Reuses the theme-toggle look. */
+.view-switch { display: inline-flex; margin: 0.25rem 0 1rem; }
+.view-switch-btn {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: 0.25rem 0.8rem;
+  cursor: pointer;
+}
+.view-switch .view-switch-btn:first-child { border-radius: 4px 0 0 4px; }
+.view-switch .view-switch-btn:last-child { border-radius: 0 4px 4px 0; margin-left: -1px; }
+.view-switch-btn:hover { color: var(--link); border-color: var(--link); }
+.view-switch-btn[aria-pressed="true"] { color: var(--text); background: var(--card-bg); border-color: var(--accent); position: relative; }
+.view-switch-btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.machine-view[hidden], .view-switch[hidden] { display: none; }
+.machine-view-note { font-family: var(--font-ui); font-size: 0.85rem; color: var(--muted); margin: 0 0 0.75rem; }
+.machine-view-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; font-family: var(--font-ui); font-size: 0.85rem; margin-bottom: 0.75rem; }
+.machine-view-actions .view-switch-btn { border-radius: 4px; }
+.machine-view-actions a { color: var(--accent); }
+.machine-view-status { color: var(--muted); }
+.machine-view-text {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  max-width: 82ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--card-bg);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1rem;
+}
+.article-page[data-view="machine"] > :not(.article-header):not(.machine-view):not(.article-footer) { display: none; }
 .article-body { font-size: 1.02rem; line-height: 1.7; }
 .article-body h2 { font-size: 1.35rem; margin-top: var(--space-xl); }
 .article-body h3 { font-size: 1.15rem; margin-top: var(--space-lg); }
