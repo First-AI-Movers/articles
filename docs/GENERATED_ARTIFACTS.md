@@ -37,7 +37,7 @@
 | `llms-full.txt` | `rebuild_local.py` | Yes | Yes (mirrored into `site/`) | Medium | Local rebuild + PR | `check_generated_artifacts.py` |
 | `llms-recent.txt` | `rebuild_local.py` | Yes | Yes (mirrored into `site/`) | Medium | Local rebuild + PR | `check_generated_artifacts.py` |
 | `README.md` | `rebuild_local.py` | Yes | No | Medium | Local rebuild + PR | `check_generated_artifacts.py` |
-| `citation_graph.json` | `build_citation_graph.py`, run by `rebuild_local.py` | Yes | Yes (loaded by site build) | Medium | Rebuilt on every `rebuild_local.py` run, so the deployed site is always current; the committed copy is refreshed by a local rebuild + PR | `build_citation_graph.py --check` |
+| `citation_graph.json` | `build_citation_graph.py`, run by `rebuild_local.py` | Yes | Yes (loaded by site build) | Medium | Local rebuild + PR; ingestion pull requests carry it | `check_generated_artifacts.py` |
 | `docs/CHANGELOG.md` | `build_changelog.py` | Yes | No | Low | Manual run + PR | `build_changelog.py --check` |
 | `embeddings.parquet` | `build_embeddings.py` | Yes | No | Low | Weekly CI opens PR if changed | `build-embeddings.yml` |
 | `site/` | `rebuild_local.py` | **No** (gitignored) | Yes (deployed to Pages) | N/A | Fresh CI build on every push | N/A — never committed |
@@ -100,7 +100,7 @@ The `.github/workflows/generated-artifacts.yml` workflow runs the check on every
 **Does not:**
 - Modify the working tree permanently.
 - Commit or push anything.
-- Check `citation_graph.json` or `docs/CHANGELOG.md` (they have their own checks). The rebuild does rewrite `citation_graph.json`; this check restores it without comparing it, because the ingestion pull requests do not carry that file yet.
+- Check `docs/CHANGELOG.md` (it has its own check).
 - Check `site/` (it is gitignored and rebuilt fresh in CI).
 - Run DeepL, OpenAI, or any external API.
 

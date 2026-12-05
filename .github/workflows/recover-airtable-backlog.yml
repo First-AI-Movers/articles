@@ -53,7 +53,7 @@ jobs:
   recover:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -111,7 +111,7 @@ jobs:
           app-id: ${{ vars.ARTICLES_AUTOMATION_APP_ID }}
           private-key: ${{ secrets.ARTICLES_AUTOMATION_APP_PRIVATE_KEY }}
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version-file: .python-version
 
@@ -197,7 +197,7 @@ jobs:
           AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
         run: |
           set -euo pipefail
-          scan_paths="articles index.json sitemap.xml feed.xml feed.json llms.txt llms-index.txt llms-full.txt llms-recent.txt README.md mcp-server/src/generated/archive-data.json"
+          scan_paths="articles index.json sitemap.xml feed.xml feed.json llms.txt llms-index.txt llms-full.txt llms-recent.txt README.md citation_graph.json mcp-server/src/generated/archive-data.json"
           if [ -n "${AIRTABLE_BASE_ID:-}" ] && grep -rqIF -- "$AIRTABLE_BASE_ID" $scan_paths 2>/dev/null; then
             echo "::error::Airtable base id found in generated content"; exit 1
           fi
@@ -239,4 +239,5 @@ jobs:
             llms-full.txt
             llms-recent.txt
             README.md
+            citation_graph.json
             mcp-server/src/generated/archive-data.json

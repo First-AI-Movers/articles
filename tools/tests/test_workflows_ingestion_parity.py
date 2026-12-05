@@ -63,7 +63,7 @@ def test_ingestion_runs_full_rebuild_chain(wf_name):
 @pytest.mark.parametrize("wf_name", INGESTION_WORKFLOWS)
 def test_ingestion_add_paths_cover_tracked_artifacts(wf_name):
     add_paths = _add_paths(_wf(wf_name))
-    for path in ("llms-index.txt", "mcp-server/src/generated/archive-data.json"):
+    for path in ("llms-index.txt", "citation_graph.json", "mcp-server/src/generated/archive-data.json"):
         assert path in add_paths, (
             f"{wf_name}'s create-pull-request `add-paths:` must include {path}; "
             f"it is tracked by check_generated_artifacts.ARTIFACTS, so omitting "

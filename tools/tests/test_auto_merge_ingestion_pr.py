@@ -52,6 +52,9 @@ class TestPathAllowlist:
             # accept this path or every fresh cron ingest blocks on it
             # the way PR #211 blocked on archive-data.json before #214.
             "llms-index.txt",
+            # Rebuilt by rebuild_local.py on every run and carried by the
+            # ingestion pull requests, so a new article ships with its references.
+            "citation_graph.json",
         ],
     )
     def test_allowed(self, mod, path):

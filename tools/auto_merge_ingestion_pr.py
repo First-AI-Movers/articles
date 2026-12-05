@@ -80,6 +80,9 @@ ALLOWED_PATHS = [
     ("llms-index.txt", None),
     ("llms-full.txt", None),
     ("llms-recent.txt", None),
+    # Rebuilt by rebuild_local.py on every run (refresh_citation_graph), so a new
+    # article's references ship with it.
+    ("citation_graph.json", None),
     # Bundled MCP archive snapshot — added to the ingest pipeline in
     # PR #210 so the Generated artifacts drift check passes on fresh
     # ingest PRs. Must stay in lockstep with `add-paths:` in

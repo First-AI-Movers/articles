@@ -61,7 +61,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # then docs whose stats reference them, then export artifacts that consume them).
 #
 # rebuild_local.py owns: index.json, sitemap.xml, feed.xml, feed.json,
-#   llms.txt, llms-full.txt, llms-recent.txt, README.md, CITATION.cff (abstract count)
+#   llms.txt, llms-full.txt, llms-recent.txt, README.md, CITATION.cff (abstract count),
+#   citation_graph.json (refresh_citation_graph)
 # export_mcp_data.py owns: mcp-server/src/generated/archive-data.json
 #
 # Each of those rebuild tools is invoked by check_artifacts() in turn so the
@@ -79,14 +80,9 @@ ARTIFACTS = [
     "llms-recent.txt",
     "README.md",
     "CITATION.cff",
+    "citation_graph.json",
     "mcp-server/src/generated/archive-data.json",
 ]
-
-
-# Rewritten by rebuild_local.py but not compared here yet: the ingestion workflows
-# do not carry it in their pull requests, so comparing it would fail every one of
-# them. It is still backed up and restored so this check leaves the tree unchanged.
-RESTORE_ONLY = ["citation_graph.json"]
 
 
 def check_artifacts(repo_root: Path, rebuild_cmd: list[str] | None = None) -> tuple[int, list[str]]:
@@ -101,7 +97,7 @@ def check_artifacts(repo_root: Path, rebuild_cmd: list[str] | None = None) -> tu
     backups: dict[str, bytes] = {}
     try:
         # Backup current artifacts
-        for name in ARTIFACTS + RESTORE_ONLY:
+        for name in ARTIFACTS:
             path = repo_root / name
             if path.exists():
                 backups[name] = path.read_bytes()
