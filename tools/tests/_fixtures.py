@@ -144,7 +144,8 @@ SAMPLE_LLMS_TXT = """> The canonical, open-access text archive of all First AI M
 # =========================================================================
 
 # Internal values that metadata.json carries and no public machine view may show.
-MV_AIRTABLE_RECORD_ID = "recQ7xT2mKpLw9ZaB"
+# Deliberately not shaped like a real record id, so no secret scanner reads it as one.
+MV_AIRTABLE_RECORD_ID = "rec-synthetic-fixture-id"
 MV_PUBLICATION_RECEIPT = {
     "kind": "HASHNODE_POST",
     "post_id": "69dd08bcbab12525ab53aab3",

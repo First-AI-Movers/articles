@@ -40,6 +40,23 @@ class TestSecurityTooling:
         assert "gitleaks" in text.lower()
         assert "pull_request" in text or "push" in text
 
+    def test_gitleaksignore_holds_only_exact_fingerprints(self):
+        """Every ignore entry names one finding in one commit, never a path or a rule."""
+        root = Path(__file__).resolve().parents[2]
+        lines = [
+            line.strip()
+            for line in (root / ".gitleaksignore").read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        assert lines, ".gitleaksignore should not exist without an entry"
+        for line in lines:
+            assert re.fullmatch(r"[0-9a-f]{40}:[^:\s]+:[a-z0-9-]+:\d+", line), line
+
+    def test_synthetic_record_id_fixture_is_not_credential_shaped(self):
+        """A fixture shaped like a real record id fails the full-history secret scan."""
+        from _fixtures import MV_AIRTABLE_RECORD_ID
+        assert not re.fullmatch(r"[A-Za-z0-9]{17}", MV_AIRTABLE_RECORD_ID)
+
     # --- Dependabot config ------------------------------------------------
 
     def test_dependabot_config_exists(self):
