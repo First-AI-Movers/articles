@@ -64,8 +64,9 @@ class _Web:
         return (value, "") if isinstance(value, int) else (200, value)
 
 
-def _archive(urls=(), slugs=(), titles=()):
-    return {"urls": set(urls), "slugs": set(slugs), "titles": set(titles)}
+def _archive(urls=(), slugs=(), titles=(), canonicals=()):
+    return {"urls": set(urls) | {u.lower() for u in canonicals}, "slugs": set(slugs),
+            "titles": set(titles), "canonicals": list(canonicals)}
 
 
 def _web(radar_entries=(), news_entries=(), pages=None):
@@ -172,6 +173,45 @@ class TestAudit:
         assert not mod.conclusive(report)
 
 
+class TestGoneOriginals:
+    """Archived articles whose canonical URL the publisher no longer serves."""
+
+    def test_an_unlisted_canonical_that_answers_404_is_gone(self, mod):
+        web = _web(radar_entries=[(f"{RADAR}/still-here", "2026-01-01")],
+                   pages={f"{RADAR}/Removed-Post": 404, f"{NEWS}/p/removed": 410})
+        archive = _archive(canonicals=[f"{RADAR}/still-here", f"{RADAR}/Removed-Post", f"{NEWS}/p/removed"])
+        report = mod.audit(web, archive, today=TODAY)
+        assert report["gone"] == [{"url": f"{RADAR}/Removed-Post", "status": 404},
+                                  {"url": f"{NEWS}/p/removed", "status": 410}]
+        assert f"{RADAR}/still-here" not in web.requested, "a listed original is not read"
+        assert mod.conclusive(report)
+
+    def test_an_unlisted_canonical_that_still_answers_is_not_gone(self, mod):
+        web = _web(pages={f"{RADAR}/renamed-upstream": "<html>moved, still served</html>"})
+        report = mod.audit(web, _archive(canonicals=[f"{RADAR}/renamed-upstream"]), today=TODAY)
+        assert report["gone"] == [] and mod.conclusive(report)
+
+    def test_an_unread_original_is_counted_not_called_gone(self, mod):
+        web = _web(pages={f"{RADAR}/flaky": 503, f"{RADAR}/unreachable": mod.receipts.FetchError("reset")})
+        report = mod.audit(web, _archive(canonicals=[f"{RADAR}/flaky", f"{RADAR}/unreachable"]), today=TODAY)
+        assert report["gone"] == [] and report["unread_pages"] == 2
+        assert not mod.conclusive(report)
+
+    def test_originals_on_hosts_that_were_not_read_are_left_alone(self, mod):
+        web = _web()
+        web.pages[f"{NEWS}/sitemap.xml"] = 500
+        archive = _archive(canonicals=["https://insights.firstaimovers.com/elsewhere", f"{NEWS}/p/unknown-state"])
+        report = mod.audit(web, archive, today=TODAY)
+        assert report["gone"] == []
+        assert not [u for u in web.requested if "sitemap.xml" not in u]
+
+    def test_more_unlisted_originals_than_the_read_budget_is_flagged(self, mod, monkeypatch):
+        monkeypatch.setattr(mod, "MAX_ORIGINAL_READS", 1)
+        web = _web(pages={f"{RADAR}/a": 404, f"{RADAR}/b": 404})
+        report = mod.audit(web, _archive(canonicals=[f"{RADAR}/a", f"{RADAR}/b"]), today=TODAY)
+        assert report["truncated"] and len(report["gone"]) == 1
+
+
 class TestArchiveIdentity:
     def test_reads_urls_slugs_and_titles_from_metadata(self, mod, tmp_path):
         folder = tmp_path / "2026-11-01-a-post"
@@ -181,13 +221,14 @@ class TestArchiveIdentity:
         (tmp_path / "broken").mkdir()
         (tmp_path / "broken" / "metadata.json").write_text("{", encoding="utf-8")
         identity = mod.build_archive_identity(tmp_path)
-        assert identity == {"urls": {f"{RADAR}/a-post"}, "slugs": {"a-post"}, "titles": {"a post"}}
+        assert identity == {"urls": {f"{RADAR}/a-post"}, "slugs": {"a-post"}, "titles": {"a post"},
+                            "canonicals": ["https://Radar.FirstAIMovers.com/a-post/"]}
 
 
 def _report(mod, missing=(), **overrides):
     report = {"window_start": "2026-06-08", "today": "2026-12-05", "hosts": ["radar.firstaimovers.com"],
               "unread_hosts": [], "sitemap_posts": 10, "present": 8, "outside_window": 0, "pending": 0,
-              "unread_pages": 0, "undated": 0, "truncated": False,
+              "unread_pages": 0, "undated": 0, "truncated": False, "gone": [],
               "missing": [{"url": url, "published": "2026-11-01"} for url in missing]}
     report.update(overrides)
     return report
@@ -199,6 +240,12 @@ class TestIssueBody:
         assert body.startswith(mod.ISSUE_MARKER)
         assert f"| 2026-11-01 | {RADAR}/new-post |" in body
         assert "**1** post(s)" in body and "https://example.test/run/1" in body
+
+    def test_gone_originals_get_their_own_section_and_table(self, mod):
+        body = mod.issue_body(_report(mod, gone=[{"url": f"{RADAR}/removed", "status": 404}]))
+        assert "## Archived articles whose original is gone" in body
+        assert f"| 404 | {RADAR}/removed |" in body
+        assert "## Published posts missing from the archive" not in body
 
     def test_says_when_the_run_was_incomplete(self, mod):
         body = mod.issue_body(_report(mod, [f"{RADAR}/new-post"], unread_pages=2,
@@ -233,6 +280,16 @@ class TestRouteIssue:
         action, gh = self._route(mod, monkeypatch, _report(mod, [f"{RADAR}/new-post"]))
         assert action == "opened" and len(gh.writes) == 1
         assert f"title={mod.ISSUE_TITLE}" in gh.writes[0]
+
+    def test_opens_when_only_an_original_is_gone_and_refreshes_when_that_list_changes(self, mod, monkeypatch):
+        first = _report(mod, gone=[{"url": f"{RADAR}/removed", "status": 404}])
+        action, gh = self._route(mod, monkeypatch, first)
+        assert action == "opened"
+        second = _report(mod, gone=[{"url": f"{RADAR}/removed", "status": 404}, {"url": f"{RADAR}/other", "status": 410}])
+        action, gh = self._route(mod, monkeypatch, second, [self._open(mod, mod.issue_body(first))])
+        assert action == "refreshed"
+        action, gh = self._route(mod, monkeypatch, second, [self._open(mod, mod.issue_body(second, "https://example.test/run/9"))])
+        assert action == "unchanged" and gh.writes == []
 
     def test_an_unchanged_list_writes_nothing(self, mod, monkeypatch):
         report = _report(mod, [f"{RADAR}/new-post"])
@@ -276,7 +333,7 @@ class TestMain:
         assert mod.main(["--json", "--window-days", "100000", "--summary-file", str(summary)]) == 0
         out = capsys.readouterr().out
         assert json.loads(out[:out.index(mod.RESULT_PREFIX)])["missing"][0]["url"] == f"{RADAR}/new-post"
-        assert re.search(r"missing=1 conclusive=True action=reported", out)
+        assert re.search(r"missing=1 gone=0 conclusive=True action=reported", out)
         assert "Publisher coverage" in summary.read_text(encoding="utf-8")
 
     def test_route_issue_needs_a_repository(self, mod, monkeypatch, tmp_path):
