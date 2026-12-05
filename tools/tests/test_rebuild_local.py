@@ -1394,3 +1394,42 @@ class TestOgImages:
         site = tmp_path / "site"
         article_html = (site / "articles" / "test-article" / "index.html").read_text(encoding="utf-8")
         assert 'property="og:image"' not in article_html
+
+
+class TestInPageAnchors:
+    """A table of contents imported with the original site's anchors still works."""
+
+    def _render(self, body):
+        import rebuild_local as m
+        html_out, headings = m._inject_heading_ids(body)
+        return m._repair_fragment_links(html_out, headings)
+
+    def test_truncated_anchor_is_pointed_at_its_heading(self):
+        out = self._render(
+            '<p><a href="#4-custom-gp-ts-automate-tedious-rep">Four</a> '
+            '<a href="#faq-common-pitfalls-power-prompts">FAQ</a></p>'
+            '<h2>4. Custom GPTs: Automate Tedious, Repetitive Tasks</h2>'
+            '<h2>FAQ: Common Pitfalls &amp; Power Prompts</h2>')
+        assert 'href="#4-custom-gpts-automate-tedious-repetitive-tasks"' in out
+        assert 'href="#faq-common-pitfalls-amp-power-prompts"' in out
+        for fragment in re.findall(r'href="#([^"]+)"', out):
+            assert f'id="{fragment}"' in out
+
+    def test_working_anchor_is_left_alone(self):
+        body = '<p><a href="#key-takeaways">Jump</a></p><h2>Key takeaways</h2><h2>Key takeaways for teams</h2>'
+        assert 'href="#key-takeaways"' in self._render(body)
+
+    def test_ambiguous_anchor_is_left_alone(self):
+        out = self._render(
+            '<p><a href="#the-meta-ai-talent">Jump</a></p>'
+            '<h2>The Meta AI talent wars</h2><h2>The Meta AI talent market</h2>')
+        assert 'href="#the-meta-ai-talent"' in out
+
+    def test_unmatched_and_short_anchors_are_left_alone(self):
+        out = self._render(
+            '<p><a href="#nowhere-to-be-found">A</a> <a href="#faq">B</a> '
+            '<a href="https://example.com/#section-one-of-many">C</a></p>'
+            '<h2>FAQ and answers</h2><h2>Section one of many</h2>')
+        assert 'href="#nowhere-to-be-found"' in out
+        assert 'href="#faq"' in out
+        assert 'href="https://example.com/#section-one-of-many"' in out
