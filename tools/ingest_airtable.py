@@ -450,6 +450,20 @@ def _record_to_payload(record):
     return payload
 
 
+def _populated_field_names(record):
+    """Which mapped fields a record carries, plus a count of its other fields.
+
+    An invalid record is skipped quietly every run. Saying what it does carry tells
+    a reader of the run log whether it is an empty row or a real article that lacks
+    one required field. Only field names this tool already documents are printed;
+    any other field is counted, never named, and no value is printed at all.
+    """
+    fields = record.get("fields") or {}
+    populated = {str(name) for name, value in fields.items() if value not in (None, "", [], {})}
+    known = sorted(populated & set(AIRTABLE_FIELD_MAP.values()))
+    return f"{', '.join(known) if known else 'none'}; {len(populated) - len(known)} other"
+
+
 def _validate_payload(payload, schema):
     """Return (errors, warnings) tuples."""
     errors = []
@@ -642,7 +656,8 @@ def _ingest_from(records, schema, *, dry_run, allow_no_status_gate, max_created,
         errors, warnings = _validate_payload(payload, schema)
 
         if errors:
-            print(f"[INVALID] {record_id}: {'; '.join(errors)}", file=sys.stderr)
+            print(f"[INVALID] {record_id}: {'; '.join(errors)} "
+                  f"(populated fields: {_populated_field_names(record)})", file=sys.stderr)
             counters["invalid"] += 1
             continue
 
