@@ -35,6 +35,8 @@ regexes = [
     '''ee4c7a6ad2464b84a2320e9edf0fe996''',
     # AWS credential in Beehiiv presigned URL (third-party, already public)
     '''AKIAQCMHTQSE2JGAGXHJ''',
+    # Synthetic Airtable record id in the machine-view test fixture (#601), not a credential
+    '''recQ7xT2mKpLw9ZaB''',
 ]
 
 # Path allowlist — NARROWED 2026-06-23 (ARTICLES-GITLEAKS-ALLOWLIST-PATH-TIGHTEN-A). Now that the
