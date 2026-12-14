@@ -216,7 +216,8 @@ class TestIndexNow:
     def test_sitemap_advertises_exactly_the_curated_urls(self):
         """The sitemap must advertise EXACTLY the curated set on
         articles.firstaimovers.com: the homepage, /about/, the /topics/ index,
-        and one hub per pageable topic (>= MIN_ARTICLES_FOR_TOPIC_PAGE articles).
+        the working product pages, and one hub per pageable topic
+        (>= MIN_ARTICLES_FOR_TOPIC_PAGE articles).
 
         The expected topic slugs are derived from index.json via the SHARED
         builder logic (rebuild_local._topics_with_page / _slugify), not from the
@@ -236,7 +237,12 @@ class TestIndexNow:
         index = json.loads((repo / "index.json").read_text(encoding="utf-8"))
         _, pageable_topics, _ = rl._topics_with_page(index)
         base = rl.SITE_BASE
+        # The working product pages `build_sitemap` advertises — the same tuple
+        # in tools/rebuild_local.py; keep this curated set in step with it.
+        product_pages = ("ask", "assess", "demos")
         expected = {f"{base}/", f"{base}/about/", f"{base}/topics/"} | {
+            f"{base}/{page}/" for page in product_pages
+        } | {
             f"{base}/topics/{rl._slugify(t)}/" for t in pageable_topics
         }
 
