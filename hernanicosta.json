@@ -1,4 +1,3 @@
-<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -140,4 +139,3 @@
   "mainEntityOfPage": {"@type": "WebPage", "url": "https://drhernanicosta.com", "@id": "https://drhernanicosta.com#main"},
   "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0000-0002-6813-4641"}
 }
-</script>
