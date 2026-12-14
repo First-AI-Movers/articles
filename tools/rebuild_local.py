@@ -349,12 +349,14 @@ def build_sitemap(index):
     urlset.set("xmlns", "http://www.sitemaps.org/schemas/sitemap/0.9")
 
     # articles.firstaimovers.com indexable pages only:
-    # homepage, about, topics index, and topic hub pages.
+    # homepage, author/topic indexes, working product pages, and topic hubs.
     # Raw data files, feeds, and cross-host canonical article URLs are
     # intentionally excluded — they belong on their own host's sitemap.
     _add_url(urlset, f"{SITE_BASE}/", today, "weekly", "1.0")
     _add_url(urlset, f"{SITE_BASE}/about/", today, "monthly", "0.6")
     _add_url(urlset, f"{SITE_BASE}/topics/", today, "weekly", "0.7")
+    for page in ("ask", "assess", "demos"):
+        _add_url(urlset, f"{SITE_BASE}/{page}/", today, "monthly", "0.7")
 
     # Topic hub pages — unique curated content we own. These are the strongest
     # self-canonical pages on this domain and should be advertised explicitly.
