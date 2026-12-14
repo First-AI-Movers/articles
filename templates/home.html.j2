@@ -11,17 +11,8 @@
   "name": "First AI Movers — Article Archive",
   "url": "{{ site_url }}",
   "description": "{{ self.description() }}",
-  "author": {
-    "@type": "Person",
-    "name": "Dr. Hernani Costa",
-    "url": "https://drhernanicosta.com",
-    "sameAs": ["https://orcid.org/0000-0002-6813-4641"]
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "First AI Movers",
-    "url": "https://firstaimovers.com"
-  },
+  "author": {"@id": "https://drhernanicosta.com/#person"},
+  "publisher": {"@id": "https://www.firstaimovers.com/#organization"},
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "inLanguage": "en",
   "datePublished": "{{ stats.date_min }}",
@@ -32,20 +23,15 @@
 {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://www.firstaimovers.com/#organization",
   "name": "First AI Movers",
   "url": "https://firstaimovers.com",
   "sameAs": [
+    "https://www.linkedin.com/company/first-ai-movers",
     "https://www.linkedin.com/newsletters/first-ai-movers-7285707335191154688/",
-    "https://dev.to/dr_hernani_costa",
-    "https://medium.com/@firstaimovers",
-    "https://open.spotify.com/show/5HX1cZF7Ojikm2VWcAzTnt",
-    "https://youtube.com/@DrHernaniCosta"
+    "https://medium.com/@firstaimovers"
   ],
-  "founder": {
-    "@type": "Person",
-    "name": "Dr. Hernani Costa",
-    "url": "https://drhernanicosta.com"
-  }
+  "founder": {"@id": "https://drhernanicosta.com/#person"}
 }
 </script>
 {% endblock %}
