@@ -503,6 +503,46 @@ class TestBuildSite:
         assert 'rel="canonical" href="https://drhernanicosta.com"' in about
         assert 'application/ld+json' in about  # Person JSON-LD embedded
 
+    def test_identity_graph_separates_person_and_organizations(self, monkeypatch, tmp_path):
+        site = self._run(monkeypatch, tmp_path, {"articles": []})
+        about = (site / "about" / "index.html").read_text(encoding="utf-8")
+        person = json.loads(re.search(
+            r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>',
+            about, re.DOTALL,
+        ).group(1))
+        assert person["@id"] == "https://drhernanicosta.com/#person"
+        assert "https://orcid.org/0000-0002-6813-4641" in person["sameAs"]
+        assert "https://scholar.google.com/citations?user=N9pus4gAAAAJ" in person["sameAs"]
+        organization_urls = {
+            "https://www.firstaimovers.com",
+            "https://radar.firstaimovers.com",
+            "https://www.linkedin.com/company/first-ai-movers",
+            "https://www.linkedin.com/company/desapega-nl",
+            "https://www.linkedin.com/company/coreventuresxyz",
+            "https://www.linkedin.com/company/tarucca",
+        }
+        assert organization_urls.isdisjoint(person["sameAs"])
+        employer = next(item for item in person["worksFor"] if item["name"] == "First AI Movers")
+        assert employer["@id"] == "https://www.firstaimovers.com/#organization"
+        assert "https://www.linkedin.com/company/first-ai-movers" in employer["sameAs"]
+
+        home = (site / "index.html").read_text(encoding="utf-8")
+        schemas = [json.loads(item) for item in re.findall(
+            r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>',
+            home, re.DOTALL,
+        )]
+        website = next(item for item in schemas if item["@type"] == "WebSite")
+        organization = next(item for item in schemas if item["@type"] == "Organization")
+        person_id = "https://drhernanicosta.com/#person"
+        organization_id = "https://www.firstaimovers.com/#organization"
+        assert website["author"] == {"@id": person_id}
+        assert website["publisher"] == {"@id": organization_id}
+        assert organization["@id"] == organization_id
+        assert organization["founder"] == {"@id": person_id}
+        assert "https://dev.to/dr_hernani_costa" not in organization["sameAs"]
+        assert "https://youtube.com/@DrHernaniCosta" not in organization["sameAs"]
+        assert "https://www.linkedin.com/company/first-ai-movers" in organization["sameAs"]
+
     def test_404_page_noindex(self, monkeypatch, tmp_path):
         site = self._run(monkeypatch, tmp_path,
                          self._synthetic_index({"AI Strategy": 6}))
