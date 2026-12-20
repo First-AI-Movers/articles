@@ -252,7 +252,8 @@ class TestRebuildLocalSitemap:
     temp directory and parse the written file.
 
     Sitemap contains only indexable HTML pages on articles.firstaimovers.com:
-    home(1) + /about/(1) + /topics/(1) + /ask/(1) + /assess/(1) + /demos/(1)
+    home(1) + /about/(1) + /topics/(1) + /ask/(1) + /assess/ in each published
+    language (4: en, es, pt, fr) + /demos/(1)
     + topic hubs for topics with >= MIN_ARTICLES_FOR_TOPIC_PAGE articles.
     Raw data files, feeds, and cross-host canonical article URLs are excluded.
     """
@@ -277,8 +278,8 @@ class TestRebuildLocalSitemap:
     def test_url_count_with_sample_index(self, monkeypatch, tmp_path):
         """SAMPLE_INDEX has 3 articles, all on allow-listed hosts, zero topics."""
         xml = self._run(monkeypatch, tmp_path, SAMPLE_INDEX["articles"])
-        # home + about + topics + ask + assess + demos; no topic hubs
-        assert xml.count("<url>") == 6
+        # home + about + topics + ask + assess x4 languages + demos; no topic hubs
+        assert xml.count("<url>") == 9
 
     def test_product_pages_are_included(self, monkeypatch, tmp_path):
         xml = self._run(monkeypatch, tmp_path, [])
@@ -306,8 +307,8 @@ class TestRebuildLocalSitemap:
         xml = self._run(monkeypatch, tmp_path, articles)
         assert "linkedin.com" not in xml
         assert "medium.com" not in xml
-        # Only support URLs remain: home + about + topics + ask + assess + demos = 6
-        assert xml.count("<url>") == 6
+        # Only support URLs remain: home + about + topics + ask + assess x4 + demos = 9
+        assert xml.count("<url>") == 9
 
     def test_uses_correct_base_url(self, monkeypatch, tmp_path):
         xml = self._run(monkeypatch, tmp_path, [])
@@ -337,8 +338,8 @@ class TestRebuildLocalSitemap:
 
     def test_empty_index_emits_only_support_urls(self, monkeypatch, tmp_path):
         xml = self._run(monkeypatch, tmp_path, [])
-        # home + about + topics + ask + assess + demos = 6
-        assert xml.count("<url>") == 6
+        # home + about + topics + ask + assess x4 languages + demos = 9
+        assert xml.count("<url>") == 9
 
     def test_topic_hub_urls_emitted_for_threshold_topics(self, monkeypatch, tmp_path):
         """Topics with >= MIN_ARTICLES_FOR_TOPIC_PAGE articles get a sitemap URL."""
@@ -370,7 +371,7 @@ class TestRebuildLocalSitemap:
              "tags": [], "funnel_stage": "middle", "canonical_url": ""},
         ]
         xml = self._run(monkeypatch, tmp_path, articles)
-        assert xml.count("<url>") == 6  # only support URLs (6 total)
+        assert xml.count("<url>") == 9  # only support URLs: ask + assess x4 languages + demos + home, about, topics
 
 
 # =========================================================================

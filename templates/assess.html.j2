@@ -1,6 +1,17 @@
 {% extends "base.html.j2" %}
-{% block title %}Workflow Automation Assessment — First AI Movers{% endblock %}
-{% block description %}Answer seven questions about one workflow and get a provisional BUILD, REPAIR_FIRST, DEFER or STOP recommendation. Runs entirely in your browser.{% endblock %}
+{#
+  The workflow assessment, one page per language (/assess/, /es/assess/, /pt/assess/,
+  /fr/assess/). Every visible word comes from templates/assess_i18n/<lang>.json through
+  T(path); the same path sits in data-i18n so static/assess.js can re-render it when the
+  visitor changes language or regional wording, without a request. The rule table is
+  templates/assess_i18n/model.json. Context is built by tools/assess_locales.py.
+#}
+{% block title %}{{ T('title') }}{% endblock %}
+{% block description %}{{ T('description') }}{% endblock %}
+
+{% block hreflang %}{% for alt in hreflang_links %}
+<link rel="alternate" hreflang="{{ alt.hreflang }}" href="{{ alt.href }}" />{% endfor %}
+{% endblock %}
 
 {% block head_extra %}
 <script type="application/ld+json">
@@ -8,136 +19,97 @@
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site_url }}/"},
-    {"@type": "ListItem", "position": 2, "name": "Workflow Assessment", "item": "{{ site_url }}/assess/"}
+    {"@type": "ListItem", "position": 1, "name": {{ T('crumb_home')|tojson }}, "item": "{{ site_url }}/"},
+    {"@type": "ListItem", "position": 2, "name": {{ T('crumb_page')|tojson }}, "item": "{{ site_url }}{{ page_path }}"}
   ]
 }
 </script>
 {% endblock %}
 
 {% block content %}
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ rel_root }}">Home</a> / Workflow Assessment</nav>
+<nav class="breadcrumb" aria-label="{{ T('crumb_aria') }}" data-i18n-attr="aria-label:crumb_aria"><a href="{{ rel_root }}" data-i18n="crumb_home">{{ T('crumb_home') }}</a> / <span data-i18n="crumb_page">{{ T('crumb_page') }}</span></nav>
 
-<h1>Workflow Automation Assessment</h1>
+<h1 data-i18n="h1">{{ T('h1') }}</h1>
 
-<p class="lede">Answer seven questions about <strong>one</strong> workflow. You get a provisional verdict — BUILD, REPAIR_FIRST, DEFER or STOP — with the reasons behind it, and a one-page record you can download.</p>
+<div class="assess-langbar">
+  <nav id="assess-langnav" aria-label="{{ T('lang_nav_label') }}" data-i18n-attr="aria-label:lang_nav_label">
+    {% for l in language_links %}<a href="{{ rel_root }}{{ l.path }}" lang="{{ l.lang }}" hreflang="{{ l.lang }}" data-lang="{{ l.lang }}"{% if l.lang == page_lang %} aria-current="page"{% endif %}>{{ l.native_name }}</a>{% endfor %}
+  </nav>
+  <label for="assess-region" class="assess-regionlabel" data-i18n="region_label">{{ T('region_label') }}</label>
+  <select id="assess-region">
+    {% for r in regions %}<option value="{{ r.tag }}"{% if r.tag == lang %} selected{% endif %}>{{ r.label }} ({{ r.tag }})</option>{% endfor %}
+  </select>
+</div>
 
-<p>This applies the method published in
-<a href="{{ rel_root }}articles/before-you-automate-a-workflow-7-questions/">Before You Automate a Workflow: 7 Questions That Decide BUILD, REPAIR_FIRST, DEFER, or STOP</a>.
-Read the article for the reasoning behind each question.</p>
+<p class="lede"><span data-i18n="lede_1">{{ T('lede_1') }}</span><strong data-i18n="lede_strong">{{ T('lede_strong') }}</strong><span data-i18n="lede_2">{{ T('lede_2') }}</span></p>
+
+<p><span data-i18n="method_1">{{ T('method_1') }}</span>
+<a href="{{ rel_root }}articles/before-you-automate-a-workflow-7-questions/" lang="en" data-i18n="article_title">{{ T('article_title') }}</a><span data-i18n="method_2">{{ T('method_2') }}</span></p>
 
 <div class="assess-notice" role="note">
-  <p><strong>Everything stays in your browser.</strong> This tool makes no network requests, calls no AI model, and stores nothing — not on a server and not on this device. Closing the tab discards your answers. The downloaded record is generated locally.</p>
-  <p>It is a structured aid to your own judgement, not advice, an audit, or any form of certification. It produces no estimate of savings, cost or time: the article is explicit that the baseline must be measured by you, and this page cannot measure it.</p>
+  <p><strong data-i18n="notice_strong">{{ T('notice_strong') }}</strong><span data-i18n="notice_1">{{ T('notice_1') }}</span></p>
+  <p data-i18n="notice_2">{{ T('notice_2') }}</p>
 </div>
 
 <form id="assess-form" class="assess-form" novalidate>
-
-  <fieldset class="assess-q" data-q="1">
-    <legend><span class="assess-qn">1</span> What decision or outcome does the workflow exist to produce?</legend>
-    <p class="assess-hint">Start with the output, not the steps. Name the thing a person acts on, and who consumes it.</p>
+{% for q in model.questions %}
+  <fieldset class="assess-q" data-q="{{ loop.index }}">
+    <legend><span class="assess-qn" aria-hidden="true">{{ loop.index }}</span> <span data-i18n="questions.{{ q.id }}.text">{{ T('questions.' ~ q.id ~ '.text') }}</span></legend>
+    <p class="assess-hint" data-i18n="questions.{{ q.id }}.hint">{{ T('questions.' ~ q.id ~ '.hint') }}</p>
     <div class="assess-options">
-      <label><input type="radio" name="q1" value="useful"> A specific output a named person acts on, and it is consistent</label>
-      <label><input type="radio" name="q1" value="inconsistent"> A specific output, but it is inconsistent or not trusted</label>
-      <label><input type="radio" name="q1" value="not_useful"> No clear decision-useful output, or nobody acts on it</label>
+      {% for c in q.choices %}<label><input type="radio" name="{{ q.id }}" value="{{ c }}" data-choice-id="{{ q.id }}.{{ c }}"> <span data-i18n="questions.{{ q.id }}.choices.{{ c }}.form">{{ T('questions.' ~ q.id ~ '.choices.' ~ c ~ '.form') }}</span></label>
+      {% endfor %}
     </div>
-    <label class="assess-eviclabel" for="e1">The fact you can write down <span class="assess-optional">(optional)</span></label>
-    <textarea id="e1" name="e1" rows="2" maxlength="600" placeholder="e.g. An approved supplier invoice, consumed by the finance controller."></textarea>
+    <label class="assess-eviclabel" for="{{ q.evidence }}"><span data-i18n="questions.{{ q.id }}.evidence_label">{{ T('questions.' ~ q.id ~ '.evidence_label') }}</span> <span class="assess-optional" data-i18n="optional">{{ T('optional') }}</span></label>
+    <textarea id="{{ q.evidence }}" name="{{ q.evidence }}" rows="2" maxlength="600" placeholder="{{ T('questions.' ~ q.id ~ '.placeholder') }}" data-i18n-attr="placeholder:questions.{{ q.id }}.placeholder"></textarea>
   </fieldset>
-
-  <fieldset class="assess-q" data-q="2">
-    <legend><span class="assess-qn">2</span> Where is time or failure actually concentrated?</legend>
-    <p class="assess-hint">A baseline in a directly observable unit: manual minutes per item, rework count, wait time, exception rate. Measured, not estimated.</p>
-    <div class="assess-options">
-      <label><input type="radio" name="q2" value="measured"> Measured from real data, and the value justifies the work</label>
-      <label><input type="radio" name="q2" value="measured_low"> Measured, but the value does not clearly beat the current cost</label>
-      <label><input type="radio" name="q2" value="unmeasured"> Not measurable today, or the only numbers are estimates</label>
-    </div>
-    <label class="assess-eviclabel" for="e2">The fact you can write down <span class="assess-optional">(optional)</span></label>
-    <textarea id="e2" name="e2" rows="2" maxlength="600" placeholder="e.g. 14 min/item median, 22% exception rate, measured over 3 weeks."></textarea>
-  </fieldset>
-
-  <fieldset class="assess-q" data-q="3">
-    <legend><span class="assess-qn">3</span> What is the strongest non-AI alternative?</legend>
-    <p class="assess-hint">Removing the step, a configuration change, a plain integration, a deterministic rule, or an existing product.</p>
-    <div class="assess-options">
-      <label><input type="radio" name="q3" value="none_dominates"> Considered, and none of them dominates an AI step</label>
-      <label><input type="radio" name="q3" value="comparable"> A non-AI option is roughly comparable on cost and risk</label>
-      <label><input type="radio" name="q3" value="dominates"> A non-AI option removes the need entirely</label>
-    </div>
-    <label class="assess-eviclabel" for="e3">The fact you can write down <span class="assess-optional">(optional)</span></label>
-    <textarea id="e3" name="e3" rows="2" maxlength="600" placeholder="e.g. Native ERP rule covers 80% of cases; the rest is genuinely unstructured."></textarea>
-  </fieldset>
-
-  <fieldset class="assess-q" data-q="4">
-    <legend><span class="assess-qn">4</span> Which systems and data must be touched?</legend>
-    <p class="assess-hint">Every system read from and written to, and every fact that lives in someone's head, inbox or personal spreadsheet.</p>
-    <div class="assess-options">
-      <label><input type="radio" name="q4" value="clean"> Every input has a supported interface and a lawful basis</label>
-      <label><input type="radio" name="q4" value="changing"> Clean, but a dependency is changing (migration, regulatory clarification)</label>
-      <label><input type="radio" name="q4" value="broken"> An input has no supported interface, no lawful basis, or exists only in someone's head</label>
-    </div>
-    <label class="assess-eviclabel" for="e4">The fact you can write down <span class="assess-optional">(optional)</span></label>
-    <textarea id="e4" name="e4" rows="2" maxlength="600" placeholder="e.g. Reads CRM (API) and the shared mailbox; one approval rule is undocumented."></textarea>
-  </fieldset>
-
-  <fieldset class="assess-q" data-q="5">
-    <legend><span class="assess-qn">5</span> What can fail, and who notices?</legend>
-    <p class="assess-hint">For each failure mode: is a human in the loop before the effect lands, how is it rolled back, and what audit trail exists? Name the one thing that must never fail silently.</p>
-    <div class="assess-options">
-      <label><input type="radio" name="q5" value="owned"> Failure modes are named, with owners, rollback and an audit trail</label>
-      <label><input type="radio" name="q5" value="partial"> Named, but rollback or the audit trail is incomplete</label>
-      <label><input type="radio" name="q5" value="unacceptable"> The failure modes cannot be made acceptable</label>
-    </div>
-    <label class="assess-eviclabel" for="e5">The one thing that must never fail silently <span class="assess-optional">(optional)</span></label>
-    <textarea id="e5" name="e5" rows="2" maxlength="600" placeholder="e.g. A wrong price reaching a customer."></textarea>
-  </fieldset>
-
-  <fieldset class="assess-q" data-q="6">
-    <legend><span class="assess-qn">6</span> What does "good enough" mean before production?</legend>
-    <p class="assess-hint">A reference set of real past items with known correct outcomes, an agreed measure, and a threshold below which it stays out of production.</p>
-    <div class="assess-options">
-      <label><input type="radio" name="q6" value="reference"> A reference set and an agreed threshold exist, or can be assembled now</label>
-      <label><input type="radio" name="q6" value="threshold_only"> A threshold is agreed, but no reference set can be assembled yet</label>
-      <label><input type="radio" name="q6" value="none"> Neither a reference set nor a threshold exists</label>
-    </div>
-    <label class="assess-eviclabel" for="e6">The fact you can write down <span class="assess-optional">(optional)</span></label>
-    <textarea id="e6" name="e6" rows="2" maxlength="600" placeholder="e.g. 300 past tickets with known routing; switch on at 95% on that set."></textarea>
-  </fieldset>
+{% endfor %}
 
   <fieldset class="assess-q assess-q7" data-q="7">
-    <legend><span class="assess-qn">7</span> What is the decision today?</legend>
-    <p class="assess-hint">The article is firm on this: pick exactly one verdict and record the evidence behind it. Do not leave with a "maybe". The recommendation below is an input to that decision, not the decision.</p>
+    <legend><span class="assess-qn" aria-hidden="true">7</span> <span data-i18n="q7_text">{{ T('q7_text') }}</span></legend>
+    <p class="assess-hint" data-i18n="q7_hint">{{ T('q7_hint') }}</p>
   </fieldset>
 
   <div class="assess-actions">
-    <button type="submit" id="assess-submit" class="btn-primary">Show recommendation</button>
-    <button type="button" id="assess-reset" class="assess-secondary">Clear answers</button>
+    <button type="submit" id="assess-submit" class="btn-primary" data-i18n="submit">{{ T('submit') }}</button>
+    <button type="button" id="assess-reset" class="assess-secondary" data-i18n="reset">{{ T('reset') }}</button>
   </div>
 </form>
 
 <section id="assess-result" class="assess-result" hidden aria-live="polite">
-  <h2>Provisional recommendation</h2>
-  <p id="assess-verdict" class="assess-verdict"></p>
+  <h2 data-i18n="result_h2">{{ T('result_h2') }}</h2>
+  <p class="assess-verdict-line"><span class="assess-verdict-label" data-i18n="verdict_label">{{ T('verdict_label') }}</span>
+  <span id="assess-verdict" class="assess-verdict" lang="en" translate="no"></span>
+  <span id="assess-verdict-name" class="assess-verdict-name"></span></p>
   <p id="assess-verdict-gloss" class="assess-verdict-gloss"></p>
 
-  <h3>Why</h3>
+  <h3 data-i18n="why_h3">{{ T('why_h3') }}</h3>
   <ul id="assess-reasons"></ul>
 
-  <h3 id="assess-next-heading">What the article says to do next</h3>
+  <h3 id="assess-next-heading" data-i18n="next_h3">{{ T('next_h3') }}</h3>
   <p id="assess-next"></p>
 
-  <p id="assess-enquiry" class="assess-enquiry">Want to talk a verdict through with someone? See
-  <a href="https://www.firstaimovers.com/services">First AI Movers services</a> or
-  <a href="https://www.firstaimovers.com/contact">get in touch</a>. These are ordinary links: nothing from this page goes with you unless you choose to share it.</p>
+  <p id="assess-enquiry" class="assess-enquiry"><span data-i18n="enquiry_1">{{ T('enquiry_1') }}</span><a href="https://www.firstaimovers.com/services" data-i18n="enquiry_services">{{ T('enquiry_services') }}</a><span data-i18n="enquiry_2">{{ T('enquiry_2') }}</span><a href="https://www.firstaimovers.com/contact" data-i18n="enquiry_contact">{{ T('enquiry_contact') }}</a><span data-i18n="enquiry_3">{{ T('enquiry_3') }}</span></p>
 
-  <p class="assess-provisional"><strong>This is provisional.</strong> It reflects only the options you selected. The verdict of record is the one you write down in question 7, with the evidence behind it.</p>
+  <div class="assess-message">
+    <h3 data-i18n="message_h3">{{ T('message_h3') }}</h3>
+    <p data-i18n="message_intro">{{ T('message_intro') }}</p>
+    <label for="assess-message" class="assess-eviclabel" data-i18n="message_label">{{ T('message_label') }}</label>
+    <textarea id="assess-message" rows="3" readonly data-i18n="message_text" data-i18n-value>{{ T('message_text') }}</textarea>
+    <p><button type="button" id="assess-message-copy" class="assess-secondary" data-i18n="message_copy">{{ T('message_copy') }}</button>
+    <span id="assess-message-status" role="status"></span></p>
+  </div>
+
+  <p class="assess-provisional"><strong data-i18n="provisional_strong">{{ T('provisional_strong') }}</strong><span data-i18n="provisional_rest">{{ T('provisional_rest') }}</span></p>
 
   <div class="assess-actions">
-    <button type="button" id="assess-download" class="btn-primary">Download one-page record</button>
-    <button type="button" id="assess-print" class="assess-secondary">Print</button>
+    <button type="button" id="assess-download" class="btn-primary" data-i18n="download">{{ T('download') }}</button>
+    <button type="button" id="assess-print" class="assess-secondary" data-i18n="print">{{ T('print') }}</button>
   </div>
 </section>
+
+<script type="application/json" id="assess-model">{{ model_json|safe }}</script>
+<script type="application/json" id="assess-i18n">{{ catalog_json|safe }}</script>
 {% endblock %}
 
 {% block scripts %}

@@ -135,9 +135,8 @@ test.describe("Seven-question workflow assessment", () => {
     const contact = page.locator('#assess-enquiry a[href="https://www.firstaimovers.com/contact"]');
     await expect(services).toBeVisible();
     await expect(contact).toBeVisible();
-    // Showing the links sends nothing: only the site's own analytics may leave.
-    const unexpected = external.filter((u) => !u.includes("goatcounter") && !u.includes("gc.zgo.at"));
-    expect(unexpected).toEqual([]);
+    // Showing the links sends nothing: the page loads no analytics, so nothing leaves.
+    expect(external).toEqual([]);
   });
 
   test("the page issues no network request while being used", async ({ page, baseURL }) => {
@@ -154,9 +153,8 @@ test.describe("Seven-question workflow assessment", () => {
     await answer(page, ALL_CLEAR);
     await page.locator("#assess-submit").click();
     await expect(page.locator("#assess-verdict")).toHaveText("BUILD");
-    // The analytics beacon in base.html.j2 is the site's, not the assessment's;
-    // allow it explicitly and fail on anything else leaving the page.
-    const unexpected = external.filter((u) => !u.includes("goatcounter") && !u.includes("gc.zgo.at"));
-    expect(unexpected).toEqual([]);
+    // The assessment pages are rendered without the archive's analytics beacon
+    // (privacy_strict in base.html.j2), so nothing at all may leave the page.
+    expect(external).toEqual([]);
   });
 });

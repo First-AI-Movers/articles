@@ -1,0 +1,307 @@
+{
+  "language": "fr",
+  "native_name": "Français",
+  "status": "published",
+  "default_region": "fr-FR",
+  "regions": {
+    "fr-FR": {
+      "label": "France",
+      "overrides": {}
+    },
+    "fr-CA": {
+      "label": "Canada",
+      "overrides": {
+        "notice_1": " Cet outil n’effectue aucune requête réseau, n’appelle aucun modèle d’IA et ne conserve rien — ni sur un serveur, ni sur cet appareil. Fermer l’onglet efface vos réponses. La fiche téléchargée est générée localement. Cette page ne charge aucun script tiers ni aucun outil d’analyse.",
+        "enquiry_1": "Vous voulez discuter d’un verdict avec quelqu’un? Consultez les ",
+        "enquiry_contact": "communiquez avec nous",
+        "message_intro": "Rien n’est envoyé depuis cette page. Si vous souhaitez amorcer une conversation, vous pouvez copier ces trois lignes dans votre propre courriel. Elles ne contiennent aucune de vos réponses.",
+        "verdicts": {
+          "INSUFFICIENT_EVIDENCE": {
+            "gloss": "Toutes les questions n’ont pas encore de réponse; aucun verdict ne serait donc honnête."
+          }
+        },
+        "questions": {
+          "q1": {
+            "text": "Quelle décision ou quel résultat le flux de travail est-il censé produire?",
+            "placeholder": "p. ex. Une facture fournisseur approuvée, utilisée par le contrôleur financier."
+          },
+          "q2": {
+            "text": "Où le temps ou les défaillances se concentrent-ils réellement?",
+            "choices": {
+              "measured": {
+                "record": "Situation de départ mesurée sur des données réelles; la valeur justifie le travail"
+              },
+              "measured_low": {
+                "record": "Situation de départ mesurée; la valeur ne dépasse pas clairement le coût actuel"
+              }
+            }
+          },
+          "q3": {
+            "text": "Quelle est la meilleure alternative sans IA?",
+            "placeholder": "p. ex. Une règle native de l’ERP couvre 80 % des cas; le reste est réellement non structuré.",
+            "choices": {
+              "none_dominates": {
+                "record": "Alternatives sans IA étudiées; aucune n’est nettement meilleure"
+              }
+            }
+          },
+          "q4": {
+            "text": "Quels systèmes et quelles données faut-il toucher?",
+            "placeholder": "p. ex. Lit le CRM (API) et la boîte courriel partagée; une règle d’approbation n’est pas documentée."
+          },
+          "q5": {
+            "text": "Qu’est-ce qui peut échouer, et qui s’en aperçoit?",
+            "hint": "Pour chaque mode de défaillance : une personne intervient-elle avant que l’effet ne se produise, comment revient-on en arrière et quelle piste d’audit existe? Nommez l’unique chose qui ne doit jamais échouer en silence."
+          },
+          "q6": {
+            "text": "Que signifie « assez bon » avant la mise en production?",
+            "placeholder": "p. ex. 300 billets de service passés dont l’acheminement est connu; mise en service à 95 % sur ce jeu."
+          }
+        },
+        "q7_text": "Quelle est la décision aujourd’hui?",
+        "record": {
+          "q7": "7. Quelle est la décision aujourd’hui?"
+        }
+      }
+    }
+  },
+  "review": {
+    "source": "drafted in French by the build agent from the English reference; no native human review yet",
+    "blind_backmap": "2026-12-20: 36 of 36 choice mappings recovered, both regions, none confused on negation or severity. The reviewer was an independent language model, not a native human. Not covered: reasons, hints, verdict text and the record. A native human read is still open."
+  },
+  "strings": {
+    "title": "Évaluation de l’automatisation d’un flux de travail — First AI Movers",
+    "description": "Répondez à sept questions sur un flux de travail et obtenez une recommandation provisoire : BUILD, REPAIR_FIRST, DEFER ou STOP. Tout s’exécute dans votre navigateur.",
+    "crumb_aria": "Fil d’Ariane",
+    "crumb_home": "Accueil",
+    "crumb_page": "Évaluation des flux de travail",
+    "h1": "Évaluation de l’automatisation d’un flux de travail",
+    "lede_1": "Répondez à sept questions sur ",
+    "lede_strong": "un seul",
+    "lede_2": " flux de travail. Vous obtenez un verdict provisoire — BUILD, REPAIR_FIRST, DEFER ou STOP — avec les raisons qui le motivent, et une fiche d’une page à télécharger.",
+    "method_1": "Cette évaluation applique la méthode publiée dans",
+    "article_title": "Before You Automate a Workflow: 7 Questions That Decide BUILD, REPAIR_FIRST, DEFER, or STOP",
+    "method_2": " (en anglais). Lisez l’article pour comprendre le raisonnement derrière chaque question.",
+    "lang_nav_label": "Langue",
+    "region_label": "Variante régionale",
+    "notice_strong": "Tout reste dans votre navigateur.",
+    "notice_1": " Cet outil n’effectue aucune requête réseau, n’appelle aucun modèle d’IA et ne stocke rien — ni sur un serveur, ni sur cet appareil. Fermer l’onglet efface vos réponses. La fiche téléchargée est générée localement. Cette page ne charge aucun script tiers ni aucun outil d’analyse.",
+    "notice_2": "C’est une aide structurée à votre propre jugement, et non un conseil, un audit ni une certification d’aucune sorte. Elle ne produit aucune estimation d’économies, de coût ou de temps : l’article est explicite, la situation de départ doit être mesurée par vous, et cette page ne peut pas la mesurer.",
+    "optional": "(facultatif)",
+    "submit": "Afficher la recommandation",
+    "reset": "Effacer les réponses",
+    "download": "Télécharger la fiche d’une page",
+    "print": "Imprimer",
+    "result_h2": "Recommandation provisoire",
+    "why_h3": "Pourquoi",
+    "next_h3": "Ce que l’article recommande de faire ensuite",
+    "enquiry_1": "Envie de discuter d’un verdict avec quelqu’un ? Consultez les ",
+    "enquiry_services": "services de First AI Movers",
+    "enquiry_2": " ou ",
+    "enquiry_contact": "contactez-nous",
+    "enquiry_3": ". Ce sont de simples liens : rien de cette page ne vous suit, sauf si vous choisissez de le partager.",
+    "provisional_strong": "Ceci est provisoire.",
+    "provisional_rest": " Cela reflète uniquement les options que vous avez sélectionnées. Le verdict retenu est celui que vous inscrivez à la question 7, avec les éléments de preuve qui l’appuient.",
+    "message_h3": "Un message que vous pouvez rédiger vous-même (facultatif)",
+    "message_intro": "Rien n’est envoyé depuis cette page. Si vous souhaitez amorcer une conversation, vous pouvez copier ces trois lignes dans votre propre e-mail. Elles ne contiennent aucune de vos réponses.",
+    "message_label": "Message de trois lignes, prêt à copier",
+    "message_text": "Bonjour, j’ai utilisé l’Évaluation de l’automatisation d’un flux de travail et je souhaiterais parler d’un flux de travail.\nMon nom et mon organisation : \nLe meilleur moyen de me joindre : ",
+    "message_copy": "Copier les trois lignes",
+    "message_copied": "Copié dans le presse-papiers. Rien n’a été envoyé.",
+    "message_select": "Sélectionnez le texte ci-dessus et copiez-le.",
+    "verdict_label": "Recommandation provisoire :",
+    "verdicts": {
+      "BUILD": {
+        "name": "Construire",
+        "gloss": "Le résultat sert à décider, la situation de départ est mesurée, aucune alternative sans IA ne l’emporte, la frontière d’intégration est propre, les modes de défaillance ont des responsables et un retour arrière, et il existe un jeu de référence assorti d’un seuil.",
+        "next": "Passez à la plus petite mise en œuvre qui puisse être testée par rapport à cette référence."
+      },
+      "REPAIR_FIRST": {
+        "name": "Réparer d’abord",
+        "gloss": "Le flux de travail mérite d’être automatisé, mais il n’est pas prêt. L’article y voit le verdict honnête le plus courant.",
+        "next": "Corrigez d’abord la dépendance indiquée, puis répondez de nouveau à ces sept questions."
+      },
+      "DEFER": {
+        "name": "Reporter",
+        "gloss": "L’automatisation est plausible, mais la valeur attendue ne dépasse pas le coût actuel, ou une dépendance est en train de changer.",
+        "next": "Fixez la condition qui rouvre la décision et une date pour la réexaminer."
+      },
+      "STOP": {
+        "name": "Arrêter",
+        "gloss": "Le flux de travail ne devrait pas être automatisé.",
+        "next": "Abandonnez l’idée explicitement, pour qu’elle ne revienne pas comme le projet de quelqu’un d’autre."
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "name": "Preuves insuffisantes",
+        "gloss": "Toutes les questions n’ont pas encore de réponse ; aucun verdict ne serait donc honnête.",
+        "next": "Répondez aux questions restantes. Une question sans réponse est déjà un constat : cela signifie généralement que le fait n’est pas connu."
+      }
+    },
+    "reasons": {
+      "STOP_OUTPUT_NOT_USEFUL": "Le résultat ne sert pas à décider. L’article (original en anglais) : « Un flux de travail dont le résultat ne sert pas à décider … est à supprimer, non à automatiser. »",
+      "STOP_NON_AI_REMOVES_NEED": "Une alternative sans IA supprime le besoin, ce que l’article range parmi les conditions de STOP.",
+      "STOP_FAILURE_UNACCEPTABLE": "Les modes de défaillance ne peuvent pas être rendus acceptables, ce que l’article range parmi les conditions de STOP.",
+      "REPAIR_NOT_MEASURABLE": "Le flux de travail ne peut pas être mesuré. L’article (original en anglais) : « un processus que personne ne peut observer n’est pas un processus que l’on peut confier sans risque à un logiciel. »",
+      "REPAIR_BOUNDARY_BROKEN": "La frontière d’intégration est rompue — une interface non prise en charge, aucune base légale, ou un fait qui n’existe que dans la tête de quelqu’un.",
+      "REPAIR_NO_REFERENCE_NO_THRESHOLD": "Ni jeu de référence ni seuil. L’article (original en anglais) : « Si vous ne pouvez pas constituer une référence à partir de votre propre historique, vous avez appris que le flux de travail n’est pas encore assez observable. »",
+      "REPAIR_THRESHOLD_WITHOUT_REFERENCE": "Un seuil sans jeu de référence ne peut pas être testé avant la mise en production.",
+      "REPAIR_OUTPUT_INCONSISTENT": "Le résultat est incohérent, ce que l’article désigne comme une condition de REPAIR_FIRST.",
+      "REPAIR_ROLLBACK_INCOMPLETE": "Le retour arrière ou la piste d’audit n’est pas complet, si bien qu’une défaillance pourrait survenir avant que quiconque s’en aperçoive.",
+      "DEFER_VALUE_NOT_CLEAR": "La valeur mesurée ne dépasse pas clairement le coût actuel, ce que l’article désigne comme une condition de DEFER.",
+      "DEFER_NON_AI_COMPARABLE": "Une option sans IA est à peu près comparable, de sorte qu’une solution d’IA n’a pas encore mérité sa place.",
+      "DEFER_DEPENDENCY_CHANGING": "Une dépendance est en train de changer, ce que l’article désigne comme une condition de DEFER.",
+      "BUILD_ALL_CONDITIONS_MET": "Toutes les conditions que l’article fixe pour BUILD sont réunies : résultat utile à la décision, situation de départ mesurée, aucune alternative sans IA dominante, frontière d’intégration propre, modes de défaillance avec responsables et retour arrière, et un jeu de référence assorti d’un seuil.",
+      "INSUFFICIENT_UNANSWERED": "Sans réponse : {list}."
+    },
+    "unanswered_item": "question {n}",
+    "unanswered_join": ", ",
+    "questions": {
+      "q1": {
+        "text": "Quelle décision ou quel résultat le flux de travail est-il censé produire ?",
+        "hint": "Partez du résultat, pas des étapes. Nommez ce sur quoi une personne agit, et qui le consomme.",
+        "evidence_label": "Le fait que vous pouvez consigner",
+        "placeholder": "p. ex. Une facture fournisseur approuvée, utilisée par le responsable du contrôle financier.",
+        "choices": {
+          "useful": {
+            "form": "Un résultat précis sur lequel une personne nommée agit, et il est cohérent",
+            "record": "Résultat utile à la décision et cohérent, avec un utilisateur nommé"
+          },
+          "inconsistent": {
+            "form": "Un résultat précis, mais il est incohérent ou peu fiable",
+            "record": "Résultat précis, mais incohérent ou peu fiable"
+          },
+          "not_useful": {
+            "form": "Aucun résultat clair utile à la décision, ou personne n’agit dessus",
+            "record": "Aucun résultat clair utile à la décision"
+          }
+        }
+      },
+      "q2": {
+        "text": "Où le temps ou les défaillances se concentrent-ils réellement ?",
+        "hint": "Une mesure de départ dans une unité directement observable : minutes de travail manuel par élément, nombre de reprises, temps d’attente, taux d’exceptions. Mesurée, non estimée.",
+        "evidence_label": "Le fait que vous pouvez consigner",
+        "placeholder": "p. ex. Médiane de 14 min par élément, 22 % d’exceptions, mesurée sur 3 semaines.",
+        "choices": {
+          "measured": {
+            "form": "Mesuré à partir de données réelles, et la valeur justifie le travail",
+            "record": "Situation de départ mesurée sur des données réelles ; la valeur justifie le travail"
+          },
+          "measured_low": {
+            "form": "Mesuré, mais la valeur ne dépasse pas clairement le coût actuel",
+            "record": "Situation de départ mesurée ; la valeur ne dépasse pas clairement le coût actuel"
+          },
+          "unmeasured": {
+            "form": "Impossible à mesurer aujourd’hui, ou les seuls chiffres sont des estimations",
+            "record": "Impossible à mesurer aujourd’hui"
+          }
+        }
+      },
+      "q3": {
+        "text": "Quelle est la meilleure alternative sans IA ?",
+        "hint": "Supprimer l’étape, un changement de configuration, une intégration simple, une règle déterministe ou un produit existant.",
+        "evidence_label": "Le fait que vous pouvez consigner",
+        "placeholder": "p. ex. Une règle native de l’ERP couvre 80 % des cas ; le reste est réellement non structuré.",
+        "choices": {
+          "none_dominates": {
+            "form": "Elles ont été étudiées, et aucune n’est nettement meilleure qu’une étape d’IA",
+            "record": "Alternatives sans IA étudiées ; aucune n’est nettement meilleure"
+          },
+          "comparable": {
+            "form": "Une option sans IA est à peu près comparable en coût et en risque",
+            "record": "Une option sans IA est à peu près comparable"
+          },
+          "dominates": {
+            "form": "Une option sans IA supprime entièrement le besoin",
+            "record": "Une option sans IA supprime le besoin"
+          }
+        }
+      },
+      "q4": {
+        "text": "Quels systèmes et quelles données faut-il toucher ?",
+        "hint": "Chaque système lu ou modifié, et chaque fait qui vit dans la tête de quelqu’un, dans une boîte de réception ou dans un tableur personnel.",
+        "evidence_label": "Le fait que vous pouvez consigner",
+        "placeholder": "p. ex. Lit le CRM (API) et la boîte e-mail partagée ; une règle d’approbation n’est pas documentée.",
+        "choices": {
+          "clean": {
+            "form": "Chaque entrée a une interface prise en charge et une base légale",
+            "record": "Chaque entrée a une interface prise en charge et une base légale"
+          },
+          "changing": {
+            "form": "Propre, mais une dépendance est en train de changer (migration, clarification réglementaire)",
+            "record": "Propre, mais une dépendance est en train de changer"
+          },
+          "broken": {
+            "form": "Une entrée n’a ni interface prise en charge ni base légale, ou n’existe que dans la tête de quelqu’un",
+            "record": "Une entrée n’a ni interface prise en charge ni base légale, ou n’existe que dans la tête de quelqu’un"
+          }
+        }
+      },
+      "q5": {
+        "text": "Qu’est-ce qui peut échouer, et qui s’en aperçoit ?",
+        "hint": "Pour chaque mode de défaillance : une personne intervient-elle avant que l’effet ne se produise, comment revient-on en arrière et quelle piste d’audit existe ? Nommez l’unique chose qui ne doit jamais échouer en silence.",
+        "evidence_label": "L’unique chose qui ne doit jamais échouer en silence",
+        "placeholder": "p. ex. Un mauvais prix qui parvient à un client.",
+        "choices": {
+          "owned": {
+            "form": "Les modes de défaillance sont nommés, avec des responsables, un retour arrière et une piste d’audit",
+            "record": "Modes de défaillance nommés, avec responsables, retour arrière et piste d’audit"
+          },
+          "partial": {
+            "form": "Nommés, mais le retour arrière ou la piste d’audit est incomplet",
+            "record": "Nommés, mais retour arrière ou piste d’audit incomplet"
+          },
+          "unacceptable": {
+            "form": "Les modes de défaillance ne peuvent pas être rendus acceptables",
+            "record": "Les modes de défaillance ne peuvent pas être rendus acceptables"
+          }
+        }
+      },
+      "q6": {
+        "text": "Que signifie « assez bon » avant la mise en production ?",
+        "hint": "Un jeu de référence de cas réels passés dont les résultats corrects sont connus, une mesure convenue et un seuil en dessous duquel rien n’entre en production.",
+        "evidence_label": "Le fait que vous pouvez consigner",
+        "placeholder": "p. ex. 300 tickets passés dont l’acheminement est connu ; mise en service à 95 % sur ce jeu.",
+        "choices": {
+          "reference": {
+            "form": "Un jeu de référence et un seuil convenu existent, ou peuvent être constitués maintenant",
+            "record": "Jeu de référence et seuil existants, ou constituables maintenant"
+          },
+          "threshold_only": {
+            "form": "Un seuil est convenu, mais aucun jeu de référence ne peut encore être constitué",
+            "record": "Seuil convenu, mais pas encore de jeu de référence"
+          },
+          "none": {
+            "form": "Ni jeu de référence ni seuil n’existent",
+            "record": "Ni jeu de référence ni seuil"
+          }
+        }
+      }
+    },
+    "q7_text": "Quelle est la décision aujourd’hui ?",
+    "q7_hint": "L’article est ferme sur ce point : choisissez exactement un verdict et consignez les éléments de preuve qui l’appuient. Ne repartez pas avec un « peut-être ». La recommandation ci-dessous alimente cette décision, elle n’est pas la décision.",
+    "record": {
+      "title": "# Évaluation de l’automatisation d’un flux de travail — fiche d’une page",
+      "date": "Date : {date}",
+      "method": "Méthode : \"Before You Automate a Workflow: 7 Questions That Decide BUILD, REPAIR_FIRST, DEFER, or STOP\"",
+      "source": "Source : https://articles.firstaimovers.com/articles/before-you-automate-a-workflow-7-questions/",
+      "recommendation": "## Recommandation provisoire : {verdict}",
+      "provisional": [
+        "Cette recommandation est provisoire et a été produite dans le navigateur à partir des",
+        "options sélectionnées ci-dessous. Elle ne constitue ni un conseil, ni un audit, ni une certification,",
+        "et ne contient aucune estimation d’économies, de coût ou de temps."
+      ],
+      "why": "## Pourquoi",
+      "next": "## Prochaine étape",
+      "answers": "## Les sept réponses",
+      "answer": "   Réponse : {text}",
+      "evidence": "   Preuve : {text}",
+      "unanswered": "(sans réponse)",
+      "q7": "7. Quelle est la décision aujourd’hui ?",
+      "verdict_of_record": "   Verdict retenu : ____________________  (BUILD / REPAIR_FIRST / DEFER / STOP)",
+      "decided_by": "   Décidé par : ____________________   Date : ____________",
+      "talk": "Pour en discuter : https://www.firstaimovers.com/contact",
+      "data_h": "## Données de la fiche (lisibles par machine)",
+      "filename": "evaluation-flux-de-travail-{date}.md"
+    }
+  }
+}
