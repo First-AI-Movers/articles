@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.First-AI-Movers/article-archive",
+  "title": "First AI Movers Article Archive",
+  "description": "Free, anonymous search and retrieval over the First AI Movers article archive (CC BY 4.0).",
+  "version": "1.0.0",
+  "websiteUrl": "https://articles.firstaimovers.com",
+  "repository": {
+    "url": "https://github.com/First-AI-Movers/articles",
+    "source": "github",
+    "subfolder": "mcp-server"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://articles-api.firstaimovers.com/mcp"
+    }
+  ]
+}
