@@ -149,6 +149,9 @@ def test_every_page_loads_nothing_third_party_and_touches_no_storage(rendered_pa
         assert "gc.zgo.at" not in html, f"{lang}: a third-party host is still referenced"
         assert "localStorage" not in html, f"{lang}: the page still touches localStorage"
         assert "sessionStorage" not in html and "indexedDB" not in html
+        assert "pwa.js" not in html and "serviceWorker" not in html, (
+            f"{lang}: the page registers a service worker at load"
+        )
         scripts = re.findall(r"<script\b[^>]*\bsrc=\"([^\"]+)\"", html)
         assert scripts, f"{lang}: expected the page's own scripts"
         for src in scripts:
