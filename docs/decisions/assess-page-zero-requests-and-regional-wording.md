@@ -21,7 +21,8 @@ for United States/United Kingdom, Spain/Mexico, Portugal/Brazil and France/Canad
 1. **Fix the page, not the claim.** The assessment pages render with
    `privacy_strict` (`templates/base.html.j2`): no analytics script, no read or
    write of device storage, no third-party host. Every other page keeps its
-   analytics and theme preference. The copy now also says the page loads no
+   analytics and theme preference. The page also does not load the site's `pwa.js`, so it registers no service worker
+   and fills no Cache Storage at load. The copy now also says the page loads no
    third-party script. Asserted in `tools/tests/test_assess_page.py` on the rendered
    documents and in `tests-e2e/specs/assess-locales.spec.ts` in a browser (zero
    off-origin requests, zero requests while the tool is used, empty local storage,

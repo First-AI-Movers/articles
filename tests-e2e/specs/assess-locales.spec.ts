@@ -267,6 +267,8 @@ for (const [lang, url] of Object.entries(LANG_URL)) {
       }));
       expect(state).toEqual({ local: 0, session: 0, cookie: "", idb: 0 });
       expect(all.some((u) => /goatcounter|zgo\.at/.test(u))).toBe(false);
+      expect(all.some((u) => /\/(pwa|sw)\.js/.test(u)), "the page must not register a service worker").toBe(false);
+      expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
     });
 
     test("hreflang is reciprocal, language-only, canonical is self, x-default is the English page", async ({ page, baseURL }) => {
