@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "note": "Language-neutral scoring model of /assess/. Choice ids and reason ids are the stable contract: every locale must reproduce the verdict and reason ids this table yields for the same choice ids. Precedence is fixed: STOP, REPAIR_FIRST, DEFER, BUILD. A rule fires when every question in `when` holds the named choice.",
+  "verdict_precedence": ["STOP", "REPAIR_FIRST", "DEFER"],
+  "questions": [
+    {"id": "q1", "evidence": "e1", "choices": ["useful", "inconsistent", "not_useful"]},
+    {"id": "q2", "evidence": "e2", "choices": ["measured", "measured_low", "unmeasured"]},
+    {"id": "q3", "evidence": "e3", "choices": ["none_dominates", "comparable", "dominates"]},
+    {"id": "q4", "evidence": "e4", "choices": ["clean", "changing", "broken"]},
+    {"id": "q5", "evidence": "e5", "choices": ["owned", "partial", "unacceptable"]},
+    {"id": "q6", "evidence": "e6", "choices": ["reference", "threshold_only", "none"]}
+  ],
+  "rules": [
+    {"id": "STOP_OUTPUT_NOT_USEFUL", "verdict": "STOP", "when": {"q1": "not_useful"}},
+    {"id": "STOP_NON_AI_REMOVES_NEED", "verdict": "STOP", "when": {"q3": "dominates"}},
+    {"id": "STOP_FAILURE_UNACCEPTABLE", "verdict": "STOP", "when": {"q5": "unacceptable"}},
+    {"id": "REPAIR_NOT_MEASURABLE", "verdict": "REPAIR_FIRST", "when": {"q2": "unmeasured"}},
+    {"id": "REPAIR_BOUNDARY_BROKEN", "verdict": "REPAIR_FIRST", "when": {"q4": "broken"}},
+    {"id": "REPAIR_NO_REFERENCE_NO_THRESHOLD", "verdict": "REPAIR_FIRST", "when": {"q6": "none"}},
+    {"id": "REPAIR_THRESHOLD_WITHOUT_REFERENCE", "verdict": "REPAIR_FIRST", "when": {"q6": "threshold_only"}},
+    {"id": "REPAIR_OUTPUT_INCONSISTENT", "verdict": "REPAIR_FIRST", "when": {"q1": "inconsistent"}},
+    {"id": "REPAIR_ROLLBACK_INCOMPLETE", "verdict": "REPAIR_FIRST", "when": {"q5": "partial"}},
+    {"id": "DEFER_VALUE_NOT_CLEAR", "verdict": "DEFER", "when": {"q2": "measured_low"}},
+    {"id": "DEFER_NON_AI_COMPARABLE", "verdict": "DEFER", "when": {"q3": "comparable"}},
+    {"id": "DEFER_DEPENDENCY_CHANGING", "verdict": "DEFER", "when": {"q4": "changing"}}
+  ],
+  "build_reason": "BUILD_ALL_CONDITIONS_MET",
+  "insufficient_reason": "INSUFFICIENT_UNANSWERED",
+  "verdicts": ["BUILD", "REPAIR_FIRST", "DEFER", "STOP", "INSUFFICIENT_EVIDENCE"]
+}

@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Tests for the seven-question workflow assessment page (#508 §5).
+"""Tests for the workflow assessment page (#508 §5), in every published language.
 
 The page makes three public promises that are cheap to break by accident and
 expensive to break in public: it runs entirely in the browser, it mirrors the
 published article rather than a method invented here, and it never claims more
 than a provisional recommendation.
 
-These are asserted against the source files rather than a rendered site, so the
-suite stays offline and fails in `test` rather than only in the browser e2e run.
+These are asserted against the source files and the rendered pages rather than a
+served site, so the suite stays offline and fails in `test` rather than only in
+the browser e2e run. Locale parity (every language reaches the English verdict
+and reason ids for every answer pattern) is in `test_assess_parity.py`; the
+catalog, hreflang and roll-back rules are in `test_assess_locales.py`.
 """
 
 from __future__ import annotations
@@ -17,10 +20,13 @@ from pathlib import Path
 
 import pytest
 
+import assess_locales
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
-TEMPLATE = REPO_ROOT / "templates" / "assess.html.j2"
+TEMPLATES = REPO_ROOT / "templates"
+TEMPLATE = TEMPLATES / "assess.html.j2"
 SCRIPT = REPO_ROOT / "static" / "assess.js"
-BASE_TEMPLATE = REPO_ROOT / "templates" / "base.html.j2"
+BASE_TEMPLATE = TEMPLATES / "base.html.j2"
 REBUILD = REPO_ROOT / "tools" / "rebuild_local.py"
 ARTICLE = (
     REPO_ROOT / "articles"
@@ -29,6 +35,7 @@ ARTICLE = (
 )
 
 VERDICTS = ("BUILD", "REPAIR_FIRST", "DEFER", "STOP")
+SITE_URL = "https://example.invalid"
 
 # Call shapes that would send data off the device or persist it. Matched against
 # the script with comments and strings removed, so prose describing the absence
@@ -68,6 +75,49 @@ def template() -> str:
     return TEMPLATE.read_text(encoding="utf-8")
 
 
+@pytest.fixture(scope="module")
+def model() -> dict:
+    return assess_locales.load_model()
+
+
+@pytest.fixture(scope="module")
+def contexts() -> dict[str, dict]:
+    return assess_locales.build_contexts(SITE_URL)
+
+
+def _render_page(ctx: dict, lang: str, whole: bool = True) -> str:
+    """The page as Jinja renders it: the whole document, or just the content block."""
+    import jinja2  # a declared requirement; a skip here would be unread proof
+
+    env = jinja2.Environment(loader=jinja2.FileSystemLoader(str(TEMPLATES)), autoescape=True)
+    tmpl = env.get_template(TEMPLATE.name)
+    page = assess_locales.page_path(lang)
+    shared = {
+        "rel_root": "../" * page.strip("/").count("/") + "../",
+        "site_url": SITE_URL,
+        "page_path": page,
+        "site_title": "t",
+        "site_description": "d",
+        "stats": {"total": 1, "date_min": "a", "date_max": "b"},
+        "topics_with_page": [],
+    }
+    full = tmpl.new_context({**shared, **ctx})
+    if whole:
+        return tmpl.render({**shared, **ctx})
+    return "".join(tmpl.blocks["content"](full))
+
+
+@pytest.fixture(scope="module")
+def rendered_content(contexts) -> str:
+    """The English page's content block as Jinja renders it, without the site chrome."""
+    return _render_page(contexts["en"], "en", whole=False)
+
+
+@pytest.fixture(scope="module")
+def rendered_pages(contexts) -> dict[str, str]:
+    return {lang: _render_page(ctx, lang) for lang, ctx in contexts.items()}
+
+
 def test_the_assessment_makes_no_network_or_storage_call(script):
     """The page promises every answer stays in the browser. Hold it to that.
 
@@ -85,9 +135,41 @@ def test_the_assessment_makes_no_network_or_storage_call(script):
     )
 
 
-def test_the_form_declares_no_submission_target(template):
+def test_every_page_loads_nothing_third_party_and_touches_no_storage(rendered_pages):
+    """The page's own promise: no network request, nothing stored, on every language page.
+
+    The served head used to load GoatCounter and the theme toggle wrote to
+    localStorage, which contradicted "makes no network requests, stores nothing".
+    The decision (docs/decisions/assess-page-zero-requests-and-regional-wording.md)
+    is to fix the page, not weaken the claim: the assessment pages are rendered
+    with `privacy_strict`, which drops both. Asserted on the rendered documents.
+    """
+    for lang, html in rendered_pages.items():
+        assert "goatcounter" not in html.lower(), f"{lang}: an analytics script is still loaded"
+        assert "gc.zgo.at" not in html, f"{lang}: a third-party host is still referenced"
+        assert "localStorage" not in html, f"{lang}: the page still touches localStorage"
+        assert "sessionStorage" not in html and "indexedDB" not in html
+        scripts = re.findall(r"<script\b[^>]*\bsrc=\"([^\"]+)\"", html)
+        assert scripts, f"{lang}: expected the page's own scripts"
+        for src in scripts:
+            assert not re.match(r"(?:https?:)?//", src), f"{lang}: third-party script {src}"
+        for tag in re.findall(r"<(?:link|img|iframe|source|video|audio)\b[^>]*>", html):
+            if "hreflang" in tag or 'rel="canonical"' in tag or 'rel="alternate"' in tag:
+                continue  # an alternate link is a pointer, not a request
+            for url in re.findall(r"(?:src|href)=\"([^\"]+)\"", tag):
+                assert not re.match(r"(?:https?:)?//", url), f"{lang}: external resource {url}"
+
+
+def test_other_pages_keep_their_analytics_and_theme_storage():
+    """The strict mode is the assessment's alone; the archive's other pages are unchanged."""
+    base = BASE_TEMPLATE.read_text(encoding="utf-8")
+    assert base.count("{% if not privacy_strict %}") >= 3
+    assert "data-goatcounter" in base and "localStorage.setItem('theme'" in base
+
+
+def test_the_form_declares_no_submission_target(rendered_content):
     """A form with an action would post the answers somewhere on submit."""
-    form = re.search(r"<form[^>]*id=\"assess-form\"[^>]*>", template)
+    form = re.search(r"<form[^>]*id=\"assess-form\"[^>]*>", rendered_content)
     assert form, "the assessment form is missing"
     assert "action=" not in form.group(0), (
         "the assessment form declares an action, which would submit answers off-device"
@@ -95,44 +177,52 @@ def test_the_form_declares_no_submission_target(template):
     assert "method=" not in form.group(0), "the assessment form declares a submit method"
 
 
-def test_all_seven_questions_are_present_in_order(template):
+def test_all_seven_questions_are_present_in_order(rendered_content):
     """Seven questions, numbered 1..7, each as its own fieldset."""
-    numbers = re.findall(r"<fieldset[^>]*data-q=\"(\d)\"", template)
+    numbers = re.findall(r"<fieldset[^>]*data-q=\"(\d)\"", rendered_content)
     assert numbers == [str(n) for n in range(1, 8)], (
         f"expected fieldsets data-q=1..7 in order, found {numbers}"
     )
 
 
-def test_the_six_scored_questions_each_offer_three_options(template):
-    """Questions 1-6 are scored; question 7 is where the human records the verdict."""
+def test_the_six_scored_questions_each_offer_three_options(rendered_content, model):
+    """Questions 1-6 are scored; question 7 is where the human records the verdict.
+
+    The pattern count is therefore 3**6 = 729 per language, not 3**7: question 7
+    is not a choice. `test_assess_parity.py` walks all 729.
+    """
+    assert len(model["questions"]) == 6
     for n in range(1, 7):
-        options = re.findall(rf"<input type=\"radio\" name=\"q{n}\" value=\"([a-z_]+)\"", template)
+        options = re.findall(
+            rf"<input type=\"radio\" name=\"q{n}\" value=\"([a-z_]+)\"", rendered_content
+        )
         assert len(options) == 3, f"question {n} offers {len(options)} options, expected 3"
         assert len(set(options)) == 3, f"question {n} has duplicate option values: {options}"
+        assert options == model["questions"][n - 1]["choices"]
 
 
-def test_every_option_value_is_handled_by_the_verdict_rules(template, script):
-    """An option the script never reads would silently do nothing when selected."""
-    code = _code_only(script)
+def test_every_option_the_form_offers_is_read_by_the_rule_table(rendered_content, model):
+    """An option no rule reads would silently do nothing when selected."""
+    read = {(q, c) for rule in model["rules"] for q, c in rule["when"].items()}
     for n in range(1, 7):
-        for value in re.findall(rf"name=\"q{n}\" value=\"([a-z_]+)\"", template):
-            assert f"{value}:" in code or f"'{value}'" in script, (
-                f"option q{n}={value!r} is offered by the form but never read by assess.js"
+        for value in re.findall(rf"name=\"q{n}\" value=\"([a-z_]+)\"", rendered_content):
+            q = model["questions"][n - 1]
+            if value == q["choices"][0]:
+                continue  # the first choice is the clear one: it fires no rule by design
+            assert (f"q{n}", value) in read, (
+                f"option q{n}={value!r} is offered by the form but no rule reads it"
             )
 
 
-def test_the_four_article_verdicts_and_an_abstention_exist(script):
+def test_the_four_article_verdicts_and_an_abstention_exist(model):
     """The article's four verdicts, plus the honest 'not enough answered' case."""
-    for verdict in VERDICTS:
-        assert f"{verdict}:" in script or f"'{verdict}'" in script, (
-            f"verdict {verdict} is missing from assess.js"
-        )
-    assert "INSUFFICIENT_EVIDENCE" in script, (
+    assert model["verdicts"] == [*VERDICTS, "INSUFFICIENT_EVIDENCE"], (
         "the page must be able to abstain rather than force a verdict (#508 §5)"
     )
+    assert model["verdict_precedence"] == ["STOP", "REPAIR_FIRST", "DEFER"]
 
 
-def test_the_verdicts_match_the_published_article(script):
+def test_the_verdicts_match_the_published_article(model):
     """The method is the published one, not a variant invented in this repo."""
     assert ARTICLE.exists(), "the source article is missing; the page cites it as its method"
     article = ARTICLE.read_text(encoding="utf-8")
@@ -143,9 +233,9 @@ def test_the_verdicts_match_the_published_article(script):
         )
 
 
-def test_the_recommendation_is_presented_as_provisional(template):
+def test_the_recommendation_is_presented_as_provisional(rendered_content):
     """#508 §5: the recommendation is explicitly provisional, never advice."""
-    lowered = template.lower()
+    lowered = rendered_content.lower()
     assert "provisional" in lowered, "the page must mark its recommendation provisional"
     assert "not advice" in lowered or "not a" in lowered, (
         "the page must disclaim advice/audit/certification status"
@@ -172,12 +262,12 @@ SAVINGS_PATTERNS = (
 )
 
 
-def test_no_certification_or_compliance_claim_is_made(template):
+def test_no_certification_or_compliance_claim_is_made(rendered_content):
     """#508 §5: no regulatory or compliance certification claim.
 
     Denials are expected and required; only affirmative claims are forbidden.
     """
-    lowered = template.lower()
+    lowered = rendered_content.lower()
     for pattern in CLAIM_PATTERNS:
         match = re.search(pattern, lowered)
         assert match is None, (
@@ -186,9 +276,9 @@ def test_no_certification_or_compliance_claim_is_made(template):
         )
 
 
-def test_no_measured_savings_claim_is_made(template):
+def test_no_measured_savings_claim_is_made(rendered_content):
     """#508 §5: do not invent measured savings. The baseline is the reader's to measure."""
-    lowered = template.lower()
+    lowered = rendered_content.lower()
     for pattern in SAVINGS_PATTERNS:
         match = re.search(pattern, lowered)
         assert match is None, (
@@ -198,20 +288,21 @@ def test_no_measured_savings_claim_is_made(template):
         )
 
 
-def test_the_page_states_that_nothing_leaves_the_device(template):
+def test_the_page_states_that_nothing_leaves_the_device(rendered_content):
     """The promise the network guard above protects must actually be made to the visitor."""
-    lowered = template.lower()
+    lowered = rendered_content.lower()
     assert "browser" in lowered, "the page must say the assessment runs in the browser"
     assert "stores nothing" in lowered or "no network" in lowered, (
         "the page must state plainly that it stores nothing and makes no network request"
     )
+    assert "no third-party script" in lowered, "the page must say it loads no third-party script"
 
 
 def test_the_page_is_wired_into_the_site_build_and_navigation():
     """A page nobody builds or links to is not delivered."""
     rebuild = REBUILD.read_text(encoding="utf-8")
-    assert '_render("assess.html.j2", "assess/index.html")' in rebuild, (
-        "tools/rebuild_local.py does not render the assessment page"
+    assert '_render("assess.html.j2", assess_locales.output_relpath(_lang), **_ctx)' in rebuild, (
+        "tools/rebuild_local.py does not render the assessment pages"
     )
     base = BASE_TEMPLATE.read_text(encoding="utf-8")
     assert "assess/" in base, "the primary navigation does not link to the assessment"
@@ -228,40 +319,27 @@ SERVICES_URL = "https://www.firstaimovers.com/services"
 CONTACT_URL = "https://www.firstaimovers.com/contact"
 
 
-@pytest.fixture(scope="module")
-def rendered_content() -> str:
-    """The page's content block as Jinja renders it, without the site chrome."""
-    import jinja2  # a declared requirement; a skip here would be unread proof
-
-    env = jinja2.Environment(
-        loader=jinja2.FileSystemLoader(str(TEMPLATE.parent)),
-        autoescape=True,
-    )
-    tmpl = env.get_template(TEMPLATE.name)
-    ctx = tmpl.new_context({"rel_root": "../", "site_url": "https://example.invalid"})
-    return "".join(tmpl.blocks["content"](ctx))
-
-
-def test_the_result_offers_a_plain_enquiry_next_step(rendered_content):
-    """#508 §3/§6: after a verdict, a truthful way to talk it through.
+def test_the_result_offers_a_plain_enquiry_next_step(rendered_pages):
+    """#508 §3/§6: after a verdict, a truthful way to talk it through, in every language.
 
     Both are plain links with no query string, so nothing a visitor answered can
     ride along with the click; the result section is the only place they appear.
     """
-    result = re.search(
-        r"<section id=\"assess-result\".*?</section>", rendered_content, re.DOTALL
-    )
-    assert result, "the result section is missing"
-    for url in (SERVICES_URL, CONTACT_URL):
-        assert f'<a href="{url}">' in result.group(0), (
-            f"the result section does not link plainly to {url}"
+    for lang, html in rendered_pages.items():
+        result = re.search(r"<section id=\"assess-result\".*?</section>", html, re.DOTALL)
+        assert result, f"{lang}: the result section is missing"
+        for url in (SERVICES_URL, CONTACT_URL):
+            assert f'<a href="{url}"' in result.group(0), (
+                f"{lang}: the result section does not link plainly to {url}"
+            )
+        hrefs = re.findall(r'href="(https://www\.firstaimovers\.com/[^"]*)"', html)
+        assert all("?" not in h and "#" not in h for h in hrefs), (
+            f"{lang}: an enquiry link carries a query or fragment: {hrefs}"
         )
-    hrefs = re.findall(r'href="(https://www\.firstaimovers\.com/[^"]*)"', rendered_content)
-    assert all("?" not in h and "#" not in h for h in hrefs), (
-        f"an enquiry link carries a query or fragment: {hrefs}"
-    )
+        assert "mailto:" not in html, f"{lang}: the page must not compose an email for the visitor"
 
 
-def test_the_downloaded_record_names_the_contact_page(script):
-    """The one-page record gives the reader the same way to follow up."""
-    assert CONTACT_URL in script, "the record no longer names the contact page"
+def test_the_downloaded_record_names_the_contact_page(model):
+    """The one-page record gives the reader the same way to follow up, in every language."""
+    for lang, data in assess_locales.load_languages().items():
+        assert CONTACT_URL in data["strings"]["record"]["talk"], f"{lang}: the record lost the contact page"

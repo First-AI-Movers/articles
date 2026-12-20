@@ -27,6 +27,7 @@ from urllib.parse import urlparse
 from xml.dom.minidom import parseString
 from xml.etree.ElementTree import Element, SubElement, register_namespace, tostring
 
+import assess_locales
 import machine_view
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -346,7 +347,13 @@ def _topics_with_page(index):
 # Static pages whose sitemap <lastmod> is the build date, not a content date. The one
 # list build_sitemap() writes and check_generated_artifacts.py normalizes, so a page
 # added here can never again make the drift check fail on a build-date-only diff.
-SITEMAP_BUILD_DATE_PAGES = ("", "about/", "topics/", "ask/", "assess/", "demos/")
+SITEMAP_BUILD_DATE_PAGES = (
+    "", "about/", "topics/", "ask/",
+    # The assessment is one equivalent page per published language; a withheld
+    # language (assess_i18n/<lang>.json "status") leaves the sitemap with its page.
+    *(assess_locales.page_path(lang).strip("/") + "/" for lang in assess_locales.published(assess_locales.load_languages())),
+    "demos/",
+)
 
 
 def build_sitemap(index):
@@ -1746,8 +1753,11 @@ def build_site(index):
     _render("ask.html.j2", "ask/index.html",
             ask_endpoint="https://articles-api.firstaimovers.com/api/ask")
 
-    # Seven-question workflow assessment (browser-only; no model, no network)
-    _render("assess.html.j2", "assess/index.html")
+    # Workflow assessment (browser-only; no model, no network), one page per
+    # published language with reciprocal hreflang. Regions are wording variants
+    # on the language page, never separate URLs.
+    for _lang, _ctx in assess_locales.build_contexts(SITE_BASE).items():
+        _render("assess.html.j2", assess_locales.output_relpath(_lang), **_ctx)
 
     # Try the demos / How it works (#508 step 6)
     _render("demos.html.j2", "demos/index.html")

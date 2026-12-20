@@ -1,0 +1,298 @@
+{
+  "language": "es",
+  "native_name": "Español",
+  "status": "published",
+  "default_region": "es-ES",
+  "regions": {
+    "es-ES": {
+      "label": "España",
+      "overrides": {}
+    },
+    "es-MX": {
+      "label": "México",
+      "overrides": {
+        "reset": "Limpiar respuestas",
+        "enquiry_contact": "contáctenos",
+        "message_text": "Hola, usé la Evaluación de automatización de flujos de trabajo y me gustaría hablar sobre un flujo de trabajo.\nMi nombre y organización: \nLa mejor manera de contactarme: ",
+        "notice_2": "Es una ayuda estructurada para su propio criterio, no un asesoramiento, una auditoría ni ninguna forma de certificación. No produce ninguna estimación de ahorro, costo o tiempo: el artículo es explícito en que la línea base debe medirla usted, y esta página no puede medirla.",
+        "verdicts": {
+          "DEFER": {
+            "gloss": "Automatizar es plausible, pero el valor esperado no supera el costo actual, o una dependencia está cambiando."
+          }
+        },
+        "reasons": {
+          "DEFER_VALUE_NOT_CLEAR": "El valor medido no supera con claridad el costo actual, algo que el artículo nombra como condición de DEFER."
+        },
+        "record": {
+          "provisional": [
+            "Esta recomendación es provisional y se produjo en el navegador a partir de las",
+            "opciones seleccionadas abajo. No es un asesoramiento, una auditoría ni una certificación,",
+            "y no contiene ninguna estimación de ahorro, costo o tiempo."
+          ]
+        },
+        "questions": {
+          "q1": {
+            "placeholder": "p. ej. Una factura de proveedor aprobada, que usa el contralor financiero."
+          },
+          "q2": {
+            "choices": {
+              "measured_low": {
+                "form": "Medido, pero el valor no supera con claridad el costo actual",
+                "record": "Línea base medida; el valor no supera con claridad el costo actual"
+              }
+            }
+          },
+          "q3": {
+            "choices": {
+              "comparable": {
+                "form": "Una opción sin IA es más o menos comparable en costo y riesgo"
+              }
+            }
+          },
+          "q4": {
+            "placeholder": "p. ej. Lee el CRM (API) y el buzón de correo compartido; una regla de aprobación no está documentada."
+          }
+        }
+      }
+    }
+  },
+  "review": {
+    "source": "drafted in Spanish by the build agent from the English reference; no native human review yet",
+    "blind_backmap": "2026-12-20: 36 of 36 choice mappings recovered, both regions, none confused on negation or severity. The reviewer was an independent language model, not a native human. Not covered: reasons, hints, verdict text and the record. A native human read is still open."
+  },
+  "strings": {
+    "title": "Evaluación de automatización de flujos de trabajo — First AI Movers",
+    "description": "Responda siete preguntas sobre un flujo de trabajo y obtenga una recomendación provisional: BUILD, REPAIR_FIRST, DEFER o STOP. Se ejecuta por completo en su navegador.",
+    "crumb_aria": "Ruta de navegación",
+    "crumb_home": "Inicio",
+    "crumb_page": "Evaluación de flujos de trabajo",
+    "h1": "Evaluación de automatización de flujos de trabajo",
+    "lede_1": "Responda siete preguntas sobre ",
+    "lede_strong": "un",
+    "lede_2": " flujo de trabajo. Obtendrá un veredicto provisional — BUILD, REPAIR_FIRST, DEFER o STOP — con sus motivos, y un registro de una página que puede descargar.",
+    "method_1": "Esto aplica el método publicado en",
+    "article_title": "Before You Automate a Workflow: 7 Questions That Decide BUILD, REPAIR_FIRST, DEFER, or STOP",
+    "method_2": " (en inglés). Lea el artículo para conocer el razonamiento de cada pregunta.",
+    "lang_nav_label": "Idioma",
+    "region_label": "Variante regional",
+    "notice_strong": "Todo se queda en su navegador.",
+    "notice_1": " Esta herramienta no hace peticiones de red, no llama a ningún modelo de IA y no guarda nada: ni en un servidor ni en este dispositivo. Al cerrar la pestaña se descartan sus respuestas. El registro descargado se genera de forma local. Esta página no carga ningún script de terceros ni analítica.",
+    "notice_2": "Es una ayuda estructurada para su propio criterio, no un asesoramiento, una auditoría ni ninguna forma de certificación. No produce ninguna estimación de ahorro, coste o tiempo: el artículo es explícito en que la línea base debe medirla usted, y esta página no puede medirla.",
+    "optional": "(opcional)",
+    "submit": "Mostrar recomendación",
+    "reset": "Borrar respuestas",
+    "download": "Descargar registro de una página",
+    "print": "Imprimir",
+    "result_h2": "Recomendación provisional",
+    "why_h3": "Por qué",
+    "next_h3": "Qué dice el artículo que debe hacer a continuación",
+    "enquiry_1": "¿Quiere hablar de un veredicto con alguien? Consulte los ",
+    "enquiry_services": "servicios de First AI Movers",
+    "enquiry_2": " o ",
+    "enquiry_contact": "póngase en contacto",
+    "enquiry_3": ". Son enlaces normales: nada de esta página viaja con usted salvo que decida compartirlo.",
+    "provisional_strong": "Esto es provisional.",
+    "provisional_rest": " Refleja solo las opciones que usted seleccionó. El veredicto que queda registrado es el que usted anota en la pregunta 7, con la evidencia que lo respalda.",
+    "message_h3": "Un mensaje que puede escribir usted mismo (opcional)",
+    "message_intro": "Desde esta página no se envía nada. Si quiere iniciar una conversación, puede copiar estas tres líneas en su propio correo electrónico. No contienen ninguna de sus respuestas.",
+    "message_label": "Mensaje de tres líneas, listo para copiar",
+    "message_text": "Hola, he usado la Evaluación de automatización de flujos de trabajo y me gustaría hablar sobre un flujo de trabajo.\nMi nombre y organización: \nLa mejor forma de contactarme: ",
+    "message_copy": "Copiar las tres líneas",
+    "message_copied": "Copiado al portapapeles. No se envió nada.",
+    "message_select": "Seleccione el texto de arriba y cópielo.",
+    "verdict_label": "Recomendación provisional:",
+    "verdicts": {
+      "BUILD": {
+        "name": "Construir",
+        "gloss": "El resultado sirve para decidir, la línea base está medida, ninguna alternativa sin IA resulta superior, el límite de integración está limpio, los modos de fallo tienen responsables y reversión, y existe un conjunto de referencia con un umbral.",
+        "next": "Pase a la implementación más pequeña que pueda probarse contra esa referencia."
+      },
+      "REPAIR_FIRST": {
+        "name": "Reparar primero",
+        "gloss": "Vale la pena automatizar el flujo de trabajo, pero aún no está listo. El artículo lo llama el veredicto honesto más habitual.",
+        "next": "Arregle primero la dependencia indicada y después vuelva a responder estas siete preguntas."
+      },
+      "DEFER": {
+        "name": "Aplazar",
+        "gloss": "Automatizar es plausible, pero el valor esperado no supera el coste actual, o una dependencia está cambiando.",
+        "next": "Fije la condición que reabre la decisión y una fecha para volver a revisarla."
+      },
+      "STOP": {
+        "name": "Detener",
+        "gloss": "El flujo de trabajo no debería automatizarse.",
+        "next": "Descarte la idea de forma explícita, para que no vuelva como el proyecto de otra persona."
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "name": "Evidencia insuficiente",
+        "gloss": "Todavía no están respondidas todas las preguntas, así que ningún veredicto sería honesto.",
+        "next": "Responda las preguntas que faltan. Una pregunta sin respuesta ya es un hallazgo: normalmente significa que no se conoce el dato."
+      }
+    },
+    "reasons": {
+      "STOP_OUTPUT_NOT_USEFUL": "El resultado no sirve para decidir. El artículo (original en inglés): «Un flujo de trabajo cuyo resultado no sirve para decidir … es candidato a eliminarse, no a automatizarse.»",
+      "STOP_NON_AI_REMOVES_NEED": "Una alternativa sin IA elimina la necesidad, algo que el artículo enumera como condición de STOP.",
+      "STOP_FAILURE_UNACCEPTABLE": "Los modos de fallo no pueden hacerse aceptables, algo que el artículo enumera como condición de STOP.",
+      "REPAIR_NOT_MEASURABLE": "El flujo de trabajo no se puede medir. El artículo (original en inglés): «un proceso que nadie puede observar no es uno que se pueda confiar con seguridad al software.»",
+      "REPAIR_BOUNDARY_BROKEN": "El límite de integración está roto: una interfaz no admitida, ninguna base legal, o un dato que solo existe en la cabeza de alguien.",
+      "REPAIR_NO_REFERENCE_NO_THRESHOLD": "No hay conjunto de referencia ni umbral. El artículo (original en inglés): «Si no puede reunir una referencia a partir de su propio historial, ha descubierto que el flujo de trabajo todavía no es lo bastante observable.»",
+      "REPAIR_THRESHOLD_WITHOUT_REFERENCE": "Un umbral sin un conjunto de referencia no puede probarse antes de producción.",
+      "REPAIR_OUTPUT_INCONSISTENT": "El resultado es incoherente, algo que el artículo nombra como condición de REPAIR_FIRST.",
+      "REPAIR_ROLLBACK_INCOMPLETE": "La reversión o el registro de auditoría están incompletos, así que un fallo podría producirse antes de que nadie lo advierta.",
+      "DEFER_VALUE_NOT_CLEAR": "El valor medido no supera con claridad el coste actual, algo que el artículo nombra como condición de DEFER.",
+      "DEFER_NON_AI_COMPARABLE": "Una opción sin IA es más o menos comparable, así que una solución con IA aún no se ha ganado su lugar.",
+      "DEFER_DEPENDENCY_CHANGING": "Una dependencia está cambiando, algo que el artículo nombra como condición de DEFER.",
+      "BUILD_ALL_CONDITIONS_MET": "Se cumplen todas las condiciones que el artículo fija para BUILD: resultado útil para decidir, línea base medida, ninguna alternativa sin IA superior, límite de integración limpio, modos de fallo con responsables y reversión, y un conjunto de referencia con un umbral.",
+      "INSUFFICIENT_UNANSWERED": "Sin responder: {list}."
+    },
+    "unanswered_item": "pregunta {n}",
+    "unanswered_join": ", ",
+    "questions": {
+      "q1": {
+        "text": "¿Qué decisión o resultado debe producir el flujo de trabajo?",
+        "hint": "Empiece por el resultado, no por los pasos. Nombre lo que una persona usa para actuar, y quién lo consume.",
+        "evidence_label": "El dato que puede anotar",
+        "placeholder": "p. ej. Una factura de proveedor aprobada, que usa el responsable de control financiero.",
+        "choices": {
+          "useful": {
+            "form": "Un resultado concreto sobre el que actúa una persona identificada, y es coherente",
+            "record": "Resultado útil para decidir y coherente, con un consumidor identificado"
+          },
+          "inconsistent": {
+            "form": "Un resultado concreto, pero es incoherente o no inspira confianza",
+            "record": "Resultado concreto, pero incoherente o poco fiable"
+          },
+          "not_useful": {
+            "form": "Ningún resultado claro que sirva para decidir, o nadie actúa sobre él",
+            "record": "Ningún resultado claro que sirva para decidir"
+          }
+        }
+      },
+      "q2": {
+        "text": "¿Dónde se concentran realmente el tiempo o los fallos?",
+        "hint": "Una línea base en una unidad directamente observable: minutos manuales por elemento, número de repeticiones de trabajo, tiempo de espera, tasa de excepciones. Medida, no estimada.",
+        "evidence_label": "El dato que puede anotar",
+        "placeholder": "p. ej. Mediana de 14 min/elemento, 22 % de excepciones, medido durante 3 semanas.",
+        "choices": {
+          "measured": {
+            "form": "Medido con datos reales, y el valor justifica el trabajo",
+            "record": "Línea base medida con datos reales; el valor justifica el trabajo"
+          },
+          "measured_low": {
+            "form": "Medido, pero el valor no supera con claridad el coste actual",
+            "record": "Línea base medida; el valor no supera con claridad el coste actual"
+          },
+          "unmeasured": {
+            "form": "No se puede medir hoy, o las únicas cifras son estimaciones",
+            "record": "No se puede medir hoy"
+          }
+        }
+      },
+      "q3": {
+        "text": "¿Cuál es la mejor alternativa sin IA?",
+        "hint": "Eliminar el paso, un cambio de configuración, una integración sencilla, una regla determinista o un producto ya existente.",
+        "evidence_label": "El dato que puede anotar",
+        "placeholder": "p. ej. Una regla nativa del ERP cubre el 80 % de los casos; el resto es realmente no estructurado.",
+        "choices": {
+          "none_dominates": {
+            "form": "Se han estudiado y ninguna es claramente mejor que un paso con IA",
+            "record": "Alternativas sin IA estudiadas; ninguna es claramente mejor"
+          },
+          "comparable": {
+            "form": "Una opción sin IA es más o menos comparable en coste y riesgo",
+            "record": "Una opción sin IA es más o menos comparable"
+          },
+          "dominates": {
+            "form": "Una opción sin IA elimina por completo la necesidad",
+            "record": "Una opción sin IA elimina la necesidad"
+          }
+        }
+      },
+      "q4": {
+        "text": "¿Qué sistemas y datos hay que tocar?",
+        "hint": "Cada sistema del que se lee y en el que se escribe, y cada dato que vive en la cabeza de alguien, en una bandeja de entrada o en una hoja de cálculo personal.",
+        "evidence_label": "El dato que puede anotar",
+        "placeholder": "p. ej. Lee el CRM (API) y el buzón compartido; una regla de aprobación no está documentada.",
+        "choices": {
+          "clean": {
+            "form": "Cada entrada tiene una interfaz admitida y una base legal",
+            "record": "Cada entrada tiene una interfaz admitida y una base legal"
+          },
+          "changing": {
+            "form": "Limpio, pero una dependencia está cambiando (migración, aclaración normativa)",
+            "record": "Limpio, pero una dependencia está cambiando"
+          },
+          "broken": {
+            "form": "Una entrada no tiene interfaz admitida, no tiene base legal, o solo existe en la cabeza de alguien",
+            "record": "Una entrada no tiene interfaz admitida, no tiene base legal, o solo existe en la cabeza de alguien"
+          }
+        }
+      },
+      "q5": {
+        "text": "¿Qué puede fallar y quién se da cuenta?",
+        "hint": "Para cada modo de fallo: ¿interviene una persona antes de que el efecto se produzca?, ¿cómo se revierte? y ¿qué registro de auditoría existe? Nombre lo único que nunca debe fallar en silencio.",
+        "evidence_label": "Lo único que nunca debe fallar en silencio",
+        "placeholder": "p. ej. Un precio equivocado que llega a un cliente.",
+        "choices": {
+          "owned": {
+            "form": "Los modos de fallo están nombrados, con responsables, reversión y registro de auditoría",
+            "record": "Modos de fallo nombrados, con responsables, reversión y registro de auditoría"
+          },
+          "partial": {
+            "form": "Nombrados, pero la reversión o el registro de auditoría están incompletos",
+            "record": "Nombrados, pero reversión o registro de auditoría incompletos"
+          },
+          "unacceptable": {
+            "form": "Los modos de fallo no pueden hacerse aceptables",
+            "record": "Los modos de fallo no pueden hacerse aceptables"
+          }
+        }
+      },
+      "q6": {
+        "text": "¿Qué significa «suficientemente bueno» antes de pasar a producción?",
+        "hint": "Un conjunto de referencia de casos reales pasados con resultados correctos conocidos, una medida acordada y un umbral por debajo del cual no entra en producción.",
+        "evidence_label": "El dato que puede anotar",
+        "placeholder": "p. ej. 300 tickets pasados con su enrutamiento conocido; se activa al 95 % sobre ese conjunto.",
+        "choices": {
+          "reference": {
+            "form": "Existen un conjunto de referencia y un umbral acordado, o pueden reunirse ahora",
+            "record": "Existen un conjunto de referencia y un umbral, o pueden reunirse ahora"
+          },
+          "threshold_only": {
+            "form": "Hay un umbral acordado, pero todavía no se puede reunir un conjunto de referencia",
+            "record": "Umbral acordado, pero aún sin conjunto de referencia"
+          },
+          "none": {
+            "form": "No existe ni un conjunto de referencia ni un umbral",
+            "record": "Ni conjunto de referencia ni umbral"
+          }
+        }
+      }
+    },
+    "q7_text": "¿Cuál es la decisión hoy?",
+    "q7_hint": "El artículo es firme en esto: elija exactamente un veredicto y anote la evidencia que lo respalda. No se vaya con un «quizá». La recomendación de abajo es un insumo para esa decisión, no la decisión.",
+    "record": {
+      "title": "# Evaluación de automatización de flujos de trabajo — registro de una página",
+      "date": "Fecha: {date}",
+      "method": "Método: \"Before You Automate a Workflow: 7 Questions That Decide BUILD, REPAIR_FIRST, DEFER, or STOP\"",
+      "source": "Fuente: https://articles.firstaimovers.com/articles/before-you-automate-a-workflow-7-questions/",
+      "recommendation": "## Recomendación provisional: {verdict}",
+      "provisional": [
+        "Esta recomendación es provisional y se produjo en el navegador a partir de las",
+        "opciones seleccionadas abajo. No es un asesoramiento, una auditoría ni una certificación,",
+        "y no contiene ninguna estimación de ahorro, coste o tiempo."
+      ],
+      "why": "## Por qué",
+      "next": "## Siguiente paso",
+      "answers": "## Las siete respuestas",
+      "answer": "   Respuesta: {text}",
+      "evidence": "   Evidencia: {text}",
+      "unanswered": "(sin responder)",
+      "q7": "7. ¿Cuál es la decisión hoy?",
+      "verdict_of_record": "   Veredicto registrado: ____________________  (BUILD / REPAIR_FIRST / DEFER / STOP)",
+      "decided_by": "   Decidido por: ____________________   Fecha: ____________",
+      "talk": "Para hablarlo: https://www.firstaimovers.com/contact",
+      "data_h": "## Datos del registro (legibles por máquina)",
+      "filename": "evaluacion-flujo-de-trabajo-{date}.md"
+    }
+  }
+}

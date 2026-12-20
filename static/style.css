@@ -1082,7 +1082,46 @@ html[data-theme="dark"] .search-box input[type="search"] {
 .assess-verdict[data-verdict="INSUFFICIENT_EVIDENCE"] { color: var(--muted); font-size: 1.25rem; }
 .assess-verdict-gloss { margin-top: 0; }
 .assess-provisional { font-size: 0.93rem; color: var(--muted); }
+/* Language and regional-wording controls: real links, wrapping on a phone. */
+.assess-langbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.1rem; margin: 0.5rem 0 1.1rem; }
+#assess-langnav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+#assess-langnav a {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  text-decoration: none;
+}
+#assess-langnav a[aria-current="page"] { border-color: var(--accent); font-weight: 700; }
+.assess-regionlabel { color: var(--muted); font-size: 0.9rem; }
+.assess-langbar select {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+  max-width: 100%;
+}
+.assess-verdict-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem; margin: 0.2rem 0 0.4rem; }
+.assess-verdict-label { color: var(--muted); font-size: 0.93rem; }
+.assess-verdict-line .assess-verdict { margin: 0; }
+.assess-verdict-name { color: var(--muted); }
+.assess-message { margin: 1rem 0; }
+.assess-message textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+  resize: vertical;
+}
+/* Long translated words and the English verdict ids must wrap, never push the page sideways. */
+.assess-options label, .assess-hint, .assess-result li, .assess-notice p { overflow-wrap: anywhere; }
 @media print {
-  .site, .assess-form, .assess-actions, .skip-link, .breadcrumb { display: none !important; }
+  .site, .assess-form, .assess-actions, .skip-link, .breadcrumb, .assess-langbar, .assess-message { display: none !important; }
   .assess-result { border: none; padding: 0; background: none; }
 }

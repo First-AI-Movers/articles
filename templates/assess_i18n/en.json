@@ -1,0 +1,257 @@
+{
+  "language": "en",
+  "native_name": "English",
+  "status": "published",
+  "default_region": "en-GB",
+  "regions": {
+    "en-GB": {
+      "label": "United Kingdom",
+      "overrides": {}
+    },
+    "en-US": {
+      "label": "United States",
+      "overrides": {
+        "notice_2": "It is a structured aid to your own judgment, not advice, an audit, or any form of certification. It produces no estimate of savings, cost or time: the article is explicit that the baseline must be measured by you, and this page cannot measure it."
+      }
+    }
+  },
+  "review": {
+    "source": "original English copy of the page, unchanged",
+    "blind_backmap": "not applicable (reference language)"
+  },
+  "strings": {
+    "title": "Workflow Automation Assessment — First AI Movers",
+    "description": "Answer seven questions about one workflow and get a provisional BUILD, REPAIR_FIRST, DEFER or STOP recommendation. Runs entirely in your browser.",
+    "crumb_aria": "Breadcrumb",
+    "crumb_home": "Home",
+    "crumb_page": "Workflow Assessment",
+    "h1": "Workflow Automation Assessment",
+    "lede_1": "Answer seven questions about ",
+    "lede_strong": "one",
+    "lede_2": " workflow. You get a provisional verdict — BUILD, REPAIR_FIRST, DEFER or STOP — with the reasons behind it, and a one-page record you can download.",
+    "method_1": "This applies the method published in",
+    "article_title": "Before You Automate a Workflow: 7 Questions That Decide BUILD, REPAIR_FIRST, DEFER, or STOP",
+    "method_2": ". Read the article for the reasoning behind each question.",
+    "lang_nav_label": "Language",
+    "region_label": "Regional wording",
+    "notice_strong": "Everything stays in your browser.",
+    "notice_1": " This tool makes no network requests, calls no AI model, and stores nothing — not on a server and not on this device. Closing the tab discards your answers. The downloaded record is generated locally. This page loads no third-party script and no analytics.",
+    "notice_2": "It is a structured aid to your own judgement, not advice, an audit, or any form of certification. It produces no estimate of savings, cost or time: the article is explicit that the baseline must be measured by you, and this page cannot measure it.",
+    "optional": "(optional)",
+    "submit": "Show recommendation",
+    "reset": "Clear answers",
+    "download": "Download one-page record",
+    "print": "Print",
+    "result_h2": "Provisional recommendation",
+    "why_h3": "Why",
+    "next_h3": "What the article says to do next",
+    "enquiry_1": "Want to talk a verdict through with someone? See ",
+    "enquiry_services": "First AI Movers services",
+    "enquiry_2": " or ",
+    "enquiry_contact": "get in touch",
+    "enquiry_3": ". These are ordinary links: nothing from this page goes with you unless you choose to share it.",
+    "provisional_strong": "This is provisional.",
+    "provisional_rest": " It reflects only the options you selected. The verdict of record is the one you write down in question 7, with the evidence behind it.",
+    "message_h3": "A message you can write yourself (optional)",
+    "message_intro": "Nothing is sent from this page. If you want to start a conversation, you can copy these three lines into your own email. They hold none of your answers.",
+    "message_label": "Three-line message, ready to copy",
+    "message_text": "Hello, I used the Workflow Automation Assessment and would like to talk about one workflow.\nMy name and organisation: \nThe best way to reach me: ",
+    "message_copy": "Copy the three lines",
+    "message_copied": "Copied to your clipboard. Nothing was sent.",
+    "message_select": "Select the text above and copy it.",
+    "verdict_label": "Provisional recommendation:",
+    "verdicts": {
+      "BUILD": {
+        "name": "Build",
+        "gloss": "The outcome is decision-useful, the baseline is measured, no non-AI alternative dominates, the integration boundary is clean, failure modes have owners and rollbacks, and a reference with a threshold exists.",
+        "next": "Proceed to the smallest implementation that can be tested against that reference."
+      },
+      "REPAIR_FIRST": {
+        "name": "Repair first",
+        "gloss": "The workflow is worth automating but is not ready. The article calls this the most common honest verdict.",
+        "next": "Fix the named dependency first, then run these seven questions again."
+      },
+      "DEFER": {
+        "name": "Defer",
+        "gloss": "Automation is plausible, but the expected value does not beat the current cost, or a dependency is changing.",
+        "next": "Set the condition that reopens the decision and a date to re-check it."
+      },
+      "STOP": {
+        "name": "Stop",
+        "gloss": "The workflow should not be automated.",
+        "next": "Retire the idea explicitly, so it does not come back as someone else’s project."
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "name": "Insufficient evidence",
+        "gloss": "Not every question is answered yet, so no verdict is honest.",
+        "next": "Answer the remaining questions. An unanswered question is itself a finding — it usually means the fact is not known."
+      }
+    },
+    "reasons": {
+      "STOP_OUTPUT_NOT_USEFUL": "The output is not decision-useful. The article: \"A workflow whose output is not decision-useful … is a candidate for removal, not for automation.\"",
+      "STOP_NON_AI_REMOVES_NEED": "A non-AI alternative removes the need, which the article lists as a STOP condition.",
+      "STOP_FAILURE_UNACCEPTABLE": "The failure modes cannot be made acceptable, which the article lists as a STOP condition.",
+      "REPAIR_NOT_MEASURABLE": "The workflow cannot be measured. The article: \"a process nobody can observe is not one you can safely hand to software.\"",
+      "REPAIR_BOUNDARY_BROKEN": "The integration boundary is broken — an unsupported interface, no lawful basis, or a fact that exists only in someone’s head.",
+      "REPAIR_NO_REFERENCE_NO_THRESHOLD": "No reference set and no threshold. The article: \"If you cannot assemble a reference from your own history, you have learned that the workflow is not yet observable enough.\"",
+      "REPAIR_THRESHOLD_WITHOUT_REFERENCE": "A threshold without a reference set cannot be tested before production.",
+      "REPAIR_OUTPUT_INCONSISTENT": "The output is inconsistent, which the article names as a REPAIR_FIRST condition.",
+      "REPAIR_ROLLBACK_INCOMPLETE": "Rollback or the audit trail is incomplete, so a failure could land before anyone notices.",
+      "DEFER_VALUE_NOT_CLEAR": "The measured value does not clearly beat the current cost, which the article names as a DEFER condition.",
+      "DEFER_NON_AI_COMPARABLE": "A non-AI option is roughly comparable, so an AI build has not yet earned its place.",
+      "DEFER_DEPENDENCY_CHANGING": "A dependency is changing, which the article names as a DEFER condition.",
+      "BUILD_ALL_CONDITIONS_MET": "Every condition the article sets for BUILD is met: decision-useful output, measured baseline, no dominating non-AI alternative, clean integration boundary, owned failure modes with rollback, and a reference with a threshold.",
+      "INSUFFICIENT_UNANSWERED": "Unanswered: {list}."
+    },
+    "unanswered_item": "question {n}",
+    "unanswered_join": ", ",
+    "questions": {
+      "q1": {
+        "text": "What decision or outcome does the workflow exist to produce?",
+        "hint": "Start with the output, not the steps. Name the thing a person acts on, and who consumes it.",
+        "evidence_label": "The fact you can write down",
+        "placeholder": "e.g. An approved supplier invoice, consumed by the finance controller.",
+        "choices": {
+          "useful": {
+            "form": "A specific output a named person acts on, and it is consistent",
+            "record": "Decision-useful and consistent output, with a named consumer"
+          },
+          "inconsistent": {
+            "form": "A specific output, but it is inconsistent or not trusted",
+            "record": "Specific output, but inconsistent or not trusted"
+          },
+          "not_useful": {
+            "form": "No clear decision-useful output, or nobody acts on it",
+            "record": "No clear decision-useful output"
+          }
+        }
+      },
+      "q2": {
+        "text": "Where is time or failure actually concentrated?",
+        "hint": "A baseline in a directly observable unit: manual minutes per item, rework count, wait time, exception rate. Measured, not estimated.",
+        "evidence_label": "The fact you can write down",
+        "placeholder": "e.g. 14 min/item median, 22% exception rate, measured over 3 weeks.",
+        "choices": {
+          "measured": {
+            "form": "Measured from real data, and the value justifies the work",
+            "record": "Baseline measured from real data; value justifies the work"
+          },
+          "measured_low": {
+            "form": "Measured, but the value does not clearly beat the current cost",
+            "record": "Baseline measured; value does not clearly beat current cost"
+          },
+          "unmeasured": {
+            "form": "Not measurable today, or the only numbers are estimates",
+            "record": "Not measurable today"
+          }
+        }
+      },
+      "q3": {
+        "text": "What is the strongest non-AI alternative?",
+        "hint": "Removing the step, a configuration change, a plain integration, a deterministic rule, or an existing product.",
+        "evidence_label": "The fact you can write down",
+        "placeholder": "e.g. Native ERP rule covers 80% of cases; the rest is genuinely unstructured.",
+        "choices": {
+          "none_dominates": {
+            "form": "Considered, and none of them dominates an AI step",
+            "record": "Non-AI alternatives considered; none dominates"
+          },
+          "comparable": {
+            "form": "A non-AI option is roughly comparable on cost and risk",
+            "record": "A non-AI option is roughly comparable"
+          },
+          "dominates": {
+            "form": "A non-AI option removes the need entirely",
+            "record": "A non-AI option removes the need"
+          }
+        }
+      },
+      "q4": {
+        "text": "Which systems and data must be touched?",
+        "hint": "Every system read from and written to, and every fact that lives in someone's head, inbox or personal spreadsheet.",
+        "evidence_label": "The fact you can write down",
+        "placeholder": "e.g. Reads CRM (API) and the shared mailbox; one approval rule is undocumented.",
+        "choices": {
+          "clean": {
+            "form": "Every input has a supported interface and a lawful basis",
+            "record": "Every input has a supported interface and a lawful basis"
+          },
+          "changing": {
+            "form": "Clean, but a dependency is changing (migration, regulatory clarification)",
+            "record": "Clean, but a dependency is changing"
+          },
+          "broken": {
+            "form": "An input has no supported interface, no lawful basis, or exists only in someone's head",
+            "record": "An input has no supported interface, no lawful basis, or exists only in someone’s head"
+          }
+        }
+      },
+      "q5": {
+        "text": "What can fail, and who notices?",
+        "hint": "For each failure mode: is a human in the loop before the effect lands, how is it rolled back, and what audit trail exists? Name the one thing that must never fail silently.",
+        "evidence_label": "The one thing that must never fail silently",
+        "placeholder": "e.g. A wrong price reaching a customer.",
+        "choices": {
+          "owned": {
+            "form": "Failure modes are named, with owners, rollback and an audit trail",
+            "record": "Failure modes named, with owners, rollback and audit trail"
+          },
+          "partial": {
+            "form": "Named, but rollback or the audit trail is incomplete",
+            "record": "Named, but rollback or audit trail incomplete"
+          },
+          "unacceptable": {
+            "form": "The failure modes cannot be made acceptable",
+            "record": "Failure modes cannot be made acceptable"
+          }
+        }
+      },
+      "q6": {
+        "text": "What does \"good enough\" mean before production?",
+        "hint": "A reference set of real past items with known correct outcomes, an agreed measure, and a threshold below which it stays out of production.",
+        "evidence_label": "The fact you can write down",
+        "placeholder": "e.g. 300 past tickets with known routing; switch on at 95% on that set.",
+        "choices": {
+          "reference": {
+            "form": "A reference set and an agreed threshold exist, or can be assembled now",
+            "record": "Reference set and threshold exist or can be assembled now"
+          },
+          "threshold_only": {
+            "form": "A threshold is agreed, but no reference set can be assembled yet",
+            "record": "Threshold agreed, but no reference set yet"
+          },
+          "none": {
+            "form": "Neither a reference set nor a threshold exists",
+            "record": "Neither a reference set nor a threshold"
+          }
+        }
+      }
+    },
+    "q7_text": "What is the decision today?",
+    "q7_hint": "The article is firm on this: pick exactly one verdict and record the evidence behind it. Do not leave with a \"maybe\". The recommendation below is an input to that decision, not the decision.",
+    "record": {
+      "title": "# Workflow automation assessment — one-page record",
+      "date": "Date: {date}",
+      "method": "Method: \"Before You Automate a Workflow: 7 Questions That Decide BUILD, REPAIR_FIRST, DEFER, or STOP\"",
+      "source": "Source: https://articles.firstaimovers.com/articles/before-you-automate-a-workflow-7-questions/",
+      "recommendation": "## Provisional recommendation: {verdict}",
+      "provisional": [
+        "This recommendation is provisional and was produced in the browser from the",
+        "options selected below. It is not advice, an audit, or a certification, and it",
+        "contains no estimate of savings, cost or time."
+      ],
+      "why": "## Why",
+      "next": "## Next step",
+      "answers": "## The seven answers",
+      "answer": "   Answer: {text}",
+      "evidence": "   Evidence: {text}",
+      "unanswered": "(unanswered)",
+      "q7": "7. What is the decision today?",
+      "verdict_of_record": "   Verdict of record: ____________________  (BUILD / REPAIR_FIRST / DEFER / STOP)",
+      "decided_by": "   Decided by: ____________________   Date: ____________",
+      "talk": "To talk this through: https://www.firstaimovers.com/contact",
+      "data_h": "## Record data (machine-readable)",
+      "filename": "workflow-assessment-{date}.md"
+    }
+  }
+}

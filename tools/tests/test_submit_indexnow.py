@@ -239,7 +239,8 @@ class TestIndexNow:
         base = rl.SITE_BASE
         # The working product pages `build_sitemap` advertises — the same tuple
         # in tools/rebuild_local.py; keep this curated set in step with it.
-        product_pages = ("ask", "assess", "demos")
+        # The assessment is one equivalent page per published language.
+        product_pages = ("ask", "assess", "es/assess", "pt/assess", "fr/assess", "demos")
         expected = {f"{base}/", f"{base}/about/", f"{base}/topics/"} | {
             f"{base}/{page}/" for page in product_pages
         } | {

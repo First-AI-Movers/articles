@@ -1,0 +1,105 @@
+{
+  "_note": "Eight regional fixtures: the wording that must differ between regions of one language, checked in Python on the resolved catalog (test_assess_locales.py) and in a browser on the served page (assess.spec.ts). Add a region only with a fixture.",
+  "en-GB": {
+    "path": "/assess/",
+    "equals": {
+      "reset": "Clear answers"
+    },
+    "contains": {
+      "notice_2": "judgement"
+    },
+    "not_contains": {
+      "notice_2": "judgment"
+    }
+  },
+  "en-US": {
+    "path": "/assess/",
+    "equals": {
+      "reset": "Clear answers"
+    },
+    "contains": {
+      "notice_2": "judgment"
+    },
+    "not_contains": {
+      "notice_2": "judgement"
+    }
+  },
+  "es-ES": {
+    "path": "/es/assess/",
+    "equals": {
+      "reset": "Borrar respuestas",
+      "enquiry_contact": "p\u00f3ngase en contacto"
+    },
+    "contains": {
+      "notice_2": "coste"
+    },
+    "not_contains": {
+      "notice_2": "costo"
+    }
+  },
+  "es-MX": {
+    "path": "/es/assess/",
+    "equals": {
+      "reset": "Limpiar respuestas",
+      "enquiry_contact": "cont\u00e1ctenos"
+    },
+    "contains": {
+      "notice_2": "costo"
+    },
+    "not_contains": {
+      "notice_2": "coste"
+    }
+  },
+  "pt-PT": {
+    "path": "/pt/assess/",
+    "equals": {
+      "download": "Descarregar registo de uma p\u00e1gina",
+      "enquiry_contact": "entre em contacto"
+    },
+    "contains": {
+      "notice_2": "poupan\u00e7a"
+    },
+    "not_contains": {
+      "notice_2": "economia"
+    }
+  },
+  "pt-BR": {
+    "path": "/pt/assess/",
+    "equals": {
+      "download": "Baixar registro de uma p\u00e1gina",
+      "enquiry_contact": "entre em contato"
+    },
+    "contains": {
+      "notice_2": "economia"
+    },
+    "not_contains": {
+      "notice_2": "poupan\u00e7a"
+    }
+  },
+  "fr-FR": {
+    "path": "/fr/assess/",
+    "equals": {
+      "enquiry_contact": "contactez-nous",
+      "questions.q1.text": "Quelle d\u00e9cision ou quel r\u00e9sultat le flux de travail est-il cens\u00e9 produire\u00a0?"
+    },
+    "contains": {
+      "message_intro": "e-mail"
+    },
+    "not_contains": {
+      "message_intro": "courriel"
+    }
+  },
+  "fr-CA": {
+    "path": "/fr/assess/",
+    "equals": {
+      "enquiry_contact": "communiquez avec nous",
+      "questions.q1.text": "Quelle d\u00e9cision ou quel r\u00e9sultat le flux de travail est-il cens\u00e9 produire?"
+    },
+    "contains": {
+      "message_intro": "courriel"
+    },
+    "not_contains": {
+      "message_intro": "e-mail"
+    }
+  }
+}

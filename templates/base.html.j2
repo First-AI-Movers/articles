@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
+{#- privacy_strict (the /assess/ pages): nothing is read from or written to device storage,
+    and no analytics script is loaded, so the page's "no network request, stores nothing"
+    promise is true of the whole page, not only of the tool script. -#}
+{% if not privacy_strict %}<script>
 (function() {
   var stored = localStorage.getItem('theme');
   if (stored === 'light' || stored === 'dark') {
@@ -11,7 +14,7 @@
   }
 })();
 </script>
-<title>{% block title %}{{ site_title }}{% endblock %}</title>
+{% endif %}<title>{% block title %}{{ site_title }}{% endblock %}</title>
 <meta name="description" content="{% block description %}{{ site_description }}{% endblock %}">
 <meta name="ai-training" content="permitted; license=CC-BY-4.0; attribution-required">
 {% block robots %}<meta name="robots" content="index, follow">{% endblock %}
@@ -36,7 +39,7 @@
 <link rel="stylesheet" href="{{ rel_root }}style.css">
 {% block hreflang %}{% endblock %}
 {% block head_extra %}{% endblock %}
-<script>
+{% if not privacy_strict %}<script>
 window.goatcounter = window.goatcounter || {};
 window.goatcounter.path = function () {
   return location.pathname + location.search;
@@ -48,10 +51,10 @@ window.goatcounter.path = function () {
   src="https://gc.zgo.at/count.v5.js"
   crossorigin="anonymous"
   integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
-</head>
+{% endif %}</head>
 <body>
-<a href="#main-content" class="skip-link">Skip to content</a>
-<header class="site">
+<a href="#main-content" class="skip-link"{% if chrome_lang %} lang="{{ chrome_lang }}"{% endif %}>Skip to content</a>
+<header class="site"{% if chrome_lang %} lang="{{ chrome_lang }}"{% endif %}>
   <a class="brand" href="{{ rel_root }}">First AI Movers — Archive</a>
   <nav aria-label="Primary">
     <a href="{{ rel_root }}">Home</a>
@@ -69,7 +72,7 @@ window.goatcounter.path = function () {
 {% block content %}{% endblock %}
 </main>
 
-<footer class="site">
+<footer class="site"{% if chrome_lang %} lang="{{ chrome_lang }}"{% endif %}>
   <div class="row">
     <span>Archive of <a href="https://firstaimovers.com">First AI Movers</a> by <a href="https://drhernanicosta.com">Dr. Hernani Costa</a>, PhD</span>
   </div>
@@ -105,8 +108,8 @@ window.goatcounter.path = function () {
     var current = document.documentElement.getAttribute('data-theme') || 'dark';
     var next = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    updateState();
+{% if not privacy_strict %}    localStorage.setItem('theme', next);
+{% endif %}    updateState();
   });
 })();
 </script>
