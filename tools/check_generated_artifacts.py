@@ -14,6 +14,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from rebuild_local import SITE_BASE, SITEMAP_BUILD_DATE_PAGES
+
 # --- generation-timestamp normalization ---------------------------------------
 # rebuild_local.py stamps a *generation date* (`date.today()`) into a few fields:
 # index.json `last_updated`, the llms-*.txt `- Generated:`
@@ -29,12 +31,10 @@ from pathlib import Path
 # content-freshness change must still fail the check.
 _DATE = rb"\d{4}-\d{2}-\d{2}"
 _DATE_PLACEHOLDER = b"<GENERATION-DATE>"
-# Sitemap loc paths whose <lastmod> is the build date (NOT a content date), per
-# rebuild_local.build_sitemap(). Keep in sync with that function.
-_SITEMAP_STATIC_LOCS = (
-    b"https://articles.firstaimovers.com/",
-    b"https://articles.firstaimovers.com/about/",
-    b"https://articles.firstaimovers.com/topics/",
+# Sitemap loc paths whose <lastmod> is the build date (NOT a content date). The list is
+# owned by rebuild_local.SITEMAP_BUILD_DATE_PAGES, the same one build_sitemap() writes.
+_SITEMAP_STATIC_LOCS = tuple(
+    f"{SITE_BASE}/{page}".encode() for page in SITEMAP_BUILD_DATE_PAGES
 )
 
 

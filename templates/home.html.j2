@@ -34,6 +34,20 @@
   "founder": {"@id": "https://drhernanicosta.com/#person"}
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "First AI Movers Article Archive MCP server",
+  "description": "A free, read-only MCP server that lets an AI assistant search this archive and read whole articles with sources, with no account or key.",
+  "url": "https://articles-api.firstaimovers.com/mcp",
+  "applicationCategory": "DeveloperApplication",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "author": {"@id": "https://drhernanicosta.com/#person"},
+  "publisher": {"@id": "https://www.firstaimovers.com/#organization"}
+}
+</script>
 {% endblock %}
 
 {% block content %}
@@ -62,6 +76,15 @@
 </div>
 
 <p class="browse-all"><a href="{{ rel_root }}topics/">Browse all {{ topics_with_page|length }} topic pages →</a></p>
+
+<div class="data-links" id="connect-mcp" data-testid="mcp-connect">
+  <h3>Connect an AI assistant</h3>
+  <ul>
+    <li>MCP server: <code>https://articles-api.firstaimovers.com/mcp</code> (read-only, free, no account or key)</li>
+    <li>Claude Code: <code>claude mcp add --transport http faim-articles https://articles-api.firstaimovers.com/mcp</code></li>
+    <li>Cite: article text is CC BY 4.0. Credit the author, Dr. Hernani Costa, and link the canonical URL each result carries. <a href="{{ rel_root }}demos/#connect">Connection details</a></li>
+  </ul>
+</div>
 
 <div class="data-links">
   <h3>Machine-readable surfaces</h3>
