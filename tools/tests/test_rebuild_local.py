@@ -462,6 +462,25 @@ class TestBuildSite:
         assert 'rel="canonical" href="https://articles.firstaimovers.com/"' in home
         assert 'name="robots" content="index, follow"' in home
 
+    def test_home_page_carries_mcp_connection_and_one_organization(self, monkeypatch, tmp_path):
+        site = self._run(monkeypatch, tmp_path,
+                         self._synthetic_index({"AI Governance": 6}))
+        home = (site / "index.html").read_text(encoding="utf-8")
+        visible = re.sub(r'<script.*?</script>', "", home, flags=re.DOTALL)
+        assert 'data-testid="mcp-connect"' in visible
+        assert "https://articles-api.firstaimovers.com/mcp" in visible
+        assert "CC BY 4.0" in visible and "canonical URL" in visible
+        schemas = [json.loads(item) for item in re.findall(
+            r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>',
+            home, re.DOTALL,
+        )]
+        types = [item["@type"] for item in schemas]
+        assert types.count("Organization") == 1 and types.count("WebSite") == 1
+        app = next(item for item in schemas if item["@type"] == "SoftwareApplication")
+        assert app["url"] == "https://articles-api.firstaimovers.com/mcp"
+        assert app["publisher"] == {"@id": "https://www.firstaimovers.com/#organization"}
+        assert app["url"] in visible  # structured data states only what the page shows
+
     def test_topics_index_lists_all_topics(self, monkeypatch, tmp_path):
         site = self._run(monkeypatch, tmp_path,
                          self._synthetic_index({"AI Governance": 6, "AI Agents": 2}))

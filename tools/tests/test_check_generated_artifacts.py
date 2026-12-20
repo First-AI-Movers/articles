@@ -193,6 +193,16 @@ class TestNormalizeGenerationDates:
                 b"  <lastmod>%s</lastmod>\n  <changefreq>weekly</changefreq>\n</url>")
         assert _n("sitemap.xml", tmpl % b"2026-06-06") == _n("sitemap.xml", tmpl % b"2026-06-21")
 
+    def test_every_build_date_sitemap_page_is_normalized(self):
+        # Locks the 2026-12-20 failure: /ask/, /assess/, /demos/ were added to the
+        # sitemap with a build-date lastmod but not to the normalization list.
+        from rebuild_local import SITE_BASE, SITEMAP_BUILD_DATE_PAGES
+        assert {"ask/", "assess/", "demos/"} <= set(SITEMAP_BUILD_DATE_PAGES)
+        tmpl = (b"<url>\n  <loc>%s</loc>\n  <lastmod>%s</lastmod>\n</url>")
+        for page in SITEMAP_BUILD_DATE_PAGES:
+            loc = f"{SITE_BASE}/{page}".encode()
+            assert _n("sitemap.xml", tmpl % (loc, b"2026-12-14")) == _n("sitemap.xml", tmpl % (loc, b"2026-12-20")), page
+
     # --- content dates MUST NOT be normalized (real freshness changes still fail) ---
 
     def test_sitemap_topic_hub_lastmod_is_NOT_normalized(self):

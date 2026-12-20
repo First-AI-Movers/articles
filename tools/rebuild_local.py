@@ -343,6 +343,12 @@ def _topics_with_page(index):
     return counts, pageable, max_dates
 
 
+# Static pages whose sitemap <lastmod> is the build date, not a content date. The one
+# list build_sitemap() writes and check_generated_artifacts.py normalizes, so a page
+# added here can never again make the drift check fail on a build-date-only diff.
+SITEMAP_BUILD_DATE_PAGES = ("", "about/", "topics/", "ask/", "assess/", "demos/")
+
+
 def build_sitemap(index):
     today = str(date.today())
     urlset = Element("urlset")
@@ -352,11 +358,11 @@ def build_sitemap(index):
     # homepage, author/topic indexes, working product pages, and topic hubs.
     # Raw data files, feeds, and cross-host canonical article URLs are
     # intentionally excluded — they belong on their own host's sitemap.
-    _add_url(urlset, f"{SITE_BASE}/", today, "weekly", "1.0")
-    _add_url(urlset, f"{SITE_BASE}/about/", today, "monthly", "0.6")
-    _add_url(urlset, f"{SITE_BASE}/topics/", today, "weekly", "0.7")
-    for page in ("ask", "assess", "demos"):
-        _add_url(urlset, f"{SITE_BASE}/{page}/", today, "monthly", "0.7")
+    page_cadence = {"": ("weekly", "1.0"), "about/": ("monthly", "0.6"),
+                    "topics/": ("weekly", "0.7")}
+    for page in SITEMAP_BUILD_DATE_PAGES:
+        changefreq, priority = page_cadence.get(page, ("monthly", "0.7"))
+        _add_url(urlset, f"{SITE_BASE}/{page}", today, changefreq, priority)
 
     # Topic hub pages — unique curated content we own. These are the strongest
     # self-canonical pages on this domain and should be advertised explicitly.
