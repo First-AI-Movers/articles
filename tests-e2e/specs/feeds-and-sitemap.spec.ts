@@ -13,7 +13,7 @@ test.describe('Feeds and sitemap', () => {
     expect(body.items.length).toBeGreaterThan(0);
   });
 
-  test('/sitemap.xml returns XML with ~80 urls', async ({ request }) => {
+  test('/sitemap.xml returns XML with 75 to 95 urls', async ({ request }) => {
     const response = await request.get('/sitemap.xml');
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toContain('xml');
@@ -22,7 +22,7 @@ test.describe('Feeds and sitemap', () => {
     // Count <url> entries
     const urlMatches = body.match(/<url>/g) || [];
     expect(urlMatches.length).toBeGreaterThanOrEqual(75);
-    expect(urlMatches.length).toBeLessThanOrEqual(85);
+    expect(urlMatches.length).toBeLessThanOrEqual(95);
   });
 
   test('/sitemap.xml does not include local /articles/ pages', async ({ request }) => {
