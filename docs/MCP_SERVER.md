@@ -167,6 +167,46 @@ cd mcp-server
 npm run deploy
 ```
 
+## MCP Registry listing
+
+The free anonymous remote endpoint is listed in the official MCP Registry
+(`registry.modelcontextprotocol.io`) as `io.github.First-AI-Movers/article-archive`, from
+[`server.json`](../server.json) at the repository root. The name is in the organization's own
+GitHub namespace; no domain, secret, account or fee is involved.
+
+- **Endpoint:** `https://articles-api.firstaimovers.com/mcp` (Streamable HTTP, anonymous, no API key)
+- **Version:** `1.0.0` (the Worker's `serverInfo.version`)
+- **Terms:** article text is CC BY 4.0; attribute the author and link the canonical URL each result carries. See [`LICENSE`](../LICENSE).
+
+**Quickstart**
+
+```bash
+# Claude Code
+claude mcp add --transport http first-ai-movers https://articles-api.firstaimovers.com/mcp
+```
+
+```json
+{ "mcpServers": { "first-ai-movers": { "type": "http", "url": "https://articles-api.firstaimovers.com/mcp" } } }
+```
+
+Then ask for `search_articles` with a `query` (optional `limit` and `topic`), or `list_topics` first.
+
+**Limitations, stated as they are**
+
+- The canonical URLs in results mix hosts (`www.firstaimovers.com/p/...` and `radar.firstaimovers.com/...`); each resolves, but a citing reader sees inconsistent hosts. Fixing that is a separate change.
+- No rate limit or usage policy is stated for the endpoint, and `initialize` carries no privacy notice.
+- Result relevance has not been graded by anyone independent. Lexical search by default; no quality claim is made against any other server.
+- Read-only retrieval of this archive's articles. There is no paid tier, and none is implied.
+
+**Publishing.** `.github/workflows/mcp-registry-publish.yml` publishes on a push to `main` that
+changes `server.json` (or by `workflow_dispatch` on `main`). It authenticates with the job's GitHub
+OIDC token (`id-token: write` on that job only), installs a pinned `mcp-publisher` after verifying its
+Sigstore bundle, skips publishing when that exact version is already listed, and ends with a readback:
+the registry search for `first-ai-movers` must return exactly one entry, and the remote must answer
+`initialize` with HTTP 200. A refusal fails the run with `REGISTRY_PUBLISH_REFUSED` and the registry's
+own message. The registry rejects a republished version, so **change `version` in `server.json` for
+every change to the listing.**
+
 ## Environment variables
 
 | Variable | Default | Description |
@@ -183,6 +223,7 @@ npm run deploy
   1. `mcp-server` — type check, Node unit tests, dry-run build
   2. `export-data` — Python contract tests, verify generated data is up to date
   3. `deploy` — gated deployment to Cloudflare Workers (only on `main` push)
+- **Registry listing:** `.github/workflows/mcp-registry-publish.yml` is a separate workflow with its own trigger (`server.json`); it never touches the Worker or the deploy gate
 
 ## Bundle size
 

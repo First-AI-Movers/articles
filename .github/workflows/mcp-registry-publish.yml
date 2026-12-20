@@ -1,0 +1,123 @@
+name: MCP Registry publish
+
+# Publishes `server.json` to the official MCP Registry for the organization's own
+# namespace (`io.github.First-AI-Movers/*`). Authentication is the GitHub Actions
+# OIDC token: no secret, no account and no fee. See docs/MCP_SERVER.md, "MCP
+# Registry listing".
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'server.json'
+      - '.github/workflows/mcp-registry-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-registry-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # Runs only on `main`; a dispatch of any other ref is skipped.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # GitHub OIDC token the registry exchanges for the org namespace
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.41
+      REGISTRY: https://registry.modelcontextprotocol.io
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read the server name and version
+        id: server
+        run: |
+          name="$(jq -er '.name' server.json)"
+          version="$(jq -er '.version' server.json)"
+          remote="$(jq -er '.remotes[0].url' server.json)"
+          {
+            echo "name=$name"
+            echo "version=$version"
+            echo "remote=$remote"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Check whether this version is already published
+        id: published
+        env:
+          NAME: ${{ steps.server.outputs.name }}
+          VERSION: ${{ steps.server.outputs.version }}
+        run: |
+          encoded="$(jq -rn --arg n "$NAME" '$n | @uri')"
+          code="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            "$REGISTRY/v0/servers/$encoded/versions/$VERSION")"
+          if [ "$code" = "200" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Already published::$NAME $VERSION is already in the registry; publishing is skipped and the readback below still runs."
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install cosign
+        if: steps.published.outputs.present == 'false'
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        if: steps.published.outputs.present == 'false'
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Authenticate and publish
+        if: steps.published.outputs.present == 'false'
+        run: |
+          set -uo pipefail
+          if ! { ./mcp-publisher login github-oidc && ./mcp-publisher publish; } 2>&1 | tee publish.log; then
+            echo "::error title=REGISTRY_PUBLISH_REFUSED::$(tr '\n' ' ' < publish.log | cut -c1-900)"
+            exit 1
+          fi
+
+      - name: Read back the listing
+        env:
+          NAME: ${{ steps.server.outputs.name }}
+          REMOTE: ${{ steps.server.outputs.remote }}
+        run: |
+          set -euo pipefail
+          # Registry search is retried a few times: a new entry can take a moment to appear.
+          count=0
+          for _ in 1 2 3 4 5 6; do
+            curl --fail --silent --show-error \
+              "$REGISTRY/v0/servers?search=first-ai-movers&limit=20" -o search.json
+            count="$(jq '[.servers[].server.name] | unique | length' search.json)"
+            [ "$count" -ge 1 ] && break
+            sleep 10
+          done
+          echo "registry entries for first-ai-movers: $count"
+          jq -r '.servers[].server | "\(.name) \(.version) \(.remotes[0].url)"' search.json
+          if [ "$count" != "1" ] || [ "$(jq -r '[.servers[].server.name] | unique | .[0]' search.json)" != "$NAME" ]; then
+            echo "::error title=READBACK_MISMATCH::expected exactly one entry named $NAME"
+            exit 1
+          fi
+          code="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            --request POST "$REMOTE" \
+            --header 'content-type: application/json' \
+            --header 'accept: application/json, text/event-stream' \
+            --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"registry-readback","version":"1.0.0"}}}')"
+          echo "initialize at $REMOTE answered HTTP $code"
+          [ "$code" = "200" ]
