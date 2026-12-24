@@ -330,8 +330,10 @@ class _Gh:
 
     def __init__(
         self, *, check_runs=(), open_issues=(), sha=HEAD, subject="a commit", pulls=(),
-        issue_bodies=None,
+        issue_bodies=None, workflow_runs=(), job_counts=None,
     ):
+        self.workflow_runs = list(workflow_runs)
+        self.job_counts = dict(job_counts or {})  # run id -> number of jobs
         self.check_runs = list(check_runs)
         self.open_issues = list(open_issues)  # [(number, title)]
         self.sha = sha
@@ -345,6 +347,11 @@ class _Gh:
         self.calls.append(list(args))
         if args[:2] == ["api", "--paginate"] and "/check-runs" in args[2]:
             return "\n".join(json.dumps(c) for c in self.check_runs)
+        if args[:2] == ["api", "--paginate"] and f"/actions/runs?head_sha={self.sha}" in args[2]:
+            return "\n".join(json.dumps(r) for r in self.workflow_runs)
+        for run_id, count in self.job_counts.items():
+            if args == ["api", f"repos/{REPO}/actions/runs/{run_id}/jobs?per_page=1"]:
+                return json.dumps({"total_count": count})
         if args == ["api", f"repos/{REPO}/commits/main"]:
             return json.dumps({"sha": self.sha, "commit": {"message": self.subject}})
         if args == ["api", f"repos/{REPO}/commits/{self.sha}/pulls"]:
@@ -521,3 +528,74 @@ def test_without_repository_is_a_typed_error(mod, monkeypatch, capsys):
     monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
     assert mod.main() == 1
     assert f"{mod.RESULT_PREFIX} ERROR" in capsys.readouterr().out
+
+
+# --------------------------------------------------------------------------
+# A workflow that failed before any job started leaves no check run
+# --------------------------------------------------------------------------
+
+SMOKE = ".github/workflows/main-smoke.yml"
+
+
+def _workflow_run(run_id, conclusion="failure", *, path=SMOKE, branch="main", status="completed"):
+    return {
+        "id": run_id, "path": path, "head_branch": branch, "status": status,
+        "conclusion": conclusion, "html_url": f"https://example.invalid/runs/{run_id}",
+    }
+
+
+@pytest.mark.parametrize("conclusion", ["failure", "startup_failure"])
+def test_a_startup_failure_is_red_though_every_check_run_passed(
+    mod, env, monkeypatch, capsys, conclusion
+):
+    """2026-12-23: `main-smoke` failed with zero jobs and the census said GREEN."""
+    gh = _Gh(
+        check_runs=[_check("test", "success")],
+        workflow_runs=[_workflow_run(7, conclusion)], job_counts={7: 0},
+        open_issues=[(500, mod.ISSUE_TITLE)],
+    )
+    monkeypatch.setattr(mod, "_run_gh", gh)
+    assert mod.main() == 0
+    out = capsys.readouterr().out
+    assert f"{mod.RESULT_PREFIX} RED" in out
+    assert SMOKE in out
+    written = " ".join(gh.patched(f"repos/{REPO}/issues/500")[0])
+    assert "https://example.invalid/runs/7" in written, "the owner needs the run link"
+    assert "state=closed" not in written
+
+
+def _verdict(mod, monkeypatch, capsys, **kwargs):
+    monkeypatch.setattr(mod, "_run_gh", _Gh(check_runs=[_check("test", "success")], **kwargs))
+    assert mod.main() == 0
+    return capsys.readouterr().out.splitlines()[0].removeprefix(mod.RESULT_PREFIX).strip()
+
+
+def test_a_failed_run_that_started_jobs_is_left_to_the_check_run_census(
+    mod, env, monkeypatch, capsys
+):
+    """Its jobs have check runs; a refused Dependabot arming is excluded there."""
+    assert _verdict(
+        mod, monkeypatch, capsys, workflow_runs=[_workflow_run(7)], job_counts={7: 1}
+    ) == "GREEN"
+
+
+def test_a_newer_passing_run_retires_a_startup_failure(mod, env, monkeypatch, capsys):
+    assert _verdict(
+        mod, monkeypatch, capsys,
+        workflow_runs=[_workflow_run(8, "success"), _workflow_run(7)], job_counts={7: 0},
+    ) == "GREEN"
+
+
+def test_another_workflows_pass_does_not_retire_a_startup_failure(mod, env, monkeypatch, capsys):
+    assert _verdict(
+        mod, monkeypatch, capsys,
+        workflow_runs=[_workflow_run(8, "success", path="other.yml"), _workflow_run(7)],
+        job_counts={7: 0},
+    ) == "RED"
+
+
+def test_a_startup_failure_on_another_branch_is_not_main_red(mod, env, monkeypatch, capsys):
+    assert _verdict(
+        mod, monkeypatch, capsys,
+        workflow_runs=[_workflow_run(7, branch="topic")], job_counts={7: 0},
+    ) == "GREEN"
