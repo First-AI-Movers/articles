@@ -22,11 +22,17 @@ broken surfaces and the commit and pull request that carry them; refresh it in
 place while the condition lasts; **close it** as soon as the head is clean
 again.
 
+A workflow that fails before any job starts (an invalid file, or a reusable
+workflow that cannot be resolved) creates no check run at all, so a census of
+check runs alone calls that head clean. It did, for more than a day from
+2026-12-23, while `main-smoke` failed that way. The census therefore also reads
+the head's workflow runs and counts a failed run with zero jobs as red.
+
 It changes nothing about how merges happen. No branch protection, no
 required-context list, no organization policy, no revert, no push. The
 `main-smoke` rail keeps its own decisions, which live in the organization-owned
 reusable workflow, and this does not duplicate them: `main-smoke` smokes the
-deployed site, this reads check-run conclusions.
+deployed site, this reads check-run and workflow-run conclusions.
 
 Closing matters as much as opening (#473). Dedupe bounds the *rate* of a signal;
 only a closer bounds its *population*. An issue that outlives its condition is
@@ -99,6 +105,12 @@ PULL_REQUEST_SCOPED_CHECK_NAMES = frozenset({"dependabot-auto-merge"})
 EXCLUDED_CHECK_NAMES = frozenset({SELF_CHECK_NAME}) | PULL_REQUEST_SCOPED_CHECK_NAMES
 
 
+# Conclusions a run that never started a job can carry. The REST API reported
+# `failure` for the 2026-12-23 `main-smoke` runs; `startup_failure` is the
+# documented value for the same condition.
+STARTUP_FAILURE_CONCLUSIONS = frozenset({"failure", "startup_failure"})
+
+
 class GhError(RuntimeError):
     pass
 
@@ -149,7 +161,7 @@ def issue_body(
         ISSUE_MARKER,
         f"## `{branch}` is red",
         "",
-        f"{len(failed)} check run(s) have settled on a failing conclusion at the "
+        f"{len(failed)} check(s) have settled on a failing conclusion at the "
         f"head of `{branch}`.",
         "",
         "### Failing",
@@ -219,6 +231,40 @@ def classify(check_runs) -> tuple[str, list[str]]:
     return ("GREEN", [])
 
 
+def failed_newest_runs(workflow_runs, branch: str) -> list[dict]:
+    """The newest run of each workflow on `branch`, where that run failed.
+
+    Newest per workflow path, as `newest_runs_by_name` does per check: a re-run
+    or a later scheduled run that passed retires the earlier failure. Another
+    branch can point at the same commit, so runs from elsewhere are left out.
+    """
+    newest: dict[str, dict] = {}
+    for run in workflow_runs or ():
+        path = run.get("path") or ""
+        if not path or run.get("head_branch") != branch:
+            continue
+        if path not in newest or (run.get("id") or 0) > (newest[path].get("id") or 0):
+            newest[path] = run
+    return [
+        run
+        for _, run in sorted(newest.items())
+        if run.get("status") == "completed"
+        and (run.get("conclusion") or "").lower() in STARTUP_FAILURE_CONCLUSIONS
+    ]
+
+
+def startup_failure_check(run: dict) -> dict:
+    """A run that failed with zero jobs, in the shape of the check run it never
+    created, so `classify` and `issue_body` need no second notion of red."""
+    return {
+        "id": run.get("id") or 0,
+        "name": f"{run['path']} (failed at startup, no job ran)",
+        "status": "completed",
+        "conclusion": "failure",
+        "details_url": run.get("html_url"),
+    }
+
+
 def failing_details(check_runs, failed: list[str]) -> dict[str, str]:
     """Map each failing check name to its newest run's `details_url`."""
     newest = judgeable(check_runs)
@@ -241,6 +287,28 @@ def head_of(repo: str, branch: str) -> tuple[str, str]:
     sha = data.get("sha") or ""
     message = ((data.get("commit") or {}).get("message") or "").strip()
     return sha, message.splitlines()[0] if message else ""
+
+
+def fetch_startup_failures(repo: str, sha: str, branch: str) -> list[dict]:
+    """Runs on this head that failed before any job started, as check runs.
+
+    A failed run that did start jobs is already in the check-run census, so the
+    job count separates the two and nothing is reported twice.
+    """
+    out = _run_gh(
+        [
+            "api", "--paginate", f"repos/{repo}/actions/runs?head_sha={sha}&per_page=100",
+            "--jq",
+            ".workflow_runs[] | {id, path, head_branch, status, conclusion, html_url}",
+        ]
+    )
+    runs = [json.loads(line) for line in out.splitlines() if line.strip()]
+    found = []
+    for run in failed_newest_runs(runs, branch):
+        jobs = _api_json(f"repos/{repo}/actions/runs/{run['id']}/jobs?per_page=1") or {}
+        if jobs.get("total_count") == 0:
+            found.append(startup_failure_check(run))
+    return found
 
 
 def pull_request_for(repo: str, sha: str) -> int | None:
@@ -377,6 +445,7 @@ def main() -> int:
             _result("SKIP", f"could not resolve the head of {branch!r}")
             return 0
         checks = ci_check_runs.fetch_check_runs(_run_gh, repo, sha)
+        checks += fetch_startup_failures(repo, sha, branch)
         verdict, failed = classify(checks)
 
         if verdict == "SKIP":
@@ -402,7 +471,7 @@ def main() -> int:
                     repo,
                     existing,
                     f"Closed automatically: `{branch}` is clean at `{sha[:12]}` — "
-                    f"no check run is failing. Watchdog run: {_run_url()}",
+                    f"no check is failing. Watchdog run: {_run_url()}",
                 )
                 _result("GREEN", f"{branch} is clean at {sha[:12]}; closed {len(existing)} incident(s)")
             else:
