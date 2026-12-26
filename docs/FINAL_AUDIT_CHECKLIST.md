@@ -12,7 +12,7 @@
 This checklist defines the **exit criteria** for declaring the archive "v1 stable." It is used in two ways:
 
 1. **Automated harness** — `tools/final_audit.py` runs the deterministic, machine-verifiable checks.
-2. **Manual sign-off** — A human reviewer completes the browser-level and judgment-based checks that cannot be automated.
+2. **Manual sign-off** — An independent AEOS reviewer, not the author of the change, completes the browser-level and judgment-based checks that cannot be automated.
 
 Both must be satisfied before the final closeout PR is merged and the archive is frozen.
 
