@@ -30,6 +30,20 @@ Examples:
 
 Semantic versioning (`v1.0.0`) is acceptable but less intuitive for a continuously growing archive.
 
+## The author line
+
+Every deposit names its author in one way, so that indexes recognise one person:
+
+| Field | Value |
+|---|---|
+| Byline | Hernani Costa (no title) |
+| Metadata name | Costa, Hernani |
+| Identifier | ORCID 0000-0002-6813-4641 |
+| Affiliation | Hernani Holding B.V. |
+
+`tools/check_citation.py` refuses a `CITATION.cff` that differs, and `tools/mint_dois.py` writes these values into each
+deposit. The rule covers deposits only: the articles and the website keep their own byline.
+
 ## Release checklist
 
 Before creating a GitHub release and triggering Zenodo:
