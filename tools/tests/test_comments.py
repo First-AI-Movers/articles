@@ -189,6 +189,10 @@ class TestRenderedPages:
 
         article_html = (tmp_path / "site" / "articles" / "test" / "index.html").read_text(encoding="utf-8")
         assert "giscus.app/client.js" in article_html
+        policy = next(l for l in article_html.splitlines() if "Content-Security-Policy" in l)
+        for directive in ("script-src", "style-src", "connect-src", "frame-src"):
+            value = next(d for d in policy.split(";") if directive in d)
+            assert "https://giscus.app" in value, f"{directive} blocks the comments widget"
         assert "R_kgDORealId" in article_html
         assert "DIC_kwDORealId" in article_html
         assert "pathname" in article_html
