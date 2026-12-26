@@ -11,9 +11,8 @@
 #
 # WHAT IT DOES NOT DO. It does not revert, push, merge, or change how merges
 # happen: no branch protection, no required-context list, no organization policy.
-# `main-smoke` keeps its own decisions, which live in the organization-owned
-# reusable workflow, and this does not duplicate them -- `main-smoke` smokes the
-# deployed site, this reads check-run conclusions on the default branch's head.
+# `main-smoke` runs the checks declared in `.github/aeos-smoke.json` on the merged
+# commit; this only reads conclusions on the default branch's head.
 #
 # WHY SCHEDULED AND NOT `push: main`. At push time no check run on the new head
 # has reported yet, so a push-triggered census would always see an empty head and

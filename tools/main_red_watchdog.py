@@ -30,9 +30,8 @@ the head's workflow runs and counts a failed run with zero jobs as red.
 
 It changes nothing about how merges happen. No branch protection, no
 required-context list, no organization policy, no revert, no push. The
-`main-smoke` rail keeps its own decisions, which live in the organization-owned
-reusable workflow, and this does not duplicate them: `main-smoke` smokes the
-deployed site, this reads check-run and workflow-run conclusions.
+`main-smoke` workflow runs the checks declared in `.github/aeos-smoke.json` on
+the merged commit; this only reads check-run and workflow-run conclusions.
 
 Closing matters as much as opening (#473). Dedupe bounds the *rate* of a signal;
 only a closer bounds its *population*. An issue that outlives its condition is
