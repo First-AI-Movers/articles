@@ -10,10 +10,10 @@ metadata only, fetch `index.json`.
 
 Creative Commons Attribution 4.0 International (CC BY 4.0). Reuse and citation explicitly permitted with attribution to Dr. Hernani Costa / First AI Movers and the original canonical URL.
 
-- Articles: 942
-- Date range: 2025-02-17 to 2026-11-03
+- Articles: 962
+- Date range: 2025-02-17 to 2026-11-28
 - Topic count: 103
-- Generated: 2026-12-14
+- Generated: 2026-12-26
 
 ## Companion files
 
@@ -30,6 +30,46 @@ Articles are listed newest-first.
 
 ---
 
+## AI Cost Optimization: Review the Workflow Before You Scale
+- Date: 2026-11-28
+- Canonical: https://www.firstaimovers.com/p/ai-cost-first-approach-expensive-sme-2026
+- Archive: https://articles.firstaimovers.com/articles/2026-11-28-ai-cost-first-approach-expensive-sme-2026/article.md
+- Markdown: https://articles.firstaimovers.com/articles/ai-cost-first-approach-expensive-sme-2026/index.md
+- Topics: AI Productivity Tools, B2B SaaS Growth
+- Summary: A working AI pilot deserves a cost review before you expand it. That does not mean its first design is necessarily expensive, or that a cheaper model can preserve its quality. Compare the full cost of completing an acceptable business task, then test one…
+
+## AI Developer Definition of Done: Evidence Before You Merge
+- Date: 2026-11-28
+- Canonical: https://www.firstaimovers.com/p/ai-developer-definition-of-done-2026
+- Archive: https://articles.firstaimovers.com/articles/2026-11-28-ai-developer-definition-of-done-2026/article.md
+- Markdown: https://articles.firstaimovers.com/articles/ai-developer-definition-of-done-2026/index.md
+- Topics: AI Productivity Tools, Prompt Engineering
+- Summary: Treat agent-generated code as a proposed change until the team has evidence that it meets the agreed requirements. A useful definition of done connects the requested behavior, relevant tests, review findings and the exact version being considered for merge…
+
+## OpenClaw for Teams: Decide Who Shares the Trust Boundary
+- Date: 2026-11-27
+- Canonical: https://www.firstaimovers.com/p/openclaw-team-trust-boundary-2026
+- Archive: https://articles.firstaimovers.com/articles/2026-11-27-openclaw-team-trust-boundary-2026/article.md
+- Markdown: https://articles.firstaimovers.com/articles/openclaw-team-trust-boundary-2026/index.md
+- Topics: AI Agents, Multi-Agent Systems
+- Summary: Before connecting a shared OpenClaw assistant to business systems, decide which people can safely share its authority. The project’s security policy describes a trusted-operator model, rather than a gateway that isolates mutually adversarial users (S2). Its…
+
+## Sovereign AI Infrastructure: What European SMEs Should Check Before Self-Hosting
+- Date: 2026-11-27
+- Canonical: https://www.firstaimovers.com/p/sovereign-ai-infrastructure-european-smes-self-host-2026
+- Archive: https://articles.firstaimovers.com/articles/2026-11-27-sovereign-ai-infrastructure-european-smes-self-host-2026/article.md
+- Markdown: https://articles.firstaimovers.com/articles/sovereign-ai-infrastructure-european-smes-self-host-2026/index.md
+- Topics: AI Policy
+- Summary: Self-hosting can be an option for controlling an AI workload, but it does not automatically establish legal immunity, security or lower cost. Evaluate the particular system, its suppliers and the people who will operate it. For a European company with 10 to…
+
+## Verifier Agents: A Second AI Can Review Output, Not Guarantee It
+- Date: 2026-11-27
+- Canonical: https://www.firstaimovers.com/p/verifier-agents-trustworthy-ai-output-sme-2026
+- Archive: https://articles.firstaimovers.com/articles/2026-11-27-verifier-agents-trustworthy-ai-output-sme-2026/article.md
+- Markdown: https://articles.firstaimovers.com/articles/verifier-agents-trustworthy-ai-output-sme-2026/index.md
+- Topics: AI Agents, Multi-Agent Systems, AI Policy
+- Summary: Use a second AI as a fallible reviewer, not a certificate that the first answer is correct. Give it evidence, explicit checks and a way to refuse, then test whether it catches mistakes in your actual workflow. Keep a person responsible for consequential…
+
 ## Biodius Scientific Portfolio: Preprint, Case Pages and Editorial Analysis
 - Date: 2026-11-03
 - Canonical: https://radar.firstaimovers.com/biodius-scientific-portfolio
@@ -37,6 +77,30 @@ Articles are listed newest-first.
 - Markdown: https://articles.firstaimovers.com/articles/biodius-scientific-portfolio/index.md
 - Topics: Healthcare AI
 - Summary: The public Biodius evidence in one place: a technical preprint (not peer reviewed), two case pages, three editorials, the offer, the FAQ and the limits.
+
+## Before You Trust an AI Scientific Review, Read Its Error Report
+- Date: 2026-10-30
+- Canonical: https://radar.firstaimovers.com/ai-scientific-review-error-report
+- Archive: https://articles.firstaimovers.com/articles/2026-10-30-ai-scientific-review-error-report/article.md
+- Markdown: https://articles.firstaimovers.com/articles/ai-scientific-review-error-report/index.md
+- Topics: Healthcare AI
+- Summary: Assess an AI scientific review with six error measures, an independent reference standard and an account of what remains untested.
+
+## Four Papers, One Trial: How to Count Independent Evidence
+- Date: 2026-10-30
+- Canonical: https://radar.firstaimovers.com/four-papers-one-trial-independent-evidence
+- Archive: https://articles.firstaimovers.com/articles/2026-10-30-four-papers-one-trial-independent-evidence/article.md
+- Markdown: https://articles.firstaimovers.com/articles/four-papers-one-trial-independent-evidence/index.md
+- Topics: Healthcare AI
+- Summary: Map reports to underlying studies before judging biological evidence, with a hypothetical trial example and a source checklist.
+
+## How Much Evidence Is Enough Before a Biotech Decision?
+- Date: 2026-10-30
+- Canonical: https://radar.firstaimovers.com/how-much-evidence-is-enough-biotech-decision
+- Archive: https://articles.firstaimovers.com/articles/2026-10-30-how-much-evidence-is-enough-biotech-decision/article.md
+- Markdown: https://articles.firstaimovers.com/articles/how-much-evidence-is-enough-biotech-decision/index.md
+- Topics: Healthcare AI
+- Summary: Choose a review scope around the biotech decision, with a map of search coverage, study independence and remaining uncertainty.
 
 ## Before You Automate a Workflow: 7 Questions That Decide BUILD, REPAIR_FIRST, DEFER, or STOP
 - Date: 2026-09-27
@@ -118,6 +182,22 @@ Articles are listed newest-first.
 - Topics: Multi-Agent Systems
 - Summary: Visible momentum across open agent platforms in July 2026, with new releases from Dify and LangChain. What this means for European engineering teams.
 
+## Agentic coding agents: July 2026 momentum and the MCP spec revision
+- Date: 2026-07-25
+- Canonical: https://radar.firstaimovers.com/agentic-coding-agents-july-2026-momentum-mcp-spec-revision
+- Archive: https://articles.firstaimovers.com/articles/2026-07-25-agentic-coding-agents-july-2026-momentum-mcp-spec-revision/article.md
+- Markdown: https://articles.firstaimovers.com/articles/agentic-coding-agents-july-2026-momentum-mcp-spec-revision/index.md
+- Topics: Agentic Workflows, Model Context Protocol
+- Summary: July 2026 shipped a wave of agentic coding releases and the largest MCP spec revision since launch. What changed and why it matters.
+
+## Claude Opus 5: Anthropic's July launch and what it changes for agentic coding
+- Date: 2026-07-25
+- Canonical: https://radar.firstaimovers.com/claude-opus-5-anthropic-july-launch-agentic-coding
+- Archive: https://articles.firstaimovers.com/articles/2026-07-25-claude-opus-5-anthropic-july-launch-agentic-coding/article.md
+- Markdown: https://articles.firstaimovers.com/articles/claude-opus-5-anthropic-july-launch-agentic-coding/index.md
+- Topics: Claude Models, Agentic Workflows
+- Summary: Anthropic launched Claude Opus 5 on July 24, 2026: near-frontier intelligence at half the price, aimed at long-running agents.
+
 ## Open-Source Coding Assistants and Autonomous Agents: The New State of Software Development
 - Date: 2026-07-21
 - Canonical: https://radar.firstaimovers.com/open-source-coding-assistants-and-autonomous-software-development-summ
@@ -150,6 +230,38 @@ Articles are listed newest-first.
 - Topics: ai-automation, company-tech-strategy, digital-transformation, business-automation, ai-governance
 - Summary: First AI Movers builds custom AI platforms, SaaS products, and automation systems for European SMEs, from idea to production on any cloud or model, with no vendor lock-in.
 
+## Three Teams Just Won a 310-Person AI Hackathon. The Demos Are Not for You, The Methods Are.
+- Date: 2026-07-17
+- Canonical: https://radar.firstaimovers.com/ai-hackathon-winners-lessons-european-sme-2026
+- Archive: https://articles.firstaimovers.com/articles/2026-07-17-ai-hackathon-winners-lessons-european-sme-2026/article.md
+- Markdown: https://articles.firstaimovers.com/articles/ai-hackathon-winners-lessons-european-sme-2026/index.md
+- Topics: AI Strategy, AI Change Management, AI ROI
+- Summary: Three teams won a 310-person Claude Opus 4.8 hackathon. Their flashy demos are not for your SME, but their three working methods are exactly what you need.
+
+## 5 AI Use Cases That Pay for Themselves in 90 Days, With Real Numbers
+- Date: 2026-07-17
+- Canonical: https://radar.firstaimovers.com/ai-use-cases-pay-for-themselves-90-days-european-smes-2026
+- Archive: https://articles.firstaimovers.com/articles/2026-07-17-ai-use-cases-pay-for-themselves-90-days-european-smes-2026/article.md
+- Markdown: https://articles.firstaimovers.com/articles/ai-use-cases-pay-for-themselves-90-days-european-smes-2026/index.md
+- Topics: AI Change Management, AI Governance
+- Summary: Five AI use cases European SMEs run for under €500/month with payback inside 90 days: customer service, invoice processing, lead scoring, content, and data analysis, each with real costs and timelines.
+
+## The Gap Between Developer Tools and Business Needs: What GitHub Trending Misses (June 25, 2026)
+- Date: 2026-07-17
+- Canonical: https://radar.firstaimovers.com/github-trending-and-business-needs-june-2026
+- Archive: https://articles.firstaimovers.com/articles/2026-07-17-github-trending-and-business-needs-june-2026/article.md
+- Markdown: https://articles.firstaimovers.com/articles/github-trending-and-business-needs-june-2026/index.md
+- Topics: AI Change Management
+- Summary: Developers keep shipping cybersecurity agents, CLI tools, and forecasting models while your business needs invoice automation: how to read the gap between GitHub trending and real SME value.
+
+## Harness Engineering: How to Build Quality Gates from PR to Production for AI Coding Agents
+- Date: 2026-07-17
+- Canonical: https://radar.firstaimovers.com/harness-engineering-pr-quality-gates-european-companies-2026
+- Archive: https://articles.firstaimovers.com/articles/2026-07-17-harness-engineering-pr-quality-gates-european-companies-2026/article.md
+- Markdown: https://articles.firstaimovers.com/articles/harness-engineering-pr-quality-gates-european-companies-2026/index.md
+- Topics: AI Governance, AI Change Management
+- Summary: Harness engineering wraps an AI coding agent in guides (CLAUDE.md, AGENTS.md) and sensors (tests, linters, security scans, PR review) so its output stays safe, compliant, and auditable before production.
+
 ## A Two-Person Team Out-Built 300 Rivals in 12 Hours, Because They Mapped First
 - Date: 2026-07-17
 - Canonical: https://radar.firstaimovers.com/map-before-you-build-ai-project-planning-sme-2026
@@ -157,6 +269,54 @@ Articles are listed newest-first.
 - Markdown: https://articles.firstaimovers.com/articles/map-before-you-build-ai-project-planning-sme-2026/index.md
 - Topics: ai-strategy, company-tech-strategy, ai-automation, digital-transformation, project-planning
 - Summary: Most failed AI pilots die from no plan, not bad tech. Learn the map-first AI project planning method that lets small European teams ship working AI.
+
+## The Assistants API Sunset: What to Migrate Before August 2026
+- Date: 2026-07-17
+- Canonical: https://radar.firstaimovers.com/mcp-won-agent-protocol-war-migrate-before-august-2026
+- Archive: https://articles.firstaimovers.com/articles/2026-07-17-mcp-won-agent-protocol-war-migrate-before-august-2026/article.md
+- Markdown: https://articles.firstaimovers.com/articles/mcp-won-agent-protocol-war-migrate-before-august-2026/index.md
+- Topics: AI Governance, AI Change Management
+- Summary: OpenAI sunsets the Assistants API in August 2026: move to the Responses API, with MCP as the tool-connector standard. What leaders must do first.
+
+## Shadow AI Agents: The Governance Gap Your Team Does Not Know It Has
+- Date: 2026-07-17
+- Canonical: https://radar.firstaimovers.com/shadow-ai-agents-enterprise-governance-gap-2026
+- Archive: https://articles.firstaimovers.com/articles/2026-07-17-shadow-ai-agents-enterprise-governance-gap-2026/article.md
+- Markdown: https://articles.firstaimovers.com/articles/shadow-ai-agents-enterprise-governance-gap-2026/index.md
+- Topics: AI Governance, AI Change Management, EU AI Act
+- Summary: 82% of enterprises have unknown AI agents in their environments. How to detect, measure, and govern shadow AI agents before the EU AI Act deadline.
+
+## Solo Developer and Enterprise AI Agents: Two Completely Different Realities of Adoption in 2026
+- Date: 2026-07-17
+- Canonical: https://radar.firstaimovers.com/solo-developer-and-enterprise-ai-agents-2026
+- Archive: https://articles.firstaimovers.com/articles/2026-07-17-solo-developer-and-enterprise-ai-agents-2026/article.md
+- Markdown: https://articles.firstaimovers.com/articles/solo-developer-and-enterprise-ai-agents-2026/index.md
+- Topics: AI Governance, AI Change Management
+- Summary: Solo: one mono repo, unlimited tools, zero approvals. Enterprise: many repos, procurement, compliance gates. Two realities of AI agent adoption.
+
+## The Best First Job for AI Isn't Writing Code, It's Choosing What You Buy
+- Date: 2026-07-17
+- Canonical: https://radar.firstaimovers.com/use-ai-to-choose-tools-not-just-code-sme-2026
+- Archive: https://articles.firstaimovers.com/articles/2026-07-17-use-ai-to-choose-tools-not-just-code-sme-2026/article.md
+- Markdown: https://articles.firstaimovers.com/articles/use-ai-to-choose-tools-not-just-code-sme-2026/index.md
+- Topics: AI Change Management, AI Strategy
+- Summary: The highest-leverage early use of AI is not generating output, it is choosing the right tools and stack for your SME's budget, data residency, and skills.
+
+## Transparency Logs: A Record No One Can Quietly Change
+- Date: 2026-06-29
+- Canonical: https://radar.firstaimovers.com/transparency-logs-a-record-no-one-can-quietly-change-summary-a-transpa
+- Archive: https://articles.firstaimovers.com/articles/2026-06-29-transparency-logs-a-record-no-one-can-quietly-change-summary-a-transpa/article.md
+- Markdown: https://articles.firstaimovers.com/articles/transparency-logs-a-record-no-one-can-quietly-change-summary-a-transpa/index.md
+- Topics: transparency-logs, certificate transparency, append-only, tamper-evident-logs, verifiable-data-structures
+- Summary: Transparency logs protect against tampering by making records publicly verifiable. See how they secure certificates and software supply chains.
+
+## Reproducible Builds: Proving the Binary Matches the Source
+- Date: 2026-06-28
+- Canonical: https://radar.firstaimovers.com/reproducible-builds-proving-the-binary-matches-the-source-summary-a-re
+- Archive: https://articles.firstaimovers.com/articles/2026-06-28-reproducible-builds-proving-the-binary-matches-the-source-summary-a-re/article.md
+- Markdown: https://articles.firstaimovers.com/articles/reproducible-builds-proving-the-binary-matches-the-source-summary-a-re/index.md
+- Topics: Reproducible Builds, supply chain security, binary-integrity, build-verification, open source
+- Summary: Independent rebuilds produce bit-for-bit identical artifacts, closing the gap where build-time tampering hides. Learn how teams can make their build
 
 ## Content Provenance: A Checkable History That Travels With Every File
 - Date: 2026-06-27
