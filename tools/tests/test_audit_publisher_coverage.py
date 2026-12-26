@@ -138,6 +138,21 @@ class TestAudit:
         assert report["outside_window"] == 1 and report["missing"] == []
         assert f"{RADAR}/old-post" not in web.requested
 
+    @pytest.mark.parametrize("today", [date(2026, 12, 26), date(2027, 12, 26)])
+    def test_a_missing_post_does_not_leave_the_report_by_growing_old(self, mod, today):
+        # 2026-06-28 fell out of a purely sliding 180-day window on 2026-12-26.
+        url = f"{RADAR}/still-undecided"
+        web = _web([(url, "2026-06-28")], pages={url: _page("Still Undecided", "2026-06-28")})
+        report = mod.audit(web, _archive(), today=today)
+        assert report["window_start"] == mod.WINDOW_FLOOR.isoformat()
+        assert report["missing"] == [{"url": url, "published": "2026-06-28"}]
+
+    def test_a_post_older_than_the_floor_still_ages_out(self, mod):
+        url = f"{RADAR}/before-the-floor"
+        web = _web([(url, "2026-06-23")], pages={url: _page("Before", "2026-06-23")})
+        report = mod.audit(web, _archive(), today=date(2027, 1, 10))
+        assert report["outside_window"] == 1 and report["missing"] == []
+
     def test_an_old_post_edited_recently_is_outside_the_window_by_its_own_date(self, mod):
         web = _web(radar_entries=[(f"{RADAR}/old-post", "2026-12-01")],
                    pages={f"{RADAR}/old-post": _page("Old Post", "2025-03-01")})
