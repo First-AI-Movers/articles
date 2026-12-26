@@ -1,0 +1,12 @@
+{#- Referrer and content security policy, as <meta> because GitHub Pages sends no custom
+    headers. Included first in <head>: a policy only covers what comes after it.
+    'unsafe-inline' is needed by the inline scripts and style attributes in the templates.
+    privacy_strict pages (/assess/) name no other host at all. The comments widget's host
+    is allowed only while comments are switched on; its script also loads a stylesheet. -#}
+{% set comments_host = ' https://giscus.app' if comments_config and comments_config.enabled and comments_config.repo_id and comments_config.category_id else '' -%}
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{% if privacy_strict -%}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
+{%- else -%}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at{{ comments_host }}; style-src 'self' 'unsafe-inline'{{ comments_host }}; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://firstaimovers.goatcounter.com https://gc.zgo.at https://articles-api.firstaimovers.com{{ comments_host }}; frame-src {{ comments_host.strip() or "'none'" }}; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'">
+{%- endif %}
