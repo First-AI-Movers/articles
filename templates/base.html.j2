@@ -2,6 +2,8 @@
 <html lang="{{ lang|default('en') }}" data-theme="dark">
 <head>
 <meta charset="utf-8">
+{% include "partials/page_policy.html.j2" %}
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {#- privacy_strict (the /assess/ pages): nothing is read from or written to device storage,
     and no analytics script is loaded, so the page's "no network request, stores nothing"
