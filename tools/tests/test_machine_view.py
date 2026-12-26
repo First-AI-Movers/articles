@@ -590,7 +590,9 @@ class TestRealArchive:
             text = (site / "articles" / e["slug"] / "index.md").read_text(encoding="utf-8")
             meta = json.loads((REAL_ROOT / "articles" / e["folder"] / "metadata.json").read_text(
                 encoding="utf-8"), strict=False)
-            assert meta["id"] not in text, e["slug"]
+            # Only an Airtable-ingested article has a record id; tools/ingest_article.py writes none.
+            if record_id := meta.get("id"):
+                assert record_id not in text, e["slug"]
             assert not re.search(r"\brec(?=[A-Za-z0-9]{0,13}[0-9A-Z])[A-Za-z0-9]{14}\b", text), e["slug"]
             assert "publication_receipt" not in text and "funnel_stage" not in text, e["slug"]
             assert not re.search(r"X-Amz-(Signature|Credential)|AKIA[A-Z0-9]{12,}", text), e["slug"]
