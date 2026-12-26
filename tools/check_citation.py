@@ -6,6 +6,7 @@ Usage:
     python3 tools/check_citation.py <path>   # validate a specific file
 """
 
+import re
 import sys
 from pathlib import Path
 
@@ -18,6 +19,14 @@ except ImportError:  # pragma: no cover
 
 REQUIRED_FIELDS = ["cff-version", "message", "title", "authors", "license"]
 ALLOWED_TYPES = {"dataset", "software"}
+# The one author line of every scholarly publication: docs/ZENODO_RELEASE.md, "The author line".
+AUTHOR = {
+    "family-names": "Costa",
+    "given-names": "Hernani",
+    "orcid": "https://orcid.org/0000-0002-6813-4641",
+    "affiliation": "Hernani Holding B.V.",
+}
+TITLED_AUTHOR = re.compile(r"\b(?:Dr|Prof)\b\.?\s+Hernani\s+Costa\b|\bHernani\s+Costa,?\s+Ph\.?D\b")
 FAKE_DOI_PATTERNS = ["XXXXXXX", "placeholder", "pending", "TODO", "FIXME", "example"]
 
 
@@ -71,6 +80,14 @@ def check(path: Path) -> dict:
                 for idx, author in enumerate(authors):
                     if not author.get("family-names") or not author.get("given-names"):
                         report["errors"].append(f"Author {idx + 1} missing family-names or given-names.")
+                own = [a for a in authors if a.get("orcid") == AUTHOR["orcid"] or a.get("family-names") == AUTHOR["family-names"]]
+                if len(own) != 1:
+                    report["errors"].append(f"Author line: expected one entry for Hernani Costa, found {len(own)}.")
+                for field, value in AUTHOR.items() if len(own) == 1 else ():
+                    if own[0].get(field) != value:
+                        report["errors"].append(f"Author line: {field} is {own[0].get(field)!r}; expected {value!r}.")
+            if TITLED_AUTHOR.search(text):
+                report["errors"].append("Author line: write 'Hernani Costa' with no title.")
 
             doc_type = data.get("type")
             if doc_type and doc_type not in ALLOWED_TYPES:
