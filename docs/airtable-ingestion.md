@@ -304,7 +304,9 @@ publishers while every check stays green.
 `tools/audit_publisher_coverage.py` asks the publishers instead. It reads the public
 sitemaps of the Radar and newsletter sites, sets aside every post the archive already
 holds (by canonical URL, slug or title), and reports posts published in the last 180
-days that are still absent after a three-day grace period.
+days that are still absent after a three-day grace period. Posts published on or after
+2026-06-24 (`WINDOW_FLOOR`) stay in the report however old they get: a post leaves it
+when it is archived, not when it ages.
 
 ```bash
 python3 tools/audit_publisher_coverage.py          # report

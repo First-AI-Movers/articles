@@ -49,7 +49,11 @@ import publication_receipt as receipts  # noqa: E402  (the polite public-page fe
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ARTICLES_DIR = REPO_ROOT / "articles"
 
-WINDOW_DAYS = 180        # posts published longer ago than this are not reported
+WINDOW_DAYS = 180        # posts published longer ago than this are not reported...
+# ...unless they were published on or after this date. The window slides every day, so
+# without a fixed start a missing post would leave the report by growing old, with no
+# decision taken and no copy archived, and the issue would close itself.
+WINDOW_FLOOR = date(2026, 6, 24)
 GRACE_DAYS = 3           # a post this new may simply not have been ingested yet
 MAX_SITEMAP_PAGES = 60   # per publisher; a larger index is reported, never truncated
 MAX_PAGE_READS = 150     # post pages read per run; more candidates => `truncated`
@@ -180,16 +184,18 @@ def page_facts(page_html: str) -> tuple[date | None, str]:
 
 
 def audit(fetch, archive: dict, *, today: date, publishers=PUBLISHERS, window_days=WINDOW_DAYS,
-          grace_days=GRACE_DAYS, max_page_reads=MAX_PAGE_READS) -> dict:
+          grace_days=GRACE_DAYS, max_page_reads=MAX_PAGE_READS, window_floor=WINDOW_FLOOR) -> dict:
     """Compare the publishers' sitemaps with the archive. Returns the report dict.
 
-    `missing` lists posts published inside the window, older than the grace period,
+    The window opens `window_days` ago, but never later than `window_floor`: a post
+    leaves the report when it is archived, not when it ages. `missing` lists posts
+    published inside the window, older than the grace period,
     that the archive holds by neither canonical URL, slug nor title. `gone` lists
     archived articles whose canonical URL is on a host that was read, is not in that
     host's sitemap, and answers 404 or 410. A sitemap that cannot be read puts its
     host in `unread_hosts` and contributes nothing else.
     """
-    window_start = today - timedelta(days=window_days)
+    window_start = min(today - timedelta(days=window_days), window_floor)
     grace_start = today - timedelta(days=grace_days)
     report = {
         "window_start": window_start.isoformat(), "today": today.isoformat(),
