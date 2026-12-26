@@ -480,6 +480,13 @@ class TestMintDoisTool:
         assert payload["metadata"]["upload_type"] == "publication"
         assert payload["metadata"]["publication_type"] == "article"
 
+    def test_payload_carries_the_one_author_line(self):
+        article = {"title": "T", "published_date": "2026-04-01", "canonical_url": "https://example.com"}
+        payload = self._import_module()._build_zenodo_payload(article)
+        assert payload["metadata"]["creators"] == [
+            {"name": "Costa, Hernani", "orcid": "0000-0002-6813-4641", "affiliation": "Hernani Holding B.V."}
+        ]
+
     def test_payload_includes_related_identifiers(self):
         mod = self._import_module()
         article = {
@@ -697,5 +704,6 @@ class TestMintDoisTool:
         snapshot = mod._article_snapshot_content(article)
         assert "# Original Title" in snapshot
         assert "Original body." in snapshot
+        assert "- **Author:** Hernani Costa\n" in snapshot
         assert "**Canonical URL:** https://example.com" in snapshot
         assert "**Local archive URL:** https://articles.firstaimovers.com/articles/test/" in snapshot

@@ -134,6 +134,8 @@ class TestCheckCitationTool:
             'authors:\n'
             '  - family-names: Costa\n'
             '    given-names: Hernani\n'
+            '    orcid: "https://orcid.org/0000-0002-6813-4641"\n'
+            '    affiliation: "Hernani Holding B.V."\n'
             'license: CC-BY-4.0\n',
             encoding="utf-8",
         )
@@ -144,6 +146,26 @@ class TestCheckCitationTool:
         )
         assert result.returncode == 0
         assert "OK" in result.stdout
+
+    def test_the_citation_carries_the_one_author_line(self):
+        result = subprocess.run([sys.executable, str(CHECK_CITATION)], capture_output=True, text=True)
+        assert result.returncode == 0, result.stdout
+
+    @pytest.mark.parametrize("old, new, field", [
+        ('    orcid: "https://orcid.org/0000-0002-6813-4641"\n', "", "orcid"),
+        ('affiliation: "Hernani Holding B.V."', 'affiliation: "Hernani Holding BV"', "affiliation"),
+        ("given-names: Hernani", "given-names: Dr. Hernani", "given-names"),
+        ("Written by Hernani Costa.", "Written by Dr. Hernani Costa.", "no title"),
+        ("Written by Hernani Costa.", "Written by Hernani Costa, PhD.", "no title"),
+    ])
+    def test_check_citation_refuses_any_other_author_line(self, tmp_path, old, new, field):
+        text = CITATION_CFF.read_text(encoding="utf-8")
+        assert old in text
+        other = tmp_path / "CITATION.cff"
+        other.write_text(text.replace(old, new), encoding="utf-8")
+        result = subprocess.run([sys.executable, str(CHECK_CITATION), str(other)], capture_output=True, text=True)
+        assert result.returncode == 1
+        assert "Author line:" in result.stdout and field in result.stdout
 
     def test_check_citation_rejects_fake_doi_fixture(self, tmp_path):
         bad = tmp_path / "CITATION.cff"
@@ -190,6 +212,8 @@ class TestCheckCitationTool:
             'authors:\n'
             '  - family-names: Costa\n'
             '    given-names: Hernani\n'
+            '    orcid: "https://orcid.org/0000-0002-6813-4641"\n'
+            '    affiliation: "Hernani Holding B.V."\n'
             'license: Apache-2.0\n',
             encoding="utf-8",
         )

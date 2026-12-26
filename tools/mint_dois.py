@@ -55,6 +55,11 @@ def _build_argparser():
     return parser
 
 
+# The one author line of every scholarly publication: docs/ZENODO_RELEASE.md, "The author line".
+AUTHOR_BYLINE = "Hernani Costa"
+AUTHOR = {"name": "Costa, Hernani", "orcid": "0000-0002-6813-4641", "affiliation": "Hernani Holding B.V."}
+
+
 def _load_index():
     if not INDEX_PATH.exists():
         print(f"[mint] index.json not found at {INDEX_PATH}", file=sys.stderr)
@@ -66,7 +71,7 @@ def _article_snapshot_content(article):
     """Generate a deterministic article snapshot for Zenodo deposit."""
     header = (
         f"# {article['title']}\n\n"
-        f"- **Author:** {article.get('author', 'Dr. Hernani Costa')}\n"
+        f"- **Author:** {AUTHOR_BYLINE}\n"
         f"- **Publication date:** {article['published_date']}\n"
         f"- **Canonical URL:** {article['canonical_url']}\n"
         f"- **Local archive URL:** https://articles.firstaimovers.com{article.get('local_path', '')}\n"
@@ -101,12 +106,7 @@ def _build_zenodo_payload(article):
             "upload_type": "publication",
             "publication_type": "article",
             "publication_date": published_date,
-            "creators": [
-                {
-                    "name": "Costa, Hernani",
-                    "orcid": "0000-0002-6813-4641",
-                }
-            ],
+            "creators": [dict(AUTHOR)],
             "description": description,
             "license": "cc-by-4.0",
             "keywords": keywords,
