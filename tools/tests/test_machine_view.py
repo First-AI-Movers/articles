@@ -572,6 +572,15 @@ class TestTopicSidecars:
         assert body == "# Plain\n\n## Articles (0)\n"
 
 
+def _source_records_a_change(folder):
+    """Whether the committed article has published errata or an explicit update date."""
+    source = REAL_ROOT / "articles" / folder
+    errata = source / "errata.md"
+    meta = json.loads((source / "metadata.json").read_text(encoding="utf-8"), strict=False)
+    return bool(meta.get("updated_date")) or (
+        errata.exists() and "Status: published" in errata.read_text(encoding="utf-8"))
+
+
 class TestRealArchive:
     def test_every_committed_article_has_a_valid_allow_listed_sidecar(self, real_site):
         site, articles = real_site
@@ -582,7 +591,7 @@ class TestRealArchive:
             fm, _ = _split_sidecar(text)
             assert set(mv.REQUIRED_KEYS) <= set(fm) <= set(mv.ALLOWED_KEYS), e["slug"]
             assert fm["markdown_url"] == e["markdown_url"] and fm["archive_url"] == e["archive_url"]
-            assert "date_modified" not in fm, "no committed article has an erratum or updated_date"
+            assert ("date_modified" in fm) == _source_records_a_change(e["folder"]), e["slug"]
 
     def test_no_internal_field_or_presigned_url_in_any_committed_sidecar(self, real_site):
         site, articles = real_site
@@ -604,7 +613,7 @@ class TestRealArchive:
             assert len(re.findall(r'<link rel="alternate" type="text/markdown" href="[^"]+">', page)) == 1
             assert len(re.findall(r'<link rel="canonical"', page)) == 1
             ld = _jsonld(page)
-            assert "dateModified" not in ld
+            assert ("dateModified" in ld) == _source_records_a_change(e["folder"]), e["slug"]
             assert ld["mainEntityOfPage"]["@id"] == ld["url"]
 
     def test_every_built_article_page_has_exactly_one_h1(self, real_site):

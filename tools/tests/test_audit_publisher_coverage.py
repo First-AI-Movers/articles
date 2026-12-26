@@ -227,6 +227,60 @@ class TestGoneOriginals:
         assert report["truncated"] and len(report["gone"]) == 1
 
 
+class TestExclusions:
+    """Editorial decisions: posts that stay out and originals that are not coming back."""
+
+    CHRONICLES = f"{NEWS}/chronicles"
+
+    def _exclusions(self, **kwargs):
+        return {"posts": [], "collections": [], "originals_not_returning": [], **kwargs}
+
+    def test_an_excluded_post_is_counted_and_not_listed(self, mod):
+        web = _web(radar_entries=[(f"{RADAR}/left-out", "2026-11-01"), (f"{RADAR}/undecided", "2026-11-01")],
+                   pages={f"{RADAR}/left-out": _page("Left Out", "2026-11-01"),
+                          f"{RADAR}/undecided": _page("Undecided", "2026-11-01")})
+        report = mod.audit(web, _archive(), today=TODAY, exclusions=self._exclusions(posts=[f"{RADAR}/left-out"]))
+        assert report["excluded"] == 1
+        assert [row["url"] for row in report["missing"]] == [f"{RADAR}/undecided"]
+
+    def test_a_collection_leaves_out_what_its_page_links_to_and_nothing_else(self, mod):
+        web = _web(news_entries=[(f"{NEWS}/p/a-story", "2026-11-01"), (f"{NEWS}/p/an-article", "2026-11-01")],
+                   pages={self.CHRONICLES: f'<a href="{NEWS}/p/a-story">A story</a> <a href="{NEWS}/about">About</a>',
+                          f"{NEWS}/p/a-story": _page("A Story", "2026-11-01"),
+                          f"{NEWS}/p/an-article": _page("An Article", "2026-11-01")})
+        report = mod.audit(web, _archive(), today=TODAY, exclusions=self._exclusions(collections=[self.CHRONICLES]))
+        assert report["excluded"] == 1
+        assert [row["url"] for row in report["missing"]] == [f"{NEWS}/p/an-article"]
+        assert mod.conclusive(report)
+
+    @pytest.mark.parametrize("answer", [503, "<html>no posts here</html>"])
+    def test_an_unreadable_collection_reports_its_host_unread_not_its_posts_missing(self, mod, answer):
+        web = _web(news_entries=[(f"{NEWS}/p/a-story", "2026-11-01")],
+                   pages={self.CHRONICLES: answer, f"{NEWS}/p/a-story": _page("A Story", "2026-11-01")})
+        report = mod.audit(web, _archive(), today=TODAY, exclusions=self._exclusions(collections=[self.CHRONICLES]))
+        assert report["missing"] == [] and [h["host"] for h in report["unread_hosts"]] == ["www.firstaimovers.com"]
+        assert not mod.conclusive(report)
+
+    def test_an_original_that_is_not_coming_back_is_not_reported_gone(self, mod):
+        web = _web(pages={f"{RADAR}/kept": 404, f"{RADAR}/lost": 404})
+        report = mod.audit(web, _archive(canonicals=[f"{RADAR}/kept", f"{RADAR}/lost"]), today=TODAY,
+                           exclusions=self._exclusions(originals_not_returning=[f"{RADAR}/kept"]))
+        assert report["excluded"] == 1
+        assert report["gone"] == [{"url": f"{RADAR}/lost", "status": 404}]
+
+    def test_the_committed_decisions_load(self, mod):
+        decisions = mod.load_exclusions(mod.EXCLUSIONS_FILE)
+        assert decisions["posts"] and decisions["collections"] and decisions["originals_not_returning"]
+
+    @pytest.mark.parametrize("broken", [{"reason": " "}, {"decided": "soon"}, {"url": "http://example.org/x"}])
+    def test_a_decision_without_a_reason_a_date_or_an_https_url_is_refused(self, mod, tmp_path, broken):
+        row = {"url": "https://example.org/x", "decided": "2026-12-26", "reason": "Because.", **broken}
+        path = tmp_path / "exclusions.json"
+        path.write_text(json.dumps(self._exclusions(posts=[row])), encoding="utf-8")
+        with pytest.raises(ValueError, match="needs an https url"):
+            mod.load_exclusions(path)
+
+
 class TestArchiveIdentity:
     def test_reads_urls_slugs_and_titles_from_metadata(self, mod, tmp_path):
         folder = tmp_path / "2026-11-01-a-post"
@@ -242,7 +296,7 @@ class TestArchiveIdentity:
 
 def _report(mod, missing=(), **overrides):
     report = {"window_start": "2026-06-08", "today": "2026-12-05", "hosts": ["radar.firstaimovers.com"],
-              "unread_hosts": [], "sitemap_posts": 10, "present": 8, "outside_window": 0, "pending": 0,
+              "unread_hosts": [], "sitemap_posts": 10, "present": 8, "excluded": 0, "outside_window": 0, "pending": 0,
               "unread_pages": 0, "undated": 0, "truncated": False, "gone": [],
               "missing": [{"url": url, "published": "2026-11-01"} for url in missing]}
     report.update(overrides)
@@ -338,6 +392,11 @@ class TestRouteIssue:
 
 
 class TestMain:
+    @pytest.fixture(autouse=True)
+    def _no_decisions(self, mod, monkeypatch):
+        monkeypatch.setattr(mod, "load_exclusions", lambda path: {
+            "posts": [], "collections": [], "originals_not_returning": []})
+
     def test_reports_without_a_network_or_a_write(self, mod, monkeypatch, tmp_path, capsys):
         web = _web(radar_entries=[(f"{RADAR}/new-post", "2026-11-01")],
                    pages={f"{RADAR}/new-post": _page("A New Post", "2026-11-01")})
