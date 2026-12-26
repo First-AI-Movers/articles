@@ -38,6 +38,11 @@ def test_the_page_reaches_all_three_experiences(page):
     assert "https://articles-api.firstaimovers.com/mcp" in page
 
 
+def test_the_page_links_the_free_tools(page):
+    for tool in ("access-path-audit", "kev-exposure-check"):
+        assert f'href="https://github.com/First-AI-Movers/{tool}"' in page
+
+
 def test_the_page_says_no_model_is_called(page):
     assert "no ai model is called" in page.lower()
 
