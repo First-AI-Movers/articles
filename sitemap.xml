@@ -2,61 +2,61 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://articles.firstaimovers.com/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/about/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/topics/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/ask/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/assess/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/es/assess/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/pt/assess/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/fr/assess/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/demos/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/topics/ai-agents/</loc>
-    <lastmod>2026-04-24</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -139,14 +139,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://articles.firstaimovers.com/topics/ai-policy/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://articles.firstaimovers.com/topics/ai-productivity-tools/</loc>
-    <lastmod>2026-04-24</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/topics/ai-roi/</loc>
-    <lastmod>2026-05-18</lastmod>
+    <lastmod>2026-07-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -194,7 +200,7 @@
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/topics/ai-strategy/</loc>
-    <lastmod>2026-06-18</lastmod>
+    <lastmod>2026-07-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -254,7 +260,7 @@
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/topics/agentic-workflows/</loc>
-    <lastmod>2026-06-18</lastmod>
+    <lastmod>2026-07-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -266,7 +272,7 @@
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/topics/b2b-saas-growth/</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -296,7 +302,7 @@
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/topics/claude-models/</loc>
-    <lastmod>2026-04-19</lastmod>
+    <lastmod>2026-07-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -332,7 +338,7 @@
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/topics/eu-ai-act/</loc>
-    <lastmod>2026-04-25</lastmod>
+    <lastmod>2026-07-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -446,7 +452,7 @@
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/topics/model-context-protocol/</loc>
-    <lastmod>2026-06-19</lastmod>
+    <lastmod>2026-07-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -464,7 +470,7 @@
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/topics/multi-agent-systems/</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -494,7 +500,7 @@
   </url>
   <url>
     <loc>https://articles.firstaimovers.com/topics/prompt-engineering/</loc>
-    <lastmod>2026-03-29</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

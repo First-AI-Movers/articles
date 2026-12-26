@@ -1,11 +1,105 @@
 {
-  "last_updated": "2026-12-14",
-  "total_articles": 942,
+  "last_updated": "2026-12-26",
+  "total_articles": 962,
   "author": "Dr. Hernani Costa",
   "publication": "First AI Movers",
   "canonical_base": "https://radar.firstaimovers.com",
   "license": "CC BY 4.0",
   "articles": [
+    {
+      "folder": "2026-11-28-ai-cost-first-approach-expensive-sme-2026",
+      "slug": "ai-cost-first-approach-expensive-sme-2026",
+      "title": "AI Cost Optimization: Review the Workflow Before You Scale",
+      "published_date": "2026-11-28",
+      "tags": [
+        "AI Tools",
+        "Productivity",
+        "Startup & Entrepreneurship"
+      ],
+      "topics": [
+        "AI Productivity Tools",
+        "B2B SaaS Growth"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://www.firstaimovers.com/p/ai-cost-first-approach-expensive-sme-2026",
+      "archive_url": "https://articles.firstaimovers.com/articles/ai-cost-first-approach-expensive-sme-2026/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/ai-cost-first-approach-expensive-sme-2026/index.md"
+    },
+    {
+      "folder": "2026-11-28-ai-developer-definition-of-done-2026",
+      "slug": "ai-developer-definition-of-done-2026",
+      "title": "AI Developer Definition of Done: Evidence Before You Merge",
+      "published_date": "2026-11-28",
+      "tags": [
+        "AI Tools",
+        "Productivity",
+        "Programming/Coding/Development/Prompting"
+      ],
+      "topics": [
+        "AI Productivity Tools",
+        "Prompt Engineering"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://www.firstaimovers.com/p/ai-developer-definition-of-done-2026",
+      "archive_url": "https://articles.firstaimovers.com/articles/ai-developer-definition-of-done-2026/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/ai-developer-definition-of-done-2026/index.md"
+    },
+    {
+      "folder": "2026-11-27-openclaw-team-trust-boundary-2026",
+      "slug": "openclaw-team-trust-boundary-2026",
+      "title": "OpenClaw for Teams: Decide Who Shares the Trust Boundary",
+      "published_date": "2026-11-27",
+      "tags": [
+        "AI Agents & Multi-Agent Systems (MAS)",
+        "AI Tools"
+      ],
+      "topics": [
+        "AI Agents",
+        "Multi-Agent Systems"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://www.firstaimovers.com/p/openclaw-team-trust-boundary-2026",
+      "archive_url": "https://articles.firstaimovers.com/articles/openclaw-team-trust-boundary-2026/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/openclaw-team-trust-boundary-2026/index.md"
+    },
+    {
+      "folder": "2026-11-27-sovereign-ai-infrastructure-european-smes-self-host-2026",
+      "slug": "sovereign-ai-infrastructure-european-smes-self-host-2026",
+      "title": "Sovereign AI Infrastructure: What European SMEs Should Check Before Self-Hosting",
+      "published_date": "2026-11-27",
+      "tags": [
+        "AI Policy & Regulation",
+        "AI Tools",
+        "OpenSource"
+      ],
+      "topics": [
+        "AI Policy"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://www.firstaimovers.com/p/sovereign-ai-infrastructure-european-smes-self-host-2026",
+      "archive_url": "https://articles.firstaimovers.com/articles/sovereign-ai-infrastructure-european-smes-self-host-2026/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/sovereign-ai-infrastructure-european-smes-self-host-2026/index.md"
+    },
+    {
+      "folder": "2026-11-27-verifier-agents-trustworthy-ai-output-sme-2026",
+      "slug": "verifier-agents-trustworthy-ai-output-sme-2026",
+      "title": "Verifier Agents: A Second AI Can Review Output, Not Guarantee It",
+      "published_date": "2026-11-27",
+      "tags": [
+        "AI Agents & Multi-Agent Systems (MAS)",
+        "AI Policy & Regulation",
+        "AI Tools"
+      ],
+      "topics": [
+        "AI Agents",
+        "Multi-Agent Systems",
+        "AI Policy"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://www.firstaimovers.com/p/verifier-agents-trustworthy-ai-output-sme-2026",
+      "archive_url": "https://articles.firstaimovers.com/articles/verifier-agents-trustworthy-ai-output-sme-2026/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/verifier-agents-trustworthy-ai-output-sme-2026/index.md"
+    },
     {
       "folder": "2026-11-03-biodius-scientific-portfolio",
       "slug": "biodius-scientific-portfolio",
@@ -24,6 +118,63 @@
       "canonical_url": "https://radar.firstaimovers.com/biodius-scientific-portfolio",
       "archive_url": "https://articles.firstaimovers.com/articles/biodius-scientific-portfolio/",
       "markdown_url": "https://articles.firstaimovers.com/articles/biodius-scientific-portfolio/index.md"
+    },
+    {
+      "folder": "2026-10-30-ai-scientific-review-error-report",
+      "slug": "ai-scientific-review-error-report",
+      "title": "Before You Trust an AI Scientific Review, Read Its Error Report",
+      "published_date": "2026-10-30",
+      "tags": [
+        "AI",
+        "biotechnology",
+        "research",
+        "scientific-diligence"
+      ],
+      "topics": [
+        "Healthcare AI"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/ai-scientific-review-error-report",
+      "archive_url": "https://articles.firstaimovers.com/articles/ai-scientific-review-error-report/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/ai-scientific-review-error-report/index.md"
+    },
+    {
+      "folder": "2026-10-30-four-papers-one-trial-independent-evidence",
+      "slug": "four-papers-one-trial-independent-evidence",
+      "title": "Four Papers, One Trial: How to Count Independent Evidence",
+      "published_date": "2026-10-30",
+      "tags": [
+        "AI",
+        "biotechnology",
+        "research",
+        "scientific-diligence"
+      ],
+      "topics": [
+        "Healthcare AI"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/four-papers-one-trial-independent-evidence",
+      "archive_url": "https://articles.firstaimovers.com/articles/four-papers-one-trial-independent-evidence/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/four-papers-one-trial-independent-evidence/index.md"
+    },
+    {
+      "folder": "2026-10-30-how-much-evidence-is-enough-biotech-decision",
+      "slug": "how-much-evidence-is-enough-biotech-decision",
+      "title": "How Much Evidence Is Enough Before a Biotech Decision?",
+      "published_date": "2026-10-30",
+      "tags": [
+        "AI",
+        "biotechnology",
+        "research",
+        "scientific-diligence"
+      ],
+      "topics": [
+        "Healthcare AI"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/how-much-evidence-is-enough-biotech-decision",
+      "archive_url": "https://articles.firstaimovers.com/articles/how-much-evidence-is-enough-biotech-decision/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/how-much-evidence-is-enough-biotech-decision/index.md"
     },
     {
       "folder": "2026-09-27-before-you-automate-a-workflow-7-questions",
@@ -214,6 +365,48 @@
       "markdown_url": "https://articles.firstaimovers.com/articles/agent-frameworks-july-2026-momentum-across-open-agent-platforms-summar/index.md"
     },
     {
+      "folder": "2026-07-25-agentic-coding-agents-july-2026-momentum-mcp-spec-revision",
+      "slug": "agentic-coding-agents-july-2026-momentum-mcp-spec-revision",
+      "title": "Agentic coding agents: July 2026 momentum and the MCP spec revision",
+      "published_date": "2026-07-25",
+      "tags": [
+        "agentic-coding",
+        "ai-tools",
+        "mcp",
+        "Model Context Protocol",
+        "Developer Tools"
+      ],
+      "topics": [
+        "Agentic Workflows",
+        "Model Context Protocol"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/agentic-coding-agents-july-2026-momentum-mcp-spec-revision",
+      "archive_url": "https://articles.firstaimovers.com/articles/agentic-coding-agents-july-2026-momentum-mcp-spec-revision/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/agentic-coding-agents-july-2026-momentum-mcp-spec-revision/index.md"
+    },
+    {
+      "folder": "2026-07-25-claude-opus-5-anthropic-july-launch-agentic-coding",
+      "slug": "claude-opus-5-anthropic-july-launch-agentic-coding",
+      "title": "Claude Opus 5: Anthropic's July launch and what it changes for agentic coding",
+      "published_date": "2026-07-25",
+      "tags": [
+        "claude",
+        "anthropic",
+        "agentic-coding",
+        "AI models",
+        "llm ops"
+      ],
+      "topics": [
+        "Claude Models",
+        "Agentic Workflows"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/claude-opus-5-anthropic-july-launch-agentic-coding",
+      "archive_url": "https://articles.firstaimovers.com/articles/claude-opus-5-anthropic-july-launch-agentic-coding/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/claude-opus-5-anthropic-july-launch-agentic-coding/index.md"
+    },
+    {
       "folder": "2026-07-21-open-source-coding-assistants-and-autonomous-software-development-summ",
       "slug": "open-source-coding-assistants-and-autonomous-software-development-summ",
       "title": "Open-Source Coding Assistants and Autonomous Agents: The New State of Software Development",
@@ -289,6 +482,90 @@
       "markdown_url": "https://articles.firstaimovers.com/articles/ai-engineering-services-european-smes-build-anything-2026/index.md"
     },
     {
+      "folder": "2026-07-17-ai-hackathon-winners-lessons-european-sme-2026",
+      "slug": "ai-hackathon-winners-lessons-european-sme-2026",
+      "title": "Three Teams Just Won a 310-Person AI Hackathon. The Demos Are Not for You, The Methods Are.",
+      "published_date": "2026-07-17",
+      "tags": [
+        "Company Tech Strategy",
+        "AI-automation",
+        "ai strategy",
+        "Digital Transformation",
+        "AI ROI"
+      ],
+      "topics": [
+        "AI Strategy",
+        "AI Change Management",
+        "AI ROI"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/ai-hackathon-winners-lessons-european-sme-2026",
+      "archive_url": "https://articles.firstaimovers.com/articles/ai-hackathon-winners-lessons-european-sme-2026/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/ai-hackathon-winners-lessons-european-sme-2026/index.md"
+    },
+    {
+      "folder": "2026-07-17-ai-use-cases-pay-for-themselves-90-days-european-smes-2026",
+      "slug": "ai-use-cases-pay-for-themselves-90-days-european-smes-2026",
+      "title": "5 AI Use Cases That Pay for Themselves in 90 Days, With Real Numbers",
+      "published_date": "2026-07-17",
+      "tags": [
+        "AI-automation",
+        "Company Tech Strategy",
+        "Digital Transformation",
+        "business automation",
+        "AI Governance"
+      ],
+      "topics": [
+        "AI Change Management",
+        "AI Governance"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/ai-use-cases-pay-for-themselves-90-days-european-smes-2026",
+      "archive_url": "https://articles.firstaimovers.com/articles/ai-use-cases-pay-for-themselves-90-days-european-smes-2026/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/ai-use-cases-pay-for-themselves-90-days-european-smes-2026/index.md"
+    },
+    {
+      "folder": "2026-07-17-github-trending-and-business-needs-june-2026",
+      "slug": "github-trending-and-business-needs-june-2026",
+      "title": "The Gap Between Developer Tools and Business Needs: What GitHub Trending Misses (June 25, 2026)",
+      "published_date": "2026-07-17",
+      "tags": [
+        "Company Tech Strategy",
+        "AI-automation",
+        "Developer Tools",
+        "Digital Transformation",
+        "business automation"
+      ],
+      "topics": [
+        "AI Change Management"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/github-trending-and-business-needs-june-2026",
+      "archive_url": "https://articles.firstaimovers.com/articles/github-trending-and-business-needs-june-2026/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/github-trending-and-business-needs-june-2026/index.md"
+    },
+    {
+      "folder": "2026-07-17-harness-engineering-pr-quality-gates-european-companies-2026",
+      "slug": "harness-engineering-pr-quality-gates-european-companies-2026",
+      "title": "Harness Engineering: How to Build Quality Gates from PR to Production for AI Coding Agents",
+      "published_date": "2026-07-17",
+      "tags": [
+        "AI Governance",
+        "Company Tech Strategy",
+        "Developer Tools",
+        "AI-automation",
+        "Digital Transformation"
+      ],
+      "topics": [
+        "AI Governance",
+        "AI Change Management"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/harness-engineering-pr-quality-gates-european-companies-2026",
+      "archive_url": "https://articles.firstaimovers.com/articles/harness-engineering-pr-quality-gates-european-companies-2026/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/harness-engineering-pr-quality-gates-european-companies-2026/index.md"
+    },
+    {
       "folder": "2026-07-17-map-before-you-build-ai-project-planning-sme-2026",
       "slug": "map-before-you-build-ai-project-planning-sme-2026",
       "title": "A Two-Person Team Out-Built 300 Rivals in 12 Hours, Because They Mapped First",
@@ -305,6 +582,127 @@
       "canonical_url": "https://radar.firstaimovers.com/map-before-you-build-ai-project-planning-sme-2026",
       "archive_url": "https://articles.firstaimovers.com/articles/map-before-you-build-ai-project-planning-sme-2026/",
       "markdown_url": "https://articles.firstaimovers.com/articles/map-before-you-build-ai-project-planning-sme-2026/index.md"
+    },
+    {
+      "folder": "2026-07-17-mcp-won-agent-protocol-war-migrate-before-august-2026",
+      "slug": "mcp-won-agent-protocol-war-migrate-before-august-2026",
+      "title": "The Assistants API Sunset: What to Migrate Before August 2026",
+      "published_date": "2026-07-17",
+      "tags": [
+        "Developer Tools",
+        "AI-automation",
+        "Company Tech Strategy",
+        "AI Governance",
+        "Digital Transformation"
+      ],
+      "topics": [
+        "AI Governance",
+        "AI Change Management"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/mcp-won-agent-protocol-war-migrate-before-august-2026",
+      "archive_url": "https://articles.firstaimovers.com/articles/mcp-won-agent-protocol-war-migrate-before-august-2026/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/mcp-won-agent-protocol-war-migrate-before-august-2026/index.md"
+    },
+    {
+      "folder": "2026-07-17-shadow-ai-agents-enterprise-governance-gap-2026",
+      "slug": "shadow-ai-agents-enterprise-governance-gap-2026",
+      "title": "Shadow AI Agents: The Governance Gap Your Team Does Not Know It Has",
+      "published_date": "2026-07-17",
+      "tags": [
+        "AI Governance",
+        "Company Tech Strategy",
+        "AI-automation",
+        "Digital Transformation",
+        "eu ai act"
+      ],
+      "topics": [
+        "AI Governance",
+        "AI Change Management",
+        "EU AI Act"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/shadow-ai-agents-enterprise-governance-gap-2026",
+      "archive_url": "https://articles.firstaimovers.com/articles/shadow-ai-agents-enterprise-governance-gap-2026/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/shadow-ai-agents-enterprise-governance-gap-2026/index.md"
+    },
+    {
+      "folder": "2026-07-17-solo-developer-and-enterprise-ai-agents-2026",
+      "slug": "solo-developer-and-enterprise-ai-agents-2026",
+      "title": "Solo Developer and Enterprise AI Agents: Two Completely Different Realities of Adoption in 2026",
+      "published_date": "2026-07-17",
+      "tags": [
+        "Company Tech Strategy",
+        "AI Governance",
+        "AI-automation",
+        "Digital Transformation",
+        "Developer Tools"
+      ],
+      "topics": [
+        "AI Governance",
+        "AI Change Management"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/solo-developer-and-enterprise-ai-agents-2026",
+      "archive_url": "https://articles.firstaimovers.com/articles/solo-developer-and-enterprise-ai-agents-2026/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/solo-developer-and-enterprise-ai-agents-2026/index.md"
+    },
+    {
+      "folder": "2026-07-17-use-ai-to-choose-tools-not-just-code-sme-2026",
+      "slug": "use-ai-to-choose-tools-not-just-code-sme-2026",
+      "title": "The Best First Job for AI Isn't Writing Code, It's Choosing What You Buy",
+      "published_date": "2026-07-17",
+      "tags": [
+        "ai-tool-selection",
+        "Company Tech Strategy",
+        "AI Procurement",
+        "Digital Transformation",
+        "ai strategy"
+      ],
+      "topics": [
+        "AI Change Management",
+        "AI Strategy"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/use-ai-to-choose-tools-not-just-code-sme-2026",
+      "archive_url": "https://articles.firstaimovers.com/articles/use-ai-to-choose-tools-not-just-code-sme-2026/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/use-ai-to-choose-tools-not-just-code-sme-2026/index.md"
+    },
+    {
+      "folder": "2026-06-29-transparency-logs-a-record-no-one-can-quietly-change-summary-a-transpa",
+      "slug": "transparency-logs-a-record-no-one-can-quietly-change-summary-a-transpa",
+      "title": "Transparency Logs: A Record No One Can Quietly Change",
+      "published_date": "2026-06-29",
+      "tags": [
+        "transparency-logs",
+        "certificate transparency",
+        "append-only",
+        "tamper-evident-logs",
+        "verifiable-data-structures"
+      ],
+      "topics": [],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/transparency-logs-a-record-no-one-can-quietly-change-summary-a-transpa",
+      "archive_url": "https://articles.firstaimovers.com/articles/transparency-logs-a-record-no-one-can-quietly-change-summary-a-transpa/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/transparency-logs-a-record-no-one-can-quietly-change-summary-a-transpa/index.md"
+    },
+    {
+      "folder": "2026-06-28-reproducible-builds-proving-the-binary-matches-the-source-summary-a-re",
+      "slug": "reproducible-builds-proving-the-binary-matches-the-source-summary-a-re",
+      "title": "Reproducible Builds: Proving the Binary Matches the Source",
+      "published_date": "2026-06-28",
+      "tags": [
+        "Reproducible Builds",
+        "supply chain security",
+        "binary-integrity",
+        "build-verification",
+        "open source"
+      ],
+      "topics": [],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/reproducible-builds-proving-the-binary-matches-the-source-summary-a-re",
+      "archive_url": "https://articles.firstaimovers.com/articles/reproducible-builds-proving-the-binary-matches-the-source-summary-a-re/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/reproducible-builds-proving-the-binary-matches-the-source-summary-a-re/index.md"
     },
     {
       "folder": "2026-06-27-content-provenance-recording-how-a-piece-of-media-was-made-summary-con",

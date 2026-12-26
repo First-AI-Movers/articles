@@ -13,6 +13,61 @@
   "language": "en",
   "items": [
     {
+      "id": "tag:articles.firstaimovers.com,2026-11-28:2026-11-28-ai-cost-first-approach-expensive-sme-2026",
+      "url": "https://www.firstaimovers.com/p/ai-cost-first-approach-expensive-sme-2026",
+      "title": "AI Cost Optimization: Review the Workflow Before You Scale",
+      "date_published": "2026-11-28T00:00:00Z",
+      "tags": [
+        "AI Productivity Tools",
+        "B2B SaaS Growth"
+      ],
+      "content_text": "A working AI pilot deserves a cost review before you expand it. That does not mean its first design is necessarily expensive, or that a cheaper model can preserve its quality. Compare the full cost of completing an acceptable business task, then test one change against that…"
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-11-28:2026-11-28-ai-developer-definition-of-done-2026",
+      "url": "https://www.firstaimovers.com/p/ai-developer-definition-of-done-2026",
+      "title": "AI Developer Definition of Done: Evidence Before You Merge",
+      "date_published": "2026-11-28T00:00:00Z",
+      "tags": [
+        "AI Productivity Tools",
+        "Prompt Engineering"
+      ],
+      "content_text": "Treat agent-generated code as a proposed change until the team has evidence that it meets the agreed requirements. A useful definition of done connects the requested behavior, relevant tests, review findings and the exact version being considered for merge. It also names who…"
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-11-27:2026-11-27-openclaw-team-trust-boundary-2026",
+      "url": "https://www.firstaimovers.com/p/openclaw-team-trust-boundary-2026",
+      "title": "OpenClaw for Teams: Decide Who Shares the Trust Boundary",
+      "date_published": "2026-11-27T00:00:00Z",
+      "tags": [
+        "AI Agents",
+        "Multi-Agent Systems"
+      ],
+      "content_text": "Before connecting a shared OpenClaw assistant to business systems, decide which people can safely share its authority. The project’s security policy describes a trusted-operator model, rather than a gateway that isolates mutually adversarial users (S2). Its v2026.11.10 release…"
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-11-27:2026-11-27-sovereign-ai-infrastructure-european-smes-self-host-2026",
+      "url": "https://www.firstaimovers.com/p/sovereign-ai-infrastructure-european-smes-self-host-2026",
+      "title": "Sovereign AI Infrastructure: What European SMEs Should Check Before Self-Hosting",
+      "date_published": "2026-11-27T00:00:00Z",
+      "tags": [
+        "AI Policy"
+      ],
+      "content_text": "Self-hosting can be an option for controlling an AI workload, but it does not automatically establish legal immunity, security or lower cost. Evaluate the particular system, its suppliers and the people who will operate it. For a European company with 10 to 50 employees, a…"
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-11-27:2026-11-27-verifier-agents-trustworthy-ai-output-sme-2026",
+      "url": "https://www.firstaimovers.com/p/verifier-agents-trustworthy-ai-output-sme-2026",
+      "title": "Verifier Agents: A Second AI Can Review Output, Not Guarantee It",
+      "date_published": "2026-11-27T00:00:00Z",
+      "tags": [
+        "AI Agents",
+        "Multi-Agent Systems",
+        "AI Policy"
+      ],
+      "content_text": "Use a second AI as a fallible reviewer, not a certificate that the first answer is correct. Give it evidence, explicit checks and a way to refuse, then test whether it catches mistakes in your actual workflow. Keep a person responsible for consequential decisions. Why this…"
+    },
+    {
       "id": "tag:articles.firstaimovers.com,2026-11-03:2026-11-03-biodius-scientific-portfolio",
       "url": "https://radar.firstaimovers.com/biodius-scientific-portfolio",
       "title": "Biodius Scientific Portfolio: Preprint, Case Pages and Editorial Analysis",
@@ -21,6 +76,36 @@
         "Healthcare AI"
       ],
       "content_text": "The public Biodius evidence in one place: a technical preprint (not peer reviewed), two case pages, three editorials, the offer, the FAQ and the limits."
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-10-30:2026-10-30-ai-scientific-review-error-report",
+      "url": "https://radar.firstaimovers.com/ai-scientific-review-error-report",
+      "title": "Before You Trust an AI Scientific Review, Read Its Error Report",
+      "date_published": "2026-10-30T00:00:00Z",
+      "tags": [
+        "Healthcare AI"
+      ],
+      "content_text": "Assess an AI scientific review with six error measures, an independent reference standard and an account of what remains untested."
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-10-30:2026-10-30-four-papers-one-trial-independent-evidence",
+      "url": "https://radar.firstaimovers.com/four-papers-one-trial-independent-evidence",
+      "title": "Four Papers, One Trial: How to Count Independent Evidence",
+      "date_published": "2026-10-30T00:00:00Z",
+      "tags": [
+        "Healthcare AI"
+      ],
+      "content_text": "Map reports to underlying studies before judging biological evidence, with a hypothetical trial example and a source checklist."
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-10-30:2026-10-30-how-much-evidence-is-enough-biotech-decision",
+      "url": "https://radar.firstaimovers.com/how-much-evidence-is-enough-biotech-decision",
+      "title": "How Much Evidence Is Enough Before a Biotech Decision?",
+      "date_published": "2026-10-30T00:00:00Z",
+      "tags": [
+        "Healthcare AI"
+      ],
+      "content_text": "Choose a review scope around the biotech decision, with a map of search coverage, study independence and remaining uncertainty."
     },
     {
       "id": "tag:articles.firstaimovers.com,2026-09-27:2026-09-27-before-you-automate-a-workflow-7-questions",
@@ -130,6 +215,28 @@
       "content_text": "Visible momentum across open agent platforms in July 2026, with new releases from Dify and LangChain. What this means for European engineering teams."
     },
     {
+      "id": "tag:articles.firstaimovers.com,2026-07-25:2026-07-25-agentic-coding-agents-july-2026-momentum-mcp-spec-revision",
+      "url": "https://radar.firstaimovers.com/agentic-coding-agents-july-2026-momentum-mcp-spec-revision",
+      "title": "Agentic coding agents: July 2026 momentum and the MCP spec revision",
+      "date_published": "2026-07-25T00:00:00Z",
+      "tags": [
+        "Agentic Workflows",
+        "Model Context Protocol"
+      ],
+      "content_text": "July 2026 shipped a wave of agentic coding releases and the largest MCP spec revision since launch. What changed and why it matters."
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-07-25:2026-07-25-claude-opus-5-anthropic-july-launch-agentic-coding",
+      "url": "https://radar.firstaimovers.com/claude-opus-5-anthropic-july-launch-agentic-coding",
+      "title": "Claude Opus 5: Anthropic's July launch and what it changes for agentic coding",
+      "date_published": "2026-07-25T00:00:00Z",
+      "tags": [
+        "Claude Models",
+        "Agentic Workflows"
+      ],
+      "content_text": "Anthropic launched Claude Opus 5 on July 24, 2026: near-frontier intelligence at half the price, aimed at long-running agents."
+    },
+    {
       "id": "tag:articles.firstaimovers.com,2026-07-21:2026-07-21-open-source-coding-assistants-and-autonomous-software-development-summ",
       "url": "https://radar.firstaimovers.com/open-source-coding-assistants-and-autonomous-software-development-summ",
       "title": "Open-Source Coding Assistants and Autonomous Agents: The New State of Software Development",
@@ -183,6 +290,50 @@
       "content_text": "First AI Movers builds custom AI platforms, SaaS products, and automation systems for European SMEs, from idea to production on any cloud or model, with no vendor lock-in."
     },
     {
+      "id": "tag:articles.firstaimovers.com,2026-07-17:2026-07-17-ai-hackathon-winners-lessons-european-sme-2026",
+      "url": "https://radar.firstaimovers.com/ai-hackathon-winners-lessons-european-sme-2026",
+      "title": "Three Teams Just Won a 310-Person AI Hackathon. The Demos Are Not for You, The Methods Are.",
+      "date_published": "2026-07-17T00:00:00Z",
+      "tags": [
+        "AI Strategy",
+        "AI Change Management",
+        "AI ROI"
+      ],
+      "content_text": "Three teams won a 310-person Claude Opus 4.8 hackathon. Their flashy demos are not for your SME, but their three working methods are exactly what you need."
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-07-17:2026-07-17-ai-use-cases-pay-for-themselves-90-days-european-smes-2026",
+      "url": "https://radar.firstaimovers.com/ai-use-cases-pay-for-themselves-90-days-european-smes-2026",
+      "title": "5 AI Use Cases That Pay for Themselves in 90 Days, With Real Numbers",
+      "date_published": "2026-07-17T00:00:00Z",
+      "tags": [
+        "AI Change Management",
+        "AI Governance"
+      ],
+      "content_text": "Five AI use cases European SMEs run for under €500/month with payback inside 90 days: customer service, invoice processing, lead scoring, content, and data analysis, each with real costs and timelines."
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-07-17:2026-07-17-github-trending-and-business-needs-june-2026",
+      "url": "https://radar.firstaimovers.com/github-trending-and-business-needs-june-2026",
+      "title": "The Gap Between Developer Tools and Business Needs: What GitHub Trending Misses (June 25, 2026)",
+      "date_published": "2026-07-17T00:00:00Z",
+      "tags": [
+        "AI Change Management"
+      ],
+      "content_text": "Developers keep shipping cybersecurity agents, CLI tools, and forecasting models while your business needs invoice automation: how to read the gap between GitHub trending and real SME value."
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-07-17:2026-07-17-harness-engineering-pr-quality-gates-european-companies-2026",
+      "url": "https://radar.firstaimovers.com/harness-engineering-pr-quality-gates-european-companies-2026",
+      "title": "Harness Engineering: How to Build Quality Gates from PR to Production for AI Coding Agents",
+      "date_published": "2026-07-17T00:00:00Z",
+      "tags": [
+        "AI Governance",
+        "AI Change Management"
+      ],
+      "content_text": "Harness engineering wraps an AI coding agent in guides (CLAUDE.md, AGENTS.md) and sensors (tests, linters, security scans, PR review) so its output stays safe, compliant, and auditable before production."
+    },
+    {
       "id": "tag:articles.firstaimovers.com,2026-07-17:2026-07-17-map-before-you-build-ai-project-planning-sme-2026",
       "url": "https://radar.firstaimovers.com/map-before-you-build-ai-project-planning-sme-2026",
       "title": "A Two-Person Team Out-Built 300 Rivals in 12 Hours, Because They Mapped First",
@@ -195,6 +346,79 @@
         "project-planning"
       ],
       "content_text": "Most failed AI pilots die from no plan, not bad tech. Learn the map-first AI project planning method that lets small European teams ship working AI."
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-07-17:2026-07-17-mcp-won-agent-protocol-war-migrate-before-august-2026",
+      "url": "https://radar.firstaimovers.com/mcp-won-agent-protocol-war-migrate-before-august-2026",
+      "title": "The Assistants API Sunset: What to Migrate Before August 2026",
+      "date_published": "2026-07-17T00:00:00Z",
+      "tags": [
+        "AI Governance",
+        "AI Change Management"
+      ],
+      "content_text": "OpenAI sunsets the Assistants API in August 2026: move to the Responses API, with MCP as the tool-connector standard. What leaders must do first."
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-07-17:2026-07-17-shadow-ai-agents-enterprise-governance-gap-2026",
+      "url": "https://radar.firstaimovers.com/shadow-ai-agents-enterprise-governance-gap-2026",
+      "title": "Shadow AI Agents: The Governance Gap Your Team Does Not Know It Has",
+      "date_published": "2026-07-17T00:00:00Z",
+      "tags": [
+        "AI Governance",
+        "AI Change Management",
+        "EU AI Act"
+      ],
+      "content_text": "82% of enterprises have unknown AI agents in their environments. How to detect, measure, and govern shadow AI agents before the EU AI Act deadline."
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-07-17:2026-07-17-solo-developer-and-enterprise-ai-agents-2026",
+      "url": "https://radar.firstaimovers.com/solo-developer-and-enterprise-ai-agents-2026",
+      "title": "Solo Developer and Enterprise AI Agents: Two Completely Different Realities of Adoption in 2026",
+      "date_published": "2026-07-17T00:00:00Z",
+      "tags": [
+        "AI Governance",
+        "AI Change Management"
+      ],
+      "content_text": "Solo: one mono repo, unlimited tools, zero approvals. Enterprise: many repos, procurement, compliance gates. Two realities of AI agent adoption."
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-07-17:2026-07-17-use-ai-to-choose-tools-not-just-code-sme-2026",
+      "url": "https://radar.firstaimovers.com/use-ai-to-choose-tools-not-just-code-sme-2026",
+      "title": "The Best First Job for AI Isn't Writing Code, It's Choosing What You Buy",
+      "date_published": "2026-07-17T00:00:00Z",
+      "tags": [
+        "AI Change Management",
+        "AI Strategy"
+      ],
+      "content_text": "The highest-leverage early use of AI is not generating output, it is choosing the right tools and stack for your SME's budget, data residency, and skills."
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-06-29:2026-06-29-transparency-logs-a-record-no-one-can-quietly-change-summary-a-transpa",
+      "url": "https://radar.firstaimovers.com/transparency-logs-a-record-no-one-can-quietly-change-summary-a-transpa",
+      "title": "Transparency Logs: A Record No One Can Quietly Change",
+      "date_published": "2026-06-29T00:00:00Z",
+      "tags": [
+        "transparency-logs",
+        "certificate transparency",
+        "append-only",
+        "tamper-evident-logs",
+        "verifiable-data-structures"
+      ],
+      "content_text": "Transparency logs protect against tampering by making records publicly verifiable. See how they secure certificates and software supply chains."
+    },
+    {
+      "id": "tag:articles.firstaimovers.com,2026-06-28:2026-06-28-reproducible-builds-proving-the-binary-matches-the-source-summary-a-re",
+      "url": "https://radar.firstaimovers.com/reproducible-builds-proving-the-binary-matches-the-source-summary-a-re",
+      "title": "Reproducible Builds: Proving the Binary Matches the Source",
+      "date_published": "2026-06-28T00:00:00Z",
+      "tags": [
+        "Reproducible Builds",
+        "supply chain security",
+        "binary-integrity",
+        "build-verification",
+        "open source"
+      ],
+      "content_text": "Independent rebuilds produce bit-for-bit identical artifacts, closing the gap where build-time tampering hides. Learn how teams can make their build"
     },
     {
       "id": "tag:articles.firstaimovers.com,2026-06-27:2026-06-27-content-provenance-recording-how-a-piece-of-media-was-made-summary-con",
@@ -373,241 +597,6 @@
         "Agentic Workflows"
       ],
       "content_text": "OWASP GenAI Project hosts a half-day summit on June 4, 2026, in London, covering agentic AI risks and European regulatory strategy for CISOs and AI"
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-24:2026-05-24-claude-code-remote-control-dispatch-multi-device-guide-2026-v2",
-      "url": "https://radar.firstaimovers.com/claude-code-remote-control-dispatch-multi-device-guide-2026-v2",
-      "title": "Claude Code Across Every Device: Remote Control, Dispatch, and Agent View Explained",
-      "date_published": "2026-05-24T00:00:00Z",
-      "tags": [
-        "developer-tools",
-        "ai-automation",
-        "company-tech-strategy",
-        "digital-transformation",
-        "business-automation"
-      ],
-      "content_text": "Claude Code now runs across your terminal, desktop app, phone, and browser, and sessions stay in sync across all of them. If you have been managing multiple Claude Code sessions by switching terminal tabs and losing track of which agent is doing what, there are three features…"
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-18:2026-05-18-cfo-agentic-ai-cost-roi-diagnostic-2026",
-      "url": "https://radar.firstaimovers.com/cfo-agentic-ai-cost-roi-diagnostic-2026",
-      "title": "CFO Agentic AI Cost and ROI Diagnostic: 7 Questions That Reveal Where AI Spend Is Leaking",
-      "date_published": "2026-05-18T00:00:00Z",
-      "tags": [
-        "Agentic Workflows",
-        "AI ROI"
-      ],
-      "content_text": "Seven questions every CFO should ask about agentic AI spend to find leaks, measure real ROI, and decide whether to extend, cut, or restructure investment."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-18:2026-05-18-codex-github-connector-automated-pr-review-2026",
-      "url": "https://radar.firstaimovers.com/codex-github-connector-automated-pr-review-2026",
-      "title": "Codex GitHub Connector: How to Set Up Automated PR Reviews That Follow Your Team's Rules",
-      "date_published": "2026-05-18T00:00:00Z",
-      "tags": [
-        "developer-tools",
-        "ai-automation",
-        "company-tech-strategy",
-        "ai-governance",
-        "digital-transformation"
-      ],
-      "content_text": "How to set up the Codex GitHub App for automated PR reviews, auto-fix, and AGENTS.md-driven code standards. The setup top engineering teams use in 2026."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-18:2026-05-18-opencode-minimax-m25-claude-code-alternative-2026",
-      "url": "https://radar.firstaimovers.com/opencode-minimax-m25-claude-code-alternative-2026",
-      "title": "OpenCode + MiniMax M2.5: 80% of Claude Code Quality at 1/15th the Cost: An Honest Setup Guide",
-      "date_published": "2026-05-18T00:00:00Z",
-      "tags": [
-        "developer-tools",
-        "ai-automation",
-        "company-tech-strategy",
-        "digital-transformation",
-        "business-automation"
-      ],
-      "content_text": "OpenCode with MiniMax M2.5 delivers 80.2% SWE-Bench at 1/15 the cost of Claude Opus. Setup guide, routing strategy, and honest comparison for power users."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-18:2026-05-18-why-agentic-ai-pilots-die-at-production-2026",
-      "url": "https://radar.firstaimovers.com/why-agentic-ai-pilots-die-at-production-2026",
-      "title": "Why Agentic AI Pilots Die at Production: The Implementation Layer No Vendor Replaces",
-      "date_published": "2026-05-18T00:00:00Z",
-      "tags": [
-        "Agentic Workflows",
-        "AI ROI"
-      ],
-      "content_text": "Most agentic AI pilots never reach production. Here is why the implementation layer matters more than the tool, and how to fix it."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-11:2026-05-11-evaluate-mcp-servers-enterprise-workflows-2026",
-      "url": "https://radar.firstaimovers.com/evaluate-mcp-servers-enterprise-workflows-2026",
-      "title": "How to Evaluate MCP Servers Before You Connect Them to Enterprise Workflows",
-      "date_published": "2026-05-11T00:00:00Z",
-      "tags": [
-        "AI Governance"
-      ],
-      "content_text": "Evaluate MCP servers across eight dimensions and a 30-day approval workflow to meet EU AI Act and DORA enterprise governance needs."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-11:2026-05-11-local-first-ai-stack-privacy-trade-offs-2026",
-      "url": "https://radar.firstaimovers.com/local-first-ai-stack-privacy-trade-offs-2026",
-      "title": "The Local-First AI Stack: Privacy Trade-Offs European Teams Need to Understand",
-      "date_published": "2026-05-11T00:00:00Z",
-      "tags": [
-        "GDPR & Data Privacy",
-        "AI Governance"
-      ],
-      "content_text": "Local-first AI does not equal private; map data flows, logs, and reversibility before EU AI Act and GDPR documentation obligations fire."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-11:2026-05-11-map-data-flows-local-first-ai-assistant-2026",
-      "url": "https://radar.firstaimovers.com/map-data-flows-local-first-ai-assistant-2026",
-      "title": "How to Map Data Flows in a Local-First AI Assistant",
-      "date_published": "2026-05-11T00:00:00Z",
-      "tags": [
-        "GDPR & Data Privacy"
-      ],
-      "content_text": "Learn how to map data flows in a local-first AI assistant to meet GDPR Article 30 and EU AI Act requirements with a 10-boundary framework."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-11:2026-05-11-skills-memory-agent-harnesses-next-ai-layer-2026",
-      "url": "https://radar.firstaimovers.com/skills-memory-agent-harnesses-next-ai-layer-2026",
-      "title": "Skills, Memory, and Agent Harnesses Are the Next AI Platform Layer",
-      "date_published": "2026-05-11T00:00:00Z",
-      "tags": [
-        "ai-agent-platform-layer",
-        "reusable-agent-skills",
-        "agent-memory-governance",
-        "ai-execution-harness",
-        "eu-ai-act-agent"
-      ],
-      "content_text": "European scale-ups can turn reusable skills, governed memory, and audited harnesses into a compliance layer for EU AI Act and DORA."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-11:2026-05-11-tune-maintainer-health-rubric-thresholds-dependency-tier-2026",
-      "url": "https://radar.firstaimovers.com/tune-maintainer-health-rubric-thresholds-dependency-tier-2026",
-      "title": "Should Your Maintainer Health Rubric Change by Dependency Tier?",
-      "date_published": "2026-05-11T00:00:00Z",
-      "tags": [
-        "Healthcare AI"
-      ],
-      "content_text": "Tier your open-source maintainer health rubric by dependency blast radius and replaceability to meet EU AI Act and DORA conformity expectations."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-10:2026-05-10-30-day-pilot-open-source-ai-coding-agent-2026",
-      "url": "https://radar.firstaimovers.com/30-day-pilot-open-source-ai-coding-agent-2026",
-      "title": "How to Run a 30-Day Pilot for an Open-Source AI Coding Agent",
-      "date_published": "2026-05-10T00:00:00Z",
-      "tags": [
-        "open-source-ai-coding-agent",
-        "30-day-pilot",
-        "eu-ai-act",
-        "engineering-leaders",
-        "coding-agent-evaluation"
-      ],
-      "content_text": "A concrete 30-day pilot runbook to evaluate an open-source AI coding agent before procurement, with seven evidence dimensions and EU AI Act context."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-10:2026-05-10-automate-maintainer-health-rubric-ci-ai-tools-2026",
-      "url": "https://radar.firstaimovers.com/automate-maintainer-health-rubric-ci-ai-tools-2026",
-      "title": "How to Automate a Maintainer Health Rubric in CI Before You Adopt an AI Tool",
-      "date_published": "2026-05-10T00:00:00Z",
-      "tags": [
-        "Healthcare AI"
-      ],
-      "content_text": "Automate a maintainer health rubric in CI to evaluate open-source AI tools before adoption, ensuring compliance with EU AI Act and DORA."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-10:2026-05-10-github-stars-bad-procurement-metric-ai-tools-2026",
-      "url": "https://radar.firstaimovers.com/github-stars-bad-procurement-metric-ai-tools-2026",
-      "title": "Why GitHub Stars Are a Bad Procurement Metric for AI Tools",
-      "date_published": "2026-05-10T00:00:00Z",
-      "tags": [
-        "ai-tool-procurement",
-        "github-stars",
-        "open-source-governance",
-        "ai-engineering",
-        "supply-chain-security"
-      ],
-      "content_text": "GitHub stars measure attention, not procurement fitness. Replace them with a license, maintenance, security, and pilot evidence frame."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-10:2026-05-10-kimi-2-6-ai-engineering-auditor-best-use-cases-2026",
-      "url": "https://radar.firstaimovers.com/kimi-2-6-ai-engineering-auditor-best-use-cases-2026",
-      "title": "Kimi 2.6 as an AI Engineering Auditor: Where It Actually Fits",
-      "date_published": "2026-05-10T00:00:00Z",
-      "tags": [
-        "AI DevOps"
-      ],
-      "content_text": "Kimi 2.6 is a bounded, auditable AI engineering reviewer, not a chatbot replacement. Here is where it fits and where it does not."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-10:2026-05-10-maintainer-health-matters-more-than-github-stars-2026",
-      "url": "https://radar.firstaimovers.com/maintainer-health-matters-more-than-github-stars-2026",
-      "title": "Maintainer Health Matters More Than GitHub Stars for AI Tool Procurement",
-      "date_published": "2026-05-10T00:00:00Z",
-      "tags": [
-        "Healthcare AI"
-      ],
-      "content_text": "CTOs and platform leaders discover why maintainer health outranks star counts for enterprise when selecting open source AI tools."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-10:2026-05-10-open-source-ai-repos-european-engineering-teams-2026",
-      "url": "https://radar.firstaimovers.com/open-source-ai-repos-european-engineering-teams-2026",
-      "title": "The Open-Source AI Repos European Engineering Teams Should Watch Right Now",
-      "date_published": "2026-05-10T00:00:00Z",
-      "tags": [
-        "open-source-ai",
-        "ai-engineering",
-        "european-tech",
-        "ai-governance",
-        "coding-agents"
-      ],
-      "content_text": "A decision framework for European engineering leaders to evaluate open-source AI repos by license, maintenance, and data governance."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-10:2026-05-10-open-source-ai-tool-security-checklist-european-scale-ups-2026",
-      "url": "https://radar.firstaimovers.com/open-source-ai-tool-security-checklist-european-scale-ups-2026",
-      "title": "Open-Source AI Tool Security Checklist for European Scale-Ups",
-      "date_published": "2026-05-10T00:00:00Z",
-      "tags": [
-        "GDPR & Data Privacy"
-      ],
-      "content_text": "A practical security checklist for European scale-ups evaluating open-source AI tools before procurement, covering license through DORA."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-10:2026-05-10-premium-reasoning-low-cost-ai-development-stack-2026",
-      "url": "https://radar.firstaimovers.com/premium-reasoning-low-cost-ai-development-stack-2026",
-      "title": "The New AI Development Stack: Premium Reasoning, Low-Cost Execution",
-      "date_published": "2026-05-10T00:00:00Z",
-      "tags": [
-        "ai-development-stack",
-        "code-generation",
-        "governance",
-        "european-ai",
-        "cost-optimization"
-      ],
-      "content_text": "Learn to split your AI stack into a premium reasoning lane and a low-cost execution lane. Practical guide for European scale-ups."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-09:2026-05-09-local-first-ai-assistants-enterprise-privacy-2026",
-      "url": "https://radar.firstaimovers.com/local-first-ai-assistants-enterprise-privacy-2026",
-      "title": "The Local-First AI Assistant Wave: Privacy, Control, and Enterprise Adoption",
-      "date_published": "2026-05-09T00:00:00Z",
-      "tags": [
-        "AI DevOps"
-      ],
-      "content_text": "Local-first AI assistants run on your hardware, never send data to the cloud, and solve compliance. Here is when they make sense for enterprise teams."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-05-09:2026-05-09-open-source-ai-stack-engineering-leaders-2026",
-      "url": "https://radar.firstaimovers.com/open-source-ai-stack-engineering-leaders-2026",
-      "title": "The Open-Source AI Stack Engineering Leaders Should Watch in 2026",
-      "date_published": "2026-05-09T00:00:00Z",
-      "tags": [
-        "AI DevOps"
-      ],
-      "content_text": "The open-source AI tooling boom is real, but winning companies evaluate repos by governance, not star count. Here is what to watch and what to avoid."
     }
   ]
 }
