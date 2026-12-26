@@ -16,6 +16,10 @@ listed by its publisher and whose canonical URL now answers 404 or 410. The
 archive page of such an article is `noindex` and names that URL as canonical, so
 once the original is gone the article cannot be found through search at all.
 
+A post that is meant to stay out, and an original that is not coming back, are
+editorial decisions. They are recorded in `tools/archive_exclusions.json` with a
+reason; the report counts them and stops asking about them.
+
 It needs no credential and sends none. It never writes to the archive, the source
 base or a publisher, and it never adds an article: which posts belong in the
 archive is an editorial decision. With `--route-issue` it keeps exactly one open
@@ -48,6 +52,7 @@ import publication_receipt as receipts  # noqa: E402  (the polite public-page fe
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ARTICLES_DIR = REPO_ROOT / "articles"
+EXCLUSIONS_FILE = REPO_ROOT / "tools" / "archive_exclusions.json"
 
 WINDOW_DAYS = 180        # posts published longer ago than this are not reported...
 # ...unless they were published on or after this date. The window slides every day, so
@@ -87,6 +92,7 @@ PUBLISHERS = (
 _URL_BLOCK_RE = re.compile(r"<url>(.*?)</url>", re.S)
 _SITEMAP_BLOCK_RE = re.compile(r"<sitemap>(.*?)</sitemap>", re.S)
 _LOC_RE = re.compile(r"<loc>\s*(.*?)\s*</loc>", re.S)
+_HREF_RE = re.compile(r'href=["\']([^"\'#?]+)', re.I)
 _LASTMOD_RE = re.compile(r"<lastmod>\s*(\d{4}-\d{2}-\d{2})")
 _DATE_PUBLISHED_RE = re.compile(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})')
 _META_PUBLISHED_RE = re.compile(
@@ -149,6 +155,36 @@ def sitemap_entries(publisher: Publisher, fetch) -> list[tuple[str, date | None]
     return sorted(entries.items())
 
 
+def load_exclusions(path: Path) -> dict:
+    """The recorded editorial decisions. A malformed file raises: a decision that
+    cannot be read must not pass for "nothing was decided"."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    out = {}
+    for key in ("posts", "collections", "originals_not_returning"):
+        for row in data[key]:
+            if not (row["url"].startswith("https://") and _parse_date(row["decided"]) and row["reason"].strip()):
+                raise ValueError(f"{path.name}: {key} entry needs an https url, a date and a reason: {row}")
+        out[key] = [row["url"] for row in data[key]]
+    return out
+
+
+def collection_posts(publisher: Publisher, page_url: str, fetch) -> set[str]:
+    """Normalized URLs of the posts a publisher's collection page links to.
+
+    Raises `SitemapUnread` when the page cannot be read or links to no post: its
+    posts would otherwise be reported as missing.
+    """
+    try:
+        status, text = fetch(page_url)
+    except receipts.FetchError as exc:
+        raise SitemapUnread(f"{page_url}: {exc}") from exc
+    posts = {ing._normalize_canonical_url(html.unescape(href)).lower()
+             for href in _HREF_RE.findall(text) if publisher.is_post(html.unescape(href))}
+    if status != 200 or not posts:
+        raise SitemapUnread(f"{page_url}: HTTP {status}, {len(posts)} posts linked")
+    return posts
+
+
 def build_archive_identity(articles_dir: Path) -> dict:
     """Normalized canonical URLs, slugs and titles of every archived article."""
     urls: set[str] = set()
@@ -184,7 +220,7 @@ def page_facts(page_html: str) -> tuple[date | None, str]:
 
 
 def audit(fetch, archive: dict, *, today: date, publishers=PUBLISHERS, window_days=WINDOW_DAYS,
-          grace_days=GRACE_DAYS, max_page_reads=MAX_PAGE_READS, window_floor=WINDOW_FLOOR) -> dict:
+          grace_days=GRACE_DAYS, max_page_reads=MAX_PAGE_READS, window_floor=WINDOW_FLOOR, exclusions=None) -> dict:
     """Compare the publishers' sitemaps with the archive. Returns the report dict.
 
     The window opens `window_days` ago, but never later than `window_floor`: a post
@@ -193,13 +229,17 @@ def audit(fetch, archive: dict, *, today: date, publishers=PUBLISHERS, window_da
     that the archive holds by neither canonical URL, slug nor title. `gone` lists
     archived articles whose canonical URL is on a host that was read, is not in that
     host's sitemap, and answers 404 or 410. A sitemap that cannot be read puts its
-    host in `unread_hosts` and contributes nothing else.
+    host in `unread_hosts` and contributes nothing else. `exclusions` is the result of
+    `load_exclusions`: what it names is counted in `excluded` and listed nowhere.
     """
+    exclusions = exclusions or {"posts": [], "collections": [], "originals_not_returning": []}
+    excluded_posts = {ing._normalize_canonical_url(url).lower() for url in exclusions["posts"]}
+    not_returning = {ing._normalize_canonical_url(url).lower() for url in exclusions["originals_not_returning"]}
     window_start = min(today - timedelta(days=window_days), window_floor)
     grace_start = today - timedelta(days=grace_days)
     report = {
         "window_start": window_start.isoformat(), "today": today.isoformat(),
-        "hosts": [], "unread_hosts": [], "sitemap_posts": 0, "present": 0,
+        "hosts": [], "unread_hosts": [], "sitemap_posts": 0, "present": 0, "excluded": 0,
         "outside_window": 0, "pending": 0, "unread_pages": 0, "undated": 0,
         "truncated": False, "missing": [], "gone": [],
     }
@@ -208,6 +248,10 @@ def audit(fetch, archive: dict, *, today: date, publishers=PUBLISHERS, window_da
     for publisher in publishers:
         try:
             entries = sitemap_entries(publisher, fetch)
+            excluded = set(excluded_posts)
+            for page_url in exclusions["collections"]:
+                if urlsplit(page_url).hostname == publisher.host:
+                    excluded |= collection_posts(publisher, page_url, fetch)
         except SitemapUnread as exc:
             report["unread_hosts"].append({"host": publisher.host, "reason": str(exc)})
             continue
@@ -215,7 +259,10 @@ def audit(fetch, archive: dict, *, today: date, publishers=PUBLISHERS, window_da
         report["sitemap_posts"] += len(entries)
         listed[publisher.host] = {ing._normalize_canonical_url(url).lower() for url, _ in entries}
         for url, lastmod in entries:
-            if (ing._normalize_canonical_url(url).lower() in archive["urls"]
+            normalized = ing._normalize_canonical_url(url).lower()
+            if normalized in excluded and normalized not in archive["urls"]:
+                report["excluded"] += 1
+            elif (normalized in archive["urls"]
                     or _slug_of(url) in archive["slugs"]):
                 report["present"] += 1
             elif lastmod is not None and lastmod < window_start:
@@ -262,7 +309,9 @@ def audit(fetch, archive: dict, *, today: date, publishers=PUBLISHERS, window_da
             status, _ = fetch(url)
         except receipts.FetchError:
             status = 0
-        if status in GONE_STATUSES:
+        if status in GONE_STATUSES and ing._normalize_canonical_url(url).lower() in not_returning:
+            report["excluded"] += 1
+        elif status in GONE_STATUSES:
             report["gone"].append({"url": url, "status": status})
         elif status != 200:
             report["unread_pages"] += 1
@@ -287,7 +336,8 @@ def issue_body(report: dict, run_url: str = "") -> str:
             "The usual causes are a post published without a source record, or a source record that "
             "lacks a required field (title, canonical URL, publication date or slug). Completing the "
             "source record is enough: the daily ingestion then archives the post. A post that should "
-            "stay out of the archive needs an editorial decision, not a code change.",
+            "stay out of the archive needs an editorial decision, recorded with its reason in "
+            "`tools/archive_exclusions.json`.",
             "",
             "| Published | Post |",
             "|---|---|",
@@ -314,7 +364,7 @@ def issue_body(report: dict, run_url: str = "") -> str:
     lines.append(
         f"Read: {', '.join(report['hosts']) or 'no publisher'} "
         f"({report['sitemap_posts']} posts listed, {report['present']} archived, "
-        f"{report['pending']} too new to judge).")
+        f"{report['excluded']} left out by decision, {report['pending']} too new to judge).")
     if report["unread_hosts"]:
         lines.append("Could not read: " + ", ".join(h["host"] for h in report["unread_hosts"]) + ".")
     if report["truncated"] or report["unread_pages"] or report["undated"]:
@@ -336,7 +386,7 @@ def render_text(report: dict) -> str:
            f"hosts read: {', '.join(report['hosts']) or '-'}"]
     out += [f"host unread: {h['host']} ({h['reason']})" for h in report["unread_hosts"]]
     out.append("  ".join(f"{key}={report[key]}" for key in (
-        "sitemap_posts", "present", "outside_window", "pending", "unread_pages", "undated", "truncated")))
+        "sitemap_posts", "present", "excluded", "outside_window", "pending", "unread_pages", "undated", "truncated")))
     out.append(f"missing={len(report['missing'])}")
     out += [f"  {row['published']}  {row['url']}" for row in report["missing"]]
     out.append(f"gone={len(report['gone'])}")
@@ -395,8 +445,8 @@ def route_issue(repo: str, report: dict, run_url: str = "") -> str:
     if not conclusive(report):
         # Nothing was found missing, but not everything was read: keep the signal.
         return "kept"
-    note = ("Closed automatically: every post in the publisher sitemaps is in the archive "
-            "and no archived original is gone.")
+    note = ("Closed automatically: every post in the publisher sitemaps is in the archive or left out "
+            "by a recorded decision, and no other archived original is gone.")
     if run_url:
         note += f" Run: {run_url}"
     for row in existing:
@@ -422,7 +472,8 @@ def main(argv=None) -> int:
 
     report = audit(receipts.build_http_fetcher(), build_archive_identity(ARTICLES_DIR),
                    today=datetime.now(timezone.utc).date(),
-                   window_days=args.window_days, grace_days=args.grace_days)
+                   window_days=args.window_days, grace_days=args.grace_days,
+                   exclusions=load_exclusions(EXCLUSIONS_FILE))
     print(json.dumps(report, indent=2) if args.json else render_text(report))
     if args.summary_file:
         with open(args.summary_file, "a", encoding="utf-8") as handle:

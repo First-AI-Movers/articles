@@ -1,0 +1,38 @@
+{
+  "posts": [
+    {
+      "url": "https://radar.firstaimovers.com/verifier-agents-trustworthy-ai-output-sme-2026",
+      "decided": "2026-12-26",
+      "reason": "The archive holds the later newsletter article on this topic, which is more careful about what a second AI can guarantee. Both use the same slug, and an archive address belongs to one article."
+    },
+    {
+      "url": "https://radar.firstaimovers.com/sovereign-ai-infrastructure-european-smes-self-host-2026",
+      "decided": "2026-12-26",
+      "reason": "The archive holds the later newsletter article on this topic. Both use the same slug, and an archive address belongs to one article."
+    },
+    {
+      "url": "https://radar.firstaimovers.com/ai-developer-definition-of-done-2026",
+      "decided": "2026-12-26",
+      "reason": "The archive holds the later newsletter article on this topic. Both use the same slug, and an archive address belongs to one article."
+    },
+    {
+      "url": "https://radar.firstaimovers.com/ai-cost-first-approach-expensive-sme-2026",
+      "decided": "2026-12-26",
+      "reason": "The archive holds the later newsletter article on this topic. Both use the same slug, and an archive address belongs to one article."
+    }
+  ],
+  "collections": [
+    {
+      "url": "https://www.firstaimovers.com/chronicles",
+      "decided": "2026-12-26",
+      "reason": "Chronicles are fiction. Search, Ask and the MCP server serve the archive as source material, and an article record has no field that marks a story as fiction. Reconsider once it has one and those three respect it."
+    }
+  ],
+  "originals_not_returning": [
+    {
+      "url": "https://radar.firstaimovers.com/sleep-chronotypes-health-guide-2026",
+      "decided": "2026-12-26",
+      "reason": "The publisher does not plan to publish it again: it gives health advice without citing sources. The archive keeps its copy, with an editorial note that says so."
+    }
+  ]
+}

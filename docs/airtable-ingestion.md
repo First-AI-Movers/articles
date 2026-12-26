@@ -317,6 +317,11 @@ python3 tools/audit_publisher_coverage.py --json
   the source base or a publisher.
 - It never adds an article. A reported post needs a complete source record (the daily
   ingestion then archives it) or an editorial decision to leave it out.
+- Editorial decisions are recorded in `tools/archive_exclusions.json`, each with a date and
+  a reason: `posts` that stay out, `collections` whose linked posts all stay out, and
+  `originals_not_returning` for archived articles whose original will not be restored. The
+  report counts them as left out by decision and no longer lists them. The file only informs
+  this report; it does not stop the ingestion from archiving a record.
 - A sitemap or page that cannot be read is reported as unread, never counted as
   "nothing missing".
 - It also reports the reverse case: an archived article whose canonical URL its publisher
