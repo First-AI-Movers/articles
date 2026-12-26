@@ -96,6 +96,8 @@
     .then(function(data) {
       articles = data.articles || [];
       indexLoaded = true;
+      // Answer a query typed while the index was still loading.
+      if (input.value) render(search(input.value));
     })
     .catch(function(e) {
       console.error('[search] Failed to load index.json', e);

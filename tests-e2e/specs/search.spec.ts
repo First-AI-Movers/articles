@@ -40,3 +40,19 @@ test.describe('Search', () => {
     expect(count).toBeGreaterThan(0);
   });
 });
+
+test.describe('Search while the index is still loading', () => {
+  // The service worker would answer index.json from its cache and skip the delay.
+  test.use({ serviceWorkers: 'block' });
+
+  test('a query typed before the index has loaded is answered when it arrives', async ({ page }) => {
+    let release: () => void = () => {};
+    const held = new Promise<void>((resolve) => { release = resolve; });
+    await page.route('**/index.json', async (route) => { await held; await route.continue(); });
+    await page.goto('/');
+    await page.getByRole('searchbox', { name: /Search articles/i }).fill('governance');
+    await page.waitForTimeout(400);
+    release();
+    await expect(page.locator('#search-results .search-result').first()).toBeVisible({ timeout: 5000 });
+  });
+});
