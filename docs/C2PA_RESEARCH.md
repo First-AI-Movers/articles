@@ -64,10 +64,12 @@ Source: <https://artificialintelligenceact.eu/article/50/> (annotated; see offic
 
 ### 3.2 Enforcement timeline
 
-- **2 August 2026** — General applicability of AI Act provisions, including Article 50 transparency obligations for GPAI providers and high-risk systems.
+- **2 August 2025** — Obligations of providers of general-purpose AI models (Chapter V).
+- **2 August 2026** — General date of application, including the Article 50 transparency obligations of providers and deployers. For generative systems placed on the market before that date, the marking duty of Article 50(2) applied from **2 December 2026** (Article 111(4)).
+- **2 December 2027** and **2 August 2028** — High-risk systems under Annex III, and under Annex I (Article 113(c)).
 - The EU AI Office is tasked with encouraging codes of practice for detection and labelling (§7).
 
-Source: AI Act Service Desk — <https://ai-act-service-desk.ec.europa.eu/>
+Source: Regulation (EU) 2024/1689, Articles 111 and 113 — <https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng>, as amended by Regulation (EU) 2026/1744 — <https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng>. AI Act Service Desk — <https://ai-act-service-desk.ec.europa.eu/>
 
 ### 3.3 Relevance to this archive
 

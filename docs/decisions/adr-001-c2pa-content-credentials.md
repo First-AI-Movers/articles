@@ -11,7 +11,7 @@
 
 ## Context
 
-The EU AI Act (Regulation (EU) 2024/1689) entered into force on 1 August 2024. Article 50 imposes transparency obligations on providers and deployers of AI systems that generate synthetic content, including text. General applicability for GPAI providers and high-risk systems begins **2 August 2026**.
+The EU AI Act (Regulation (EU) 2024/1689) entered into force on 1 August 2024. Article 50 imposes transparency obligations on providers and deployers of AI systems that generate synthetic content, including text. Article 50 applies from **2 August 2026**. The obligations of providers of general-purpose AI models apply since 2 August 2025, and the rules for high-risk systems from 2 December 2027 (Annex III) or 2 August 2028 (Annex I), under Article 113 as amended by [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng).
 
 The C2PA (Coalition for Content Provenance and Authenticity) standard provides cryptographically signed "Content Credentials" to certify the origin and history of digital media. Version 2.4 was released in April 2026.
 
