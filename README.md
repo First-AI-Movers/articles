@@ -73,6 +73,7 @@ All articles are written by **[Dr. Hernani Costa](https://drhernanicosta.com)**,
 - [Topics Covered](#topics-covered)
 - [Repository Structure](#repository-structure)
 - [How to Use This Archive](#how-to-use-this-archive)
+  - [Interactive Demos and Live MCP Server](#interactive-demos-and-live-mcp-server)
 - [Article Index](#article-index)
 - [Where to Read](#where-to-read)
 - [Citation](#citation)
@@ -217,6 +218,25 @@ Each article folder is named `YYYY-MM-DD-slug` and contains `article.md` (full t
 
 ## How to Use This Archive
 
+### Interactive Demos and Live MCP Server
+
+You can use the archive live right now with no account or API key:
+
+| Experience | URL | What It Does |
+|---|---|---|
+| **Demos Hub** | [articles.firstaimovers.com/demos/](https://articles.firstaimovers.com/demos/) | Plain-English overview of all three public archive demos |
+| **Ask the Archive** | [articles.firstaimovers.com/ask/](https://articles.firstaimovers.com/ask/) | Cited, source-linked answers grounded directly in the archive |
+| **Workflow Assessment** | [articles.firstaimovers.com/assess/](https://articles.firstaimovers.com/assess/) | Client-side 7-question diagnostic (`BUILD` / `REPAIR_FIRST` / `DEFER` / `STOP`), zero uploads |
+| **Read-Only MCP Server** | [articles-api.firstaimovers.com/](https://articles-api.firstaimovers.com/) (connect at `/mcp`) | Streamable HTTP MCP server (`search_articles`, `get_article`, `list_topics`, `get_topic_intro`, `get_quick_reads`) |
+
+Connect Claude Code in one command:
+
+```bash
+claude mcp add --transport http faim-articles https://articles-api.firstaimovers.com/mcp
+```
+
+See [`docs/MCP_SERVER.md`](docs/MCP_SERVER.md) for MCP Inspector, TypeScript SDK, and rate-limit details, and [`server.json`](server.json) for the Official MCP Registry manifest.
+
 ### For Researchers and Academics
 Every article is citable. See [CITATION.cff](CITATION.cff) for machine-readable citation metadata, or use:
 
@@ -257,6 +277,7 @@ This archive is structured for machine readability:
 - **`llms-index.txt`** — Complete article catalog (title, canonical URL, archive URL, date, topics, short summary per article) sized for medium-context LLMs
 - **`llms-full.txt`** — Single-file concatenation of every article's full text for bulk LLM ingestion
 - **`llms-recent.txt`** — Rolling 30-day window of the corpus for small-context LLM ingestion
+- **`server.json`** — Official MCP Registry manifest for the live Streamable HTTP server (`https://articles-api.firstaimovers.com/mcp`)
 - All content is plain Markdown — no JavaScript rendering required
 
 The repo is mirrored at **[articles.firstaimovers.com](https://articles.firstaimovers.com)** as a raw-data surface — `index.json`, `llms.txt`, `llms-full.txt`, `feed.xml`, `hernanicosta.json`, `ABOUT.md`, and every `article.md` are served directly for machine consumption. Human reading of individual articles happens on the canonical properties below (**Radar**, **Insights**, the newsletter, **Voices**), each declared in the article's `metadata.json` `canonical_url`. The `sitemap.xml` advertises those canonicals, not the raw-data mirror paths.
