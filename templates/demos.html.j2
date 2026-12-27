@@ -3,7 +3,7 @@
 {% block description %}Three working archive demos: quoted Ask answers, a read-only MCP server, and a browser-only seven-question workflow assessment. No AI model is called.{% endblock %}
 
 {% block head_extra %}
-{% if markdown_url %}<link rel="alternate" type="text/markdown" href="{{ markdown_url }}">{% endif %}
+<link rel="alternate" type="text/markdown" href="{{ markdown_url | default(site_url ~ '/demos/index.md') }}">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

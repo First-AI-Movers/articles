@@ -1824,8 +1824,7 @@ def build_site(index):
     _write_markdown("assess/index.md", machine_view.build_assess_sidecar(site_base=SITE_BASE))
 
     # Try the demos / How it works (#508 step 6)
-    _render("demos.html.j2", "demos/index.html",
-            markdown_url=machine_view.page_url_for("demos", SITE_BASE) + "index.md")
+    _render("demos.html.j2", "demos/index.html")
     _write_markdown("demos/index.md", machine_view.build_demos_sidecar(
         stats["total"], site_base=SITE_BASE))
 
