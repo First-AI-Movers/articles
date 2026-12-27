@@ -443,10 +443,16 @@ def _looks_like_prose(block):
 
 
 def _correction_for(folder):
-    """The latest published correction or retraction of an article, or None."""
+    """The published entry that marks an article, or None.
+
+    A retraction comes before every correction, also a later one: a withdrawn
+    article must never show as merely corrected. After that the latest date
+    counts, and on the same day an entry that brings its own description.
+    """
     entries = [e for e in _parse_errata_for_article(folder)
                if e["type"] in ("correction", "retraction")]
-    return max(entries, key=lambda e: e["date"]) if entries else None
+    return max(entries, default=None, key=lambda e: (
+        e["type"] == "retraction", e["date"], bool(e["description"])))
 
 
 def _mark_corrected(folder, text):

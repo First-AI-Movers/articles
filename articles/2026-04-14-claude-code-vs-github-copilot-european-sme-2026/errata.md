@@ -19,6 +19,7 @@ Affected section: The statements named above
 Type: retraction
 Status: published
 Editor: First AI Movers
+Description: Withdrawn. This comparison described the functions of GitHub Copilot and the prices of both tools wrongly, so its recommendations do not hold.
 
 We withdraw this comparison. It says that Copilot only completes code and answers questions in the editor, and that it has no equivalent for tasks across several files. Copilot was more than that when we published this article. In April 2025, Visual Studio Code made the agent mode of Copilot available to all users. It edits files and runs commands in the terminal, inside the editor. GitHub made a coding agent that works on its own available to all paid users in September 2025. In February 2026 it did the same with Copilot CLI, an agent for the command line that edits files and runs commands and tests.
 

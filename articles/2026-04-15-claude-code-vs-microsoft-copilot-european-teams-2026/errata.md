@@ -33,6 +33,7 @@ Affected section: The statements named above
 Type: retraction
 Status: published
 Editor: First AI Movers
+Description: Withdrawn. This comparison said that GitHub Copilot is not an agent. That was wrong, so its recommendations do not hold.
 
 We withdraw this comparison. It says that GitHub Copilot is not an agent, that it runs no commands and no tests, and that it cannot work across several files. Copilot was more than that when we published this article. In April 2025, Visual Studio Code made the agent mode of Copilot available to all users. It edits files and runs commands in the terminal, inside the editor. GitHub made a coding agent that works on its own available to all paid users in September 2025. In February 2026 it did the same with Copilot CLI, an agent for the command line that edits files and runs commands and tests. In a company, an administrator had to switch on the coding agent and Copilot CLI first.
 
