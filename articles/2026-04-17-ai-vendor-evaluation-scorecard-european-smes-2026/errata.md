@@ -15,3 +15,17 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
 
 Affected section: All statements about the dates, duties and fines of the EU AI Act named above
+
+## 2026-12-27 — Statement without a source corrected
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article describes a logistics firm in the Netherlands and an accounting firm in Munich. Please read them as examples. We have no source for them.
+
+The sums in the Munich example are wrong. With the weights, Vendor A gets 25 points and Vendor B 32 points for the two compliance criteria. With integration, the totals are 40 and 38.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Affected section: The statements named above
