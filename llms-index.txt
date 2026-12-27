@@ -620,7 +620,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-04-canonical-docs-ai-memory-system-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/canonical-docs-ai-memory-system-2026/index.md
 - Topics: Executive AI Literacy
-- Summary: Canonical docs like AGENTS.md and CLAUDE.md are the most effective and underrated AI memory system for coding agents. These version-controlled markdown files tell agents about tech stack, conventions, and constraints. Research shows they reduce agent runtime…
+- Summary: Corrected 2026-12-27 (No Anthropic source for the 150 instructions, and two studies were joined): Canonical docs like AGENTS.md and CLAUDE.md are the most effective and underrated AI memory system for coding agents. These version-controlled markdown files…
 
 ## The Memory Layer Enterprises Actually Need for AI Agents
 - Date: 2026-05-04
@@ -652,7 +652,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-03-ai-pull-request-auto-merge-enterprise-guide-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-pull-request-auto-merge-enterprise-guide-2026/index.md
 - Topics: Executive AI Literacy
-- Summary: AI is writing code faster than human reviewers can handle. Leading companies like Microsoft, Stripe, and Shopify process hundreds of thousands of PRs monthly with AI assistance. The solution isn't letting AI press the merge button—it's treating the merge…
+- Summary: Corrected 2026-12-27 (The Shopify figures are from 2019): AI is writing code faster than human reviewers can handle. Leading companies like Microsoft, Stripe, and Shopify process hundreds of thousands of PRs monthly with AI assistance. The solution isn't…
 
 ## How to Build an AI Security Posture for Your Engineering Organisation Before It Becomes an Emergency
 - Date: 2026-05-03
@@ -4020,7 +4020,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-01-21-deepseeks-r2-ai-disruption-redefining-costs-dr-hernani-/article.md
 - Markdown: https://articles.firstaimovers.com/articles/deepseeks-r2-ai-disruption-redefining-costs-dr-hernani-costa-dyrre/index.md
 - Topics: European SME AI, AI Cost Optimization
-- Summary: DeepSeek's R1 model matched top-tier Western AI performance at 20-40 times lower cost, reportedly spending under $6 million on training with modest Nvidia H800 processors. This triggered a trillion-dollar tech selloff and challenges Western assumptions about…
+- Summary: Corrected 2026-12-27 (Costs of DeepSeek and losses of OpenAI): DeepSeek's R1 model matched top-tier Western AI performance at 20-40 times lower cost, reportedly spending under $6 million on training with modest Nvidia H800 processors. This triggered a…
 
 ## Dia vs. Comet: The Arrival of Agentic Browsers and What It Means for Your Workflow
 - Date: 2026-01-21
@@ -4164,7 +4164,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-01-21-hidden-goldmine-how-build-future-ready-team-without-spe/article.md
 - Markdown: https://articles.firstaimovers.com/articles/hidden-goldmine-how-build-future-ready-team-without-spending-costa-byr0e/index.md
 - Topics: AI Training, AI Team Building
-- Summary: In today's rapidly evolving world of work, organisations face a growing challenge: the skills gap. But here's the hard truth - the answer doesn't lie in endlessly searching for external talent or waiting for larger budgets to arrive.
+- Summary: Corrected 2026-12-27 (The 87% includes gaps that companies only expect): In today's rapidly evolving world of work, organisations face a growing challenge: the skills gap. But here's the hard truth - the answer doesn't lie in endlessly searching for external…
 
 ## How to Achieve AI Team Alignment: 5 Proven Strategies for Success
 - Date: 2026-01-21
@@ -4500,7 +4500,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-01-21-why-teams-losing-out-productivity-chatgpt-how-ai-tools-/article.md
 - Markdown: https://articles.firstaimovers.com/articles/why-teams-losing-out-productivity-chatgpt-how-ai-tools-costa-nzece/index.md
 - Topics: AI Productivity Tools, GPT Models, European SME AI, AI Strategy
-- Summary: Dr. Hernani Costa argues that relying solely on ChatGPT for all tasks leads to productivity losses due to its limitations in areas like visual design and secure coding. Specialized AI tools tailored for specific functions can address these gaps, with SMEs…
+- Summary: Corrected 2026-12-27 (Not an exact quote from McKinsey): Dr. Hernani Costa argues that relying solely on ChatGPT for all tasks leads to productivity losses due to its limitations in areas like visual design and secure coding. Specialized AI tools tailored for…
 
 ## From PhD Research to AI Governance: The Evolution of a Computer Scientist
 - Date: 2026-01-20
@@ -4588,7 +4588,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-01-14-google-business-profile-video-verification-ai-entity-20/article.md
 - Markdown: https://articles.firstaimovers.com/articles/google-business-profile-video-verification-ai-entity-2026/index.md
 - Topics: European SME AI, AI SEO and GEO
-- Summary: Google now requires video verification for most businesses, with rejection rates soaring and 42% of suspended profiles failing address verification alone. Without verified GBP status, businesses don't exist in Google's Knowledge Graph—they're invisible to AI…
+- Summary: Corrected 2026-12-27 (Google names no number of 10 platforms): Google now requires video verification for most businesses, with rejection rates soaring and 42% of suspended profiles failing address verification alone. Without verified GBP status, businesses…
 
 ## Why Your Content-Social Integration Is Failing (Fix It Now)
 - Date: 2026-01-13
@@ -4924,7 +4924,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-12-03-ai-search-visibility-mistake-smes/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-search-visibility-mistake-smes/index.md
 - Topics: AI SEO and GEO, European SME AI, AI Strategy
-- Summary: McKinsey reports that 78% of organizations now use AI, yet only 1% consider their strategies mature. But here's what caught my attention: while businesses obsess over traditional SEO, conversion data from 12 million website visits reveals AI search traffic…
+- Summary: Corrected 2026-12-27 (Three figures credited to Microsoft, Gartner and McKinsey): McKinsey reports that 78% of organizations now use AI, yet only 1% consider their strategies mature. But here's what caught my attention: while businesses obsess over…
 
 ## The "POC Purgatory" Trap: Why 90% of GenAI Projects Die on the Vine (And How to Be the 10%)
 - Date: 2025-12-02
@@ -5220,7 +5220,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-10-30-ai-workslop-team-productivity-guide-2025/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-workslop-team-productivity-guide-2025/index.md
 - Topics: AI Productivity Tools, AI Training
-- Summary: AI-Generated “Workslop” Is Taxing Your Team’s Productivity Here’s what’s happening in your workplace right now: employees are using AI to create polished-looking documents that shift the cognitive burden to colleagues. This is called workslop—and it’s the…
+- Summary: Corrected 2026-12-27 (The research is not by Harvard, and "75%" is about how often): AI-Generated “Workslop” Is Taxing Your Team’s Productivity Here’s what’s happening in your workplace right now: employees are using AI to create polished-looking documents…
 
 ## YouTube Learning 2025: Complete Guide for Professionals
 - Date: 2025-10-29
@@ -5236,7 +5236,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-10-28-ai-learning-roadmap-2025-university-courses/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-learning-roadmap-2025-university-courses/index.md
 - Topics: Education AI, European SME AI, AI Training, AI Strategy
-- Summary: Free world-class AI education is accessible right now through top universities. This curated collection of 9 courses takes you from statistics fundamentals to building AI agents, covering machine learning, deep learning, NLP, and cutting-edge generative AI…
+- Summary: Corrected 2026-12-27 (Four figures credited to GitHub, Deloitte and McKinsey): Free world-class AI education is accessible right now through top universities. This curated collection of 9 courses takes you from statistics fundamentals to building AI agents…
 
 ## Brand Voice AI 2025: Complete Authenticity Guide for Leaders
 - Date: 2025-10-28
@@ -5252,7 +5252,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-10-27-ai-agents-production-architecture-karpathy-controversy-/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-agents-production-architecture-karpathy-controversy-2025/index.md
 - Topics: AI Agents, AI Strategy
-- Summary: Andrej Karpathy's podcast controversy wasn't about rejecting AI agents—it was about confronting reality. While headlines screamed "AI bubble burst," the OpenAI co-founder actually outlined a pragmatic roadmap for building agents that work. His decade timeline…
+- Summary: Corrected 2026-12-27 (No McKinsey source for 80% failed AI projects): Andrej Karpathy's podcast controversy wasn't about rejecting AI agents—it was about confronting reality. While headlines screamed "AI bubble burst," the OpenAI co-founder actually outlined…
 
 ## ChatGPT Memory 2025: Complete Governance Guide for Leaders
 - Date: 2025-10-27
@@ -5868,7 +5868,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-08-31-ai-project-failure-readiness-leadership-2025/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-project-failure-readiness-leadership-2025/index.md
 - Topics: AI PMO, Executive AI Literacy, AI Team Building, AI Change Management
-- Summary: Every week, I see another headline about AI transformation failures. McKinsey reports that **70% of AI projects fail** to deliver business value. But here's what the reports don't tell you: the failures aren't about the technology.
+- Summary: Corrected 2026-12-27 (No McKinsey source for 70% failed AI projects): Every week, I see another headline about AI transformation failures. McKinsey reports that **70% of AI projects fail** to deliver business value. But here's what the reports don't tell you…
 
 ## AI, Memory, and the Future of Learning: How Cognitive Architecture Is Changing in 2025
 - Date: 2025-08-30
@@ -5900,7 +5900,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-08-27-ai-platform-wars-meta-anthropic-innovation-2025/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-platform-wars-meta-anthropic-innovation-2025/index.md
 - Topics: Sovereign AI Infrastructure, AI Investment, Claude Models, AI Strategy, AI Industry News
-- Summary: Enterprise leaders’ guide to this week’s landmark AI deals, valuation battles, and why visual taste is now strategy — what executives must do next to keep a competitive edge.
+- Summary: Corrected 2026-12-27 (The agreement was reported, not announced): Enterprise leaders’ guide to this week’s landmark AI deals, valuation battles, and why visual taste is now strategy — what executives must do next to keep a competitive edge.
 
 ## How I Finally Cracked the Sleep Code — And Why It’s Changing Everything for Me (And Could for You…
 - Date: 2025-08-27
@@ -5916,7 +5916,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-08-26-ethical-ai-agents-sme-shadow-ai-framework-2025/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ethical-ai-agents-sme-shadow-ai-framework-2025/index.md
 - Topics: AI Ethics, European SME AI, AI Risk Management, Shadow AI, AI Governance, AI Strategy
-- Summary: **TL;DR:** _The critical AI challenge for SMEs in 2025 isn’t just about adopting the newest tools — it’s about building trust and transparency while avoiding the invisible risks of shadow AI. This actionable guide demystifies “ethical AI agents,” showing how…
+- Summary: Corrected 2026-12-27 (The McKinsey range is for generative AI): **TL;DR:** _The critical AI challenge for SMEs in 2025 isn’t just about adopting the newest tools — it’s about building trust and transparency while avoiding the invisible risks of shadow AI…
 
 ## What Workers Really Want from AI: Stanford’s 2025 Study Reveals the Partnership Truth
 - Date: 2025-08-25
@@ -6020,7 +6020,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-08-18-ai-cpo-strategy-2025-roi-guide-c02c7adb6644/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-cpo-strategy-2025-roi-guide-c02c7adb6644/index.md
 - Topics: AI Strategy, AI Training, AI ROI
-- Summary: In 2025, Chief Product Officers face pressure to convert AI hype into measurable business value. Only 1% of companies have achieved true AI maturity despite 78% deploying AI. Success requires domain-specific applications, customer-centric product development…
+- Summary: Corrected 2026-12-27 (Gartner speaks of assistants, not agents): In 2025, Chief Product Officers face pressure to convert AI hype into measurable business value. Only 1% of companies have achieved true AI maturity despite 78% deploying AI. Success requires…
 
 ## The MicroSaaS Factory Model Transforms Enterprise AI Deployment
 - Date: 2025-08-18
@@ -6292,7 +6292,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-07-28-agentic-coding-tools-2025-ai-dev-agent-guide/article.md
 - Markdown: https://articles.firstaimovers.com/articles/agentic-coding-tools-2025-ai-dev-agent-guide/index.md
 - Topics: AI Coding Tools, European SME AI, Agentic Workflows, AI Productivity Tools
-- Summary: The world of AI coding assistants is changing fast. What used to be fancy autocomplete is now a flood of “agentic” tools promising to automate, orchestrate, and even _think_ more for you (for better or worse).
+- Summary: Corrected 2026-12-27 (Gartner speaks of assistants, not agents): The world of AI coding assistants is changing fast. What used to be fancy autocomplete is now a flood of “agentic” tools promising to automate, orchestrate, and even _think_ more for you (for…
 
 ## Top 25+ Startup Blogs & Newsletters for Founders in 2025: The Ultimate Directory
 - Date: 2025-07-28
@@ -6380,7 +6380,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-07-22-agent-mode-goes-ga-in-jetbrains-eclipse-and-xcode-a-new/article.md
 - Markdown: https://articles.firstaimovers.com/articles/agent-mode-goes-ga-in-jetbrains-eclipse-and-xcode-a-new-era-of-ai-assisted-development-eb666c6e6db3/index.md
 - Topics: GitHub Copilot, AI Coding Tools, Coding Agent Architecture, European SME AI, Agentic Workflows, AI Productivity Tools
-- Summary: As a developer, builder, technologist, and advocate for AI innovation, I'm passionate about the tools that shape our coding future. Over the past year, I've spent countless hours exploring how autonomous AI agents are transforming software engineering, from…
+- Summary: Corrected 2026-12-27 (The 55% does not come from the study with Accenture): As a developer, builder, technologist, and advocate for AI innovation, I'm passionate about the tools that shape our coding future. Over the past year, I've spent countless hours…
 
 ## Transform Your Business with 5-Minute Daily AI Insights | First AI Movers | Dr Hernani Costa
 - Date: 2025-07-22
@@ -6684,7 +6684,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-06-25-text-to-lora-areal/article.md
 - Markdown: https://articles.firstaimovers.com/articles/text-to-lora-areal/index.md
 - Topics: AI Strategy, Model Selection, European SME AI
-- Summary: While mainstream AI chatter circles ever-larger models, two research drops last weeks point to something more tactical: faster, cheaper ways to customize and train what you already have. Sakana AI's Text-to-LoRA (T2L) slashes adapter creation to a single…
+- Summary: Corrected 2026-12-27 (Anthropic did not publish the 40% token savings in its course): While mainstream AI chatter circles ever-larger models, two research drops last weeks point to something more tactical: faster, cheaper ways to customize and train what you…
 
 ## Perplexity AI $500M Funding: Search Revolution 2025
 - Date: 2025-06-24
@@ -6884,7 +6884,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-06-22-anthropic-free-prompt-engineering-course-ai-skills-boos/article.md
 - Markdown: https://articles.firstaimovers.com/articles/anthropic-free-prompt-engineering-course-ai-skills-boost/index.md
 - Topics: European SME AI, AI Training, Prompt Engineering, AI Literacy, Claude Models, AI Productivity Tools
-- Summary: Happy Sunday! Anthropic quietly dropped a gem recently: a **free, practitioner‑level prompt‑engineering course** built by the Claude team. If you rely on LLMs for code, content, or product features, this curriculum can sharpen your edge in a weekend. Let’s…
+- Summary: Corrected 2026-12-27 (Anthropic did not publish the 40% token savings in its course): Happy Sunday! Anthropic quietly dropped a gem recently: a **free, practitioner‑level prompt‑engineering course** built by the Claude team. If you rely on LLMs for code…
 
 ## 16 Billion Passwords Leak—What Founders Must Do Today
 - Date: 2025-06-21
@@ -7124,7 +7124,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-06-12-amazon-nova-act-new-ai-agent-automates-tasks-777e4096a5/article.md
 - Markdown: https://articles.firstaimovers.com/articles/amazon-nova-act-new-ai-agent-automates-tasks-777e4096a50f/index.md
 - Topics: AI Agents, AI Strategy, European SME AI
-- Summary: The next wave of AI transformation is expected to be driven by **autonomous agents** rather than simple chatbots. In line with this trend, **Amazon has unveiled a new AI agent called Nova Act** - a system designed to take over many of your routine digital…
+- Summary: Corrected 2026-12-27 (The 75% is for three Nova models): The next wave of AI transformation is expected to be driven by **autonomous agents** rather than simple chatbots. In line with this trend, **Amazon has unveiled a new AI agent called Nova Act** - a…
 
 ## OpenAI o3‑pro: The New AI Model That Thinks Longer and Performs Better
 - Date: 2025-06-12
@@ -7492,7 +7492,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-05-19-navigating-the-expanding-ai-universe-adjacent-technolog/article.md
 - Markdown: https://articles.firstaimovers.com/articles/navigating-the-expanding-ai-universe-adjacent-technological-currents-for-the-modern-founder-47f70544aaf6/index.md
 - Topics: AI Governance, European SME AI, EU AI Act, Agentic Workflows, AI Industry News, Healthcare AI
-- Summary: Executive Briefing: The AI-Centric Future and the Imperative to Look Beyond Core AI
+- Summary: Corrected 2026-12-27 (Gartner says that companies will begin): Executive Briefing: The AI-Centric Future and the Imperative to Look Beyond Core AI
 
 ## OpenAI's Codex and GPT-4.1, Y Combinator, Anthropic & Windsurf updates
 - Date: 2025-05-19
@@ -7516,7 +7516,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-05-19-the-evolution-of-venture-capital/article.md
 - Markdown: https://articles.firstaimovers.com/articles/the-evolution-of-venture-capital/index.md
 - Topics: AI Investment, AI Change Management, European SME AI, AI Regulation
-- Summary: Welcome to another edition of First AI Movers Pro! Today, we will explore the Evolution of Venture Capital: from startup investors to Transformation Engines.
+- Summary: Corrected 2026-12-27 (Not an exact quote): Welcome to another edition of First AI Movers Pro! Today, we will explore the Evolution of Venture Capital: from startup investors to Transformation Engines.
 
 ## Collective Intelligence
 - Date: 2025-05-18

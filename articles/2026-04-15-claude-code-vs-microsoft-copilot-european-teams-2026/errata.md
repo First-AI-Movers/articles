@@ -13,3 +13,17 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [METR, estimate from transcripts, February 2026](https://metr.org/notes/2026-02-17-exploratory-transcript-analysis-for-estimating-time-savings-from-coding-agents/), [METR, controlled study, February 2026](https://metr.org/blog/2026-02-24-uplift-update/)
 
 Affected section: The statements named above
+
+## 2026-12-27 — The Max plan had 5 or 20 times the usage of Pro
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that the Claude Max plans have token multipliers of 20 and 200. That is wrong. In April 2026, Anthropic offered Max with 5 times or 20 times the usage of the Pro plan. These are limits on use compared with Pro.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [Anthropic, prices, archived page of 11 April 2026](https://web.archive.org/web/20260411004030/https://claude.com/pricing)
+
+Affected section: The statements named above
