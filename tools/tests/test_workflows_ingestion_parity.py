@@ -14,6 +14,7 @@ chain and list both in `add-paths`.
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import pytest
@@ -22,11 +23,20 @@ yaml = pytest.importorskip("yaml")
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS = REPO_ROOT / ".github" / "workflows"
+if str(REPO_ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "tools"))
+
+from check_generated_artifacts import ARTIFACTS  # noqa: E402
 
 INGESTION_WORKFLOWS = [
     "ingest-airtable.yml",
     "ingest-airtable-dispatch.yml",
     "ingest-article.yml",
+]
+
+ALL_INGESTION_PR_WORKFLOWS = [
+    *INGESTION_WORKFLOWS,
+    "recover-airtable-backlog.yml",
 ]
 
 
@@ -43,9 +53,10 @@ def _run_blob(wf: dict) -> str:
 
 
 def _add_paths(wf: dict) -> str:
-    for s in _steps(wf):
-        if "peter-evans/create-pull-request" in str(s.get("uses", "")):
-            return str((s.get("with") or {}).get("add-paths", ""))
+    for job in (wf.get("jobs") or {}).values():
+        for s in (job.get("steps") or []):
+            if "peter-evans/create-pull-request" in str(s.get("uses", "")):
+                return str((s.get("with") or {}).get("add-paths", ""))
     return ""
 
 
@@ -60,10 +71,14 @@ def test_ingestion_runs_full_rebuild_chain(wf_name):
         )
 
 
-@pytest.mark.parametrize("wf_name", INGESTION_WORKFLOWS)
+@pytest.mark.parametrize("wf_name", ALL_INGESTION_PR_WORKFLOWS)
 def test_ingestion_add_paths_cover_tracked_artifacts(wf_name):
-    add_paths = _add_paths(_wf(wf_name))
-    for path in ("llms-index.txt", "citation_graph.json", "mcp-server/src/generated/archive-data.json"):
+    add_paths = {
+        line.strip()
+        for line in _add_paths(_wf(wf_name)).splitlines()
+        if line.strip()
+    }
+    for path in ARTIFACTS:
         assert path in add_paths, (
             f"{wf_name}'s create-pull-request `add-paths:` must include {path}; "
             f"it is tracked by check_generated_artifacts.ARTIFACTS, so omitting "

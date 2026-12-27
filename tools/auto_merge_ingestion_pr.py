@@ -72,6 +72,9 @@ ALLOWED_PATHS = [
     ("articles/", "/metadata.json"),
     # Generated artifacts (rebuilt by rebuild_local.py).
     ("README.md", None),
+    # Rebuilt by rebuild_local.py on every run (abstract article count), so a
+    # new article's updated citation metadata ships with the ingest PR (#679).
+    ("CITATION.cff", None),
     ("index.json", None),
     ("sitemap.xml", None),
     ("feed.xml", None),
@@ -529,12 +532,9 @@ def main():
 
     # Poll for CI completion + mergeability.
     deadline = time.monotonic() + max(0, timeout_s)
-    last_state = None
-    last_detail = None
     while True:
         rollup = pr.get("statusCheckRollup") or []
         state, detail = required_checks_status(rollup)
-        last_state, last_detail = state, detail
         mergeable = (pr.get("mergeable") or "").upper()
         merge_state = (pr.get("mergeStateStatus") or "").upper()
         print(f"[poll] checks={state} ({detail}); mergeable={mergeable}/{merge_state}")
