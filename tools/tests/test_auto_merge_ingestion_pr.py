@@ -282,6 +282,7 @@ class TestMainBlockPaths:
             "title": "ingest(articles): add articles from Airtable",
             "headRefName": "ingest/airtable-articles",
             "baseRefName": "main",
+            "headRefOid": "a" * 40,
             "mergeable": "MERGEABLE",
             "mergeStateStatus": "CLEAN",
             "files": [
@@ -298,6 +299,7 @@ class TestMainBlockPaths:
             ],
         }
         base.update(overrides)
+        base.setdefault("changedFiles", len(base["files"]))
         return base
 
     def test_branch_mismatch_blocks(self, mod, monkeypatch, capsys):
@@ -384,6 +386,7 @@ class TestMainHappyPath:
             "title": "ingest(articles): add articles from Airtable",
             "headRefName": "ingest/airtable-articles",
             "baseRefName": "main",
+            "headRefOid": "a" * 40,
             "mergeable": "MERGEABLE",
             "mergeStateStatus": "CLEAN",
             "files": [
@@ -398,6 +401,7 @@ class TestMainHappyPath:
                 {"path": "llms-full.txt"},
                 {"path": "llms-recent.txt"},
             ],
+            "changedFiles": 10,
             "statusCheckRollup": [
                 {"name": n, "conclusion": "SUCCESS"}
                 for n in ("check", "e2e", "geo-audit", "gitleaks",
@@ -407,7 +411,7 @@ class TestMainHappyPath:
         monkeypatch.setattr(mod, "find_open_pr", lambda *a, **kw: pr)
         merged = {}
         monkeypatch.setattr(mod, "squash_merge",
-                            lambda n, repo=None: merged.setdefault("n", n))
+                            lambda n, head, repo=None: merged.setdefault("n", n))
         rc = mod.main()
         assert rc == 0
         assert merged["n"] == 165
@@ -426,9 +430,11 @@ class TestMainHappyPath:
             "title": "ingest(articles): add articles from Airtable",
             "headRefName": "ingest/airtable-articles",
             "baseRefName": "main",
+            "headRefOid": "a" * 40,
             "mergeable": "MERGEABLE",
             "mergeStateStatus": "BLOCKED",
             "files": [{"path": "README.md"}],
+            "changedFiles": 1,
             "statusCheckRollup": [
                 {"name": "check", "conclusion": "SUCCESS"},
                 {"name": "e2e", "conclusion": None},  # pending
@@ -453,7 +459,7 @@ class TestMainHappyPath:
                             lambda *a, **kw: next(responses))
         merged = {}
         monkeypatch.setattr(mod, "squash_merge",
-                            lambda n, repo=None: merged.setdefault("n", n))
+                            lambda n, head, repo=None: merged.setdefault("n", n))
         # Avoid real sleep.
         monkeypatch.setattr(mod.time, "sleep", lambda _s: None)
         rc = mod.main()
@@ -470,9 +476,12 @@ class TestMainHappyPath:
             "url": "https://github.com/o/r/pull/300",
             "title": "ingest(articles): add articles from Airtable",
             "headRefName": "ingest/airtable-articles",
+            "baseRefName": "main",
+            "headRefOid": "a" * 40,
             "mergeable": "MERGEABLE",
             "mergeStateStatus": "BLOCKED",
             "files": [{"path": "README.md"}],
+            "changedFiles": 1,
             "statusCheckRollup": [
                 {"name": "check", "conclusion": None},
                 {"name": "e2e", "conclusion": None},
@@ -517,6 +526,7 @@ class TestMergeStateGate:
             "title": "ingest(articles): add articles from Airtable",
             "headRefName": "ingest/airtable-articles",
             "baseRefName": "main",
+            "headRefOid": "a" * 40,
             "mergeable": "MERGEABLE",
             "mergeStateStatus": merge_state,
             "files": [{"path": "README.md"}],
@@ -527,6 +537,7 @@ class TestMergeStateGate:
             ],
         }
         pr.update(overrides)
+        pr.setdefault("changedFiles", len(pr["files"]))
         return pr
 
     def test_green_but_blocked_waits_until_clean_then_merges(self, mod, monkeypatch, capsys):
@@ -542,7 +553,7 @@ class TestMergeStateGate:
 
         monkeypatch.setattr(mod, "find_open_pr", _find)
         merged = {}
-        monkeypatch.setattr(mod, "squash_merge", lambda n, repo=None: merged.setdefault("n", n))
+        monkeypatch.setattr(mod, "squash_merge", lambda n, head, repo=None: merged.setdefault("n", n))
         monkeypatch.setattr(mod.time, "sleep", lambda _s: None)
         rc = mod.main()
         assert rc == 0
@@ -557,7 +568,7 @@ class TestMergeStateGate:
         monkeypatch.setenv("AUTO_MERGE_INGESTION_PRS", "1")
         monkeypatch.setattr(mod, "find_open_pr", lambda *a, **kw: self._pr("UNSTABLE"))
         merged = {}
-        monkeypatch.setattr(mod, "squash_merge", lambda n, repo=None: merged.setdefault("n", n))
+        monkeypatch.setattr(mod, "squash_merge", lambda n, head, repo=None: merged.setdefault("n", n))
         rc = mod.main()
         assert rc == 0
         assert merged.get("n") == 328, "UNSTABLE (advisory check red/pending) must still auto-merge"
@@ -568,7 +579,7 @@ class TestMergeStateGate:
         monkeypatch.setenv("AUTO_MERGE_POLL_INTERVAL", "0")
         monkeypatch.setattr(mod, "find_open_pr", lambda *a, **kw: self._pr("BLOCKED"))
         merged = {}
-        monkeypatch.setattr(mod, "squash_merge", lambda n, repo=None: merged.setdefault("n", n))
+        monkeypatch.setattr(mod, "squash_merge", lambda n, head, repo=None: merged.setdefault("n", n))
         issued = {}
         monkeypatch.setattr(
             mod, "open_incident_issue",
@@ -588,9 +599,11 @@ class TestMergeRejectionAndDedup:
             "title": "ingest(articles): add articles from Airtable",
             "headRefName": "ingest/airtable-articles",
             "baseRefName": "main",
+            "headRefOid": "a" * 40,
             "mergeable": "MERGEABLE",
             "mergeStateStatus": "CLEAN",
             "files": [{"path": "README.md"}],
+            "changedFiles": 1,
             "statusCheckRollup": [
                 {"name": n, "conclusion": "SUCCESS"}
                 for n in ("check", "e2e", "geo-audit", "gitleaks",
@@ -604,7 +617,7 @@ class TestMergeRejectionAndDedup:
         monkeypatch.setenv("AUTO_MERGE_INGESTION_PRS", "1")
         monkeypatch.setattr(mod, "find_open_pr", lambda *a, **kw: self._clean_pr())
 
-        def _boom(n, repo=None):
+        def _boom(n, head, repo=None):
             raise mod.GhError(
                 "gh pr merge 328 --squash --delete-branch exited 1: "
                 "base branch policy prohibits the merge"
@@ -778,7 +791,7 @@ class TestMergeRejectionAndDedup:
         """A completed squash-merge is the moment its incident is resolved."""
         monkeypatch.setenv("AUTO_MERGE_INGESTION_PRS", "1")
         monkeypatch.setattr(mod, "find_open_pr", lambda *a, **kw: self._clean_pr())
-        monkeypatch.setattr(mod, "squash_merge", lambda n, repo=None: None)
+        monkeypatch.setattr(mod, "squash_merge", lambda n, head, repo=None: None)
         swept = []
         monkeypatch.setattr(
             mod, "close_resolved_blocked_issues",
@@ -815,3 +828,95 @@ class TestMergeRejectionAndDedup:
         assert any(a[:2] == ["issue", "create"] for a in gh_calls), (
             "must create an issue when none exists for the PR"
         )
+
+
+class TestOnlyOwnPrAtCheckedCommit:
+    """Only this repository's own PR merges, at the commit that was checked."""
+
+    def _pr(self, number=700, **overrides):
+        pr = {
+            "number": number,
+            "url": f"https://github.com/o/r/pull/{number}",
+            "title": "ingest(articles): add articles from Airtable",
+            "headRefName": "ingest/airtable-articles",
+            "baseRefName": "main",
+            "headRefOid": "a" * 40,
+            "isCrossRepository": False,
+            "author": {"login": "app/example"},
+            "mergeable": "MERGEABLE",
+            "mergeStateStatus": "CLEAN",
+            "files": [{"path": "README.md"}],
+            "statusCheckRollup": [
+                {"name": n, "conclusion": "SUCCESS"}
+                for n in ("check", "e2e", "geo-audit", "gitleaks",
+                          "lychee", "readability", "test", "vale")
+            ],
+        }
+        pr.update(overrides)
+        pr.setdefault("changedFiles", len(pr["files"]))
+        return pr
+
+    def _run(self, mod, monkeypatch, *polls):
+        """Run main() with `gh` faked; each poll is one `pr list` answer."""
+        monkeypatch.setenv("AUTO_MERGE_INGESTION_PRS", "1")
+        monkeypatch.setenv("AUTO_MERGE_TIMEOUT_SECONDS", "5")
+        monkeypatch.setattr(mod.time, "sleep", lambda _s: None)
+        responses = iter(polls)
+        calls = []
+
+        def _fake_gh(args, repo=None):
+            calls.append(args)
+            if args[:2] == ["pr", "list"]:
+                # Honour --limit as gh does.
+                limit = int(args[args.index("--limit") + 1])
+                return json.dumps(next(responses)[:limit])
+            if args[:2] == ["issue", "list"]:
+                return "[]"
+            return ""
+
+        monkeypatch.setattr(mod, "_run_gh", _fake_gh)
+        rc = mod.main()
+        merges = [a for a in calls if a[:2] == ["pr", "merge"]]
+        incidents = [a for a in calls if a[:2] == ["issue", "create"]]
+        return rc, merges, incidents
+
+    def test_fork_with_same_name_and_title_is_ignored(self, mod, monkeypatch):
+        fork = self._pr(666, isCrossRepository=True)
+        rc, merges, incidents = self._run(mod, monkeypatch, [fork])
+        assert (rc, merges, incidents) == (0, [], [])
+
+    def test_fork_listed_first_does_not_hide_the_real_pr(self, mod, monkeypatch):
+        fork = self._pr(666, isCrossRepository=True, title="anything")
+        rc, merges, incidents = self._run(mod, monkeypatch, [fork, self._pr()])
+        assert rc == 0
+        assert [m[2] for m in merges] == ["700"]
+        assert incidents == []
+
+    def test_wrong_base_blocks(self, mod, monkeypatch):
+        rc, merges, incidents = self._run(
+            mod, monkeypatch, [self._pr(baseRefName="release")]
+        )
+        assert (rc, merges, len(incidents)) == (1, [], 1)
+
+    def test_disallowed_path_added_while_polling_blocks(self, mod, monkeypatch):
+        first = self._pr(mergeStateStatus="BLOCKED")
+        second = self._pr(
+            headRefOid="b" * 40,
+            files=[{"path": "README.md"}, {"path": "tools/evil.py"}],
+        )
+        rc, merges, incidents = self._run(mod, monkeypatch, [first], [second])
+        assert (rc, merges, len(incidents)) == (1, [], 1)
+
+    def test_truncated_file_list_blocks(self, mod, monkeypatch):
+        rc, merges, incidents = self._run(
+            mod, monkeypatch, [self._pr(changedFiles=101)]
+        )
+        assert (rc, merges, len(incidents)) == (1, [], 1)
+
+    def test_merge_carries_the_checked_commit(self, mod, monkeypatch):
+        first = self._pr(mergeStateStatus="BLOCKED")
+        second = self._pr(headRefOid="b" * 40)
+        rc, merges, _ = self._run(mod, monkeypatch, [first], [second])
+        assert rc == 0
+        assert len(merges) == 1
+        assert merges[0][merges[0].index("--match-head-commit") + 1] == "b" * 40
