@@ -1,6 +1,6 @@
 {% extends "base.html.j2" %}
 {% block robots %}{% if lang and lang != 'en' %}<meta name="robots" content="index, follow">{% else %}<meta name="robots" content="noindex, follow">{% endif %}{% endblock %}
-{% block canonical %}{% if lang and lang != 'en' %}<link rel="canonical" href="{{ site_url }}{{ page_path }}">{% else %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}{% endblock %}
+{% block canonical %}{% if (lang and lang != 'en') or original_gone %}<link rel="canonical" href="{{ site_url }}{{ page_path }}">{% else %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}{% endblock %}
 {# Hreflang cluster only renders on translated pages. The English archive
    page at {{ site_url }}/articles/{{ slug }}/ is `noindex, follow` and
    canonicalises to the external `canonical_url` (radar/insights/etc.) —
@@ -89,7 +89,7 @@
 
 <article class="article-page">
   <header class="article-header">
-    <p class="archive-notice">Archive copy — <a href="{{ canonical_url }}" rel="noopener">read original at {{ canonical_host_label }}</a>{% if markdown_url %} · <a class="open-md" href="{{ markdown_url }}" type="text/markdown">Open .md</a>{% endif %}</p>
+    <p class="archive-notice">Archive copy — {% if original_gone %}the original at {{ canonical_host_label }} is no longer online{% else %}<a href="{{ canonical_url }}" rel="noopener">read original at {{ canonical_host_label }}</a>{% endif %}{% if markdown_url %} · <a class="open-md" href="{{ markdown_url }}" type="text/markdown">Open .md</a>{% endif %}</p>
     {% if lang and lang != 'en' and translations and translations.get(lang) and translations[lang].get('ai_generated') %}
     <p class="ai-translation-notice" role="note">
       This page is an AI-generated translation of the original English article by Dr. Hernani Costa / First AI Movers.
@@ -258,7 +258,7 @@
   {% endif %}
 
   <footer class="article-footer">
-    <p>Originally published on <a href="{{ canonical_url }}" rel="noopener">{{ canonical_host_label }}</a> · <time datetime="{{ published_date }}">{{ published_date }}</time></p>
+    <p>Originally published on {% if original_gone %}{{ canonical_host_label }}, no longer online there{% else %}<a href="{{ canonical_url }}" rel="noopener">{{ canonical_host_label }}</a>{% endif %} · <time datetime="{{ published_date }}">{{ published_date }}</time></p>
     <p>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Archive maintained by <a href="https://firstaimovers.com">First AI Movers</a></p>
   </footer>
   {% include "partials/giscus.html.j2" %}

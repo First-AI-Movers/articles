@@ -1594,8 +1594,18 @@ def _build_csl_json(title, published_date, doi):
     return json.dumps(data, separators=(",", ":"))
 
 
+def _originals_not_returning():
+    """Canonical URLs whose original is gone for good, by recorded decision."""
+    path = REPO_ROOT / "tools" / "archive_exclusions.json"
+    if not path.exists():
+        return set()
+    rows = json.loads(path.read_text(encoding="utf-8")).get("originals_not_returning", [])
+    return {row["url"].rstrip("/").lower() for row in rows}
+
+
 def _enrich_articles(articles):
     """Decorate each index article with fields the templates need."""
+    gone = _originals_not_returning()
     enriched = []
     for a in articles:
         parsed = _clean_canonical(a.get("canonical_url"))
@@ -1604,6 +1614,7 @@ def _enrich_articles(articles):
             **a,
             "canonical_url": canonical,
             "canonical_host_label": _canonical_host_label(canonical),
+            "original_gone": canonical.rstrip("/").lower() in gone,
             "summary": _article_summary(a.get("folder", ""), a.get("title", ""), a.get("published_date", "")),
             "tldr": _extract_tldr(a.get("folder", "")),
             "local_path": _article_local_path(a),
@@ -1756,7 +1767,7 @@ def build_site(index):
         intro = topic_intros.get(topic)
         quick_reads = [
             {"title": a["title"], "published_date": a["published_date"],
-             "canonical_url": a["canonical_url"], "tldr": a["tldr"]}
+             "canonical_url": a["local_path"] if a["original_gone"] else a["canonical_url"], "tldr": a["tldr"]}
             for a in topic_articles if a.get("tldr")
         ][:QUICK_READS_MAX]
         series_in_topic = _series_for_topic(topic, articles, series_registry)
@@ -1855,6 +1866,7 @@ def build_site(index):
                 author=a.get("author", "Dr. Hernani Costa"),
                 canonical_url=a["canonical_url"],
                 canonical_host_label=a["canonical_host_label"],
+                original_gone=a["original_gone"],
                 topics=a.get("topics", []),
                 summary=a.get("summary", ""),
                 summary_short=a.get("summary_short", ""),
@@ -1914,6 +1926,7 @@ def build_site(index):
                     author=a.get("author", "Dr. Hernani Costa"),
                     canonical_url=a["canonical_url"],
                     canonical_host_label=a["canonical_host_label"],
+                    original_gone=a["original_gone"],
                     topics=a.get("topics", []),
                     summary=a.get("summary", ""),
                     summary_short=a.get("summary_short", ""),
