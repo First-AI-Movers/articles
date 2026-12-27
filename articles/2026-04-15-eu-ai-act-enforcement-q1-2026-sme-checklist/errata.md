@@ -5,6 +5,7 @@
 Type: correction
 Status: published
 Editor: First AI Movers
+Description: Please do not rely on this article. No enforcement phase of the EU AI Act began in January or February 2026, and there is no source for the events that it describes.
 
 First AI Movers has no source for the inquiries, reviews, surveys and guidance documents that this article describes for early 2026. Please do not rely on it.
 

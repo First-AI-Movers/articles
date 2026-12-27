@@ -53,6 +53,7 @@ Affected section: Sources
 - `draft` entries are allowed but do not render.
 - Allowed types: `correction`, `clarification`, `source-update`, `retraction`, `editorial-note`.
 - Allowed statuses: `draft`, `published`.
+- `Description:` is optional. Use it when the description of the article repeats the error: this text then takes its place in lists, feeds and search data. One line.
 
 ## Validation
 
@@ -71,6 +72,8 @@ python3 tools/check_errata.py --json
 ## Rendering
 
 Published errata render as an `<aside class="errata">` near the bottom of the article page, before the article footer. Articles without `errata.md` render unchanged.
+
+A published `correction` or `retraction` also marks the description of the article wherever it stands without the page: topic pages, feeds, `index.json`, the `llms-*.txt` files and the search data. The mark is "Corrected", the date and the title of the entry. The `article.md` stays unchanged.
 
 ## Review process
 

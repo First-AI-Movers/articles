@@ -5,6 +5,7 @@
 Type: correction
 Status: published
 Editor: First AI Movers
+Description: A guide to HR software under the EU AI Act. The rules for high-risk AI, such as AI that screens or rates people at work, start on 2 December 2027, not in August 2026.
 
 The date that this article gives for the rules on high-risk AI systems is wrong or out of date. Regulation (EU) 2026/1744 of July 2026 moved these rules to 2 December 2027 for the uses listed in Annex III, such as hiring and credit scoring, and to 2 August 2028 for AI in products such as medical devices.
 

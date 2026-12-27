@@ -5,6 +5,7 @@
 Type: correction
 Status: published
 Editor: First AI Movers
+Description: An action plan for the high-risk rules of the EU AI Act. The date has moved: the rules start on 2 December 2027 for uses such as hiring and credit scoring, not in August 2026.
 
 This article says that the EU AI Act applies in full in August 2026 or earlier. That is wrong. The Act applies in stages: prohibited practices since 2 February 2025, general-purpose AI models since 2 August 2025, transparency duties since 2 August 2026, and high-risk rules from 2 December 2027 (Annex III) and 2 August 2028 (AI in products such as medical devices).
 

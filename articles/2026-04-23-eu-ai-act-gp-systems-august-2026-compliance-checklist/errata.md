@@ -5,6 +5,7 @@
 Type: correction
 Status: published
 Editor: First AI Movers
+Description: What started on 2 August 2026 are the transparency duties of the EU AI Act. The rules for general-purpose AI models have applied to their providers since 2 August 2025.
 
 The rules for general-purpose AI models have applied to the providers of these models since 2 August 2025, not from 2026. What started on 2 August 2026 are the transparency duties of Article 50.
 
