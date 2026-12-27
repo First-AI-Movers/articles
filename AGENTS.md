@@ -77,29 +77,21 @@ production module, and takes shared constants from `tools/tests/_fixtures.py`.
 
 ## PR lifecycle
 
-Squash-only, zero required approvals, one required check: `aeos-merge-judge` (the organization's merge judge, a GitHub App check).
+Squash-only, zero required approvals, one required check: `aeos-merge-judge` (GitHub App 5453110).
 
 1. Branch from fresh `origin/main`; smallest coherent unit.
 2. Prove it — run the tests for the surface you changed. If a change is docs-only and
    no suite covers it, say so plainly instead of claiming a proof you did not run.
-3. Commit using [Conventional Commits](https://www.conventionalcommits.org/), and
-   open the PR **ready**, never draft.
-4. Arm squash auto-merge in the same step, while the gate is still pending — GitHub
-   refuses to arm a PR that is already mergeable.
-5. Do not wait and do not poll CI. Move to the next unit. Post-merge smoke runs by
-   itself; a failure there is a new Issue, not a reopened decision.
-
-A unit blocked on a routine dependency — a pending PR, CI, an AI review, or another
-owner — is not a stop either. Do exactly one of: take the next dependency-ready
-unit; leave one bounded GitHub-native handoff (an Issue or PR comment) with the
-existing known owner and continue disjoint work; or persist a typed wake predicate
-and yield to the existing continuation machinery, which wakes exactly one successor
-when the predicate changes (`DEPENDENCY_WAIT_PERSISTS_WAKE_PREDICATE`). A successor
-session reconstructs from GitHub Issues, PRs and current `main` alone — no
-transcript, no operator copy-paste, no operator relay
-(`SESSION_ROLLOVER_RECONSTRUCTS_FROM_GITHUB`). A pending PR, CI, or review state is
-never a session terminal and never a reason to return to the operator for
-`continue`.
+3. Commit using [Conventional Commits](https://www.conventionalcommits.org/) with the
+   canonical attribution trailer from `First-AI-Movers/agent-toolkit/AGENTS.md`, and
+   open the PR **ready** through the machine route (`scripts/machine_pr/publish.py`),
+   arming squash auto-merge in the same step while the gate is still pending and
+   requesting the check (`python3 scripts/admission_judge/__main__.py ask --pr <N>`).
+4. Do not wait and do not poll CI. Move to the next unit. Post-merge smoke runs by
+   itself; a failure there is a new Issue, not a reopened decision. Follow
+   `AUTONOMOUS-MAIN-2031` continuation semantics in
+   `First-AI-Movers/agent-toolkit/AGENTS.md` (a pending PR, CI, or review is never a
+   session terminal; successors reconstruct from GitHub and `main`).
 
 ## Durable canon
 
