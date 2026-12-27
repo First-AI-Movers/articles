@@ -27,3 +27,17 @@ This article says that the payback typically arrives between month 6 and month 1
 The article text is kept unchanged, as part of the archive's record.
 
 Affected section: The statements named above
+
+## 2026-12-27 — BCG names no strongest predictor
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that, according to BCG, the engagement of leaders is the single strongest predictor of AI maturity. The BCG report does not say this. It says that nearly 100% of the leading companies report deeply engaged top managers, compared with 8% of the laggards, which is BCG's name for the 60% of companies that get little value from AI. BCG also calls a lack of commitment at the top one of the biggest reasons for a lack of progress. It does not rank it as the strongest predictor. The figure on the chief AI officer is right.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [BCG, The Widening AI Value Gap, September 2025](https://media-publications.bcg.com/The-Widening-AI-Value-Gap-Sept-2025.pdf)
+
+Affected section: The statements named above
