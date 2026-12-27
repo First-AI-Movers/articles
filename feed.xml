@@ -178,7 +178,7 @@
       <uri>https://drhernanicosta.com</uri>
     </author>
     <category term="AI Governance"/>
-    <summary type="text">The CRA platform already records when you became aware. The readiness gap is internal: awareness evidence, named ownership and a clock you can defend.</summary>
+    <summary type="text">Corrected 2026-12-27 (From when the Article 14 deadlines are measured): The CRA platform already records when you became aware. The readiness gap is internal: awareness evidence, named ownership and a clock you can defend.</summary>
   </entry>
   <entry>
     <id>tag:articles.firstaimovers.com,2026-09-24:2026-09-24-pp4-0992-was-not-replication</id>
@@ -346,7 +346,7 @@
     <category term="digital-transformation"/>
     <category term="ai-automation"/>
     <category term="business-automation"/>
-    <summary type="text">You are busy, sceptical, and worried about wasting money on AI. This guide addresses every real fear European SME leaders have about AI adoption, honestly.</summary>
+    <summary type="text">Corrected 2026-12-27 (Who must tell people that they talk to AI): You are busy, sceptical, and worried about wasting money on AI. This guide addresses every real fear European SME leaders have about AI adoption, honestly.</summary>
   </entry>
   <entry>
     <id>tag:articles.firstaimovers.com,2026-07-17:2026-07-17-ai-engineering-services-european-smes-build-anything-2026</id>
@@ -479,7 +479,7 @@
     </author>
     <category term="AI Governance"/>
     <category term="AI Change Management"/>
-    <summary type="text">Solo: one mono repo, unlimited tools, zero approvals. Enterprise: many repos, procurement, compliance gates. Two realities of AI agent adoption.</summary>
+    <summary type="text">Corrected 2026-12-27 (High-risk hiring rules and shadow AI): Solo: one mono repo, unlimited tools, zero approvals. Enterprise: many repos, procurement, compliance gates. Two realities of AI agent adoption.</summary>
   </entry>
   <entry>
     <id>tag:articles.firstaimovers.com,2026-07-17:2026-07-17-use-ai-to-choose-tools-not-just-code-sme-2026</id>
@@ -493,7 +493,7 @@
     </author>
     <category term="AI Change Management"/>
     <category term="AI Strategy"/>
-    <summary type="text">The highest-leverage early use of AI is not generating output, it is choosing the right tools and stack for your SME's budget, data residency, and skills.</summary>
+    <summary type="text">Corrected 2026-12-27 (The EU AI Act applies in stages until 2028): The highest-leverage early use of AI is not generating output, it is choosing the right tools and stack for your SME's budget, data residency, and skills.</summary>
   </entry>
   <entry>
     <id>tag:articles.firstaimovers.com,2026-06-29:2026-06-29-transparency-logs-a-record-no-one-can-quietly-change-summary-a-transpa</id>
@@ -700,7 +700,7 @@
     <category term="Model Context Protocol"/>
     <category term="AI Regulation"/>
     <category term="AI Governance"/>
-    <summary type="text">A field-by-field audit log shape for MCP servers: prompt, tool, arguments, result, latency, with retention and append-only storage. Vital for EU AI Act</summary>
+    <summary type="text">Corrected 2026-12-27 (The log schema is our proposal, not a legal standard): A field-by-field audit log shape for MCP servers: prompt, tool, arguments, result, latency, with retention and append-only storage. Vital for EU AI Act</summary>
   </entry>
   <entry>
     <id>tag:articles.firstaimovers.com,2026-06-18:2026-06-18-google-i-o-2026-independent-agents-antigravity-push-summary-google-ann</id>
@@ -747,6 +747,6 @@
     </author>
     <category term="AI Strategy"/>
     <category term="Agentic Workflows"/>
-    <summary type="text">OWASP GenAI Project hosts a half-day summit on June 4, 2026, in London, covering agentic AI risks and European regulatory strategy for CISOs and AI</summary>
+    <summary type="text">Corrected 2026-12-27 (Who must do a conformity assessment, and from when): OWASP GenAI Project hosts a half-day summit on June 4, 2026, in London, covering agentic AI risks and European regulatory strategy for CISOs and AI</summary>
   </entry>
 </feed>

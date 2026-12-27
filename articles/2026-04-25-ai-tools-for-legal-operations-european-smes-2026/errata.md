@@ -13,3 +13,25 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
 
 Affected section: All statements about the dates, duties and fines of the EU AI Act named above
+
+## 2026-12-27 — Legal tools and duties of the user corrected
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that an AI tool that recommends contract terms in a dispute may be high-risk. That is usually wrong. In the area of justice, Annex III covers systems that help a court, or a body for alternative dispute resolution such as arbitration, to research and interpret facts and law and to apply the law. A tool that a company uses to review its own contracts is not on this list.
+
+This article names Article 25 for the duties of the company that uses a high-risk system, and it lists technical documentation. That is wrong. The right one is Article 26. From 2 December 2027, the company needs human oversight, must follow the instructions, and must tell applicants and employees that the system is used. The technical documentation is not one of its duties.
+
+This article says that these duties have already begun for tools that you use today. That is wrong. They start on 2 December 2027. A system that was on the market before that date is covered only once its design changes significantly.
+
+This article says that a serious incident must be reported to the authority. The order is: first the provider, then the importer or distributor and the authority.
+
+This article asks you to sort each tool as either general-purpose or high-risk. That is the wrong question. What counts is whether your use of the tool is on the high-risk list in Annex III.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
+
+Affected section: The statements named above
