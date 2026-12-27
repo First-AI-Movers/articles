@@ -117,6 +117,18 @@
     {% endif %}
   </header>
 
+  {% if errata_entries %}
+  {% set errata_types = errata_entries|map(attribute='type')|list %}
+  <aside class="errata-notice" aria-label="Corrections to this article"{% if lang and lang != 'en' %} lang="en"{% endif %}>
+    <p>{% if 'retraction' in errata_types %}<strong>Retracted.</strong> Do not rely on this article. Read why:{% elif 'correction' in errata_types %}<strong>Corrected.</strong> Some statements in this article are wrong or out of date. Read the corrections before you rely on it:{% else %}<strong>Please note:</strong>{% endif %}</p>
+    <ul>
+      {% for e in errata_entries %}
+      <li><a href="#correction-{{ loop.index }}">{{ e.title }}</a> (<time datetime="{{ e.date }}">{{ e.date }}</time>)</li>
+      {% endfor %}
+    </ul>
+  </aside>
+  {% endif %}
+
   {% if markdown_url %}
   <section class="machine-view" id="machine-view" aria-label="Machine view: Markdown" hidden>
     <p class="machine-view-note">Machine view — the same article as clean Markdown with metadata. {% if lang and lang != 'en' %}This is a translation; the front matter names the English original and its Markdown.{% else %}The canonical original is named in the front matter; this page is an archive copy.{% endif %}</p>
@@ -174,7 +186,7 @@
   <aside class="errata" aria-label="Corrections and editorial notes">
     <h2>Corrections and editorial notes</h2>
     {% for e in errata_entries %}
-    <div class="erratum">
+    <div class="erratum" id="correction-{{ loop.index }}">
       <h3>{{ e.title }}</h3>
       <p class="erratum-meta">
         <span class="erratum-date"><time datetime="{{ e.date }}">{{ e.date }}</time></span>

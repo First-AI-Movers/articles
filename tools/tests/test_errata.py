@@ -255,10 +255,31 @@ class TestErrataRendering:
         assert "Source Update" in page or "source update" in page.lower()
         assert "Dr. Hernani Costa" in page
 
+    def test_notice_stands_before_the_text_and_links_to_the_entry(self, monkeypatch, tmp_path):
+        site = self._run(monkeypatch, tmp_path, self._synthetic_index(1), with_errata=True)
+        page = (site / "articles" / "article-0" / "index.html").read_text(encoding="utf-8")
+        assert page.index('class="errata-notice"') < page.index('class="article-body"')
+        assert '<a href="#correction-1">Source link updated</a>' in page
+        assert page.count('id="correction-1"') == 1
+        assert "Please note:" in page and "wrong or out of date" not in page
+
+    @pytest.mark.parametrize("kind, words", [
+        ("correction", "Some statements in this article are wrong or out of date."),
+        ("retraction", "Do not rely on this article."),
+    ])
+    def test_notice_says_what_the_entry_means(self, kind, words):
+        from jinja2 import Environment
+        source = (Path(__file__).resolve().parents[2] / "templates" / "article.html.j2").read_text(encoding="utf-8")
+        start = source.index("{% set errata_types")
+        notice = source[start:source.index("</aside>", start)]
+        entries = [{"type": "source-update", "title": "A", "date": "2026-01-01"},
+                   {"type": kind, "title": "B", "date": "2026-01-02"}]
+        assert words in Environment().from_string(notice).render(errata_entries=entries)
+
     def test_article_without_errata_has_no_errata_aside(self, monkeypatch, tmp_path):
         site = self._run(monkeypatch, tmp_path, self._synthetic_index(1), with_errata=False)
         page = (site / "articles" / "article-0" / "index.html").read_text(encoding="utf-8")
-        assert '<aside class="errata"' not in page
+        assert '<aside class="errata' not in page
         assert "Corrections and editorial notes" not in page
 
     def test_draft_errata_not_rendered(self, monkeypatch, tmp_path):

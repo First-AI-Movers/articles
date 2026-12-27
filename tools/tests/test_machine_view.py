@@ -404,6 +404,12 @@ class TestUnderstanding:
         assert "Not public." not in body
         assert "## Corrections" not in _split_sidecar(plain.sidecar("plain"))[1]
 
+    def test_front_matter_names_the_published_corrections(self, plain):
+        named = _split_sidecar(plain.sidecar("with-erratum"))[0]["corrections"]
+        assert any(n.endswith("Source link updated") for n in named)
+        assert not any("2026-07-01" in n for n in named)  # the draft entry
+        assert "corrections" not in _split_sidecar(plain.sidecar("plain"))[0]
+
     def test_in_archive_references_are_appended_when_the_page_shows_them(self, monkeypatch, tmp_path):
         a, b = mv_article_spec("citing"), mv_article_spec("cited", title="Cited [One]")
         arch = _Archive(_rebuild_module(), monkeypatch, tmp_path).write([a, b])
