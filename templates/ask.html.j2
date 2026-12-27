@@ -41,7 +41,9 @@
       minlength="3"
       maxlength="500"
     ></textarea>
-    <button type="submit" id="ask-submit" class="btn-primary">Ask</button>
+    {# Off until ask.js is ready: without it the browser would send the form to this static page. #}
+    <button type="submit" id="ask-submit" class="btn-primary" disabled autocomplete="off">Ask</button>
+    <noscript><p>Asking a question needs JavaScript. You can still browse the <a href="{{ rel_root }}topics/">topics</a>.</p></noscript>
   </form>
 
   <div id="ask-loading" class="ask-loading" hidden aria-live="polite">
@@ -72,5 +74,5 @@
 <script>
 window.ASK_ARCHIVE_ENDPOINT = {{ (ask_endpoint | default("/api/ask")) | tojson }};
 </script>
-<script src="{{ rel_root }}ask.js"></script>
+<script src="{{ rel_root }}{{ script('ask.js') }}"></script>
 {% endblock %}

@@ -130,6 +130,7 @@
     "notice_2": "É um auxiliar estruturado para o seu próprio critério, não é aconselhamento, uma auditoria nem qualquer forma de certificação. Não produz nenhuma estimativa de poupança, custo ou tempo: o artigo é explícito em que a linha de base tem de ser medida por si, e esta página não a consegue medir.",
     "optional": "(opcional)",
     "submit": "Mostrar recomendação",
+    "needs_script": "Esta página precisa de JavaScript para mostrar uma recomendação. Nada do que escrever é enviado.",
     "reset": "Limpar respostas",
     "download": "Descarregar registo de uma página",
     "print": "Imprimir",

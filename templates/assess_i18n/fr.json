@@ -89,6 +89,7 @@
     "notice_2": "C’est une aide structurée à votre propre jugement, et non un conseil, un audit ni une certification d’aucune sorte. Elle ne produit aucune estimation d’économies, de coût ou de temps : l’article est explicite, la situation de départ doit être mesurée par vous, et cette page ne peut pas la mesurer.",
     "optional": "(facultatif)",
     "submit": "Afficher la recommandation",
+    "needs_script": "Cette page a besoin de JavaScript pour afficher une recommandation. Rien de ce que vous saisissez n’est envoyé.",
     "reset": "Effacer les réponses",
     "download": "Télécharger la fiche d’une page",
     "print": "Imprimer",

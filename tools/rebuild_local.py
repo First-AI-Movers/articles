@@ -14,6 +14,7 @@ Usage:
     python3 tools/rebuild_local.py
 """
 
+import hashlib
 import html
 import json
 import os
@@ -1734,6 +1735,12 @@ def build_site(index):
     if staging.exists():
         shutil.rmtree(staging)
     staging.mkdir(parents=True)
+
+    def _script(name):
+        """``ask.js?v=<hash>``: a page never runs an older copy of its script that a browser kept."""
+        return f"{name}?v={hashlib.sha256((STATIC_DIR / name).read_bytes()).hexdigest()[:10]}"
+
+    shared["script"] = _script
 
     def _render(template_name, output_relpath, **ctx):
         tmpl = env.get_template(template_name)
