@@ -17,3 +17,17 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [Claude Code documentation on memory](https://code.claude.com/docs/en/memory), [HumanLayer](https://www.humanlayer.dev/blog/writing-a-good-claude-md), [Study of 2,303 files](https://arxiv.org/abs/2511.12884), [Study of 124 pull requests](https://arxiv.org/abs/2601.20404), [ETH Zurich study](https://arxiv.org/abs/2602.11988)
 
 Affected section: The statements named above
+
+## 2026-12-27 — Boundaries in AGENTS.md and CLAUDE.md are guidance
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article presents the boundaries in AGENTS.md and CLAUDE.md as permissions. They are guidance. The agent usually follows them, but nothing enforces them. Set the hard limits in the permission settings of your tool.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [Claude Code, memory, archived page of 16 April 2026](https://web.archive.org/web/20260416200957/https://code.claude.com/docs/en/memory), [Claude Code, permissions](https://code.claude.com/docs/en/permissions)
+
+Affected section: The statements named above

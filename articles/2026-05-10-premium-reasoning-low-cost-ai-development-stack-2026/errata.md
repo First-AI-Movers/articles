@@ -31,3 +31,19 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng), [Regulation (EU) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng)
 
 Affected section: The statements named above
+
+## 2026-12-27 — The option allowedTools does not forbid anything
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that allowedTools forbids destructive actions. That was our mistake. It does the opposite: the tools in this list run without a question. In our test on 27 December 2026, a push that was named in allowedTools ran without a question.
+
+To block a command, use disallowedTools or a deny rule. Such a rule matches the command as it is written, so another form can pass. For pushes and merges, branch protection on GitHub is the stronger limit.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [Claude Code, command reference](https://code.claude.com/docs/en/cli-reference), [Claude Code, permissions](https://code.claude.com/docs/en/permissions)
+
+Affected section: The statements named above

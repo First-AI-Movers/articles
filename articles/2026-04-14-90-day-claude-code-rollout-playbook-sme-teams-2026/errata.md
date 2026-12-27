@@ -17,3 +17,17 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
 
 Affected section: The statements named above
+
+## 2026-12-27 — CLAUDE.md does not enforce limits
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article advises to put explicit limits into the file CLAUDE.md, for example files that Claude Code should never change. CLAUDE.md is a text with instructions. Claude reads it and usually follows it, but nothing enforces it. Put such limits also into the permission rules in .claude/settings.json, and turn on the sandbox for commands.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [Claude Code, memory, archived page of 16 April 2026](https://web.archive.org/web/20260416200957/https://code.claude.com/docs/en/memory), [Claude Code, permissions](https://code.claude.com/docs/en/permissions)
+
+Affected section: The statements named above
