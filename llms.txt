@@ -25,12 +25,12 @@ Dr. Hernani Costa — PhD in Computational Linguistics (University of Malaga), 2
 
 ## Public Demos, MCP Server & Free Tools
 
-- [Try the Demos](https://articles.firstaimovers.com/demos/): Overview, architecture, limits, and live measurements for all three public archive demonstrations (none calls an AI model).
+- [Try the Demos](https://articles.firstaimovers.com/demos/): Overview, architecture, limits, and dated measurements for all three public archive demonstrations (none calls an AI model).
 - [Public Read-Only MCP Server](https://github.com/First-AI-Movers/articles/blob/main/docs/MCP_SERVER.md): Streamable HTTP endpoint `https://articles-api.firstaimovers.com/mcp` (health check at https://articles-api.firstaimovers.com/, no account or API key required). Exposes `search_articles`, `get_article`, `list_topics`, `get_topic_intro`, and `get_quick_reads` with source citations and CC BY 4.0 attribution.
 - [Ask the Archive](https://articles.firstaimovers.com/ask/): Interactive cited search returning verbatim quoted passages from matching articles with title, date, and source link.
 - [Workflow Automation Assessment](https://articles.firstaimovers.com/assess/): Browser-only seven-question tool returning a provisional BUILD, REPAIR_FIRST, DEFER, or STOP verdict with zero network requests.
-- [access-path-audit](https://github.com/First-AI-Movers/access-path-audit): Free Apache-2.0 offline CLI that reads AI tool config files and lists exposed connections and credential names without reading values or using the network.
-- [kev-exposure-check](https://github.com/First-AI-Movers/kev-exposure-check): Free Apache-2.0 offline CLI that checks a user-supplied product list against the official CISA KEV catalog without scanning hosts or networks.
+- [access-path-audit](https://github.com/First-AI-Movers/access-path-audit): Free Apache-2.0 CLI that reads the AI tool config files you point it at and lists the connections and credentials they open up, by name only. It never prints or stores a value and does not use the network.
+- [kev-exposure-check](https://github.com/First-AI-Movers/kev-exposure-check): Free Apache-2.0 CLI that checks your own product list against the official CISA KEV catalog. It scans no host or network; it goes online only if you ask it to download the catalog.
 
 ## Topics
 
