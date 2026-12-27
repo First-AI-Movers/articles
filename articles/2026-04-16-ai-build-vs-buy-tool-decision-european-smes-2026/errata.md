@@ -15,3 +15,19 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
 
 Affected section: All statements about the dates, duties and fines of the EU AI Act named above
+
+## 2026-12-27 — Duties when you build or buy an AI tool corrected
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that buying a tool with conformity documents transfers a large part of your duties to the vendor. That is wrong. The vendor is the provider and has these duties from the start. You keep the duties of a company that uses the system: AI literacy, transparency in some cases, and, for the high-risk uses in Annex III from 2 December 2027, human oversight, logs, and use within the vendor's instructions.
+
+The article says that a firm that builds its own CV screening tool operates a high-risk system and must comply now. More exactly, the firm is the provider of that system, even if only its own staff use it, and the rules apply from 2 December 2027. A tool that is already in use before that date is covered only after a significant change in its design.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
+
+Affected section: The statements named above

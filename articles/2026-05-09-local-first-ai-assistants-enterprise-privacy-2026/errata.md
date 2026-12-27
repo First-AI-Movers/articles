@@ -15,3 +15,21 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
 
 Affected section: All statements about the dates, duties and fines of the EU AI Act named above
+
+## 2026-12-27 — Local assistants, log keeping and data location
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that local-first AI assistants never send data to the cloud and solve compliance. That is wrong. They can keep data on your own hardware, but they do not solve compliance alone.
+
+This article says that Article 12 of the EU AI Act asks every company to keep logs for at least six months. That is wrong. The six months are in Articles 19 and 26. They apply only to providers and users of high-risk systems, for the logs under their control, once the high-risk rules apply. For other uses, the Act sets no such period.
+
+This article says that the EU AI Act creates strong incentives to process data in the EU. That is wrong. The Act does not say where data must be processed. For transfers of personal data outside the EU, the GDPR has its own rules.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng), [Regulation (EU) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng)
+
+Affected section: The statements named above

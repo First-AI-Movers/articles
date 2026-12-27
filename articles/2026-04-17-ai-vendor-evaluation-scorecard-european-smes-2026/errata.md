@@ -29,3 +29,23 @@ The sums in the Munich example are wrong. With the weights, Vendor A gets 25 poi
 The article text is kept unchanged, as part of the archive's record.
 
 Affected section: The statements named above
+
+## 2026-12-27 — Scoring formula and duties of the buyer corrected
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that you multiply the score by the weight and that the maximum total is 100. The formula is incomplete. Multiply the score by the weight and divide by 5. Then the maximum is 100.
+
+This article asks whether the vendor is registered for its risk tier, and treats a missing registration as a weak point. A better question is whether the vendor has classified the system by risk tier and can show this.
+
+This article says that the buyer has an obligation to verify the classification and the documents of the vendor. That is good practice, not an obligation.
+
+We have no source for the statement that regulators have confirmed that liability can extend to companies that use AI. What is right: the Act also sets duties for companies that use high-risk systems. For the uses in Annex III, they apply from 2 December 2027.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
+
+Affected section: The statements named above
