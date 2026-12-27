@@ -19,3 +19,19 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [US EPA on sun exposure, 2006](https://www.epa.gov/sites/default/files/documents/sunscreen.pdf), [Study of melanoma and ultraviolet radiation, 2025](https://pubmed.ncbi.nlm.nih.gov/40421619/), [Stamatakis and others, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9800274/), [Study of US veterans, 2024](https://pubmed.ncbi.nlm.nih.gov/38065710/), [Li and others, 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6207481/)
 
 Affected section: The statements named above
+
+## 2026-12-27 — Breathing exercises and morning light
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that 2 to 5 minutes of breathing or stretching can completely rewire the stress response. We found no study that shows this, and we withdraw it. In a randomised trial, 5 minutes of breathing exercises a day for a month improved mood more than meditation did. Anxiety fell in both groups. A review of 58 studies found that six of nine breathing programmes with sessions under 5 minutes did not reduce stress or anxiety.
+
+This article says that Stanford research shows better sleep, more stable energy and slower aging in people with morning sunlight, and that 10 to 15 minutes make a measurable difference. We found no Stanford study that shows this for morning sunlight, and no study that shows slower aging from morning light. We withdraw the statement. Stanford researchers did test bright light in the morning, but from lamps, in people with insomnia, and the results are mixed. In a trial with 30 patients in 1995, sleep improved significantly only in the group that had light therapy together with sleep hygiene. In a trial with 51 older adults in 2009, 45 minutes of bright light a day did not improve sleep more than dim light did. We could read only the abstract of the 1995 study. A survey of 1,762 adults in Brazil linked each additional 10 minutes of sun before 10 a.m. with sleep that was about 8 minutes earlier (the midpoint of the night), and with a very slightly better score for sleep quality. It shows a link, not a cause.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Sources: [Trial of breathing exercises, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/), [Review of breathing programmes, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10741869/), [Survey on sunlight and sleep in Brazil, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12502225/), [Stanford trial with lamps, 1995](https://pubmed.ncbi.nlm.nih.gov/7717792/), [Stanford trial with lamps, 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC2743069/)
+
+Affected section: The statements named above

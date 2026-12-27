@@ -244,7 +244,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-07-17-ai-use-cases-pay-for-themselves-90-days-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-use-cases-pay-for-themselves-90-days-european-smes-2026/index.md
 - Topics: AI Change Management, AI Governance
-- Summary: Five AI use cases European SMEs run for under €500/month with payback inside 90 days: customer service, invoice processing, lead scoring, content, and data analysis, each with real costs and timelines.
+- Summary: Corrected 2026-12-27 (The payback times are our own examples, and two are wrong): Five AI use cases European SMEs run for under €500/month with payback inside 90 days: customer service, invoice processing, lead scoring, content, and data analysis, each with…
 
 ## The Gap Between Developer Tools and Business Needs: What GitHub Trending Misses (June 25, 2026)
 - Date: 2026-07-17
@@ -700,7 +700,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-02-ai-coding-agent-cli-comparison-april-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-coding-agent-cli-comparison-april-2026/index.md
 - Topics: ai-automation, company-tech-strategy, ai-governance, digital-transformation, developer-tools
-- Summary: This article compares four terminal-based AI coding agents: Claude Code (Opus 4.7), Kimi K2.6, Codex CLI (GPT-5.4), and Gemini CLI. Each offers multi-agent orchestration, with Claude leading on code quality (87.6% SWE-bench) and Kimi offering the most…
+- Summary: Corrected 2026-12-27 (Not the highest score): This article compares four terminal-based AI coding agents: Claude Code (Opus 4.7), Kimi K2.6, Codex CLI (GPT-5.4), and Gemini CLI. Each offers multi-agent orchestration, with Claude leading on code quality (87.6%…
 
 ## AI Governance for Energy and Utilities: What NIS2, DORA, and the EU AI Act Mean for Your AI Deployments
 - Date: 2026-05-02
@@ -1844,7 +1844,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-claude-code-vs-microsoft-copilot-european-teams-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-vs-microsoft-copilot-european-teams-2026/index.md
 - Topics: GitHub Copilot, GDPR & Data Privacy
-- Summary: How to choose between Claude Code and Microsoft Copilot for your European dev team. Covers features, pricing, GDPR fit, and integration complexity.
+- Summary: Corrected 2026-12-27 (The time saving is an example, not a measurement): How to choose between Claude Code and Microsoft Copilot for your European dev team. Covers features, pricing, GDPR fit, and integration complexity.
 
 ## Claude Routines Explained: What SME Operators and Technical Teams Need to Know
 - Date: 2026-04-15
@@ -3356,7 +3356,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-02-12-smart-health-os-longevity-startups-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/smart-health-os-longevity-startups-2026/index.md
 - Topics: Healthcare AI, B2B SaaS Growth, EU AI Act, AI Governance
-- Summary: The article outlines strategic opportunities for seed-stage longevity startups in 2025-2026, proposing a Smart Health OS that integrates wearable data, biological diagnostics, and environmental inputs. It identifies 10 high-probability startup concepts…
+- Summary: Corrected 2026-12-27 (No source for EUR 52,000 a year): The article outlines strategic opportunities for seed-stage longevity startups in 2025-2026, proposing a Smart Health OS that integrates wearable data, biological diagnostics, and environmental inputs…
 
 ## Five AI Agent Breakthroughs That Change How SMEs Should Buy, Build, and Govern Autonomous Systems
 - Date: 2026-02-11
@@ -4676,7 +4676,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-01-01-staff-shortage-healthcare-automation-5-step-framework/article.md
 - Markdown: https://articles.firstaimovers.com/articles/staff-shortage-healthcare-automation-5-step-framework/index.md
 - Topics: Healthcare AI, Business Process Automation
-- Summary: This article addresses healthcare staff shortages through practical automation rather than hiring. The author argues that manual processes cost SMB practices €15,000 monthly, and automation starting at €200 per month can recover 8+ hours of staff time per…
+- Summary: Corrected 2026-12-27 (The monthly loss of EUR 15,000 has no source): This article addresses healthcare staff shortages through practical automation rather than hiring. The author argues that manual processes cost SMB practices €15,000 monthly, and automation…
 
 ## The Line Between Chaos and Productivity Is the Method: Why Spec-Driven AI Adoption Wins
 - Date: 2025-12-31
@@ -4708,7 +4708,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-12-28-ai-supply-chain-healthcare-predictive-framework/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-supply-chain-healthcare-predictive-framework/index.md
 - Topics: Healthcare AI, AI Change Management, AI Strategy
-- Summary: AI in healthcare supply chains has become the lifeline Dutch hospitals desperately need. Yet 73% of implementations fail within the first year. Integrating multiple BOM-related data sources into a centralized master inventory requires significant technical…
+- Summary: Corrected 2026-12-27 (The failure rate of 73% has no source): AI in healthcare supply chains has become the lifeline Dutch hospitals desperately need. Yet 73% of implementations fail within the first year. Integrating multiple BOM-related data sources into a…
 
 ## Why Dutch SMBs Are Drowning in Manual Financial Processes (Dutch: Waarom Nederlandse MKB's Verdrinken in Handmatige Financiële Processen)
 - Date: 2025-12-27
@@ -5148,7 +5148,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-11-07-newsletter-marketing-guide-2025/article.md
 - Markdown: https://articles.firstaimovers.com/articles/newsletter-marketing-guide-2025/index.md
 - Topics: AI for Marketing Teams, AI Content Strategy, Newsletter Growth, B2B SaaS Growth, AI ROI, European SME AI
-- Summary: Newsletters deliver exceptional marketing ROI, generating $36-$40 for every dollar spent. Unlike social media, you own your email list with no algorithmic interference. Open rates average 15-25% versus social media's 2-4%. The 90/10 rule applies: 90%…
+- Summary: Corrected 2026-12-27 (Return on email marketing): Newsletters deliver exceptional marketing ROI, generating $36-$40 for every dollar spent. Unlike social media, you own your email list with no algorithmic interference. Open rates average 15-25% versus social…
 
 ## EdenAI vs OpenRouter: Which AI Aggregator Fits Your Stack?
 - Date: 2025-11-06
@@ -5388,7 +5388,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-10-10-perplexity-ai-vs-google-2025-complete-research-guide/article.md
 - Markdown: https://articles.firstaimovers.com/articles/perplexity-ai-vs-google-2025-complete-research-guide/index.md
 - Topics: France and Benelux AI, European SME AI, AI Research, AI Industry News, AI Strategy
-- Summary: Perplexity AI surpasses Google for research in 2025, offering direct, cited answers and agentic features, and reducing search time by up to 30%. Google shines for quick facts and local info. Pick Perplexity for depth; stick with Google for breadth. Research…
+- Summary: Corrected 2026-12-27 (We found no source for statements credited to Gartner, McKinsey, Forrester and IBM): Perplexity AI surpasses Google for research in 2025, offering direct, cited answers and agentic features, and reducing search time by up to 30%. Google…
 
 ## Custom AI Assistants 2025: Stop Repeating Yourself
 - Date: 2025-10-09
@@ -5636,7 +5636,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-09-22-skywork-ai-enterprise-leaders-chatgpt-alternative-ab460/article.md
 - Markdown: https://articles.firstaimovers.com/articles/skywork-ai-enterprise-leaders-chatgpt-alternative-ab460890de4d/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, AI Change Management, AI Strategy, AI Research
-- Summary: In May 2025, Skywork AI, based in Singapore, introduced its groundbreaking "Super Agents" platform, generating significant buzz in enterprise AI and transforming how professionals handle research-focused tasks. Unlike traditional AI tools that prioritize…
+- Summary: Corrected 2026-12-27 (Skywork: test results and speed corrected): In May 2025, Skywork AI, based in Singapore, introduced its groundbreaking "Super Agents" platform, generating significant buzz in enterprise AI and transforming how professionals handle…
 
 ## What Is AI? Complete Guide to Artificial Intelligence 2025
 - Date: 2025-09-22
@@ -5908,7 +5908,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-08-27-sleep-optimization-biological-age-whoop-data-77b85620a0/article.md
 - Markdown: https://articles.firstaimovers.com/articles/sleep-optimization-biological-age-whoop-data-77b85620a088/index.md
 - Topics: AI Productivity Tools, Healthcare AI, B2B SaaS Growth
-- Summary: Hey friends, it's Hernani here. You know me - Dr. Hernani Costa, the guy who's constantly juggling a million things. Running First AI Movers, diving deep into AI trends, chatting with experts left and right, helping business owners, building my own ventures…
+- Summary: Corrected 2026-12-27 (An app score is not a health result): Hey friends, it's Hernani here. You know me - Dr. Hernani Costa, the guy who's constantly juggling a million things. Running First AI Movers, diving deep into AI trends, chatting with experts left…
 
 ## Ethical AI Agents for SMEs: Frameworks to Prevent Shadow AI Risks & Boost Business Value in 2025
 - Date: 2025-08-26
@@ -6404,7 +6404,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-07-21-best-ai-meeting-notes-assistants-for-fintech-teams-2025/article.md
 - Markdown: https://articles.firstaimovers.com/articles/best-ai-meeting-notes-assistants-for-fintech-teams-2025-comparison-guide-8e96545b8d35/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, AI Regulation, Fintech AI
-- Summary: Global fintech operations run on fast-paced meetings across borders and time zones. **First AI Movers** embarked on a mission to evaluate AI-powered meeting notes assistants that are **scalable**, **reliable**, and **secure** enough to streamline meeting…
+- Summary: Corrected 2026-12-27 (The seven years are for the auditor): Global fintech operations run on fast-paced meetings across borders and time zones. **First AI Movers** embarked on a mission to evaluate AI-powered meeting notes assistants that are **scalable**…
 
 ## Top 5 Claude AI Hacks Businesses Should Know in 2025
 - Date: 2025-07-20
