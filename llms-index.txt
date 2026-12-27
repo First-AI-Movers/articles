@@ -908,7 +908,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-24-ai-data-residency-guide-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-data-residency-guide-european-smes-2026/index.md
 - Topics: Data Sovereignty, GDPR & Data Privacy, AI Governance, European SME AI, AI Risk Management
-- Summary: Corrected 2026-12-27 (Classification duty and dates under the EU AI Act): This guide maps GDPR and EU AI Act compliance requirements for European SMEs using AI tools. It details data residency options for OpenAI, Anthropic, Google, and Microsoft, explaining…
+- Summary: Retracted 2026-12-27: Withdrawn. This guide described the storage and location of data at four AI providers wrongly.
 
 ## AI Tools for Finance and Accounting Teams in European SMEs
 - Date: 2026-04-24
@@ -1844,7 +1844,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-claude-code-vs-microsoft-copilot-european-teams-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-vs-microsoft-copilot-european-teams-2026/index.md
 - Topics: GitHub Copilot, GDPR & Data Privacy
-- Summary: Corrected 2026-12-27 (The time saving is an example, not a measurement): How to choose between Claude Code and Microsoft Copilot for your European dev team. Covers features, pricing, GDPR fit, and integration complexity.
+- Summary: Retracted 2026-12-27: Withdrawn. This comparison said that GitHub Copilot is not an agent. That was wrong, so its recommendations do not hold.
 
 ## Claude Routines Explained: What SME Operators and Technical Teams Need to Know
 - Date: 2026-04-15
@@ -2100,7 +2100,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-claude-code-vs-github-copilot-european-sme-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-vs-github-copilot-european-sme-2026/index.md
 - Topics: European SME AI, Claude Code, GitHub Copilot, AI Strategy, GDPR & Data Privacy, AI Governance
-- Summary: Corrected 2026-12-27 (AI literacy also applies to coding assistants): This guide compares Claude Code and GitHub Copilot for European SME engineering teams. Copilot provides inline IDE code completion; Claude Code is a terminal-native agent for multi-file…
+- Summary: Retracted 2026-12-27: Withdrawn. This comparison described the functions of GitHub Copilot and the prices of both tools wrongly, so its recommendations do not hold.
 
 ## From Claude Managed Agents to MCP: The New AI Stack for European SMEs
 - Date: 2026-04-14

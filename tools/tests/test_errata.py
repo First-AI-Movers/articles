@@ -396,6 +396,12 @@ class TestCorrectedMark:
     def test_retraction_says_retracted(self, tmp_path, monkeypatch):
         assert self._article(tmp_path, monkeypatch, self._entry("retraction"))[0].startswith("Retracted 2026-12-27")
 
+    @pytest.mark.parametrize("correction_date", ["2026-12-27", "2026-12-28"])
+    def test_a_retraction_comes_before_every_correction(self, tmp_path, monkeypatch, correction_date):
+        correction = self._entry().replace("2026-12-27", correction_date)
+        got = self._article(tmp_path, monkeypatch, correction, self._entry("retraction"))
+        assert all(d.startswith("Retracted 2026-12-27") for d in got)
+
     @pytest.mark.parametrize("entries", [(), ("draft",), ("note",)])
     def test_no_mark_without_a_published_correction(self, tmp_path, monkeypatch, entries):
         made = {"draft": self._entry(status="draft"), "note": self._entry("editorial-note")}
