@@ -95,3 +95,11 @@ export async function fetchFullText(
     },
   };
 }
+
+/** The archived text is never edited, so a corrected article says so next to its text as well. */
+export function correctionOf(article: ArticleRecord, pageUrl: string): string | null {
+  const mark = /^(Corrected|Retracted) \d{4}-\d{2}-\d{2}/.exec(article.summary || article.excerpt || "");
+  return mark
+    ? `${mark[0]}. The text below is the original and still contains the error. Read the note on ${pageUrl} before you use it.`
+    : null;
+}

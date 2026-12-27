@@ -1,0 +1,50 @@
+import { describe, it, expect } from "vitest";
+import worker from "../src/index.js";
+import { archive } from "../src/archive.js";
+
+const env = { ARCHIVE_SITE_URL: "https://articles.firstaimovers.com" };
+const ctx = {} as ExecutionContext;
+
+async function rpc(method: string, params: Record<string, unknown> = {}) {
+  const response = await worker.fetch(new Request("https://articles-api.firstaimovers.com/mcp", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+  }), env, ctx);
+  const body = await response.text();
+  const data = body.split("\n").find((line) => line.startsWith("data: "));
+  return JSON.parse(data ? data.slice(6) : body);
+}
+
+describe("Archive resources over MCP", () => {
+  it("lists the corpus as a resource, and articles and topics as templates", async () => {
+    const listed = await rpc("resources/list");
+    expect(listed.result.resources.map((r: { uri: string }) => r.uri)).toEqual(["firstaimovers://corpus"]);
+    const templates = await rpc("resources/templates/list");
+    expect(templates.result.resourceTemplates.map((t: { uriTemplate: string }) => t.uriTemplate))
+      .toEqual(["firstaimovers://article/{slug}", "firstaimovers://topic/{+slug}"]);
+  });
+
+  it("reads one article by its slug", async () => {
+    const article = archive.articles[0];
+    const answer = await rpc("resources/read", { uri: `firstaimovers://article/${article.slug}` });
+    expect(JSON.parse(answer.result.contents[0].text).title).toBe(article.title);
+  });
+
+  it("reads every topic by its slug", async () => {
+    expect(archive.topics.some((topic) => topic.slug.includes("/"))).toBe(true);
+    for (const topic of archive.topics) {
+      for (const slug of [topic.slug, encodeURIComponent(topic.slug)]) {
+        const answer = await rpc("resources/read", { uri: `firstaimovers://topic/${slug}` });
+        expect(answer.error, slug).toBeUndefined();
+        expect(JSON.parse(answer.result.contents[0].text)).toMatchObject({ name: topic.name, article_count: topic.count });
+      }
+    }
+  });
+
+  it.each(["article/no-such-article", "topic/no-such-topic", "article/%E0%A4%A"])("answers an unknown or broken address with an error: %s", async (path) => {
+    const answer = await rpc("resources/read", { uri: `firstaimovers://${path}` });
+    expect(answer.result).toBeUndefined();
+    expect(answer.error.code).toBe(-32602);
+  });
+});
