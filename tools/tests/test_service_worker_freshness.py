@@ -21,17 +21,22 @@ pytestmark = pytest.mark.skipif(NODE is None, reason="node is not installed")
 
 HARNESS = r"""
 const fs = require("fs"), vm = require("vm");
-const [file, request, online] = [process.argv[2], JSON.parse(process.argv[3]), process.argv[4] === "online"];
+const { file, visits } = JSON.parse(process.argv[2]);
 const ORIGIN = "https://articles.firstaimovers.com";
-const reply = (body) => ({ ok: true, body, clone() { return reply(body); } });
+const reply = (body, status = 200, type = "text/html; charset=utf-8") => ({
+  body, status, ok: status >= 200 && status < 300, headers: { get: () => type }, clone() { return reply(body, status, type); },
+});
+const key = (r) => { const u = new URL(typeof r === "string" ? r : r.url, ORIGIN); return u.pathname + u.search; };
+const find = (entries, r, options) => entries.get(key(r)) || (options && options.ignoreSearch
+  ? [...entries].filter(([k]) => k.split("?")[0] === key(r).split("?")[0]).map(([, v]) => v)[0] : undefined);
 const stores = new Map();
 const store = (name) => {
   if (!stores.has(name)) stores.set(name, new Map());
   const entries = stores.get(name);
-  const key = (r) => new URL(typeof r === "string" ? r : r.url, ORIGIN).pathname;
   return {
-    match: async (r) => entries.get(key(r)),
+    match: async (r, options) => find(entries, r, options),
     put: async (r, response) => void entries.set(key(r), response),
+    delete: async (r) => entries.delete(key(r)),
     addAll: async (urls) => urls.forEach((u) => entries.set(u, reply("INSTALLED " + u))),
   };
 };
@@ -39,15 +44,19 @@ const caches = {
   open: async (name) => store(name),
   keys: async () => [...stores.keys()],
   delete: async (name) => stores.delete(name),
-  match: async (r) => {
-    for (const name of stores.keys()) { const hit = await store(name).match(r); if (hit) return hit; }
+  match: async (r, options) => {
+    for (const entries of stores.values()) { const hit = find(entries, r, options); if (hit) return hit; }
   },
 };
 const handlers = {};
-let up = true;
+let network;
 const context = {
-  URL, Promise, Math, caches,
-  fetch: async (r) => { if (!up) throw new TypeError("offline"); return reply("NETWORK " + new URL(r.url).pathname); },
+  URL, Promise, Math, caches, setTimeout: (f, ms) => setTimeout(f, ms / 100),
+  fetch: async (r) => {
+    if (network.offline) throw new TypeError("offline");
+    if (network.slow) await new Promise((done) => setTimeout(done, 300));
+    return reply("NETWORK " + key(r), network.status, network.type);
+  },
   self: {
     location: { origin: ORIGIN, hostname: "articles.firstaimovers.com" },
     addEventListener: (type, handler) => { handlers[type] = handler; },
@@ -58,64 +67,107 @@ vm.runInNewContext(fs.readFileSync(file, "utf8"), context);
 async function dispatch(type, extra) {
   const waits = []; let answer;
   handlers[type]({ ...extra, waitUntil: (p) => waits.push(p), respondWith: (p) => { answer = p; } });
-  const response = answer && await answer;
-  await Promise.all(waits);
+  const response = answer && await answer.catch(() => reply("FAILED"));
+  for (let i = 0; i < waits.length; i++) await waits[i];
   return answer ? response.body : "NOT HANDLED";
 }
 (async () => {
   await store("faim-sw-vold-precache").addAll(["/search.js"]);
   await dispatch("install"); await dispatch("activate");
-  const r = { method: "GET", mode: "no-cors", destination: "", ...request, url: new URL(request.url, ORIGIN).href };
   const answers = [];
-  if (!online) { if (request.seen) answers.push(await dispatch("fetch", { request: r })); up = false; }
-  answers.push(await dispatch("fetch", { request: r }));
-  console.log(JSON.stringify({ answers, caches: await caches.keys() }));
+  for (const visit of visits) {
+    network = visit.network || {};
+    const url = new URL(visit.url, ORIGIN).href;
+    answers.push(await dispatch("fetch", { request: { method: "GET", mode: "no-cors", destination: "", ...visit, url } }));
+  }
+  console.log(JSON.stringify({ answers, caches: await caches.keys(), stored: [...stores.values()].flatMap((e) => [...e.keys()]) }));
 })();
 """
 
+SCRIPT = {"url": "/search.js", "destination": "script"}
 CHANGING_FILES = [
-    {"url": "/search.js", "destination": "script"},
+    SCRIPT,
     {"url": "/style.css", "destination": "style"},
     {"url": "/index.json"},
     {"url": "/llms.txt"},
     {"url": "/topics/", "mode": "navigate", "destination": "document"},
 ]
+OFFLINE = {"offline": True}
 
 
-def _run(request: dict, network: str) -> dict:
+def _run(*visits: dict) -> dict:
     result = subprocess.run(
-        [NODE, "-", str(SERVICE_WORKER), json.dumps(request), network],
+        [NODE, "-", json.dumps({"file": str(SERVICE_WORKER), "visits": visits})],
         input=HARNESS, capture_output=True, text=True, timeout=30, check=False,
     )
     assert result.returncode == 0, result.stderr
     return json.loads(result.stdout)
 
 
+def _page(url: str, **network) -> dict:
+    return {"url": url, "mode": "navigate", "destination": "document", "network": network}
+
+
 @pytest.mark.parametrize("request_", CHANGING_FILES, ids=lambda r: r["url"])
 def test_the_network_wins_over_the_copy_from_the_first_visit(request_):
-    assert _run(request_, "online")["answers"] == [f"NETWORK {request_['url']}"]
+    assert _run(request_)["answers"] == [f"NETWORK {request_['url']}"]
 
 
 @pytest.mark.parametrize("request_", CHANGING_FILES, ids=lambda r: r["url"])
 def test_offline_the_most_recent_copy_is_used(request_):
-    path = request_["url"]
-    assert _run(request_, "offline")["answers"] == [f"INSTALLED {path}"]
-    assert _run({**request_, "seen": True}, "offline")["answers"] == [f"NETWORK {path}"] * 2
+    path, offline = request_["url"], {**request_, "network": OFFLINE}
+    assert _run(offline)["answers"] == [f"INSTALLED {path}"]
+    assert _run(request_, offline)["answers"] == [f"NETWORK {path}"] * 2
+
+
+def test_a_slow_network_does_not_hold_up_the_page_but_still_refreshes_the_copy():
+    slow, offline = {**SCRIPT, "network": {"slow": True}}, {**SCRIPT, "network": OFFLINE}
+    assert _run(slow, offline)["answers"] == ["INSTALLED /search.js", "NETWORK /search.js"]
+
+
+def test_a_slow_page_without_a_copy_waits_for_the_network():
+    assert _run(_page("/articles/new/", slow=True))["answers"] == ["NETWORK /articles/new/"]
+
+
+def test_a_server_error_uses_the_copy_and_is_never_stored():
+    error, offline = {**SCRIPT, "network": {"status": 503}}, {**SCRIPT, "network": OFFLINE}
+    assert _run(error, offline)["answers"] == ["INSTALLED /search.js"] * 2
+
+
+@pytest.mark.parametrize("url", ["/assess/", "/es/assess/", "/assess.js"])
+def test_the_assessment_leaves_nothing_on_the_device(url):
+    visit = {"url": url, "destination": "script"} if url.endswith(".js") else _page(url)
+    assert url not in _run(visit)["stored"]
+
+
+@pytest.mark.parametrize("status", [404, 410])
+def test_a_page_that_is_gone_loses_its_stored_copy(status):
+    page = "/articles/withdrawn/"
+    result = _run(_page(page), _page(page, status=status), _page(page, offline=True))
+    assert result["answers"] == [f"NETWORK {page}", f"NETWORK {page}", "INSTALLED /offline/"]
+
+
+def test_a_file_opened_from_a_link_is_not_stored():
+    assert "/guides/a/guide.pdf" not in _run(_page("/guides/a/guide.pdf", type="application/pdf"))["stored"]
+
+
+def test_a_page_opened_from_a_campaign_link_is_found_offline():
+    result = _run(_page("/articles/a/?utm_source=x"), _page("/articles/a/", offline=True))
+    assert result["answers"] == ["NETWORK /articles/a/?utm_source=x"] * 2
 
 
 def test_an_unknown_page_offline_shows_the_offline_page():
-    page = {"url": "/articles/never-opened/", "mode": "navigate", "destination": "document"}
-    assert _run(page, "offline")["answers"] == ["INSTALLED /offline/"]
+    assert _run(_page("/articles/never-opened/", offline=True))["answers"] == ["INSTALLED /offline/"]
 
 
 def test_fonts_still_come_from_the_cache_first():
     font = {"url": "/fonts/inter/Inter-Regular.woff2", "destination": "font"}
-    assert _run(font, "online")["answers"] == ["INSTALLED /fonts/inter/Inter-Regular.woff2"]
+    assert _run(font)["answers"] == ["INSTALLED /fonts/inter/Inter-Regular.woff2"]
 
 
 def test_a_request_that_sends_data_is_left_alone():
-    assert _run({"url": "/index.json", "method": "POST"}, "online")["answers"] == ["NOT HANDLED"]
+    assert _run({"url": "/index.json", "method": "POST"})["answers"] == ["NOT HANDLED"]
 
 
 def test_caches_of_an_older_version_are_removed():
-    assert "faim-sw-vold-precache" not in _run({"url": "/index.json"}, "online")["caches"]
+    assert "faim-sw-vold-precache" not in _run({"url": "/index.json"})["caches"]
