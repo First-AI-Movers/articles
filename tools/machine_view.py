@@ -49,6 +49,7 @@ ALLOWED_KEYS = (
     "markdown_url",
     "date_published",
     "date_modified",
+    "corrections",
     "license",
     "license_url",
     "language",
@@ -62,7 +63,7 @@ ALLOWED_KEYS = (
 # Only on the sidecar of a translated page.
 TRANSLATION_KEYS = ("translation_of", "original_markdown_url", "ai_translated")
 # Present on every sidecar. `date_modified` and `doi` are conditional.
-REQUIRED_KEYS = tuple(k for k in ALLOWED_KEYS if k not in ("date_modified", "doi") + TRANSLATION_KEYS)
+REQUIRED_KEYS = tuple(k for k in ALLOWED_KEYS if k not in ("date_modified", "corrections", "doi") + TRANSLATION_KEYS)
 
 _ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # U+0085, U+2028 and U+2029 are line breaks to a YAML reader even inside a
@@ -379,6 +380,16 @@ def build_front_matter_fields(meta, *, title, canonical_url, slug_or_folder, dat
 # ---------------------------------------------------------------------------
 # Appended sections (only what the HTML page also shows)
 # ---------------------------------------------------------------------------
+def correction_titles(errata_entries):
+    """Date, kind and title of each published entry, for the front matter.
+
+    The corrections themselves stand after the article. A reader that stops before
+    the end, or takes only the first page, learns here that they exist.
+    """
+    return [f"{e.get('date', '')} {(e.get('type') or '').replace('-', ' ')}: {e.get('title', '')}"
+            for e in errata_entries]
+
+
 def _link_text(text):
     return str(text).replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
 
@@ -422,6 +433,8 @@ def build_sidecar(meta, md_text, *, title, canonical_url, slug_or_folder, errata
     fields = build_front_matter_fields(
         meta, title=title, canonical_url=canonical_url, slug_or_folder=slug_or_folder,
         date_modified=date_modified, site_base=site_base)
+    if errata_entries:
+        fields["corrections"] = correction_titles(errata_entries)
     parts = [render_front_matter(fields), "\n", article_body(public_markdown(md_text, canonical_url)), "\n"]
     corrections = render_corrections(errata_entries)
     if corrections:
@@ -457,6 +470,8 @@ def build_translation_sidecar(meta, md_text, *, lang, title, canonical_url, slug
     })
     if ai_generated:
         fields["ai_translated"] = True
+    if errata_entries:
+        fields["corrections"] = correction_titles(errata_entries)
     parts = [render_front_matter(fields), "\n", article_body(public_markdown(md_text, canonical_url)), "\n"]
     corrections = render_corrections(errata_entries)
     if corrections:
