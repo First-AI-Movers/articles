@@ -24,11 +24,13 @@ Editor: First AI Movers
 
 This article describes a 20-person Amsterdam agency, its results within 30 days and the good feedback of its clients as a real case. We have no source for it. Please read it as an imagined example of a plan for 30 days.
 
-The article says that the EU AI Act can bind an agency that builds an AI product even when the client puts it into use. That needs one more step. If you bring the system to market under your own name, you are its provider. If your client has you build it and offers it under the client's name, the client is the provider.
+The article says that the EU AI Act can bind an agency that builds an AI product even when the client puts it into use. That needs one more step. If you bring the system to market under your own name, you are its provider. If your client has you build it and offers it under the client's name, the client is the provider. If that system is high-risk, you and the client must still agree in writing on the information, access and help that you give, once the high-risk rules apply.
 
 The article gives an incomplete list of the duties for a high-risk product. For the provider they include automatic logs, human oversight built into the design, technical documentation, a quality management system, and a conformity assessment.
 
 We have no source for the statement that some Amsterdam agencies already build client trust with AI clauses in their contracts. It is our recommendation.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added the written agreement between agency and client.
 
 The article text is kept unchanged, as part of the archive's record.
 

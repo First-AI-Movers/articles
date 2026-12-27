@@ -20,9 +20,11 @@ Type: correction
 Status: published
 Editor: First AI Movers
 
-This article lists conformity assessment, technical documentation, human oversight and registration as duties before use, without saying who has them. They are duties of the provider. Registration is for systems on the list in Annex III. A company that uses a high-risk system must assign human oversight, keep the logs under its control, and inform the people concerned. If you build the system yourself for your own use, you are its provider.
+This article lists conformity assessment, technical documentation, human oversight and registration as duties before use, without saying who has them. They are duties of the provider. Registration is for systems on the list in Annex III. A company that uses a high-risk system must assign human oversight, keep the logs under its control, and inform the people concerned. Before it uses the system at work, it must inform the workers and their representatives. For the uses in Annex III, all these duties start on 2 December 2027. If you build the system yourself for your own use, you are its provider.
 
 The article says that customers, job applicants and employees have a right to know that they deal with an automated system. The rule is more precise. Since 2 August 2026, the provider of an AI system that talks directly to people must make sure that they know this, unless it is obvious. A company that uses AI must disclose deepfakes and some AI texts on matters of public interest.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added the date on which the duties start, and the duty to inform workers.
 
 The article text is kept unchanged, as part of the archive's record.
 

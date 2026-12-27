@@ -20,7 +20,7 @@ Type: correction
 Status: published
 Editor: First AI Movers
 
-This article says that record-keeping duties under the EU AI Act already apply to most tech startups. That is wrong. The rules that most startups meet first are the bans on prohibited practices, since February 2025, and the transparency duties, since August 2026.
+This article says that record-keeping duties under the EU AI Act already apply to most tech startups. That is wrong. The rules that most startups meet first are the bans on prohibited practices and the duty to support AI literacy of staff, both since February 2025, and the transparency duties, since August 2026.
 
 The article says that any AI system must be classified and that a documented review of the prohibited practices is required. Both are good practice. Your duties depend on the risk tier, so a classification shows you what applies.
 
@@ -29,6 +29,8 @@ The article says that some startups that process personal data must do conformit
 The article says that real-time biometric identification in public spaces is banned outright. The ban concerns its use for law enforcement and has narrow exceptions.
 
 We have no source for the statement that internal AI uses consistently give European SMEs the highest return.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added the duty to support AI literacy.
 
 The article text is kept unchanged, as part of the archive's record.
 

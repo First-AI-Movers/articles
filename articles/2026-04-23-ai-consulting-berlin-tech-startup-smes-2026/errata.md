@@ -6,7 +6,9 @@ Type: correction
 Status: published
 Editor: First AI Movers
 
-The rules for general-purpose AI models have applied to the providers of these models since 2 August 2025, not from 2026. What started on 2 August 2026 are the transparency duties of Article 50.
+This article calls August 2026 the deadline for general-purpose AI (GPAI). That name is wrong: the rules for general-purpose AI models have applied to the providers of these models since 2 August 2025. The date that the article gives for the transparency duties of Article 50 is right: they have applied since 2 August 2026.
+
+Updated on 27 December 2026, after we compared this correction with the article and with the official text of the law: we corrected how we describe what the article says about the dates.
 
 The article text is kept unchanged, as part of the archive's record.
 

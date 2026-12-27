@@ -6,7 +6,11 @@ Type: correction
 Status: published
 Editor: First AI Movers
 
-The rules for general-purpose AI models have applied to the providers of these models since 2 August 2025, not from 2026. What started on 2 August 2026 are the transparency duties of Article 50.
+The rules for general-purpose AI models have applied to the providers of these models since 2 August 2025, not from 2026. What started on 2 August 2026 are the transparency duties of Article 50, and the power of the European Commission to fine providers of these models.
+
+This article says that the rules on high-risk AI systems are phased in from 2025 to 2027. That is out of date. They start on 2 December 2027 for the uses listed in Annex III, such as hiring and credit scoring, and on 2 August 2028 for AI in products such as medical devices.
+
+Updated on 27 December 2026, after we compared this correction with the article and with the official text of the law: we added when the fines for providers of general-purpose AI models started, and corrected the dates of the high-risk rules.
 
 The article text is kept unchanged, as part of the archive's record.
 

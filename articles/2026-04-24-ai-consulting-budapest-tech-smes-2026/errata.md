@@ -38,9 +38,11 @@ We have no source for the statement that GDPR fines in Hungary reached EUR 3.2 m
 
 This article says that AI for fraud detection can be high-risk, above all when a system blocks transactions. That is wrong. Systems that detect financial fraud are excluded from the high-risk entry on credit scoring. Article 22 of the GDPR can still apply when a system blocks transactions automatically.
 
-This article says that a feature is high-risk because it is used in healthcare, finance, employment or education, or because it influences decisions about people. That is too simple. What counts is whether the purpose is on the high-risk list, for example hiring, credit scoring of people, or certain uses in education such as admission and the evaluation of learning results.
+This article says that a feature is high-risk because it is used in healthcare, finance, employment or education, or because it influences decisions about people. That is too simple. What counts is whether the purpose is on the high-risk list, for example hiring, credit scoring of people, or certain uses in education such as admission and the evaluation of learning results. AI in a regulated product, such as a medical device that an outside body must check, can also be high-risk. Those rules start on 2 August 2028.
 
 This article says that internal AI tools for operations do not trigger the high-risk rules. That changes when a tool selects, monitors or rates people.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added AI in regulated products.
 
 The article text is kept unchanged, as part of the archive's record.
 

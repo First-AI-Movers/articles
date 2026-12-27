@@ -34,9 +34,11 @@ Editor: First AI Movers
 
 This article says that some suppliers of veterinary AI tools add a CE mark under the Medical Devices Regulation as an extra, and that the mark is a sign of quality. That is wrong. That regulation does not cover devices that are only for animals, so a supplier cannot add its CE mark voluntarily. Other EU rules, for example on electromagnetic compatibility, can require a CE mark. Such a mark does not show that the diagnostic results were tested.
 
-This article says that the obligations for general-purpose AI apply to veterinary AI systems. These obligations bind the companies that provide the AI models, not the practice. For the practice, the relevant parts are AI literacy of staff (Article 4) and transparency for AI that talks to people, such as animal owners (Article 50).
+This article says that the obligations for general-purpose AI apply to veterinary AI systems. These obligations bind the companies that provide the AI models, not the practice. For the practice, the relevant part is AI literacy of staff (Article 4). A chatbot that talks to animal owners must tell them that it is AI. That is a duty of its provider (Article 50). The practice has this duty if it builds the chatbot, or has one built, and offers it under its own name.
 
 This article says that documentation and human oversight are required for clinical tools that only staff use. That is wrong for tools that are not high-risk. For them, documentation and human oversight are good practice.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we corrected who has the duty to tell people about a chatbot.
 
 The article text is kept unchanged, as part of the archive's record.
 

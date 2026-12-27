@@ -24,9 +24,11 @@ This article says that the EU AI Act requires notices to consumers in Portuguese
 
 This article says that this notice must also explain the purpose of the system and the human oversight. The rule on chatbots does not ask for that. People must know that they are dealing with AI.
 
-This article does not separate the duties of the provider and of the user. The provider of a system for credit scoring needs the conformity assessment, the technical documentation and the registration in the EU database, from 2 December 2027. A company that builds the system, also for its own use, is the provider. A company that only uses it needs human oversight, monitoring, logs, and an assessment of the impact on fundamental rights before first use.
+This article does not separate the duties of the provider and of the user. The provider of a system for credit scoring needs the conformity assessment, the technical documentation and the registration in the EU database, from 2 December 2027. A company that builds the system, also for its own use, is the provider. A company that only uses it needs human oversight, monitoring, logs, and an assessment of the impact on fundamental rights before first use. It must also tell the people concerned that the system is used in decisions about them and send the result of the impact assessment to the market surveillance authority.
 
 This article says that credit scoring is high-risk. This holds for the scoring of people, including sole traders. The scoring of companies is not on the list.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added the duty to tell people that the system is used in decisions about them and the duty to send the assessment to the authority.
 
 The article text is kept unchanged, as part of the archive's record.
 

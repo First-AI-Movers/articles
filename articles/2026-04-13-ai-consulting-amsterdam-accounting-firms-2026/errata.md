@@ -38,13 +38,15 @@ Type: correction
 Status: published
 Editor: First AI Movers
 
-This article says that a firm that uses high-risk AI must keep conformity and technical documentation and register systems with national authorities. That is wrong. From 2 December 2027, a firm that uses AI to assess the creditworthiness of people must follow the instructions of the provider, assign human oversight, keep the logs, and assess the impact on fundamental rights before first use.
+This article says that a firm that uses high-risk AI must keep conformity and technical documentation and register systems with national authorities. That is wrong. From 2 December 2027, a firm that uses AI to assess the creditworthiness of people must follow the instructions of the provider, assign human oversight, monitor the system, keep the logs, and assess the impact on fundamental rights before first use. It must also tell the people concerned that the system is used in decisions about them and send the result of the impact assessment to the market surveillance authority.
 
 The article says that AI tools for internal work are outside the high-risk rules. That is not always right. What counts is the use. A tool that evaluates staff or selects job applicants is on the high-risk list, even though no client sees it.
 
 The article says that the AFM requires every AI output behind client advice to be traceable and explainable. That is too broad. The AFM supervises firms that give financial advice, and audit firms that do statutory audits. If your firm gives financial advice, the existing duty of care also applies when you use AI. For other firms, traceable results are good practice.
 
 The article says that a named human reviewer for each workflow is the minimum needed to keep professional indemnity cover. We have no source for that. It is good practice.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added monitoring, the duty to tell people that the system is used in decisions about them and the duty to send the assessment to the authority.
 
 The article text is kept unchanged, as part of the archive's record.
 

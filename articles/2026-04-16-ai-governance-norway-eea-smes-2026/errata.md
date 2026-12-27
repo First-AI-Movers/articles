@@ -6,9 +6,11 @@ Type: correction
 Status: published
 Editor: First AI Movers
 
-This article says that the EU AI Act applies in full in August 2026 or earlier. That is wrong. The Act applies in stages: prohibited practices since 2 February 2025, general-purpose AI models since 2 August 2025, transparency duties since 2 August 2026, and high-risk rules from 2 December 2027 (Annex III) and 2 August 2028 (AI in products such as medical devices).
+This article says that the rules for high-risk AI, transparency and general-purpose AI models all apply from August 2026. That is right only for transparency. The Act applies in stages: prohibited practices since 2 February 2025, general-purpose AI models since 2 August 2025, transparency duties since 2 August 2026, and high-risk rules from 2 December 2027 (Annex III) and 2 August 2028 (AI in products such as medical devices).
 
 The date that this article gives for the rules on high-risk AI systems is wrong or out of date. The dates above are the current ones, set by Regulation (EU) 2026/1744 of July 2026.
+
+Updated on 27 December 2026, after we compared this correction with the article and with the official text of the law: we corrected how we describe what the article says about the dates.
 
 The article text is kept unchanged, as part of the archive's record.
 

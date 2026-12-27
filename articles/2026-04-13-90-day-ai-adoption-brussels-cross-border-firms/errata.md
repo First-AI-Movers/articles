@@ -36,13 +36,15 @@ Editor: First AI Movers
 
 This article says that the EU AI Act requires firms that use AI to classify each use case before they start. That is wrong. The Act does not ask you to classify minimal-risk uses. It sets duties by use case, so without a classification you cannot know which duties apply to you.
 
-The article says that a high-risk use case requires a conformity assessment, as if this were the task of the firm. That is wrong. The provider of the tool does the conformity assessment. The firm that uses the tool needs human oversight and logs, from 2 December 2027 for the uses in Annex III.
+The article says that a high-risk use case requires a conformity assessment, as if this were the task of the firm. That is wrong. The provider of the tool does the conformity assessment. From 2 December 2027, for the uses in Annex III, the firm that uses the tool needs human oversight and logs. It must also tell the people whom its decisions concern, and inform workers and their representatives before it uses the tool at work.
 
 The article names checks of contract compliance as a possible high-risk use. The uses that matter here are the creditworthiness of people and HR decisions.
 
-The article says that the data protection authorities of other countries keep concurrent jurisdiction over your firm, for example the French CNIL for employee data of a French client. That is not correct in this form. Such clients are usually the controllers, and their own national authorities supervise them. Expect the client to pass requirements on to you by contract.
+The article says that the data protection authorities of other countries keep concurrent jurisdiction over your firm, for example the French CNIL for employee data of a French client. That is not correct in this form. Such clients are usually the controllers, and their own national authorities supervise them. An authority in another country can still be involved, for example when your processing substantially affects people there. Expect the client to pass requirements on to you by contract.
 
 The article says that Regulation (EU) 2018/1725 applies to all AI tools used in work for EU institutions. That is too broad. It matters for tools with which you process personal data for them.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added when an authority in another country can be involved, and the duty to inform workers and other people concerned.
 
 The article text is kept unchanged, as part of the archive's record.
 

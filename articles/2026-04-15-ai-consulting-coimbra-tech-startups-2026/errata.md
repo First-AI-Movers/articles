@@ -10,7 +10,9 @@ This article says that AI which supports clinical decisions is likely a high-ris
 
 This article says that you need a conformity assessment, human oversight and a monitoring plan under the EU AI Act before you can sell the product. It does not say that these duties start on 2 August 2028. The requirements of the Medical Device Regulation (MDR 2017/745) apply already.
 
-This article says that AI governance documentation is a prerequisite for CE marking. We have no source for that.
+This article says that AI governance documentation is a prerequisite for CE marking. That is not the case today. From 2 August 2028, the AI documentation of a high-risk medical device is part of the conformity assessment that leads to the CE marking.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we corrected our statement that we have no source, and added the rule from August 2028.
 
 The article text is kept unchanged, as part of the archive's record.
 
