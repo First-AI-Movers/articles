@@ -23,6 +23,15 @@ Dr. Hernani Costa — PhD in Computational Linguistics (University of Malaga), 2
 - [Translations as Markdown](https://articles.firstaimovers.com/index.json): A translated page at `/{lang}/articles/{slug}/` has its own Markdown at `/{lang}/articles/{slug}/index.md` (served as `text/markdown`). Its front matter gives `language`, `translation_of` (the English original), `original_markdown_url` (the English Markdown) and, for machine translations, `ai_translated: true`. The `translations` field of an article in index.json lists the languages available; the English version is the authoritative one.
 - [Topics as Markdown](https://articles.firstaimovers.com/topics/index.md): Every topic hub also has a Markdown version. `/topics/index.md` lists the hubs, and each `/topics/{topic}/index.md` (served as `text/markdown`) gives the topic's introduction and every article in it with links to the archive page, the per-article Markdown and the canonical original. Start here to walk the archive by subject without parsing HTML.
 
+## Public Demos, MCP Server & Free Tools
+
+- [Try the Demos](https://articles.firstaimovers.com/demos/): Overview, architecture, limits, and dated measurements for all three public archive demonstrations (none calls an AI model).
+- [Public Read-Only MCP Server](https://github.com/First-AI-Movers/articles/blob/main/docs/MCP_SERVER.md): Streamable HTTP endpoint `https://articles-api.firstaimovers.com/mcp` (health check at https://articles-api.firstaimovers.com/, no account or API key required). Exposes `search_articles`, `get_article`, `list_topics`, `get_topic_intro`, and `get_quick_reads` with source citations and CC BY 4.0 attribution.
+- [Ask the Archive](https://articles.firstaimovers.com/ask/): Interactive cited search returning verbatim quoted passages from matching articles with title, date, and source link.
+- [Workflow Automation Assessment](https://articles.firstaimovers.com/assess/): Browser-only seven-question tool returning a provisional BUILD, REPAIR_FIRST, DEFER, or STOP verdict with zero network requests.
+- [access-path-audit](https://github.com/First-AI-Movers/access-path-audit): Free Apache-2.0 CLI that reads the AI tool config files you point it at and lists the connections and credentials they open up, by name only. It never prints or stores a value and does not use the network.
+- [kev-exposure-check](https://github.com/First-AI-Movers/kev-exposure-check): Free Apache-2.0 CLI that checks your own product list against the official CISA KEV catalog. It scans no host or network; it goes online only if you ask it to download the catalog.
+
 ## Topics
 
 AI strategy, EU AI Act compliance, AI governance, European SME AI adoption, agentic AI systems, MCP protocols, RAG architectures, AI coding stacks, Claude Code, prompt engineering, fractional CTO frameworks, sovereign AI, AI literacy, responsible AI, healthtech AI, renewable energy AI, digital transformation.
