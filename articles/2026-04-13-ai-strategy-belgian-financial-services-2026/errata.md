@@ -24,7 +24,9 @@ This article describes FSMA guidance from late 2025 on AI in financial advice. W
 
 The article says that AI for financial advice, investment recommendations and the monitoring of client portfolios is high-risk. That is wrong. These uses are not on the high-risk list of the EU AI Act. The list covers credit scoring of people, and risk assessment and pricing for people in life and health insurance.
 
-The article treats high-risk compliance mainly as a check of the vendor before use. The firm that uses such a tool also has its own duties from 2 December 2027: human oversight, monitoring, keeping the logs, and an assessment of the impact on fundamental rights before first use. A firm that builds its own tool has the duties of the provider.
+The article treats high-risk compliance mainly as a check of the vendor before use. The firm that uses such a tool also has its own duties from 2 December 2027: human oversight, monitoring, keeping the logs, and an assessment of the impact on fundamental rights before first use. It must also tell the people concerned that the system is used in decisions about them and send the result of the impact assessment to the market surveillance authority. A firm that builds its own tool has the duties of the provider.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added the duty to tell people that the system is used in decisions about them and the duty to send the assessment to the authority.
 
 The article text is kept unchanged, as part of the archive's record.
 

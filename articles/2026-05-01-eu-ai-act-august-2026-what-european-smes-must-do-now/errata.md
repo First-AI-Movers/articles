@@ -11,10 +11,26 @@ The date that this article gives for the rules on high-risk AI systems is wrong 
 
 The date of 2 August 2027 for AI in regulated products is out of date. It is now 2 August 2028. AI in machinery is largely outside the high-risk requirements of the Act itself; similar requirements are to be added to the Machinery Regulation and apply by 2 August 2028.
 
-This article gives a wrong maximum fine. EUR 35 million or 7% of worldwide turnover is the maximum for prohibited practices only. For breaking the high-risk or transparency rules, it is EUR 15 million or 3%. For small and medium-sized companies, the lower of the two amounts applies.
+This article says that the maximum fine is a fixed amount or a share of worldwide turnover, whichever is higher. For small and medium-sized companies, the lower of the two applies.
+
+Updated on 27 December 2026, after we compared this correction with the article and with the official text of the law: we removed our statement that the article gives a wrong maximum fine for prohibited practices and high-risk systems. One other fine in the article is wrong; see the next correction.
 
 The article text is kept unchanged, as part of the archive's record.
 
 Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
 
 Affected section: All statements about the dates, duties and fines of the EU AI Act named above
+
+## 2026-12-27 — Fine for wrong information corrected
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that the maximum fine for giving wrong information to authorities is EUR 7.5 million or 1.5% of worldwide turnover. The correct share is 1% (Article 99(5)). For small and medium-sized companies, the lower of the two amounts applies.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng)
+
+Affected section: The statements named above

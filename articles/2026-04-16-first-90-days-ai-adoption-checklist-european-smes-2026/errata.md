@@ -20,13 +20,15 @@ Type: correction
 Status: published
 Editor: First AI Movers
 
-This article says that high-risk systems need a conformity assessment before a company uses them. This is a duty of the provider, from 2 December 2027. The company that uses the system must assign human oversight, keep the logs under its control for at least six months, and inform its staff before it uses such a system at work.
+This article says that high-risk systems need a conformity assessment before a company uses them. This is a duty of the provider, from 2 December 2027. The company that uses the system must assign human oversight, keep the logs under its control for at least six months, and inform the affected workers and their representatives before it uses such a system at work. If the system helps to decide about people, such as job applicants, it must tell them too.
 
 This article says that companies with low-risk uses must have an internal AI policy and must document which systems they use and why. The EU AI Act does not require this. It is good practice. What applies to all is support for the AI literacy of staff, and the GDPR when a tool processes personal data.
 
 This article says that a data processing agreement is a GDPR requirement for every AI tool. It is required when the vendor processes personal data for you. If the data leaves the European Economic Area, you also need a valid basis for the transfer.
 
 We have no source for the statement that a productivity gain of 20% is the threshold that most operations leaders use. Please read it as a rule of thumb. The accounting firm with 20 people is an invented example.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added the workers' representatives and the people whom decisions concern.
 
 The article text is kept unchanged, as part of the archive's record.
 

@@ -34,13 +34,15 @@ Editor: First AI Movers
 
 This article says that AI tools for customs classification and risk assessment are candidates for the high-risk list, and that guidance requires documented human oversight for them. That is wrong. Annex III of the EU AI Act does not name the customs classification of goods or the risk scoring of shipments. A written description of how a person checks the results is still good practice.
 
-The article says that a logistics company must document its analysis of the risk class. The Act does not require this for most standard logistics tools. It is good practice. If you use AI for something on the list, such as selecting or rating staff, you have human oversight and log duties from 2 December 2027.
+The article says that a logistics company must document its analysis of the risk class. The Act does not require this for most standard logistics tools. It is good practice. If you use AI for something on the list, such as selecting or rating staff, you have duties from 2 December 2027: human oversight, logs, and informing applicants, workers and their representatives.
 
 The article says that the use of customer data in an AI tool often needs customer notification or consent. The rule is more precise. When the data is about people and the vendor processes it for you, you need a data processing agreement. You must also have a legal basis and, with some exceptions, tell those people how their data is used.
 
-The article says that providers of general-purpose AI models must provide usage policies. Their duties are technical documentation, information for companies that build on the model, a copyright policy and a summary of the training content.
+The article says that providers of general-purpose AI models must provide usage policies. That is right only in part. Their duties are technical documentation, information for companies that build on the model, a copyright policy and a summary of the training content. The documentation and the information must include the acceptable use policies that apply to the model.
 
 We have no source for the statement that firms with documented AI governance already win more tenders.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we corrected our statement on usage policies, which left out that they are part of the required documents, and added the duty to inform applicants and workers.
 
 The article text is kept unchanged, as part of the archive's record.
 

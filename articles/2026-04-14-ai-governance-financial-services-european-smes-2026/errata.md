@@ -28,9 +28,11 @@ The article names Article 73 of the EU AI Act for incident reports by the firm. 
 
 The article presents records of every input and output, and technical documentation, as duties of the firm. That is wrong. The firm keeps the automatic logs that are under its control for at least six months. The technical documentation is a duty of the provider.
 
-The article says that GDPR Articles 13 and 14 require a privacy notice to mention a portfolio review that is partly written by AI. That is too broad. Clients must get information about the logic of automated decisions covered by Article 22. For a review that is only partly AI-generated, a notice is good practice.
+The article says that GDPR Articles 13 and 14 require a privacy notice to mention a portfolio review that is partly written by AI. That is too broad. Clients must get information about the logic of automated decisions covered by Article 22. Apart from that, clients must get a privacy notice when the firm processes their personal data, unless they already have the information. The notice must name, for example, the purposes and the recipients, such as an AI vendor. Saying that a review is partly written by AI is good practice.
 
 The article says that GDPR Article 22 applies whenever AI influences a recommendation. That is wrong. It applies only when a decision has legal or similarly significant effects and there is no real human involvement.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we corrected our statement on the privacy notice, which the GDPR requires in most cases.
 
 The article text is kept unchanged, as part of the archive's record.
 

@@ -36,7 +36,9 @@ This article names Article 25 of the GDPR as the reason why your company is resp
 
 The article says that a Tier 3 incident is a possible GDPR breach depending on whether the data left your country. That is wrong. If personal data was shared without permission, it can be a personal data breach, whether or not the data left your country.
 
-The article says that using a general-purpose AI tool for a purpose that affects people can start the duties of companies that use AI from the first day. That is wrong. The duties of Article 26 of the EU AI Act apply when the tool is used for a purpose on the high-risk list in Annex III, such as selecting staff, and only from 2 December 2027. For a system that was on the market before that date, they start only after a significant change in its design.
+The article says that using a general-purpose AI tool for a purpose that affects people can start the duties of companies that use AI from the first day. That is wrong. The duties of Article 26 of the EU AI Act apply when the tool is used for a purpose on the high-risk list in Annex III, such as selecting staff, and only from 2 December 2027. For a system that was on the market before that date, they start only after a significant change in its design. Be careful with a general-purpose tool: a company that uses it for a high-risk purpose can become the provider of a high-risk system, with many more duties (Article 25).
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added that a company can become the provider of a high-risk system.
 
 The article text is kept unchanged, as part of the archive's record.
 

@@ -22,9 +22,11 @@ Type: correction
 Status: published
 Editor: First AI Movers
 
-This article says that buying a tool with conformity documents transfers a large part of your duties to the vendor. That is wrong. The vendor is the provider and has these duties from the start. You keep the duties of a company that uses the system: AI literacy, transparency in some cases, and, for the high-risk uses in Annex III from 2 December 2027, human oversight, logs, and use within the vendor's instructions.
+This article says that buying a tool with conformity documents transfers a large part of your duties to the vendor. That is wrong. The vendor is the provider and has these duties from the start. You keep the duties of a company that uses the system: AI literacy, transparency in some cases, and, for the high-risk uses in Annex III from 2 December 2027, human oversight, logs, and use within the vendor's instructions. For these high-risk uses, you must also, from the same date, tell people, such as job applicants, that the system is used in decisions about them, and inform the affected workers and their representatives before you use it at work.
 
 The article says that a firm that builds its own CV screening tool operates a high-risk system and must comply now. More exactly, the firm is the provider of that system, even if only its own staff use it, and the rules apply from 2 December 2027. A tool that is already in use before that date is covered only after a significant change in its design.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added the duty to tell people that the system is used in decisions about them and the duty to inform workers.
 
 The article text is kept unchanged, as part of the archive's record.
 

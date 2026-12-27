@@ -24,11 +24,13 @@ This article says that the Central Bank of Ireland has issued guidance on AI wit
 
 This article says that the DCCAE enforces the EU AI Act in Ireland. That is wrong. Several authorities do this, including the Central Bank of Ireland for the financial services it regulates, and the data protection authority.
 
-This article does not separate the duties of the provider and of the user. The provider of a high-risk system needs the conformity assessment, the technical documentation and the registration, from 2 December 2027. A company that builds such a system for its own use is also a provider. A company that only uses the system needs human oversight, monitoring and logs. For credit scoring and for life and health insurance, it must also assess the impact on fundamental rights before first use.
+This article does not separate the duties of the provider and of the user. The provider of a high-risk system needs the conformity assessment, the technical documentation and the registration, from 2 December 2027. A company that builds such a system for its own use is also a provider. A company that only uses the system needs human oversight, monitoring and logs. It must also tell the people concerned that the system is used in decisions about them. For credit scoring and for life and health insurance, it must also assess the impact on fundamental rights before first use and send the result to the market surveillance authority.
 
 This article says that all insurance risk assessment is high-risk under Annex III. That is too broad. The list covers risk assessment and pricing in life and health insurance, and the credit scoring of people.
 
 This article says that tools for regulatory reporting must keep a complete audit trail and allow human review of each flagged item. We have no source for such a duty. It is good practice.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added the duty to tell people that the system is used in decisions about them and the duty to send the assessment to the authority.
 
 The article text is kept unchanged, as part of the archive's record.
 

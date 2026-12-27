@@ -12,7 +12,9 @@ This article says that every company that ships AI products to EU clients must d
 
 This article says that the EU AI Act applies when an AI system affects people in the EU. That is not exact. It applies if a company places an AI system on the EU market, if a company in the EU uses one, or if the output is used in the EU. This can also be the case with a customer outside the EU.
 
-This article says that technology companies that serve operators of critical infrastructure must comply with NIS2. That is wrong as a general rule. NIS2 applies to companies in its listed sectors that meet its size or special criteria. Their suppliers may face such requirements through contracts.
+This article says that technology companies that serve operators of critical infrastructure must comply with NIS2. That is wrong as a general rule. NIS2 applies to companies in its listed sectors that meet its size or special criteria. Some technology suppliers are in a listed sector themselves, such as cloud, data centre and managed IT service providers. Other suppliers may face such requirements through contracts.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added the technology suppliers that NIS2 covers directly.
 
 The article text is kept unchanged, as part of the archive's record.
 

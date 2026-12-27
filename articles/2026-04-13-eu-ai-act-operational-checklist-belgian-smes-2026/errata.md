@@ -8,7 +8,9 @@ Editor: First AI Movers
 
 The date that this article gives for the rules on high-risk AI systems is wrong or out of date. Regulation (EU) 2026/1744 of July 2026 moved these rules to 2 December 2027 for the uses listed in Annex III, such as hiring and credit scoring, and to 2 August 2028 for AI in products such as medical devices.
 
-This article gives a wrong maximum fine. EUR 35 million or 7% of worldwide turnover is the maximum for prohibited practices only. For breaking the high-risk or transparency rules, it is EUR 15 million or 3%. For small and medium-sized companies, the lower of the two amounts applies.
+This article says that the maximum fine is a fixed amount or a share of worldwide turnover, whichever is higher. For small and medium-sized companies, the lower of the two applies.
+
+Updated on 27 December 2026, after we compared this correction with the article and with the official text of the law: we removed our statement that the article gives a wrong maximum fine.
 
 The article text is kept unchanged, as part of the archive's record.
 

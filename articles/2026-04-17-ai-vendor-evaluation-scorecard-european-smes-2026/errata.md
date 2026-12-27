@@ -38,11 +38,13 @@ Editor: First AI Movers
 
 This article says that you multiply the score by the weight and that the maximum total is 100. The formula is incomplete. Multiply the score by the weight and divide by 5. Then the maximum is 100.
 
-This article asks whether the vendor is registered for its risk tier, and treats a missing registration as a weak point. A better question is whether the vendor has classified the system by risk tier and can show this.
+This article asks whether the vendor is registered for its risk tier, and treats a missing registration as a weak point. A better question is whether the vendor has classified the system by risk tier and can show this. From 2 December 2027, ask about registration if the system is for a use listed in Annex III, such as hiring. The provider must then register it in the EU database, as a rule even if it concludes that the system is not high-risk.
 
 This article says that the buyer has an obligation to verify the classification and the documents of the vendor. That is good practice, not an obligation.
 
 We have no source for the statement that regulators have confirmed that liability can extend to companies that use AI. What is right: the Act also sets duties for companies that use high-risk systems. For the uses in Annex III, they apply from 2 December 2027.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added when registration is required.
 
 The article text is kept unchanged, as part of the archive's record.
 

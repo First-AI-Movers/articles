@@ -16,7 +16,7 @@ Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689
 
 Affected section: All statements about the dates, duties and fines of the EU AI Act named above
 
-## 2026-12-27 — Written risk analysis is good practice, not a duty
+## 2026-12-27 — Written risk analysis is a duty only for some providers
 
 Type: correction
 Status: published

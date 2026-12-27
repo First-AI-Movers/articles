@@ -38,7 +38,9 @@ The article says that oil and gas infrastructure is on the high-risk list. That 
 
 The article says that AI that makes recommendations about working conditions or safety procedures is high-risk. The list covers AI that makes decisions about working conditions, or that monitors and evaluates people at work.
 
-The article does not separate the duties. In the EU, from 2 December 2027, the provider does the conformity assessment and the technical documentation. The company that uses the system assigns human oversight, monitors the system, and keeps the logs under its control for at least six months. If you build a system for your own use under your own name, you are the provider.
+The article does not separate the duties. In the EU, from 2 December 2027, the provider does the conformity assessment and the technical documentation. The company that uses the system assigns human oversight, monitors the system, and keeps the logs under its control for at least six months. An employer must inform the workers and their representatives before it uses such a system at work. If you build a system for your own use under your own name, you are the provider.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added the duty to inform workers and their representatives.
 
 The article text is kept unchanged, as part of the archive's record.
 

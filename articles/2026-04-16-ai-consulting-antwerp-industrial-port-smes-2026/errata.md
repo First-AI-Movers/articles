@@ -38,9 +38,11 @@ The article says that transparency and record-keeping duties apply to common too
 
 The article says that GDPR Article 22 applies when AI substantially influences a decision about an employee. That is too broad. It applies where a decision with legal or similarly significant effects is based solely on automated processing.
 
-The article says that works council consultation may be required when AI processes data about workers. The rule that we can name is Belgian collective agreement No. 39. In companies with 50 or more employees, it requires information and consultation before new technology is introduced, if this has important collective effects on employment, work organisation or working conditions. In every case, tell the workers how their data is used.
+The article says that works council consultation may be required when AI processes data about workers. The rule that we can name is Belgian collective agreement No. 39. In companies with 50 or more employees, it requires information and consultation before new technology is introduced, if this has important collective effects on employment, work organisation or working conditions. In every case, tell the workers how their data is used. From 2 December 2027, an employer must also inform the affected workers and their representatives before it uses a high-risk AI system at work.
 
 The article says that the three use cases have a proven return in companies with 10 to 50 employees. We have no source for that.
+
+Updated on 27 December 2026, after we compared this correction with the official text of the law: we added the duty to inform workers about high-risk AI.
 
 The article text is kept unchanged, as part of the archive's record.
 
