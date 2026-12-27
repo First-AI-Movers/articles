@@ -192,13 +192,13 @@
     "AI Risk Management": {
       "lede": "AI risk in a European SME is not theoretical. It is a vendor storing patient data outside the EEA, a shadow AI tool signed up with a corporate email, and a conformity assessment that arrives three months after the deployment deadline.",
       "key_themes": [
-        "EU AI Act conformity assessment pathways and the August 2026 deadline for deployers",
+        "EU AI Act conformity assessment and the high-risk rules that start in December 2027",
         "Vendor data residency and the practical limits of cross-border AI data processing",
         "Shadow AI detection and governance in workplaces without dedicated security teams",
         "AI incident response under overlapping EU AI Act and sector regulations such as MDR",
         "Test, staging, and production environment design for lean AI teams"
       ],
-      "why_it_matters": "For European SMEs, AI risk management is the difference between shipping a feature and receiving a regulatory notice. EU AI Act enforcement is already active, and the deployer carries the liability surface, not the vendor. A manufacturing firm in Guimaraes or a healthcare provider in Vienna needs to know where its model's training data sits, who can trigger an incident response, and what documentation survives an audit. The articles here treat risk management as operational hygiene, not a compliance checkbox."
+      "why_it_matters": "For European SMEs, AI risk management is the difference between shipping a feature and receiving a regulatory notice. The EU AI Act applies in stages, and the company that uses a high-risk system has its own duties next to those of the vendor. A manufacturing firm in Guimaraes or a healthcare provider in Vienna needs to know where its model's training data sits, who can trigger an incident response, and what documentation survives an audit. The articles here treat risk management as operational hygiene, not a compliance checkbox."
     },
     "AI Consulting": {
       "lede": "AI consulting in Europe is not a single market. A fintech in Tallinn faces different talent pools, regulator expectations, and vendor availability than a textile manufacturer in Guimaraes or a life sciences firm in Geneva.",
@@ -267,15 +267,15 @@
       "why_it_matters": "European regulators and enterprise buyers increasingly require evidence of bias testing, human oversight, and explainability before contract signature. An ethics framework that is actually operationalized shortens sales cycles, reduces recall risk, and prevents the kind of public failure that destroys a regional brand faster than any competitor could. The articles here build that framework for teams without dedicated AI ethics officers."
     },
     "AI Regulation": {
-      "lede": "AI regulation is the August 2026 deadline and the risk-classification spreadsheet that determines which products a European SME can ship, which vendors it can keep, and which documentation it must produce on demand. The articles below translate the EU AI Act into procurement checklists, governance workflows, and city-specific implementation guides for firms without in-house compliance teams.",
+      "lede": "AI regulation is a set of start dates and a risk classification that determine which products a European SME can ship, which vendors it can keep, and which documentation it must produce on demand. The articles below translate the EU AI Act into procurement checklists, governance workflows, and city-specific implementation guides for firms without in-house compliance teams.",
       "key_themes": [
         "Automation and HR software risk classification and documentation",
         "Self-hosting implications for audit trails and conformity assessment",
         "City and sector-specific implementation playbooks for maritime, fintech, and professional services",
-        "The August 2026 GPAI deadline and what deployers must have in place",
+        "The transparency duties in force since August 2026 and what companies that use AI must have in place",
         "Interplay between EU AI Act, GDPR, NIS2, and Cyber Resilience Act obligations"
       ],
-      "why_it_matters": "A mid-sized European company building or buying AI in 2026 is already subject to the Act's scope, whether it has completed a conformity assessment or not. The penalty framework scales with revenue, and the documentation burden falls on the deployer, not just the developer. Understanding regulation as a product constraint early prevents the expensive rebuild that happens when a launch is blocked by a risk category the team did not know existed."
+      "why_it_matters": "A mid-sized European company that builds or buys AI is already within the scope of the Act. The maximum fines scale with revenue, and the company that uses a high-risk system has its own duties, not just the developer. Understanding regulation as a product constraint early prevents the expensive rebuild that happens when a launch is blocked by a risk category the team did not know existed."
     },
     "AI Investment": {
       "lede": "AI investment decisions in European SMEs land on a spreadsheet, not a whitepaper. The question is not whether to spend on AI, but how to structure the business case so the board can compare it against hiring, infrastructure, or doing nothing.",
