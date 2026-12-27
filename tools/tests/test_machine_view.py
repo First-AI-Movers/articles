@@ -917,3 +917,55 @@ class TestInteractionMarkup:
         assert 'id="view-machine"' in de and 'id="machine-view-text"' in de
         assert "This is a translation" in de
         assert "This is a translation" not in a.page("translated")
+
+
+class TestPublicHubAndDemoSidecars:
+    ALLOWED_STATIC_KEYS = frozenset({
+        "title", "author", "publisher", "publisher_url",
+        "canonical_url", "archive_url", "markdown_url",
+        "license", "license_url", "language",
+    })
+
+    @pytest.mark.parametrize("segment,expected_canonical", [
+        ("demos", f"{MV_SITE_BASE}/demos/"),
+        ("ask", f"{MV_SITE_BASE}/ask/"),
+        ("assess", f"{MV_SITE_BASE}/assess/"),
+        ("about", "https://drhernanicosta.com"),
+    ])
+    def test_public_pages_emit_sidecar_and_alternate_link(self, plain, segment, expected_canonical):
+        html_page = plain.read(f"{segment}/index.html")
+        md_url = f"{MV_SITE_BASE}/{segment}/index.md"
+        assert f'<link rel="alternate" type="text/markdown" href="{md_url}">' in html_page
+
+        sidecar = plain.read(f"{segment}/index.md")
+        fm, body = _split_sidecar(sidecar)
+        assert set(fm) <= self.ALLOWED_STATIC_KEYS
+        assert fm["canonical_url"] == expected_canonical
+        assert fm["archive_url"] == f"{MV_SITE_BASE}/{segment}/"
+        assert fm["markdown_url"] == md_url
+        assert "date_modified" not in fm and "modified" not in fm
+        assert body.startswith("# ")
+
+    def test_demos_page_emits_mcp_and_app_jsonld_and_concise_description(self, plain):
+        html_page = plain.read("demos/index.html")
+        desc = re.search(r'<meta name="description" content="([^"]+)"', html_page)
+        assert desc and len(desc.group(1)) <= 160
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html_page, re.DOTALL)
+        types = {
+            node.get("@type")
+            for raw in blocks
+            for node in json.loads(raw).get("@graph", [json.loads(raw)])
+        }
+        assert {"BreadcrumbList", "WebAPI", "WebApplication", "SoftwareSourceCode"} <= types
+        assert "https://articles-api.firstaimovers.com/mcp" in plain.read("demos/index.md")
+
+    def test_non_english_assess_page_does_not_advertise_missing_sidecar(self, plain):
+        es_html = plain.read("es/assess/index.html")
+        assert 'type="text/markdown"' not in es_html
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', es_html, re.DOTALL)
+        types = {
+            node.get("@type")
+            for raw in blocks
+            for node in json.loads(raw).get("@graph", [json.loads(raw)])
+        }
+        assert {"BreadcrumbList", "WebApplication"} <= types

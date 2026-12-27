@@ -4,6 +4,7 @@
 {% block canonical %}<link rel="canonical" href="https://drhernanicosta.com">{% endblock %}
 
 {% block head_extra %}
+{% if markdown_url %}<link rel="alternate" type="text/markdown" href="{{ markdown_url }}">{% endif %}
 <script type="application/ld+json">
 {{ person_jsonld | safe }}
 </script>
