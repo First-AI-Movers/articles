@@ -27,3 +27,19 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [Anthropic, prices, archived page of 11 April 2026](https://web.archive.org/web/20260411004030/https://claude.com/pricing)
 
 Affected section: The statements named above
+
+## 2026-12-27 — Withdrawn: Copilot is an agent, too
+
+Type: retraction
+Status: published
+Editor: First AI Movers
+
+We withdraw this comparison. It says that GitHub Copilot is not an agent, that it runs no commands and no tests, and that it cannot work across several files. Copilot was more than that when we published this article. In April 2025, Visual Studio Code made the agent mode of Copilot available to all users. It edits files and runs commands in the terminal, inside the editor. GitHub made a coding agent that works on its own available to all paid users in September 2025. In February 2026 it did the same with Copilot CLI, an agent for the command line that edits files and runs commands and tests. In a company, an administrator had to switch on the coding agent and Copilot CLI first.
+
+The test for choosing a tool, the advice for teams of 5, 20 and 50 people and the short answer all rest on this mistake. Please do not choose a tool on the basis of this article.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [Visual Studio Code, 7 April 2025](https://code.visualstudio.com/blogs/2025/04/07/agentMode), [GitHub, 25 September 2025](https://github.blog/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/), [GitHub, 25 February 2026](https://github.blog/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/)
+
+Affected section: The statements named above
