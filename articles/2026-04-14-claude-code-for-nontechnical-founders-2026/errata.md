@@ -29,3 +29,17 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [Claude Code, security, archived page of 16 April 2026](https://web.archive.org/web/20260416183201/https://code.claude.com/docs/en/security), [Claude Code, data usage, archived page of 14 April 2026](https://web.archive.org/web/20260414191057/https://code.claude.com/docs/en/data-usage)
 
 Affected section: The statements named above
+
+## 2026-12-27 — Individual Claude plans are not for company work in the EEA and Switzerland
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article names individual licences, where engineers use their own Claude Pro plan, as one way for a company. Anthropic's consumer terms cover individual plans such as Claude Pro and Max. The version for the EEA and Switzerland, effective 8 October 2025, says that you may not use them "for any commercial or business purposes". A help page of Anthropic says "at work and at home" and does not mention this limit. We follow the terms. A company in this region should compare the Team plan, the Enterprise plan and the API.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [Anthropic, consumer terms, version for the EEA and Switzerland](https://www.anthropic.com/legal/consumer-terms), [Anthropic, help page on Claude Code with Pro, Max and Ultra](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)
+
+Affected section: The statements named above
