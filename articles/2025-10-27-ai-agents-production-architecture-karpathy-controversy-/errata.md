@@ -13,3 +13,19 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [RAND, report RRA2680-1](https://www.rand.org/pubs/research_reports/RRA2680-1.html), [McKinsey, The state of AI, March 2025, archived page](https://web.archive.org/web/20250501090014/https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)
 
 Affected section: The statements named above
+
+## 2026-12-27 — Failure rates from MIT and Beam AI
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that MIT research shows that 95% of AI pilots in companies fail to deliver expected returns. The report of the MIT NANDA project is about generative AI only. It does write of a "95% failure rate for enterprise AI solutions", but it measures the effect on profit and loss, not expected returns. It says that 5% of integrated pilots bring millions in value and that the vast majority show no measurable effect on profit and loss. The report calls its figures on the way from pilot to use "directionally accurate". They are based on interviews, not on company reports.
+
+This article says that failure rates for AI agents reach 90% in some companies. The original version links a blog post by Beam AI, a company that sells AI agents. The post has the 90% in its title but names no study or data for it. We withdraw the figure.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [MIT NANDA, State of AI in Business 2025, version 0.1, copy on another site](https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf), [Beam AI, archived page of October 2025](<https://web.archive.org/web/20251007121321/https://beam.ai/agentic-insights/agentic-ai-in-2025-why-90-of-implementations-fail-(and-how-to-be-the-10-)>)
+
+Affected section: The statements named above

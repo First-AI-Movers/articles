@@ -636,7 +636,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-03-ai-acceptable-use-policy-engineering-teams/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-acceptable-use-policy-engineering-teams/index.md
 - Topics: ai-governance, company-tech-strategy, digital-transformation, ai-automation, business-automation
-- Summary: An AI acceptable use policy defines which AI tools engineers can use, what data they can access, and what approval processes apply. Effective policies include six components: approved tool tiers, data classification rules, prompt hygiene standards…
+- Summary: Corrected 2026-12-27 (Copilot does not belong only in Tier 1): An AI acceptable use policy defines which AI tools engineers can use, what data they can access, and what approval processes apply. Effective policies include six components: approved tool tiers…
 
 ## AI Incident Response for Engineering Leaders: What to Do When Your AI Tooling Leaks, Hallucinates, or Breaks Production
 - Date: 2026-05-03
@@ -668,7 +668,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-03-cto-checklist-securing-coding-agents-rollout/article.md
 - Markdown: https://articles.firstaimovers.com/articles/cto-checklist-securing-coding-agents-rollout/index.md
 - Topics: ai-governance, company-tech-strategy, digital-transformation, ai-automation, business-automation
-- Summary: This article presents a seven-point security checklist for CTOs before rolling out coding agents across an engineering organization. The controls cover access model verification, branch protection, secrets handling, mandatory human review, sandboxing, audit…
+- Summary: Corrected 2026-12-27 (Copilot can run commands and needs the controls for agents): This article presents a seven-point security checklist for CTOs before rolling out coding agents across an engineering organization. The controls cover access model…
 
 ## GitHub in 2026: From a Weekend Project to the Runtime for AI Agents
 - Date: 2026-05-03
@@ -1100,7 +1100,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-23-claude-code-frontend-teams-react-nextjs-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-frontend-teams-react-nextjs-2026/index.md
 - Topics: European SME AI
-- Summary: How European frontend teams use Claude Code to generate components, debug UI state, write tests, and handle GDPR-safe form patterns in React and Next.js.
+- Summary: Corrected 2026-12-27 (Copilot is more than completion): How European frontend teams use Claude Code to generate components, debug UI state, write tests, and handle GDPR-safe form patterns in React and Next.js.
 
 ## EU AI Act August 2026: What European SMEs Must Do Before the GP Systems Deadline
 - Date: 2026-04-23
@@ -1428,7 +1428,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-17-claude-code-devops-cicd-pipeline-automation-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-devops-cicd-pipeline-automation-2026/index.md
 - Topics: AI CI/CD, European SME AI, AI DevOps, Claude Code
-- Summary: Claude Code is a terminal-native AI assistant for DevOps that reads your repo context to automate CI/CD pipeline generation, Dockerfile optimization, and Terraform refactoring. It reduced one team's pipeline setup from three days to four hours. Engineers must…
+- Summary: Corrected 2026-12-27 (Copilot is more than completion): Claude Code is a terminal-native AI assistant for DevOps that reads your repo context to automate CI/CD pipeline generation, Dockerfile optimization, and Terraform refactoring. It reduced one team's…
 
 ## Claude Code for Finance Teams: What CFOs Need to Know
 - Date: 2026-04-17
@@ -1876,7 +1876,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-microsoft-365-copilot-governance-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/microsoft-365-copilot-governance-european-smes-2026/index.md
 - Topics: GitHub Copilot, GDPR & Data Privacy, AI Governance, European SME AI, EU AI Act
-- Summary: European SMEs must address GDPR data access and EU AI Act obligations before deploying Microsoft 365 Copilot. The tool accesses emails, SharePoint documents, Teams messages, and calendar data across the tenant. Key governance steps include data access…
+- Summary: Corrected 2026-12-27 (Copilot data can be processed outside the EU): European SMEs must address GDPR data access and EU AI Act obligations before deploying Microsoft 365 Copilot. The tool accesses emails, SharePoint documents, Teams messages, and calendar…
 
 ## Microsoft 365 Copilot Workflow Checkpoints: Where Humans Must Stay in the Loop
 - Date: 2026-04-15
@@ -2036,7 +2036,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-claude-code-agent-mode-autonomous-workflows-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-agent-mode-autonomous-workflows-2026/index.md
 - Topics: AI Agents, Claude Code, AI Governance, European SME AI
-- Summary: Claude Code agent mode enables autonomous multi-step task execution, shifting from prompt-response interactions to task delegation. Developers specify goals, boundaries, and verification criteria; the AI executes autonomously—writing code, running tests, and…
+- Summary: Corrected 2026-12-27 (CLAUDE.md does not enforce limits): Claude Code agent mode enables autonomous multi-step task execution, shifting from prompt-response interactions to task delegation. Developers specify goals, boundaries, and verification criteria; the…
 
 ## Claude Code Billing: Cost Management for Team Leads
 - Date: 2026-04-14
@@ -2060,7 +2060,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-claude-code-for-nontechnical-founders-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-for-nontechnical-founders-2026/index.md
 - Topics: AI Governance, European SME AI, Claude Code, AI Productivity Tools, AI for Engineering Teams, AI Cost Optimization
-- Summary: Claude Code is an autonomous AI coding agent that reads codebases, writes implementations, and runs shell commands. For 15-50 person companies, it can boost engineering throughput significantly. Key decisions involve licensing options (~€100/month per user)…
+- Summary: Corrected 2026-12-27 (CLAUDE.md does not enforce limits, and the price is wrong): Claude Code is an autonomous AI coding agent that reads codebases, writes implementations, and runs shell commands. For 15-50 person companies, it can boost engineering…
 
 ## Claude Code Hooks and MCP Integration Explained
 - Date: 2026-04-14
@@ -2084,7 +2084,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-claude-code-team-evaluation-scorecard-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-team-evaluation-scorecard-2026/index.md
 - Topics: Claude Code, AI Productivity Tools, AI for Engineering Teams, AI Governance, European SME AI
-- Summary: This scorecard helps technical leaders evaluate Claude Code for their engineering teams using six criteria: codebase complexity, team AI maturity, governance capacity, budget visibility, data handling, and toolchain integration. Teams rate each criterion 1-5…
+- Summary: Corrected 2026-12-27 (Copilot is more than completion): This scorecard helps technical leaders evaluate Claude Code for their engineering teams using six criteria: codebase complexity, team AI maturity, governance capacity, budget visibility, data handling…
 
 ## Claude Code vs Cursor for European Software Teams
 - Date: 2026-04-14
@@ -2132,7 +2132,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-fractional-cto-claude-code-advisory-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/fractional-cto-claude-code-advisory-2026/index.md
 - Topics: Claude Code, AI Coding Tools, European SME AI, AI Strategy, Fractional CTO, AI Productivity Tools
-- Summary: When a fractional CTO advises on Claude Code adoption, recurrent questions emerge: assessing readiness via review culture, governance ownership, and budget visibility; choosing between Claude Code (agent) and GitHub Copilot (completion); setting up CLAUDE.md…
+- Summary: Corrected 2026-12-27 (Copilot is more than completion): When a fractional CTO advises on Claude Code adoption, recurrent questions emerge: assessing readiness via review culture, governance ownership, and budget visibility; choosing between Claude Code…
 
 ## MCP Server Selection Framework for European SME CTOs: Cut Through the Noise in 2026
 - Date: 2026-04-14
@@ -3108,7 +3108,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-03-18-ai-vendor-due-diligence-checklist-dutch-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-vendor-due-diligence-checklist-dutch-2026/index.md
 - Topics: AI Vendor Evaluation, EU AI Act, AI Governance, European SME AI, Netherlands AI, AI Strategy
-- Summary: This article presents a 12-question vendor due diligence checklist for Dutch SMEs evaluating AI tools in 2026. It emphasizes that companies must thoroughly move beyond evaluating demos to properly assess data handling, AI Act compliance, security controls…
+- Summary: Corrected 2026-12-27 (The opinion is not from ENISA itself): This article presents a 12-question vendor due diligence checklist for Dutch SMEs evaluating AI tools in 2026. It emphasizes that companies must thoroughly move beyond evaluating demos to properly…
 
 ## Claude Code vs. Claude Cowork on macOS: A Hands-On Playbook for Technical Leaders
 - Date: 2026-03-18
@@ -3228,7 +3228,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-02-22-claude-desktop-mcp-servers-guide-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-desktop-mcp-servers-guide-2026/index.md
 - Topics: Model Context Protocol, AI Productivity Tools, Claude Models, European SME AI, AI Strategy, Business Process Automation
-- Summary: Using Claude Desktop without the right **Claude Desktop MCP servers** leaves 90% of its potential on the table. The Model Context Protocol (MCP) transforms Claude from a simple chatbot into a productivity powerhouse for effective **Business Process…
+- Summary: Corrected 2026-12-27 (Local servers do not keep your data local): Using Claude Desktop without the right **Claude Desktop MCP servers** leaves 90% of its potential on the table. The Model Context Protocol (MCP) transforms Claude from a simple chatbot into a…
 
 ## MCP Marketplace Guide 2026: Where to Find AI Tools & Apps
 - Date: 2026-02-22
@@ -6420,7 +6420,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-07-19-openai-shopify-chatgpt-ecommerce-integration/article.md
 - Markdown: https://articles.firstaimovers.com/articles/openai-shopify-chatgpt-ecommerce-integration/index.md
 - Topics: GPT Models, Retail AI
-- Summary: How OpenAI’s ChatGPT-Shopify Integration Is Reshaping E-Commerce, Product Discovery, and the Future of AI-Driven Shopping Search
+- Summary: Corrected 2026-12-27 (The Bain figure is for the United States): How OpenAI’s ChatGPT-Shopify Integration Is Reshaping E-Commerce, Product Discovery, and the Future of AI-Driven Shopping Search
 
 ## AI Extensions, Exponential Results: Unleashing Chrome’s Best Agents for 2025
 - Date: 2025-07-18
@@ -7684,7 +7684,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-02-19-microsofts-majorana-1-rewriting-the-quantum-computing-p/article.md
 - Markdown: https://articles.firstaimovers.com/articles/microsofts-majorana-1-rewriting-the-quantum-computing-playbook-for-the-enterprise-era-fa2d8d89a011/index.md
 - Topics: AI Strategy, European SME AI
-- Summary: In a breakthrough that could redefine computational limits, Microsoft has unveiled **Majorana 1** - the world's first quantum chip powered by a **Topological Core architecture**. Described as the "_transistor moment_" for quantum computing, this innovation…
+- Summary: Corrected 2026-12-27 (Two statements without a source): In a breakthrough that could redefine computational limits, Microsoft has unveiled **Majorana 1** - the world's first quantum chip powered by a **Topological Core architecture**. Described as the…
 
 ## AI Industry Trends 2025: Multi-Perspective Insights & Strategies to Adapt
 - Date: 2025-02-18

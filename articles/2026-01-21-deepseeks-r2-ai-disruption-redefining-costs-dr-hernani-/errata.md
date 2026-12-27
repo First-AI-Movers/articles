@@ -15,3 +15,17 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [DeepSeek-V3, technical report](https://arxiv.org/abs/2412.19437), [CNBC, 27 September 2024](https://www.cnbc.com/2024/09/27/openai-sees-5-billion-loss-this-year-on-3point7-billion-in-revenue.html)
 
 Affected section: The statements named above
+
+## 2026-12-27 — DeepSeek gave larger discounts
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that developers save up to 40% with DeepSeek at quiet times. The price list of DeepSeek from early 2025 shows larger discounts: 50% for the model V3 and 75% for the model R1.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [DeepSeek, prices, archived page of early 2025](https://web.archive.org/web/20250301/https://api-docs.deepseek.com/quick_start/pricing)
+
+Affected section: The statements named above
