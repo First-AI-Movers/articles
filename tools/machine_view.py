@@ -611,7 +611,7 @@ def build_demos_sidecar(article_count, *, site_base=SITE_BASE):
         "## Free open-source tools (Apache License 2.0)",
         "",
         "- [access-path-audit](https://github.com/First-AI-Movers/access-path-audit): "
-        "reads AI tool configuration files locally and lists exposed connections and credential names without reading values or using the network.",
+        "reads AI tool configuration files locally and lists the connections and credentials they open up, by name only: it never prints or stores a value and does not use the network.",
         "- [kev-exposure-check](https://github.com/First-AI-Movers/kev-exposure-check): "
         "compares a user-supplied product list with the official CISA Known Exploited Vulnerabilities (KEV) catalog without scanning hosts or networks.",
         "",
@@ -643,7 +643,9 @@ def build_ask_sidecar(*, site_base=SITE_BASE):
         "- Answer endpoint: `https://articles-api.firstaimovers.com/api/ask`",
         "- Programmatic MCP endpoint: `https://articles-api.firstaimovers.com/mcp`",
         "- Do not submit private, client, or personal information. Ask about public topics only.",
-        "- The answer service stores no questions and keeps no question history.",
+        "- The answer service stores no questions and keeps no question history. "
+        "The hosting platform (Cloudflare Workers) keeps its standard request logs, which can include request metadata "
+        "such as time, URL path, status and approximate location.",
         "",
         "## Related",
         "",
