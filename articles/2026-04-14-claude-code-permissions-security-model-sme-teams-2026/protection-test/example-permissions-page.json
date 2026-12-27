@@ -1,0 +1,1 @@
+{"permissions": {"deny": ["Read(**/.env)", "Read(**/.env.*)", "Read(**/secrets/**)", "Read(**/credentials/**)", "Read(**/*.pem)", "Read(**/*.key)", "Read(**/config/local.*)"], "blockReadsOutsideWorkingDirectories": true, "disableBypassPermissionsMode": "disable"}, "sandbox": {"enabled": true, "failIfUnavailable": true, "allowUnsandboxedCommands": false}}

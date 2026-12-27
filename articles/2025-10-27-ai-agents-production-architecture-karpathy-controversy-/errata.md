@@ -29,3 +29,17 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [MIT NANDA, State of AI in Business 2025, version 0.1, copy on another site](https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf), [Beam AI, archived page of October 2025](<https://web.archive.org/web/20251007121321/https://beam.ai/agentic-insights/agentic-ai-in-2025-why-90-of-implementations-fail-(and-how-to-be-the-10-)>)
 
 Affected section: The statements named above
+
+## 2026-12-27 — No McKinsey source for 73% failed agents
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that 73% of AI agents in companies fail to meet expectations for reliability in their first year. The original version of the article links a McKinsey page for this. The page contains no such figure and no failure rate. Other websites repeat the figure, but we found no study behind it, and we withdraw it.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [McKinsey on agents in advanced industries](https://www.mckinsey.com/industries/automotive-and-assembly/our-insights/empowering-advanced-industries-with-agentic-ai)
+
+Affected section: The statements named above

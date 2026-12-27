@@ -27,3 +27,17 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [Deloitte](https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions/2025/autonomous-generative-ai-agents-still-under-development.html), [Deloitte, press release](https://www.deloitte.com/global/en/about/press-room/deloitte-globals-2025-predictions-report.html)
 
 Affected section: The statements named above
+
+## 2026-12-27 — No Forrester source for this reason
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that Forrester reports growing fatigue with AI because of tools that do not fit. The public summary of a Forrester report names "AI-driven fatigue" as a growing challenge. It does not give this reason. We could not read the full report.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [Forrester, Top 10 emerging technologies in 2025, summary](https://www.forrester.com/report/the-top-10-emerging-technologies-in-2025/RES182332)
+
+Affected section: The statements named above

@@ -1452,7 +1452,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-17-claude-code-security-data-privacy-european-teams-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-security-data-privacy-european-teams-2026/index.md
 - Topics: Claude Code, GDPR & Data Privacy, AI Governance
-- Summary: This guide covers GDPR compliance and security configuration for European teams using Claude Code. Key steps include signing Anthropic's Data Processing Agreement, using .claudeignore to exclude secrets, implementing audit logging via hooks, and running…
+- Summary: Corrected 2026-12-27 (The file .claudeignore has no effect: check your protection now): This guide covers GDPR compliance and security configuration for European teams using Claude Code. Key steps include signing Anthropic's Data Processing Agreement, using…
 
 ## Claude Opus 4 for European Teams: Is the Upgrade Worth It?
 - Date: 2026-04-17
@@ -1900,7 +1900,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-ai-coding-consulting-amsterdam-software-agencies-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-coding-consulting-amsterdam-software-agencies-2026/index.md
 - Topics: AI Coding Tools, Netherlands AI, European SME AI
-- Summary: Amsterdam software agencies adopting AI coding tools face unique challenges unlike product companies. They must address client contracts, IP ownership, data handling, and disclosure requirements. An advisory engagement covers five areas: tool selection…
+- Summary: Corrected 2026-12-27 (CLAUDE.md does not separate client projects): Amsterdam software agencies adopting AI coding tools face unique challenges unlike product companies. They must address client contracts, IP ownership, data handling, and disclosure…
 
 ## AI Coding Tools for Nordic Engineering Teams: A 2026 Evaluation and Rollout Guide
 - Date: 2026-04-14
@@ -2076,7 +2076,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-claude-code-permissions-security-model-sme-teams-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-permissions-security-model-sme-teams-2026/index.md
 - Topics: Claude Code, AI Governance, European SME AI, GDPR & Data Privacy, AI for Engineering Teams, AI Strategy
-- Summary: Claude Code is an agentic coding assistant that runs in the terminal and can read, write, and execute code. Before deploying to a 10-20 person engineering team, leaders must understand its permission tiers, data flows to Anthropic's servers, and GDPR…
+- Summary: Corrected 2026-12-27 (The setting denyPaths does not exist: check your protection now): Claude Code is an agentic coding assistant that runs in the terminal and can read, write, and execute code. Before deploying to a 10-20 person engineering team, leaders…
 
 ## How to Evaluate Claude Code for Your Engineering Team: A 6-Criteria Scorecard
 - Date: 2026-04-14
@@ -2092,7 +2092,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-claude-code-vs-cursor-european-software-teams-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-vs-cursor-european-software-teams-2026/index.md
 - Topics: AI Coding Tools, Claude Code, Cursor, GDPR & Data Privacy, AI Governance, AI Strategy
-- Summary: This comparison evaluates Claude Code and Cursor for European software teams of 5-20 developers. Claude Code is a terminal-based autonomous agent ideal for large refactors and batch tasks. Cursor is a VS Code-based IDE with inline autocomplete. Cursor uses…
+- Summary: Retracted 2026-12-27: Withdrawn. This comparison of Claude Code and Cursor described both products wrongly, so its recommendations do not hold.
 
 ## Claude Code vs GitHub Copilot 2026: Decision Guide for European SME Dev Teams
 - Date: 2026-04-14
@@ -2116,7 +2116,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-claude-md-configuration-guide-engineering-teams-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-md-configuration-guide-engineering-teams-2026/index.md
 - Topics: Claude Code, AI Coding Tools, Coding Agent Architecture, AI for Engineering Teams, AI Team Building
-- Summary: CLAUDE.md is a configuration file in repository roots that instructs Claude Code how to behave in a project. It defines conventions, directories to avoid, commands requiring human review, and testing requirements. Without it, Claude operates on generic…
+- Summary: Corrected 2026-12-27 (Prohibited actions in CLAUDE.md are not enforced): CLAUDE.md is a configuration file in repository roots that instructs Claude Code how to behave in a project. It defines conventions, directories to avoid, commands requiring human…
 
 ## Fractional AI Governance Consultant vs In-House AI Lead: What European SMEs Should Choose in 2026
 - Date: 2026-04-14
@@ -2164,7 +2164,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-should-you-deploy-claude-code-entire-dev-team-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/should-you-deploy-claude-code-entire-dev-team-2026/index.md
 - Topics: AI Governance, European SME AI, Claude Code, AI Code Review
-- Summary: This framework helps engineering leaders decide whether to deploy Claude Code across their entire team. Key readiness factors include AI maturity, codebase complexity, governance ownership, budget visibility, and team composition. Four or more "Deploy now"…
+- Summary: Corrected 2026-12-27 (CLAUDE.md does not enforce limits): This framework helps engineering leaders decide whether to deploy Claude Code across their entire team. Key readiness factors include AI maturity, codebase complexity, governance ownership, budget…
 
 ## The Brussels Cross-Border AI Playbook: 90 Days to Compliant, Multilingual AI Operations
 - Date: 2026-04-13
@@ -3100,7 +3100,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-03-18-ai-layoffs-rehiring-gartner-2027/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-layoffs-rehiring-gartner-2027/index.md
 - Topics: European SME AI, AI Strategy, AI Governance, AI Productivity Tools
-- Summary: Gartner predicts 50% of companies that cut jobs citing AI will rehire by 2027. A survey shows only 20% actually reduced staffing despite AI adoption. The article argues AI requires human domain expertise for design, governance, and exception handling. Leaders…
+- Summary: Corrected 2026-12-27 (The prediction is about customer service): Gartner predicts 50% of companies that cut jobs citing AI will rehire by 2027. A survey shows only 20% actually reduced staffing despite AI adoption. The article argues AI requires human domain…
 
 ## AI Vendor Due Diligence Checklist for Dutch Companies: 12 Questions to Ask Before You Buy Any AI Tool in 2026
 - Date: 2026-03-18
@@ -4852,7 +4852,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-12-12-european-sme-ai-consulting-market-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/european-sme-ai-consulting-market-2026/index.md
 - Topics: European SME AI, AI Consulting, AI Strategy
-- Summary: Key Takeaways If you’ve been thinking about offering AI consulting services for businesses without technical teams, 2026 is your moment. AI adoption is accelerating across European SMEs, but most of them still lack internal expertise, a clear strategy, and…
+- Summary: Corrected 2026-12-27 (One refund by Deloitte, not several): Key Takeaways If you’ve been thinking about offering AI consulting services for businesses without technical teams, 2026 is your moment. AI adoption is accelerating across European SMEs, but most of…
 
 ## EU-INC 28th Regime: AI Tools for European Startup Compliance
 - Date: 2025-12-11
@@ -5004,7 +5004,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-11-22-ai-playbook-blueprint-scales-operations/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-playbook-blueprint-scales-operations/index.md
 - Topics: AI Change Management, Human-in-the-Loop, AI Strategy, AI Governance, European SME AI
-- Summary: Most companies stumble over AI transformation the same way—they throw pilots at the wall, chase shiny tools, and wonder why nothing sticks. You've already committed resources. You've hired consultants, bought licenses, and launched trials. But without a…
+- Summary: Corrected 2026-12-27 (McKinsey names three advantages, not one): Most companies stumble over AI transformation the same way—they throw pilots at the wall, chase shiny tools, and wonder why nothing sticks. You've already committed resources. You've hired…
 
 ## GPT-5.1's Instruction Following: More Than Just "Warmer"
 - Date: 2025-11-21
@@ -5780,7 +5780,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-09-07-2025-founder-scaling-startup-leadership/article.md
 - Markdown: https://articles.firstaimovers.com/articles/2025-founder-scaling-startup-leadership/index.md
 - Topics: B2B SaaS Growth, Executive AI Literacy
-- Summary: The same habits that fuel early startup success become deadly bottlenecks during scaling. Statistics from 2024 indicate that approximately 35% of Series A startups fail before reaching Series B, often due to founders clinging to outdated roles. Companies that…
+- Summary: Corrected 2026-12-27 (Not an exact quote from McKinsey): The same habits that fuel early startup success become deadly bottlenecks during scaling. Statistics from 2024 indicate that approximately 35% of Series A startups fail before reaching Series B, often…
 
 ## Perplexity Spaces Review: The AI Knowledge Hub Revolutionizing Team Research
 - Date: 2025-09-07
@@ -5892,7 +5892,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-08-28-seo-scaling-ai-sme-capabilities-2025/article.md
 - Markdown: https://articles.firstaimovers.com/articles/seo-scaling-ai-sme-capabilities-2025/index.md
 - Topics: European SME AI, AI Training, AI Culture, AI Ethics, AI Strategy, AI Governance
-- Summary: For many SME leaders, the journey into AI feels both exciting and intimidating. You might be asking yourself: _How can we start scaling AI in a way that delivers results—without overwhelming our staff or overspending?_ The solution isn’t just about technology…
+- Summary: Corrected 2026-12-27 (What Gartner, BCG and PwC say): For many SME leaders, the journey into AI feels both exciting and intimidating. You might be asking yourself: _How can we start scaling AI in a way that delivers results—without overwhelming our staff or…
 
 ## AI Platform Wars 2025: Meta, Anthropic & The Next Billion-Dollar Shifts Reshaping Tech
 - Date: 2025-08-27
@@ -5940,7 +5940,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-08-23-ai-interpretability-enterprise-transparency/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-interpretability-enterprise-transparency/index.md
 - Topics: AI Governance, AI Strategy, Executive AI Literacy
-- Summary: Explainable AI (XAI) is now a business imperative, with the market reaching $9.77 billion in 2025. Enterprise leaders must prioritize transparency to achieve regulatory compliance, stakeholder trust, and operational efficiency. Building interpretability from…
+- Summary: Corrected 2026-12-27 (What the 74% of Deloitte measures): Explainable AI (XAI) is now a business imperative, with the market reaching $9.77 billion in 2025. Enterprise leaders must prioritize transparency to achieve regulatory compliance, stakeholder trust…
 
 ## Why Teams Are Losing Out on Productivity with ChatGPT — and How Specialized AI Tools Can Fix It in…
 - Date: 2025-08-22
@@ -5948,7 +5948,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-08-22-chatgpt-limitations-specialized-ai-tools-teams-2025-437/article.md
 - Markdown: https://articles.firstaimovers.com/articles/chatgpt-limitations-specialized-ai-tools-teams-2025-437b241ecbd9/index.md
 - Topics: GPT Models, AI Productivity Tools, European SME AI, AI Strategy
-- Summary: Hi, if you're running a team in an SME and leaning hard on ChatGPT for daily tasks, you're not alone - but you might be leaving a lot on the table. I've talked to countless leaders who start with excitement, only to hit walls when it comes to visuals, data…
+- Summary: Corrected 2026-12-27 (What Forrester, PwC and Deloitte say): Hi, if you're running a team in an SME and leaning hard on ChatGPT for daily tasks, you're not alone - but you might be leaving a lot on the table. I've talked to countless leaders who start with…
 
 ## NotebookLM Video Overviews: Unlocking the Enterprise Knowledge Revolution in 2025
 - Date: 2025-08-22
@@ -5980,7 +5980,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-08-20-data-governance-made-simple-sme-guide-to-ai-ready-syste/article.md
 - Markdown: https://articles.firstaimovers.com/articles/data-governance-made-simple-sme-guide-to-ai-ready-systems-in-2025-2d1e6a9b3be3/index.md
 - Topics: AI Governance, European SME AI, AI Readiness, AI Ethics
-- Summary: **TL;DR:** Data silos are killing SME AI success, but you can fix them for under $500. Use no-code tools, start with high-value data, and build governance that scales. This guide shows exactly how.
+- Summary: Corrected 2026-12-27 (Three figures and a PwC statement are not in the linked sources): **TL;DR:** Data silos are killing SME AI success, but you can fix them for under $500. Use no-code tools, start with high-value data, and build governance that scales…
 
 ## Enterprise AI Automation: 2025 Strategies to Accelerate Productivity & Beat the Efficiency Curve
 - Date: 2025-08-20
@@ -6132,7 +6132,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-08-11-vertical-ai-agents-enterprise-buying-2025-614a2ca70daf/article.md
 - Markdown: https://articles.firstaimovers.com/articles/vertical-ai-agents-enterprise-buying-2025-614a2ca70daf/index.md
 - Topics: AI Agents, AI Strategy, EU AI Act, AI Governance, European SME AI, Executive AI Literacy
-- Summary: In 2025, CIOs and CFOs aren't shopping for "AI that can do everything." They're funding **vertical agents** that nail a specific workflow with measurable ROI, hardened guardrails, and clear ownership. Buying criteria have shifted from model novelty to **total…
+- Summary: Corrected 2026-12-27 (IDC does not compare the two): In 2025, CIOs and CFOs aren't shopping for "AI that can do everything." They're funding **vertical agents** that nail a specific workflow with measurable ROI, hardened guardrails, and clear ownership…
 
 ## Agent Experience (AX): Your C-Level Advantage in the Age of AI Agents
 - Date: 2025-08-10
@@ -6580,7 +6580,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-07-04-ai-translation-skills-hidden-leadership-edge-2025/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-translation-skills-hidden-leadership-edge-2025/index.md
 - Topics: Executive AI Literacy, AI Strategy
-- Summary: In 2025, AI-generated insights are cheap and everywhere. But here’s the real edge: the leaders winning today aren’t just prompt engineers—they’re “AI Translators.” They bridge the gap between what AI reveals and what teams actually do.
+- Summary: Corrected 2026-12-27 (The "execution gap" is not from the Gartner page): In 2025, AI-generated insights are cheap and everywhere. But here’s the real edge: the leaders winning today aren’t just prompt engineers—they’re “AI Translators.” They bridge the gap…
 
 ## MCP vs A2A vs ANP vs ACP: Choosing the Right AI Agent Protocol
 - Date: 2025-07-04
@@ -7652,7 +7652,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-05-03-a-new-paradigm-in-education-lifelong-ai-augmented-learn/article.md
 - Markdown: https://articles.firstaimovers.com/articles/a-new-paradigm-in-education-lifelong-ai-augmented-learning-over-one-time-schooling/index.md
 - Topics: Education AI, AI Change Management
-- Summary: - **Microsoft streamlines Copilot sales** — internal slide deck reveals six solution areas collapsing into three; “AI Business Solutions” becomes the new umbrella for Microsoft 365 Copilot. Read it on Business Insider - **OpenAI debuts GPT-4.1, mini & nano**…
+- Summary: Corrected 2026-12-27 (Not a quote from the World Economic Forum): - **Microsoft streamlines Copilot sales** — internal slide deck reveals six solution areas collapsing into three; “AI Business Solutions” becomes the new umbrella for Microsoft 365 Copilot…
 
 ## From Code to Customer
 - Date: 2025-05-03
