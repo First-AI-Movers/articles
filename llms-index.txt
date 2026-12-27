@@ -204,7 +204,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-07-21-open-source-coding-assistants-and-autonomous-software-development-summ/article.md
 - Markdown: https://articles.firstaimovers.com/articles/open-source-coding-assistants-and-autonomous-software-development-summ/index.md
 - Topics: open source, Coding Assistants, autonomous agents, llm, software development
-- Summary: Open-source coding tools surge: AI editors and autonomous agents from independent maintainers. A guide for European engineering leaders.
+- Summary: Corrected 2026-12-27 (Cursor is not open source): Open-source coding tools surge: AI editors and autonomous agents from independent maintainers. A guide for European engineering leaders.
 
 ## We Built the Engine But Not the Chassis: What AI-Accelerated Teams Are Not Telling You
 - Date: 2026-07-17
@@ -436,7 +436,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-24-claude-code-remote-control-dispatch-multi-device-guide-2026-v2/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-remote-control-dispatch-multi-device-guide-2026-v2/index.md
 - Topics: developer-tools, ai-automation, company-tech-strategy, digital-transformation, business-automation
-- Summary: Claude Code now spans CLI, desktop, mobile, and browser through three coordinated features: Remote Control continues local sessions from a phone, Dispatch fires new tasks from mobile that spawn desktop sessions, and Agent View provides a TUI dashboard for…
+- Summary: Corrected 2026-12-27 (Code can pass through Remote Control): Claude Code now spans CLI, desktop, mobile, and browser through three coordinated features: Remote Control continues local sessions from a phone, Dispatch fires new tasks from mobile that spawn…
 
 ## CFO Agentic AI Cost and ROI Diagnostic: 7 Questions That Reveal Where AI Spend Is Leaking
 - Date: 2026-05-18
@@ -604,7 +604,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-09-terminal-native-vs-workflow-native-coding-agents-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/terminal-native-vs-workflow-native-coding-agents-2026/index.md
 - Topics: AI DevOps
-- Summary: Coding agents have bifurcated into terminal-native tools (e.g., Codex, Claude Code) for local code generation and workflow-native platforms (e.g., n8n, Dify) for cross-system automation. Engineering leaders must choose based on governance, risk, and task…
+- Summary: Corrected 2026-12-27 (Cursor is an editor of its own): Coding agents have bifurcated into terminal-native tools (e.g., Codex, Claude Code) for local code generation and workflow-native platforms (e.g., n8n, Dify) for cross-system automation. Engineering…
 
 ## Pkl vs YAML: Why Developers Should Consider Typed Configuration in 2026
 - Date: 2026-05-08
@@ -964,7 +964,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-24-claude-code-testing-qa-european-teams-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-testing-qa-european-teams-2026/index.md
 - Topics: GDPR & Data Privacy, AI Governance, European SME AI
-- Summary: This guide explains how European dev teams use Claude Code for unit test generation, test plan scaffolding, and coverage analysis. It covers setup for Python (pytest) and JavaScript (Jest/Vitest), three workflow patterns (new endpoint test-first, legacy code…
+- Summary: Corrected 2026-12-27 (An instruction does not keep personal data out): This guide explains how European dev teams use Claude Code for unit test generation, test plan scaffolding, and coverage analysis. It covers setup for Python (pytest) and JavaScript…
 
 ## EU AI Act Conformity Assessment: A Practical Guide for European SMEs
 - Date: 2026-04-24
@@ -1436,7 +1436,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-17-claude-code-finance-teams-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-finance-teams-european-smes-2026/index.md
 - Topics: AI for Finance Teams, Fintech AI, Claude Code, GDPR & Data Privacy, AI Governance, AI Workflow Automation
-- Summary: Claude Code automates finance workflows for non-technical teams. It writes Python scripts from plain English descriptions, handling Excel migration, reconciliation, audit trails, and dashboard creation. Finance leads with no coding background can use it after…
+- Summary: Corrected 2026-12-27 (Claude Code does not need an API key): Claude Code automates finance workflows for non-technical teams. It writes Python scripts from plain English descriptions, handling Excel migration, reconciliation, audit trails, and dashboard…
 
 ## Claude Code Hooks: Automate Dev Team Workflows in 2026
 - Date: 2026-04-17
@@ -1444,7 +1444,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-17-claude-code-hooks-automation-sme-guide-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-hooks-automation-sme-guide-2026/index.md
 - Topics: Claude Code, AI Productivity Tools
-- Summary: Claude Code hooks let SME dev teams attach shell commands to AI lifecycle events like file writes and task completion. Five practical patterns emerge: auto-lint before writes, test runs after edits, Slack alerts on task completion, audit logs for compliance…
+- Summary: Corrected 2026-12-27 (The hook examples do not work as described): Claude Code hooks let SME dev teams attach shell commands to AI lifecycle events like file writes and task completion. Five practical patterns emerge: auto-lint before writes, test runs after…
 
 ## Claude Code Security and GDPR: What Every European Team Needs to Configure Before Going Further
 - Date: 2026-04-17
@@ -1604,7 +1604,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-16-claude-ai-vs-claude-code-api-anthropic-products-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-ai-vs-claude-code-api-anthropic-products-2026/index.md
 - Topics: European SME AI, Claude Code, AI Governance, Claude Models, France and Benelux AI
-- Summary: Anthropic provides three separate Claude products: Claude.ai as a chat interface for knowledge workers, Claude Code as a CLI coding assistant for developers, and Claude API for programmatic application building. The selection hinges on whether team members…
+- Summary: Corrected 2026-12-27 (Pro and Team plans included Claude Code): Anthropic provides three separate Claude products: Claude.ai as a chat interface for knowledge workers, Claude Code as a CLI coding assistant for developers, and Claude API for programmatic…
 
 ## Claude Managed Agents for Business Automation: What European Teams Need to Know
 - Date: 2026-04-16
@@ -1796,7 +1796,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-claude-code-backend-teams-python-django-fastapi-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-backend-teams-python-django-fastapi-2026/index.md
 - Topics: claude-code, python, django, fastapi, ai-coding-tools
-- Summary: How backend teams using Python, Django, and FastAPI integrate Claude Code. Practical patterns for session setup, test generation, and safe production use.
+- Summary: Corrected 2026-12-27 (A line in CLAUDE.md does not prevent a migration): How backend teams using Python, Django, and FastAPI integrate Claude Code. Practical patterns for session setup, test generation, and safe production use.
 
 ## Claude Code for Data Science Teams: Python, pandas, and Analytics Workflows in 2026
 - Date: 2026-04-15
@@ -2068,7 +2068,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-claude-code-hooks-mcp-integration-dev-workflow-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-hooks-mcp-integration-dev-workflow-2026/index.md
 - Topics: Claude Code, Model Context Protocol, AI Workflow Automation, European SME AI, AI Productivity Tools
-- Summary: A practical guide to Claude Code hooks and MCP server integrations for engineering leads at 10-20 person software teams looking to automate dev steps.
+- Summary: Corrected 2026-12-27 (Wrong variable for hooks and wrong file for MCP servers): A practical guide to Claude Code hooks and MCP server integrations for engineering leads at 10-20 person software teams looking to automate dev steps.
 
 ## Claude Code Permissions Security Model for Teams
 - Date: 2026-04-14

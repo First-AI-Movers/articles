@@ -15,3 +15,17 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [Claude Code, memory, archived page of 16 April 2026](https://web.archive.org/web/20260416200957/https://code.claude.com/docs/en/memory), [Claude Code, permissions](https://code.claude.com/docs/en/permissions), [Claude Code, sandbox](https://code.claude.com/docs/en/sandboxing), [Anthropic, prices, archived page of 11 April 2026](https://web.archive.org/web/20260411004030/https://claude.com/pricing)
 
 Affected section: The statements named above
+
+## 2026-12-27 — Claude Code does use the network
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that Claude Code does not access external systems and has no internet access by default. That is wrong. It sends your instructions and the code that it reads to the model over the network. It also has tools for the web, and it can run commands that use the network. In April 2026, it asked for your approval before it used these tools. Today, sessions normally start in "auto" mode, where a second model decides instead of you. The network limit of the sandbox is off until you switch it on.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [Claude Code, security, archived page of 16 April 2026](https://web.archive.org/web/20260416183201/https://code.claude.com/docs/en/security), [Claude Code, data usage, archived page of 14 April 2026](https://web.archive.org/web/20260414191057/https://code.claude.com/docs/en/data-usage)
+
+Affected section: The statements named above
