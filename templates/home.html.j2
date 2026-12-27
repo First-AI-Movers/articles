@@ -4,6 +4,7 @@
 {% block main_class %} class="wide"{% endblock %}
 
 {% block head_extra %}
+<link rel="alternate" type="text/plain" href="{{ site_url }}/llms.txt" title="LLMs.txt">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -27,6 +28,11 @@
   "name": "First AI Movers",
   "url": "https://firstaimovers.com",
   "sameAs": [
+    "https://www.firstaimovers.com",
+    "https://radar.firstaimovers.com",
+    "https://first-ai-movers.github.io/",
+    "https://github.com/First-AI-Movers",
+    "https://github.com/First-AI-Movers/articles",
     "https://www.linkedin.com/company/first-ai-movers",
     "https://www.linkedin.com/newsletters/first-ai-movers-7285707335191154688/",
     "https://medium.com/@firstaimovers"
@@ -95,6 +101,7 @@
     <li><code>/llms.txt</code> — LLM discovery summary</li>
     <li><code>/llms-full.txt</code> — full-text corpus for bulk LLM ingestion ({{ stats.total }} articles, ~7 MB)</li>
     <li><code>/llms-recent.txt</code> — rolling 30-day window for small-context LLM ingestion</li>
+    <li><code>/articles/&lt;slug&gt;/index.md</code> — per-article Markdown Machine View with allow-listed metadata front matter</li>
     <li><code>/sitemap.xml</code> — XML sitemap of this site's own pages (home, about, topic hubs); article pages are not listed</li>
     <li><code>/hernanicosta.json</code> — Schema.org Person entity for the author</li>
   </ul>
