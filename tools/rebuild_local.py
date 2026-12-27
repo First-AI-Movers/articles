@@ -1803,20 +1803,31 @@ def build_site(index):
     else:
         print("[site] warning: hernanicosta.json missing; About page will render without Person JSON-LD", file=sys.stderr)
         person_jsonld = "{}"
-    _render("about.html.j2", "about/index.html", person_jsonld=person_jsonld)
+    _render("about.html.j2", "about/index.html",
+            person_jsonld=person_jsonld,
+            markdown_url=machine_view.page_url_for("about", SITE_BASE) + "index.md")
+    _write_markdown("about/index.md", machine_view.build_about_sidecar(site_base=SITE_BASE))
 
     # Ask the Archive page
     _render("ask.html.j2", "ask/index.html",
-            ask_endpoint="https://articles-api.firstaimovers.com/api/ask")
+            ask_endpoint="https://articles-api.firstaimovers.com/api/ask",
+            markdown_url=machine_view.page_url_for("ask", SITE_BASE) + "index.md")
+    _write_markdown("ask/index.md", machine_view.build_ask_sidecar(site_base=SITE_BASE))
 
     # Workflow assessment (browser-only; no model, no network), one page per
     # published language with reciprocal hreflang. Regions are wording variants
     # on the language page, never separate URLs.
     for _lang, _ctx in assess_locales.build_contexts(SITE_BASE).items():
+        if _lang == "en":
+            _ctx = {**_ctx, "markdown_url": machine_view.page_url_for("assess", SITE_BASE) + "index.md"}
         _render("assess.html.j2", assess_locales.output_relpath(_lang), **_ctx)
+    _write_markdown("assess/index.md", machine_view.build_assess_sidecar(site_base=SITE_BASE))
 
     # Try the demos / How it works (#508 step 6)
-    _render("demos.html.j2", "demos/index.html")
+    _render("demos.html.j2", "demos/index.html",
+            markdown_url=machine_view.page_url_for("demos", SITE_BASE) + "index.md")
+    _write_markdown("demos/index.md", machine_view.build_demos_sidecar(
+        stats["total"], site_base=SITE_BASE))
 
     # Offline fallback page
     _render("offline.html.j2", "offline/index.html")

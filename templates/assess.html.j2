@@ -14,13 +14,29 @@
 {% endblock %}
 
 {% block head_extra %}
+{% if markdown_url %}<link rel="alternate" type="text/markdown" href="{{ markdown_url }}">{% endif %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": {{ T('crumb_home')|tojson }}, "item": "{{ site_url }}/"},
-    {"@type": "ListItem", "position": 2, "name": {{ T('crumb_page')|tojson }}, "item": "{{ site_url }}{{ page_path }}"}
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": {{ T('crumb_home')|tojson }}, "item": "{{ site_url }}/"},
+        {"@type": "ListItem", "position": 2, "name": {{ T('crumb_page')|tojson }}, "item": "{{ site_url }}{{ page_path }}"}
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": {{ T('h1')|tojson }},
+      "description": {{ T('description')|tojson }},
+      "url": "{{ site_url }}{{ page_path }}",
+      "inLanguage": {{ page_lang|tojson }},
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "provider": {"@type": "Organization", "name": "First AI Movers", "url": "https://firstaimovers.com"}
+    }
   ]
 }
 </script>

@@ -1,15 +1,64 @@
 {% extends "base.html.j2" %}
 {% block title %}Try the demos: how they work — First AI Movers{% endblock %}
-{% block description %}Three working demonstrations built on this archive: ask a question and get quoted, cited answers; connect an AI assistant over MCP; assess one workflow with seven questions. No AI model is called by any of them.{% endblock %}
+{% block description %}Three working archive demos: quoted Ask answers, a read-only MCP server, and a browser-only seven-question workflow assessment. No AI model is called.{% endblock %}
 
 {% block head_extra %}
+{% if markdown_url %}<link rel="alternate" type="text/markdown" href="{{ markdown_url }}">{% endif %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site_url }}/"},
-    {"@type": "ListItem", "position": 2, "name": "Demos", "item": "{{ site_url }}/demos/"}
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site_url }}/"},
+        {"@type": "ListItem", "position": 2, "name": "Demos", "item": "{{ site_url }}/demos/"}
+      ]
+    },
+    {
+      "@type": "WebAPI",
+      "name": "First AI Movers Archive MCP Server",
+      "description": "Public read-only Model Context Protocol (MCP) server over Streamable HTTP for searching and reading First AI Movers archive articles with source citations.",
+      "url": "https://articles-api.firstaimovers.com/mcp",
+      "documentation": "{{ site_url }}/demos/#connect",
+      "provider": {"@type": "Organization", "name": "First AI Movers", "url": "https://firstaimovers.com"}
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Ask the Archive",
+      "description": "Search the First AI Movers article archive and receive verbatim quoted answers with title, date, and source link.",
+      "url": "{{ site_url }}/ask/",
+      "applicationCategory": "ReferenceApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "provider": {"@type": "Organization", "name": "First AI Movers", "url": "https://firstaimovers.com"}
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Workflow Automation Assessment",
+      "description": "Browser-only seven-question assessment producing a provisional BUILD, REPAIR_FIRST, DEFER, or STOP verdict with zero network calls.",
+      "url": "{{ site_url }}/assess/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "provider": {"@type": "Organization", "name": "First AI Movers", "url": "https://firstaimovers.com"}
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "access-path-audit",
+      "codeRepository": "https://github.com/First-AI-Movers/access-path-audit",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isAccessibleForFree": true,
+      "publisher": {"@type": "Organization", "name": "First AI Movers", "url": "https://firstaimovers.com"}
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "kev-exposure-check",
+      "codeRepository": "https://github.com/First-AI-Movers/kev-exposure-check",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isAccessibleForFree": true,
+      "publisher": {"@type": "Organization", "name": "First AI Movers", "url": "https://firstaimovers.com"}
+    }
   ]
 }
 </script>
