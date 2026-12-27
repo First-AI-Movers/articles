@@ -21,3 +21,17 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [Directive (EU) 2022/2555 (NIS2)](https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng), [NCTV on the Dutch law (in Dutch)](https://www.nctv.nl/onderwerpen/c/cyberbeveiligingswet/vragen-en-antwoorden), [French law no. 2026-1234 (in French)](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055332485)
 
 Affected section: The statements named above
+
+## 2026-12-27 — ISO 27001 does not prove compliance with NIS2
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that the controls in Annex A of ISO 27001 cover most of the ten NIS2 measures. That goes too far. The EU agency ENISA links almost every point of the detailed NIS2 rules for digital providers to at least one of these controls, so the two overlap a lot. But ENISA says that its table does not measure whether they are equal. An ISO 27001 certificate alone does not prove that a company meets NIS2.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Sources: [ENISA, technical implementation guidance for NIS2](https://enisa.europa.eu/publications/nis2-technical-implementation-guidance)
+
+Affected section: The statements named above

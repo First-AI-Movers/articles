@@ -34,3 +34,17 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng)
 
 Affected section: The statements named above
+
+## 2026-12-27 — Our own estimate of high-risk systems
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that only 0 to 2 systems in a small company might be high-risk. That is our own estimate, and we have no study for it. The use of a system decides whether it is high-risk, not the size of the company. The vendor often has the duties of the provider. The company that uses the system still has its own duties under Article 26, such as human oversight, logs and informing the people concerned and the workers. For the uses in Annex III, they start on 2 December 2027. The company becomes the provider if it puts its own name on a high-risk system, changes it substantially, or changes the purpose of another AI system so that it becomes high-risk (Article 25).
+
+The article text is kept unchanged, as part of the archive's record.
+
+Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
+
+Affected section: The statements named above
