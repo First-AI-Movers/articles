@@ -17,3 +17,17 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [Claude Code, memory, archived page of 16 April 2026](https://web.archive.org/web/20260416200957/https://code.claude.com/docs/en/memory), [Claude Code, permissions](https://code.claude.com/docs/en/permissions), [Claude Code, sandbox](https://code.claude.com/docs/en/sandboxing), [Claude Code, permission modes](https://code.claude.com/docs/en/permission-modes)
 
 Affected section: The statements named above
+
+## 2026-12-27 — The price per developer is wrong
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that Claude Code costs about 90 to 100 euros per developer and month, and names the Pro plan. That is wrong. In April 2026, the Pro plan cost USD 20 a month. The higher amount fits the Max plan, which started at USD 100. For a company, the Team plan fits better: a standard seat cost USD 25 a month, or 20 with annual payment. For 15 developers, that is USD 375 a month, not 1,350 to 1,500 euros. Seats with more usage cost more.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [Anthropic, prices, archived page of 11 April 2026](https://web.archive.org/web/20260411004030/https://claude.com/pricing), [Anthropic, Claude Code in the Team plan, archived page of 6 April 2026](https://web.archive.org/web/20260406131348/https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan)
+
+Affected section: The statements named above

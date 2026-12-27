@@ -16,7 +16,7 @@ Formatting after a write: with the empty path, Prettier formatted the whole proj
 
 Tests after an edit: the tests ran, but Claude did not see that they failed. For this, the hook must write the result to standard error and end with exit code 2.
 
-Slack message: the name of the project is missing, because CLAUDE_PROJECT_NAME does not exist. CLAUDE_PROJECT_DIR holds the path of the project.
+Slack message: the name of the project is missing, because CLAUDE_PROJECT_NAME does not exist. CLAUDE_PROJECT_DIR holds the path of the project. The example also puts no quotation marks around the address. If the address is not set, the command ends with code 2, and in our test Claude worked on instead of stopping.
 
 The article says that hooks have no time limit and run in the order of the list. Both are wrong. A command hook has a limit of 600 seconds by default, and all matching hooks of an event run at the same time. The matcher "Write" does not catch edits; "Write|Edit" catches both.
 

@@ -3,7 +3,7 @@ h=lambda ev,m,c:{ev:[{**({"matcher":m} if m else {}),"hooks":[{"type":"command",
 NEW={
 "lint":h("PostToolUse","Write|Edit",P+'case "$f" in *.js|*.ts) npx eslint --fix "$f" >&2 || exit 2;; esac'),
 "format":h("PostToolUse","Write|Edit",P+'case "$f" in *.js|*.ts|*.css|*.json) npx prettier --write "$f" 2>/dev/null;; *.py) black "$f" 2>/dev/null;; esac; true'),
-"tests":h("PostToolUse","Write|Edit","""o=$(python3 -m pytest tests/ -x -q --tb=short 2>&1) || { printf '%s\\n' "$o" | tail -20 >&2; exit 2; }"""),
+"tests":h("PostToolUse","Write|Edit","""cd "$CLAUDE_PROJECT_DIR" && o=$(python3 -m pytest tests/ -x -q --tb=short 2>&1) || { printf '%s\\n' "$o" | tail -20 >&2; exit 2; }"""),
 "both":h("PostToolUse","Write|Edit",P+'case "$f" in *.js|*.ts) npx eslint --fix "$f" >&2; r=$?; npx prettier --write "$f" >/dev/null; [ $r -eq 0 ] || exit 2;; esac'),
 "page2":h("PostToolUse","Write|Edit","FILE=$(jq -r '.tool_input.file_path // empty'); [ -n \"$FILE\" ] && npx prettier --write --ignore-unknown \"$FILE\""),
 "slack":h("Stop",None,'jq -n --arg p "$(basename "$CLAUDE_PROJECT_DIR")" \'{text: ("Claude Code has finished in project " + $p)}\' | curl -s -X POST -H "Content-type: application/json" --data @- "$SLACK_WEBHOOK_URL"'),

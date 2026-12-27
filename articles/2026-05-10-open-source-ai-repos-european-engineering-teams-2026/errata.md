@@ -22,7 +22,7 @@ Editor: First AI Movers
 
 This article says that sustainable-use and business-source licenses, such as those of n8n and Dify, are valid open-source licenses. That is wrong. They make the source code available, but they are not open source in the sense of the Open Source Initiative (OSI).
 
-This article says that Claude Code has no license file. That is wrong. All rights are reserved, and use is under Anthropic's Commercial Terms. The article also lists Dify with a sustainable-use license. Dify has a modified Apache 2.0 license with extra conditions, for example on multi-tenant use and on the logo.
+This article says that Claude Code has no license file. That is wrong. All rights are reserved, and use is under Anthropic's Commercial Terms. The remark "MIT pattern per Anthropic" is wrong, too: the licence gives none of the rights of the MIT licence. The article also lists Dify with a sustainable-use license. Dify has a modified Apache 2.0 license with extra conditions, for example on multi-tenant use and on the logo.
 
 This article says that tools in high-risk applications, for example hiring, credit scoring or biometric identification, must comply with the duties on transparency, documentation and human oversight. It does not say that these duties apply only from 2 December 2027.
 
