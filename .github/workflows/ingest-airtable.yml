@@ -225,6 +225,7 @@ jobs:
             llms-full.txt
             llms-recent.txt
             README.md
+            CITATION.cff
             citation_graph.json
             mcp-server/src/generated/archive-data.json
 

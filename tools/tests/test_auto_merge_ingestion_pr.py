@@ -33,6 +33,7 @@ class TestPathAllowlist:
             "articles/2026-05-04-x/metadata.json",
             "articles/2026-05-04-some-long-slug-2026/article.md",
             "README.md",
+            "CITATION.cff",
             "index.json",
             "sitemap.xml",
             "feed.xml",
