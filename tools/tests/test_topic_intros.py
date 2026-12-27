@@ -48,6 +48,25 @@ class TestTopicIntros:
         unknown = set(intros) - canonical
         assert not unknown, f"intros reference non-canonical topics: {unknown}"
 
+    def test_real_file_gives_the_ai_act_dates_in_force(self):
+        """Regulation (EU) 2024/1689, Article 113, as amended by Regulation (EU) 2026/1744.
+
+        2 August 2026 is the date of the transparency duties only. General-purpose AI models came a year
+        earlier, and the high-risk rules come later. A sentence that names August 2026 has to say so.
+        """
+        intros = self._mod()._load_topic_intros()
+        assert "2 December 2027" in intros["EU AI Act"]["lede"]
+        assert "2 August 2028" in intros["EU AI Act"]["lede"]
+        wrong = []
+        for topic, obj in intros.items():
+            for text in [obj["lede"], *obj["key_themes"], obj["why_it_matters"]]:
+                for sentence in re.split(r"(?<=[.!?])\s+", text):
+                    if "August 2026" in sentence and "transparency duties" not in sentence:
+                        wrong.append((topic, sentence))
+                    if re.search(r"January 2026|August 2027", sentence):
+                        wrong.append((topic, sentence))
+        assert not wrong, wrong
+
     def test_missing_file_returns_empty_dict(self, monkeypatch, tmp_path):
         """A missing intros file degrades silently — site still builds."""
         m = self._mod()

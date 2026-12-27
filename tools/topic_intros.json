@@ -47,7 +47,7 @@
       "why_it_matters": "Productivity tooling is where most companies meet AI for the first time, and where the biggest gap opens between teams that adopt with intent and teams that paper-license everyone. These articles separate the surface metrics (seats, usage) from the underlying ones (cycle time, defect rate, hours reclaimed)."
     },
     "EU AI Act": {
-      "lede": "The EU AI Act is the first horizontal AI law to bind a major economic bloc, with phased obligations through 2026 and 2027. Most companies are still treating it as a 2027 problem; the ones treating it as a 2025 design constraint are pulling ahead.",
+      "lede": "The EU AI Act is the first horizontal AI law to bind a major economic bloc, with obligations that phase in from February 2025 to August 2028. Prohibited practices and AI literacy came first, transparency duties apply since 2 August 2026, and the high-risk rules follow on 2 December 2027 and 2 August 2028. The companies that treat the Act as a design constraint now, not as a 2027 problem, are pulling ahead.",
       "key_themes": [
         "The risk pyramid (prohibited / high-risk / limited-risk / minimal) and where typical SME use cases land",
         "GPAI obligations and what they mean for downstream deployers",
