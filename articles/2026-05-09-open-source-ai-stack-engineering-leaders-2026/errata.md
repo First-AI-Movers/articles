@@ -33,3 +33,17 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [Regulation (EU) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng), [License of Claude Code](https://github.com/anthropics/claude-code/blob/main/LICENSE.md), [OpenClaw readme](https://github.com/openclaw/openclaw/blob/main/README.md), [Zed readme](https://github.com/zed-industries/zed/blob/main/README.md), [uv readme](https://github.com/astral-sh/uv/blob/main/README.md)
 
 Affected section: The statements named above
+
+## 2026-12-27 — Codex and Claude Code have a sandbox
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+The table in this article says that terminal agents have no sandboxing. That is not right for Codex and Claude Code. In May 2026, both offered a sandbox for commands. In Claude Code, it was off until you switched it on.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [Claude Code, sandbox, archived page of 22 April 2026](https://web.archive.org/web/20260422031658/https://code.claude.com/docs/en/sandboxing), [Codex, sandbox, archived page of 12 May 2026](https://web.archive.org/web/20260512012154/https://developers.openai.com/codex/concepts/sandboxing)
+
+Affected section: The statements named above

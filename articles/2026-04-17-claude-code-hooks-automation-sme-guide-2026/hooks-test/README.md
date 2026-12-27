@@ -13,4 +13,4 @@ Tested on 27 December 2026 with Claude Code 2.1.358 on Linux, ESLint, Prettier, 
 | format with `--ignore-unknown` | no error for a shell script |
 | Slack message | a local receiver got the name of the project (tested separately) |
 
-A second reader found two mistakes in earlier versions of our new examples. `echo` can cut a message in the shell that Debian and Ubuntu use, so the test example uses `printf`. Black changes every file that you name, so each tool now gets only its own files.
+A second reader found three mistakes in earlier versions of our new examples. The test hook looked for `tests/` in the current folder, so it reported a false error after `cd src`; it now goes to the folder of the project first. `echo` can cut a message in the shell that Debian and Ubuntu use, so the test example uses `printf`. Black changes every file that you name, so each tool now gets only its own files.

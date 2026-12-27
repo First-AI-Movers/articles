@@ -24,6 +24,10 @@ A second reader tried to break the example with dummy files. `gaps.py` repeats t
 
 Commands could also read environment variables, and files with names that no rule covers, such as `prod.env`. Symlinks, a subshell and a search in denied files were blocked.
 
+## The audit log was changed
+
+Our first version of `example-log.json` had a fault. If the log file could not be written, the hook ended with code 2, and Claude Code blocked every tool call. Each command now ends with `|| true`: work goes on, and the line is missing in the log. We tested both cases and ran the full example again. One limit remains: when several tool calls run at the same time, very long commands can mix two lines in the log.
+
 ## Limits
 
 This is one test on one system. It does not replace the documentation of Anthropic. That says plainly that the sandbox is not a security boundary. It was not run on macOS or Windows. A later version can behave differently.
