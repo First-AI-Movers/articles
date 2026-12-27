@@ -1,6 +1,6 @@
 {% extends "base.html.j2" %}
 {% block title %}First AI Movers — Article Archive{% endblock %}
-{% block description %}Open-access archive of {{ stats.total }} original articles by Dr. Hernani Costa on AI strategy, EU AI Act compliance, AI governance, and agentic systems for European SMEs. Published {{ stats.date_min_month }}–{{ stats.date_max_month }}.{% endblock %}
+{% block description %}Free archive of {{ stats.total }} articles by Dr. Hernani Costa on AI strategy, the EU AI Act, AI governance and AI agents for European businesses.{% endblock %}
 {% block main_class %} class="wide"{% endblock %}
 
 {% block head_extra %}
@@ -16,7 +16,7 @@
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "inLanguage": "en",
   "datePublished": "{{ stats.date_min }}",
-  "dateModified": "{{ stats.date_max }}"
+  "dateModified": "{{ date_modified }}"
 }
 </script>
 <script type="application/ld+json">
