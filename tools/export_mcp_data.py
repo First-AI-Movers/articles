@@ -12,6 +12,8 @@ import json
 import sys
 from pathlib import Path
 
+from rebuild_local import _mark_corrected
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 INDEX_PATH = REPO_ROOT / "index.json"
 EMBEDDINGS_PATH = REPO_ROOT / "embeddings.parquet"
@@ -101,8 +103,8 @@ def export_data(out_dir: Path, check_mode: bool) -> int:
         excerpt = ""
         if article_path.exists():
             body = _strip_front_matter(article_path.read_text(encoding="utf-8"))
-            summary = _extract_tldr(body)
-            excerpt = _build_excerpt(body)
+            summary = _mark_corrected(folder, _extract_tldr(body))
+            excerpt = _mark_corrected(folder, _build_excerpt(body))
 
         record = {
             "slug": art.get("slug", ""),

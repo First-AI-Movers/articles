@@ -321,3 +321,48 @@ class TestErrataDocs:
         text = path.read_text(encoding="utf-8")
         assert "errata" in text.lower()
         assert "ERRATA.md" in text
+
+
+class TestCorrectedMark:
+    """A list, feed or search result says that an article has been corrected."""
+
+    SUMMARY = "The rules start in August 2026."
+
+    def _article(self, tmp_path, monkeypatch, *entries):
+        import rebuild_local as rl
+        folder = tmp_path / "articles" / "2026-04-01-a"
+        folder.mkdir(parents=True)
+        (folder / "article.md").write_text(f"# A\n\n> **TL;DR:** {self.SUMMARY}\n\nText.\n", encoding="utf-8")
+        (folder / "metadata.json").write_text(json.dumps({
+            "folder": folder.name, "slug": "a", "title": "A", "published_date": "2026-04-01",
+            "summary_short": self.SUMMARY}), encoding="utf-8")
+        if entries:
+            (folder / "errata.md").write_text("# Errata\n\n" + "\n\n".join(entries) + "\n", encoding="utf-8")
+        monkeypatch.setattr(rl, "REPO_ROOT", tmp_path)  # build_index() writes index.json here
+        monkeypatch.setattr(rl, "ARTICLES_DIR", tmp_path / "articles")
+        rl.build_index()
+        articles = json.loads((tmp_path / "index.json").read_text(encoding="utf-8"))["articles"]
+        return (rl._extract_summary(folder.name, "A", "2026-04-01"), rl._extract_tldr(folder.name),
+                articles[0]["summary_short"])
+
+    @staticmethod
+    def _entry(kind="correction", status="published", extra=""):
+        return (f"## 2026-12-27 — Dates corrected\n\nType: {kind}\nStatus: {status}\n"
+                f"Editor: E\n{extra}\nThe date is wrong.")
+
+    def test_correction_marks_every_description(self, tmp_path, monkeypatch):
+        got = self._article(tmp_path, monkeypatch, self._entry())
+        assert set(got) == {f"Corrected 2026-12-27 (Dates corrected): {self.SUMMARY}"}
+
+    def test_description_takes_the_place_of_the_wrong_summary(self, tmp_path, monkeypatch):
+        got = self._article(tmp_path, monkeypatch, self._entry(extra="Description: They start in 2027.\n"))
+        assert set(got) == {"Corrected 2026-12-27: They start in 2027."}
+
+    def test_retraction_says_retracted(self, tmp_path, monkeypatch):
+        assert self._article(tmp_path, monkeypatch, self._entry("retraction"))[0].startswith("Retracted 2026-12-27")
+
+    @pytest.mark.parametrize("entries", [(), ("draft",), ("note",)])
+    def test_no_mark_without_a_published_correction(self, tmp_path, monkeypatch, entries):
+        made = {"draft": self._entry(status="draft"), "note": self._entry("editorial-note")}
+        got = self._article(tmp_path, monkeypatch, *(made[e] for e in entries))
+        assert set(got) == {self.SUMMARY}

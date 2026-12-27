@@ -119,11 +119,11 @@ def build_index():
         if meta.get("doi") is not None:
             entry["doi"] = meta["doi"]
         if meta.get("summary_short") is not None:
-            entry["summary_short"] = meta["summary_short"]
+            entry["summary_short"] = _mark_corrected(folder, meta["summary_short"])
         if meta.get("summary_medium") is not None:
-            entry["summary_medium"] = meta["summary_medium"]
+            entry["summary_medium"] = _mark_corrected(folder, meta["summary_medium"])
         if meta.get("summary_long") is not None:
-            entry["summary_long"] = meta["summary_long"]
+            entry["summary_long"] = _mark_corrected(folder, meta["summary_long"])
         # Translation sidecar: only published translations are included
         translations_path = ARTICLES_DIR / folder / "translations.json"
         if translations_path.exists():
@@ -442,8 +442,38 @@ def _looks_like_prose(block):
     return True
 
 
+def _correction_for(folder):
+    """The latest published correction or retraction of an article, or None."""
+    entries = [e for e in _parse_errata_for_article(folder)
+               if e["type"] in ("correction", "retraction")]
+    return max(entries, key=lambda e: e["date"]) if entries else None
+
+
+def _mark_corrected(folder, text):
+    """Say in front of a description that the article has been corrected.
+
+    An article.md is never edited, so its own summary can repeat the error that
+    an erratum corrects. A list, a feed or a search result shows only that
+    summary, so the mark goes with it. When the erratum has a `Description:`,
+    that text takes the place of the summary.
+    """
+    entry = _correction_for(folder)
+    if entry is None or not text:
+        return text
+    word = "Retracted" if entry["type"] == "retraction" else "Corrected"
+    if entry["description"]:
+        return f"{word} {entry['date']}: {entry['description']}"
+    return f"{word} {entry['date']} ({entry['title']}): {text}"
+
+
 def _extract_summary(folder, title, published_date):
-    """Return a ≤SUMMARY_MAX_CHARS plain-text summary for a feed entry.
+    """The feed and card summary of an article, marked when it is corrected."""
+    summary = _mark_corrected(folder, _own_summary(folder, title, published_date))
+    return _truncate(summary, SUMMARY_MAX_CHARS)
+
+
+def _own_summary(folder, title, published_date):
+    """Return a ≤SUMMARY_MAX_CHARS plain-text summary from the article itself.
 
     Priority: TL;DR blockquote → TL;DR heading → first prose paragraph →
     title-based fallback. Missing article.md triggers the fallback.
@@ -1111,6 +1141,7 @@ def _parse_errata_for_article(folder: str):
                 "type": None,
                 "status": None,
                 "editor": None,
+                "description": None,
                 "body_lines": [],
             }
             continue
@@ -1126,6 +1157,8 @@ def _parse_errata_for_article(folder: str):
                 current["status"] = val
             elif key == "editor":
                 current["editor"] = val
+            elif key == "description":
+                current["description"] = val
             else:
                 current["body_lines"].append(line)
         else:
@@ -1145,6 +1178,7 @@ def _parse_errata_for_article(folder: str):
             "type": e.get("type", ""),
             "status": e.get("status", ""),
             "editor": e.get("editor", ""),
+            "description": e.get("description") or "",
             "body": body,
         })
     return published
@@ -1285,6 +1319,11 @@ def _article_summary(folder, title, published_date):
 
 
 def _extract_tldr(folder):
+    """The TL;DR of an article, marked when it is corrected, or None."""
+    return _mark_corrected(folder, _own_tldr(folder))
+
+
+def _own_tldr(folder):
     """Return the TL;DR plain-text string for an article, or None.
 
     Uses the same patterns as _extract_summary but returns only the TL;DR

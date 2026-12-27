@@ -13,7 +13,7 @@ Creative Commons Attribution 4.0 International (CC BY 4.0). Reuse and citation e
 - Articles: 962
 - Date range: 2025-02-17 to 2026-11-28
 - Topic count: 103
-- Generated: 2026-12-26
+- Generated: 2026-12-27
 
 ## Companion files
 
@@ -444,7 +444,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-18-cfo-agentic-ai-cost-roi-diagnostic-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/cfo-agentic-ai-cost-roi-diagnostic-2026/index.md
 - Topics: Agentic Workflows, AI ROI
-- Summary: Seven questions every CFO should ask about agentic AI spend to find leaks, measure real ROI, and decide whether to extend, cut, or restructure investment.
+- Summary: Corrected 2026-12-27 (EU AI Act statement corrected): Seven questions every CFO should ask about agentic AI spend to find leaks, measure real ROI, and decide whether to extend, cut, or restructure investment.
 
 ## Codex GitHub Connector: How to Set Up Automated PR Reviews That Follow Your Team's Rules
 - Date: 2026-05-18
@@ -468,7 +468,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-18-why-agentic-ai-pilots-die-at-production-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/why-agentic-ai-pilots-die-at-production-2026/index.md
 - Topics: Agentic Workflows, AI ROI
-- Summary: Most agentic AI pilots never reach production. Here is why the implementation layer matters more than the tool, and how to fix it.
+- Summary: Corrected 2026-12-27 (EU AI Act statement corrected): Most agentic AI pilots never reach production. Here is why the implementation layer matters more than the tool, and how to fix it.
 
 ## How to Evaluate MCP Servers Before You Connect Them to Enterprise Workflows
 - Date: 2026-05-11
@@ -476,7 +476,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-11-evaluate-mcp-servers-enterprise-workflows-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/evaluate-mcp-servers-enterprise-workflows-2026/index.md
 - Topics: AI Governance
-- Summary: MCP servers expose privileged tool execution to AI agents; evaluating them is now a compliance artefact under the EU AI Act and DORA. The article proposes an eight-dimension matrix and a 30-day workflow — intake, sandbox pilot, production rollout with…
+- Summary: Corrected 2026-12-27 (EU AI Act statement corrected): MCP servers expose privileged tool execution to AI agents; evaluating them is now a compliance artefact under the EU AI Act and DORA. The article proposes an eight-dimension matrix and a 30-day workflow —…
 
 ## The Local-First AI Stack: Privacy Trade-Offs European Teams Need to Understand
 - Date: 2026-05-11
@@ -484,7 +484,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-11-local-first-ai-stack-privacy-trade-offs-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/local-first-ai-stack-privacy-trade-offs-2026/index.md
 - Topics: GDPR & Data Privacy, AI Governance
-- Summary: Local-first AI is not automatically private. The article shows European teams how to map data flows, log retention, and reversibility against EU AI Act Article 16 and GDPR Article 30 obligations. A seven-question rubric, a four-option decision matrix, and a…
+- Summary: Corrected 2026-12-27 (EU AI Act statement corrected): Local-first AI is not automatically private. The article shows European teams how to map data flows, log retention, and reversibility against EU AI Act Article 16 and GDPR Article 30 obligations. A…
 
 ## How to Map Data Flows in a Local-First AI Assistant
 - Date: 2026-05-11
@@ -492,7 +492,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-11-map-data-flows-local-first-ai-assistant-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/map-data-flows-local-first-ai-assistant-2026/index.md
 - Topics: GDPR & Data Privacy
-- Summary: For European teams adopting a local-first AI assistant, the data-flow map is the only artefact GDPR Article 30 and EU AI Act Article 16 will accept as auditable evidence. The article specifies a ten-boundary framework, a 30-day mapping workflow, and the…
+- Summary: Corrected 2026-12-27 (EU AI Act statement corrected): For European teams adopting a local-first AI assistant, the data-flow map is the only artefact GDPR Article 30 and EU AI Act Article 16 will accept as auditable evidence. The article specifies a…
 
 ## Skills, Memory, and Agent Harnesses Are the Next AI Platform Layer
 - Date: 2026-05-11
@@ -500,7 +500,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-11-skills-memory-agent-harnesses-next-ai-layer-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/skills-memory-agent-harnesses-next-ai-layer-2026/index.md
 - Topics: ai-agent-platform-layer, reusable-agent-skills, agent-memory-governance, ai-execution-harness, eu-ai-act-agent
-- Summary: Reusable skills, governed memory, and audited harnesses form the next AI platform layer for European scale-ups. Skills replace ad-hoc prompts; memory replaces raw context with a policy-governed store; the harness logs every tool call. Together they produce…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Reusable skills, governed memory, and audited harnesses form the next AI platform layer for European scale-ups. Skills replace ad-hoc prompts; memory replaces raw context with a policy-governed store; the…
 
 ## Should Your Maintainer Health Rubric Change by Dependency Tier?
 - Date: 2026-05-11
@@ -508,7 +508,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-11-tune-maintainer-health-rubric-thresholds-dependency-tier-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/tune-maintainer-health-rubric-thresholds-dependency-tier-2026/index.md
 - Topics: Healthcare AI
-- Summary: A single maintainer-health threshold does not survive scale-up. Tier dependencies by blast radius and replaceability — runtime-critical, security-sensitive, build-chain, developer-only, experimental, replaceable — then calibrate bus-factor, release-recency…
+- Summary: Corrected 2026-12-27 (EU AI Act statement corrected): A single maintainer-health threshold does not survive scale-up. Tier dependencies by blast radius and replaceability — runtime-critical, security-sensitive, build-chain, developer-only, experimental…
 
 ## How to Run a 30-Day Pilot for an Open-Source AI Coding Agent
 - Date: 2026-05-10
@@ -516,7 +516,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-10-30-day-pilot-open-source-ai-coding-agent-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/30-day-pilot-open-source-ai-coding-agent-2026/index.md
 - Topics: open-source-ai-coding-agent, 30-day-pilot, eu-ai-act, engineering-leaders, coding-agent-evaluation
-- Summary: A 30-day bounded pilot is the right evaluation unit for an open-source AI coding agent. Four pre-day-1 artefacts, a security and data-flow setup phase, seven evidence dimensions, and a four-outcome governance gate replace anecdote with audit. The default…
+- Summary: Corrected 2026-12-27 (EU AI Act statement corrected): A 30-day bounded pilot is the right evaluation unit for an open-source AI coding agent. Four pre-day-1 artefacts, a security and data-flow setup phase, seven evidence dimensions, and a four-outcome…
 
 ## How to Automate a Maintainer Health Rubric in CI Before You Adopt an AI Tool
 - Date: 2026-05-10
@@ -524,7 +524,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-10-automate-maintainer-health-rubric-ci-ai-tools-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/automate-maintainer-health-rubric-ci-ai-tools-2026/index.md
 - Topics: Healthcare AI
-- Summary: Automate a maintainer-health rubric in CI before piloting any open-source AI tool. Score nine public-source signals — license, release recency, contributors, issue responsiveness, bus factor, security posture, CODEOWNERS, dependency hygiene, SBOM — to a…
+- Summary: Corrected 2026-12-27 (EU AI Act statement corrected): Automate a maintainer-health rubric in CI before piloting any open-source AI tool. Score nine public-source signals — license, release recency, contributors, issue responsiveness, bus factor, security…
 
 ## Why GitHub Stars Are a Bad Procurement Metric for AI Tools
 - Date: 2026-05-10
@@ -532,7 +532,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-10-github-stars-bad-procurement-metric-ai-tools-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/github-stars-bad-procurement-metric-ai-tools-2026/index.md
 - Topics: ai-tool-procurement, github-stars, open-source-governance, ai-engineering, supply-chain-security
-- Summary: GitHub stars measure attention, not procurement fitness. A 122k-star repo with no LICENSE file is unusable; a 28k-star repo stale for seven months is a liability. Replace star-driven selection with a five-gate decision rule covering legal, security…
+- Summary: Corrected 2026-12-27 (EU AI Act statement corrected): GitHub stars measure attention, not procurement fitness. A 122k-star repo with no LICENSE file is unusable; a 28k-star repo stale for seven months is a liability. Replace star-driven selection with a…
 
 ## Kimi 2.6 as an AI Engineering Auditor: Where It Actually Fits
 - Date: 2026-05-10
@@ -540,7 +540,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-10-kimi-2-6-ai-engineering-auditor-best-use-cases-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/kimi-2-6-ai-engineering-auditor-best-use-cases-2026/index.md
 - Topics: AI DevOps
-- Summary: Kimi K2.6 is best treated as a bounded engineering auditor, not a primary coding agent. The article maps where its long-context review strengths fit — codebase screening, dependency review, documentation drift, and style checks — and where governance concerns…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Kimi K2.6 is best treated as a bounded engineering auditor, not a primary coding agent. The article maps where its long-context review strengths fit — codebase screening, dependency review, documentation…
 
 ## Maintainer Health Matters More Than GitHub Stars for AI Tool Procurement
 - Date: 2026-05-10
@@ -548,7 +548,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-10-maintainer-health-matters-more-than-github-stars-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/maintainer-health-matters-more-than-github-stars-2026/index.md
 - Topics: Healthcare AI
-- Summary: Stars measure attention; maintainer health measures survival. The article maps ten maintainer-health dimensions into a procurement-grade scorecard plus a 15-minute rubric a technical team can run in CI. For European scale-ups, the same evidence pack satisfies…
+- Summary: Corrected 2026-12-27 (EU AI Act statement corrected): Stars measure attention; maintainer health measures survival. The article maps ten maintainer-health dimensions into a procurement-grade scorecard plus a 15-minute rubric a technical team can run in CI…
 
 ## The Open-Source AI Repos European Engineering Teams Should Watch Right Now
 - Date: 2026-05-10
@@ -556,7 +556,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-10-open-source-ai-repos-european-engineering-teams-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/open-source-ai-repos-european-engineering-teams-2026/index.md
 - Topics: open-source-ai, ai-engineering, european-tech, ai-governance, coding-agents
-- Summary: A decision framework for European engineering leaders evaluating open-source AI repositories: read license clarity, maintenance recency, maintainer backing, data-flow posture, and integration depth in that order, not star count. Outputs are pilot, watch, or…
+- Summary: Corrected 2026-12-27 (EU AI Act statement corrected): A decision framework for European engineering leaders evaluating open-source AI repositories: read license clarity, maintenance recency, maintainer backing, data-flow posture, and integration depth in that…
 
 ## Open-Source AI Tool Security Checklist for European Scale-Ups
 - Date: 2026-05-10
@@ -564,7 +564,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-10-open-source-ai-tool-security-checklist-european-scale-ups-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/open-source-ai-tool-security-checklist-european-scale-ups-2026/index.md
 - Topics: GDPR & Data Privacy
-- Summary: A 22-item security checklist replaces star-count procurement for European scale-ups evaluating open-source AI tools. Seven signal categories separate attention from maintenance, security, license, data flow, deployment, and vendor support. A four-week…
+- Summary: Corrected 2026-12-27 (EU AI Act statement corrected): A 22-item security checklist replaces star-count procurement for European scale-ups evaluating open-source AI tools. Seven signal categories separate attention from maintenance, security, license, data…
 
 ## The New AI Development Stack: Premium Reasoning, Low-Cost Execution
 - Date: 2026-05-10
@@ -572,7 +572,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-10-premium-reasoning-low-cost-ai-development-stack-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/premium-reasoning-low-cost-ai-development-stack-2026/index.md
 - Topics: ai-development-stack, code-generation, governance, european-ai, cost-optimization
-- Summary: A two-lane AI development stack — premium reasoning for architecture, threat modelling, and review; lower-cost execution for mechanical implementation — cuts AI coding spend without degrading quality if routing is correct. Policy, not the agent, controls the…
+- Summary: Corrected 2026-12-27 (EU AI Act statement corrected): A two-lane AI development stack — premium reasoning for architecture, threat modelling, and review; lower-cost execution for mechanical implementation — cuts AI coding spend without degrading quality if…
 
 ## The Local-First AI Assistant Wave: Privacy, Control, and Enterprise Adoption
 - Date: 2026-05-09
@@ -580,7 +580,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-09-local-first-ai-assistants-enterprise-privacy-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/local-first-ai-assistants-enterprise-privacy-2026/index.md
 - Topics: AI DevOps
-- Summary: Local-first AI assistants run inside the enterprise perimeter and give auditors a custody chain they can follow. The article frames four data surfaces, a four-question decision rubric, and an honest trade-off between local-and-cloud performance, then warns…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Local-first AI assistants run inside the enterprise perimeter and give auditors a custody chain they can follow. The article frames four data surfaces, a four-question decision rubric, and an honest trade-off…
 
 ## The Open-Source AI Stack Engineering Leaders Should Watch in 2026
 - Date: 2026-05-09
@@ -588,7 +588,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-09-open-source-ai-stack-engineering-leaders-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/open-source-ai-stack-engineering-leaders-2026/index.md
 - Topics: AI DevOps
-- Summary: Open-source AI tooling has crossed from experimental to production-ready in 2026. Terminal coding agents, workflow engines, local-first assistants, and Rust developer tools are gaining enterprise traction. Leaders should evaluate repos by governance (license…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Open-source AI tooling has crossed from experimental to production-ready in 2026. Terminal coding agents, workflow engines, local-first assistants, and Rust developer tools are gaining enterprise traction…
 
 ## Why Rust Is Becoming the Infrastructure Language for AI Developer Tools
 - Date: 2026-05-09
@@ -716,7 +716,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-02-ai-governance-framework-by-industry-european-smes/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-governance-framework-by-industry-european-smes/index.md
 - Topics: ai-governance, company-tech-strategy, digital-transformation, business-automation, ai-automation
-- Summary: A practical EU SME guide to AI governance that fits your industry. Covers financial services, healthcare, legal, manufacturing, and energy sectors.
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): A practical EU SME guide to AI governance that fits your industry. Covers financial services, healthcare, legal, manufacturing, and energy sectors.
 
 ## AI Governance for Manufacturing and Industrial SMEs: What the Machinery Directive, EU AI Act, and ISO 9001 Mean for Your AI Rollout
 - Date: 2026-05-02
@@ -724,7 +724,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-02-ai-governance-manufacturing-industrial-smes-eu-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-governance-manufacturing-industrial-smes-eu-2026/index.md
 - Topics: ai-governance, company-tech-strategy, digital-transformation, business-automation, ai-automation
-- Summary: How EU manufacturing SMEs should govern AI in production, predictive maintenance, and QMS under the Machinery Regulation and EU AI Act.
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): How EU manufacturing SMEs should govern AI in production, predictive maintenance, and QMS under the Machinery Regulation and EU AI Act.
 
 ## EU AI Act: What European SMEs Must Do Before August 2, 2026
 - Date: 2026-05-01
@@ -732,7 +732,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-01-eu-ai-act-august-2026-what-european-smes-must-do-now/article.md
 - Markdown: https://articles.firstaimovers.com/articles/eu-ai-act-august-2026-what-european-smes-must-do-now/index.md
 - Topics: ai-governance, eu-ai-act, company-tech-strategy, digital-transformation, business-automation
-- Summary: EU AI Act rules apply from August 2, 2026. European SMEs need a risk classification, compliance checklist, and practical next steps.
+- Summary: Corrected 2026-12-27: A risk check for European SMEs under the EU AI Act. The rules for high-risk uses such as hiring and credit scoring start on 2 December 2027, not on 2 August 2026.
 
 ## AI Consulting for Bratislava Tech SMEs in 2026
 - Date: 2026-04-25
@@ -748,7 +748,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-25-ai-consulting-bucharest-tech-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-bucharest-tech-smes-2026/index.md
 - Topics: European SME AI, AI Consulting, EU AI Act, AI Governance, Fintech AI, AI Strategy
-- Summary: Bucharest tech SMEs face a distinct regulatory environment under ANSPDCP, DNSC, and the EU AI Act, alongside a dual-market compliance challenge when serving Western EU clients. AI consulting engagements typically involve readiness assessment, strategy with…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Bucharest tech SMEs face a distinct regulatory environment under ANSPDCP, DNSC, and the EU AI Act, alongside a dual-market compliance challenge when serving Western EU clients. AI consulting engagements…
 
 ## AI Consulting for Sofia Tech and Fintech SMEs: What You Need to Know in 2026
 - Date: 2026-04-25
@@ -756,7 +756,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-25-ai-consulting-sofia-tech-fintech-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-sofia-tech-fintech-smes-2026/index.md
 - Topics: European SME AI, AI Strategy, AI Governance, Fintech AI, EU AI Act, AI Consulting
-- Summary: This guide addresses AI adoption for Sofia-based tech and fintech SMEs (10-50 employees) under three regulatory layers: CPDP (Bulgaria's data protection authority), EU AI Act deployer obligations, and Bulgarian National Bank (BNB) guidance for fintech. It…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This guide addresses AI adoption for Sofia-based tech and fintech SMEs (10-50 employees) under three regulatory layers: CPDP (Bulgaria's data protection authority), EU AI Act deployer obligations, and…
 
 ## AI Consulting for Tallinn Digital and Tech SMEs: What You Need to Know in 2026
 - Date: 2026-04-25
@@ -796,7 +796,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-25-ai-tools-for-legal-operations-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-tools-for-legal-operations-european-smes-2026/index.md
 - Topics: EU AI Act, AI Governance, GDPR & Data Privacy, AI Regulation, AI Observability
-- Summary: AI tools for in-house legal teams at EU SMEs: contract review, compliance tracking, and EU AI Act obligations under Annex III for legal software.
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): AI tools for in-house legal teams at EU SMEs: contract review, compliance tracking, and EU AI Act obligations under Annex III for legal software.
 
 ## AI Marketing Tools for European SMEs in 2026
 - Date: 2026-04-25
@@ -820,7 +820,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-25-eu-ai-act-professional-services-accounting-compliance-2/article.md
 - Markdown: https://articles.firstaimovers.com/articles/eu-ai-act-professional-services-accounting-compliance-2026/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, Professional Services AI, AI for Finance Teams, AI Strategy
-- Summary: Accounting firms using AI tools face EU AI Act deployer obligations starting August 2026. The regulation classifies AI into prohibited, Annex III high-risk, and general-purpose categories. High-risk tools like AI employee review systems require human…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Accounting firms using AI tools face EU AI Act deployer obligations starting August 2026. The regulation classifies AI into prohibited, Annex III high-risk, and general-purpose categories. High-risk tools like…
 
 ## NIS2 Compliance Guide for European SMEs in 2026
 - Date: 2026-04-25
@@ -884,7 +884,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-24-ai-consulting-krakow-it-services-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-krakow-it-services-smes-2026/index.md
 - Topics: AI Governance, European SME AI, GDPR & Data Privacy, DACH AI, AI Strategy
-- Summary: This guide addresses AI compliance for Krakow IT SMEs serving both Polish and German clients. Key obligations include UODO data protection enforcement, EU AI Act provider documentation, BSI IT-Grundschutz for German enterprise clients, and DORA readiness for…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This guide addresses AI compliance for Krakow IT SMEs serving both Polish and German clients. Key obligations include UODO data protection enforcement, EU AI Act provider documentation, BSI IT-Grundschutz for…
 
 ## AI Consulting for Lyon Tech and Biotech SMEs: A Practical Engagement Guide
 - Date: 2026-04-24
@@ -892,7 +892,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-24-ai-consulting-lyon-tech-biotech-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-lyon-tech-biotech-smes-2026/index.md
 - Topics: European SME AI, AI Strategy, AI Regulation, AI Governance, France and Benelux AI, Healthcare AI
-- Summary: This guide addresses Lyon SMEs in biotech, tech, and logistics navigating AI adoption. Each sector faces distinct EU AI Act risk classifications, CNIL data obligations, and ANSSI cybersecurity requirements. The article outlines a three-phase engagement model…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This guide addresses Lyon SMEs in biotech, tech, and logistics navigating AI adoption. Each sector faces distinct EU AI Act risk classifications, CNIL data obligations, and ANSSI cybersecurity requirements…
 
 ## AI Consulting for Rome Professional Services SMEs
 - Date: 2026-04-24
@@ -924,7 +924,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-24-ai-tools-for-hr-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-tools-for-hr-european-smes-2026/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, AI for HR, GDPR & Data Privacy
-- Summary: This guide helps HR leads at EU SMEs navigate EU AI Act compliance for HR AI tools. It classifies three HR AI categories by risk level: CV screening (high-risk), onboarding automation (low-risk), and performance review assistance (variable). The 'assist not…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This guide helps HR leads at EU SMEs navigate EU AI Act compliance for HR AI tools. It classifies three HR AI categories by risk level: CV screening (high-risk), onboarding automation (low-risk), and…
 
 ## AI Tools Productivity Reality Check: Are They Saving Time or Just Changing the Work?
 - Date: 2026-04-24
@@ -980,7 +980,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-24-eu-ai-act-high-risk-systems-assessment-european-smes-20/article.md
 - Markdown: https://articles.firstaimovers.com/articles/eu-ai-act-high-risk-systems-assessment-european-smes-2026/index.md
 - Topics: EU AI Act, AI Governance, AI Risk Management, European SME AI, AI Strategy
-- Summary: EU AI Act Annex III self-assessment guide. Sector-by-sector high-risk checklist for European SMEs with 10 to 50 employees.
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): EU AI Act Annex III self-assessment guide. Sector-by-sector high-risk checklist for European SMEs with 10 to 50 employees.
 
 ## GPT-4o Image Generation: A Practical Guide for European SMEs
 - Date: 2026-04-24
@@ -1012,7 +1012,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-23-ai-consulting-berlin-tech-startup-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-berlin-tech-startup-smes-2026/index.md
 - Topics: European SME AI, DACH AI, AI Consulting, EU AI Act, AI Governance, B2B SaaS Growth
-- Summary: Berlin tech SMEs face a layered compliance environment with BfDI, BlnBDI, BSI IT-Grundschutz, and EU AI Act rules. AI consulting engagements in 2026 focus on closing governance gaps through compliance baselines, use-case prioritization, pilot-to-production…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Berlin tech SMEs face a layered compliance environment with BfDI, BlnBDI, BSI IT-Grundschutz, and EU AI Act rules. AI consulting engagements in 2026 focus on closing governance gaps through compliance…
 
 ## AI Consulting for Edinburgh Tech and Fintech SMEs: What You Need to Know in 2026
 - Date: 2026-04-23
@@ -1028,7 +1028,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-23-ai-consulting-lisbon-tech-fintech-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-lisbon-tech-fintech-smes-2026/index.md
 - Topics: European SME AI, Iberia AI, AI Consulting, EU AI Act, AI Governance, GDPR & Data Privacy
-- Summary: This article provides comprehensive guidance on AI consulting for Lisbon tech and fintech SMEs in 2026, covering the regulatory environment (CNPD, Banco de Portugal, EU AI Act), what a standard consulting engagement covers (readiness assessment, architecture…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This article provides comprehensive guidance on AI consulting for Lisbon tech and fintech SMEs in 2026, covering the regulatory environment (CNPD, Banco de Portugal, EU AI Act), what a standard consulting…
 
 ## AI Consulting for Paris Tech and Digital SMEs: What to Expect in 2026
 - Date: 2026-04-23
@@ -1036,7 +1036,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-23-ai-consulting-paris-tech-digital-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-paris-tech-digital-smes-2026/index.md
 - Topics: European SME AI, AI Consulting, AI Governance, France and Benelux AI, EU AI Act
-- Summary: Paris tech SMEs must navigate CNIL data protection enforcement, ANSSI cybersecurity rules, and EU AI Act obligations. The city hosts diverse sectors from luxury to finance to legal tech. Strong engineering teams lack CNIL mapping, RGPD Article 30 records, and…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Paris tech SMEs must navigate CNIL data protection enforcement, ANSSI cybersecurity rules, and EU AI Act obligations. The city hosts diverse sectors from luxury to finance to legal tech. Strong engineering…
 
 ## Prague Tech Companies Face a Specific AI Consulting Challenge in 2026
 - Date: 2026-04-23
@@ -1044,7 +1044,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-23-ai-consulting-prague-tech-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-prague-tech-smes-2026/index.md
 - Topics: EU AI Act, AI Governance, GDPR & Data Privacy, European SME AI, AI Consulting
-- Summary: Prague tech SMEs face a complex AI compliance landscape in 2026. The EU AI Act's high-risk requirements take effect in August 2026, while companies must navigate UOOU GDPR enforcement, Czech National Bank sandbox requirements, and NUKIB's NIS2 cybersecurity…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Prague tech SMEs face a complex AI compliance landscape in 2026. The EU AI Act's high-risk requirements take effect in August 2026, while companies must navigate UOOU GDPR enforcement, Czech National Bank…
 
 ## AI Consulting for Warsaw Tech and Professional Services SMEs: What You Need to Know in 2026
 - Date: 2026-04-23
@@ -1052,7 +1052,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-23-ai-consulting-warsaw-tech-professional-services-smes-20/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-warsaw-tech-professional-services-smes-2026/index.md
 - Topics: European SME AI, AI Consulting, EU AI Act, AI Governance, AI Strategy, Fintech AI
-- Summary: Warsaw's tech ecosystem, with 250,000+ employees in Greater Warsaw, presents unique AI adoption challenges. Polish SMEs must comply with EU AI Act, UODO data protection, and KNF financial oversight. Three adoption scenarios—technology services…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Warsaw's tech ecosystem, with 250,000+ employees in Greater Warsaw, presents unique AI adoption challenges. Polish SMEs must comply with EU AI Act, UODO data protection, and KNF financial oversight. Three…
 
 ## AI Spend Audit Checklist for European SMEs in 2026
 - Date: 2026-04-23
@@ -1076,7 +1076,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-23-ai-tools-european-retail-ecommerce-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-tools-european-retail-ecommerce-smes-2026/index.md
 - Topics: EU AI Act, AI Governance, Retail AI, European SME AI, GDPR & Data Privacy
-- Summary: This article provides a practical guide for European retail SMEs evaluating AI tools in 2026. It covers four key use cases: customer service automation, product content generation, demand forecasting, and personalisation engines. The piece emphasizes GDPR and…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This article provides a practical guide for European retail SMEs evaluating AI tools in 2026. It covers four key use cases: customer service automation, product content generation, demand forecasting, and…
 
 ## AI Vendor Contract Negotiation: 7 Clauses Every European SME Must Negotiate
 - Date: 2026-04-23
@@ -1108,7 +1108,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-23-eu-ai-act-gp-systems-august-2026-compliance-checklist/article.md
 - Markdown: https://articles.firstaimovers.com/articles/eu-ai-act-gp-systems-august-2026-compliance-checklist/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, AI Strategy, AI Regulation
-- Summary: The EU AI Act August 2026 deadline activates GPAI transparency obligations for European SMEs. Most companies are "deployers" under Article 50, not providers under Article 53. The practical compliance steps include adding transparency notices for AI-generated…
+- Summary: Corrected 2026-12-27: What started on 2 August 2026 are the transparency duties of the EU AI Act. The rules for general-purpose AI models have applied to their providers since 2 August 2025.
 
 ## How to Run an AI Pilot to Production: A 90-Day Framework for European SMEs
 - Date: 2026-04-23
@@ -1196,7 +1196,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-19-claude-code-enterprise-rollout-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-enterprise-rollout-2026/index.md
 - Topics: Claude Code, AI Governance, European SME AI, Netherlands AI, EU AI Act, AI Productivity Tools
-- Summary: This playbook guides engineering leaders through rolling out Claude Code—an autonomous AI coding tool—to Dutch and DACH software teams. It addresses data exposure risks, EU AI Act compliance, GDPR requirements, and outlines a four-phase pilot-to-rollout…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This playbook guides engineering leaders through rolling out Claude Code—an autonomous AI coding tool—to Dutch and DACH software teams. It addresses data exposure risks, EU AI Act compliance, GDPR…
 
 ## Claude Desktop Redesign and Codex April 2026: What Actually Changed and What It Means for Your Engineering Workflow
 - Date: 2026-04-19
@@ -1252,7 +1252,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-18-ai-consulting-dublin-fintech-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-dublin-fintech-smes-2026/index.md
 - Topics: European SME AI, UK and Ireland AI, AI Strategy, GDPR & Data Privacy, AI Governance, Fintech AI
-- Summary: Dublin's tech sector combines high AI sophistication with intense regulatory scrutiny from the IDPC and Central Bank. For fintech SMEs, AI implementations must satisfy both GDPR and EU AI Act requirements. Most companies benefit from external…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Dublin's tech sector combines high AI sophistication with intense regulatory scrutiny from the IDPC and Central Bank. For fintech SMEs, AI implementations must satisfy both GDPR and EU AI Act requirements…
 
 ## GEO for European SMEs: How to Be Found in ChatGPT, Gemini, and Perplexity
 - Date: 2026-04-18
@@ -1332,7 +1332,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-17-ai-consulting-orebro-industrial-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-orebro-industrial-smes-2026/index.md
 - Topics: Manufacturing AI, AI Consulting, EU AI Act, AI Governance, European SME AI, GDPR & Data Privacy
-- Summary: This article examines AI consulting for 20-40 person industrial firms in Orebro, Sweden. It identifies four key use cases: predictive maintenance, logistics optimization, quality control documentation, and supplier communication. A typical three-month…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This article examines AI consulting for 20-40 person industrial firms in Orebro, Sweden. It identifies four key use cases: predictive maintenance, logistics optimization, quality control documentation, and…
 
 ## AI Consulting for Vienna Tech SMEs: What to Expect in 2026
 - Date: 2026-04-17
@@ -1396,7 +1396,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-17-ai-roi-business-case-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-roi-business-case-european-smes-2026/index.md
 - Topics: European SME AI, AI ROI, AI for Finance Teams, AI Investment, AI Governance, AI Productivity Tools
-- Summary: This framework helps CFOs and operations leaders at 15-50-person European SMEs build credible AI business cases. It outlines three return categories: direct cost savings (labor reduction), revenue enablement (new capacity), and risk mitigation (compliance…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This framework helps CFOs and operations leaders at 15-50-person European SMEs build credible AI business cases. It outlines three return categories: direct cost savings (labor reduction), revenue enablement…
 
 ## AI Security Risks Every European SME Must Address in 2026
 - Date: 2026-04-17
@@ -1404,7 +1404,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-17-ai-security-fundamentals-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-security-fundamentals-european-smes-2026/index.md
 - Topics: European SME AI, GDPR & Data Privacy, AI Governance, EU AI Act
-- Summary: European SMEs face five critical AI security risks: prompt injection attacks, data leakage via API calls, model supply chain vulnerabilities, PII exposure in logs, and poisoned fine-tuning. The article provides a probability-versus-impact matrix and…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): European SMEs face five critical AI security risks: prompt injection attacks, data leakage via API calls, model supply chain vulnerabilities, PII exposure in logs, and poisoned fine-tuning. The article…
 
 ## The AI Vendor Evaluation Scorecard Every European SME Needs Before Signing
 - Date: 2026-04-17
@@ -1412,7 +1412,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-17-ai-vendor-evaluation-scorecard-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-vendor-evaluation-scorecard-european-smes-2026/index.md
 - Topics: AI Vendor Evaluation, GDPR & Data Privacy, AI Governance, European SME AI, EU AI Act, AI Strategy
-- Summary: This article provides an 8-criteria scorecard for European SMEs to evaluate AI vendors. The framework weights GDPR/data compliance at 20%, followed by EU AI Act posture, integration depth, and security certifications at 15% each. Scores range 1-5 per…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This article provides an 8-criteria scorecard for European SMEs to evaluate AI vendors. The framework weights GDPR/data compliance at 20%, followed by EU AI Act posture, integration depth, and security…
 
 ## The Real Cost of Your AI Vendor Relationship: 8 Hidden Categories European SMEs Miss
 - Date: 2026-04-17
@@ -1420,7 +1420,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-17-ai-vendor-tco-hidden-costs-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-vendor-tco-hidden-costs-european-smes-2026/index.md
 - Topics: AI Strategy, AI Governance, AI Change Management, AI Training
-- Summary: European SMEs consistently underestimate AI vendor costs, with license fees representing only 29% of total three-year spending. A €18,000 annual contract can reach €62,000 when integration, training, compliance, and exit costs are included. Operations leaders…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): European SMEs consistently underestimate AI vendor costs, with license fees representing only 29% of total three-year spending. A €18,000 annual contract can reach €62,000 when integration, training…
 
 ## Claude Code for DevOps: CI/CD Automation in 2026
 - Date: 2026-04-17
@@ -1468,7 +1468,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-17-eu-ai-act-august-2026-deadline-action-plan-smes/article.md
 - Markdown: https://articles.firstaimovers.com/articles/eu-ai-act-august-2026-deadline-action-plan-smes/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, AI Risk Management
-- Summary: The EU AI Act's August 2026 deadline approaches for European SMEs using high-risk AI systems. Deployers face registration, documentation, and oversight obligations with fines up to 15 million euros or 3% of global turnover. A five-step action plan covers…
+- Summary: Corrected 2026-12-27: An action plan for the high-risk rules of the EU AI Act. The date has moved: the rules start on 2 December 2027 for uses such as hiring and credit scoring, not in August 2026.
 
 ## Fractional CTO AI Strategy: What You Get, What It Costs, and Whether It Fits
 - Date: 2026-04-17
@@ -1492,7 +1492,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-17-gpt-4o-vs-claude-sonnet-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/gpt-4o-vs-claude-sonnet-european-smes-2026/index.md
 - Topics: Claude Models, GPT Models, France and Benelux AI, European SME AI, GDPR & Data Privacy, AI Governance
-- Summary: The article compares GPT-4o and Claude Sonnet 4 for European SME teams, evaluating coding, long-context handling, GDPR compliance, integration breadth, structured output, and cost. It recommends GPT-4o for non-technical teams needing broad integrations and EU…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): The article compares GPT-4o and Claude Sonnet 4 for European SME teams, evaluating coding, long-context handling, GDPR compliance, integration breadth, structured output, and cost. It recommends GPT-4o for…
 
 ## Shadow AI in European Workplaces: Detection and Governance for Growing Businesses
 - Date: 2026-04-17
@@ -1508,7 +1508,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-16-ai-build-vs-buy-tool-decision-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-build-vs-buy-tool-decision-european-smes-2026/index.md
 - Topics: AI Build vs Buy, EU AI Act, AI Vendor Evaluation, B2B SaaS Growth, European SME AI, AI Strategy
-- Summary: Build custom AI or buy SaaS? A practical framework for European SME leaders weighing cost, EU AI Act risk, and vendor lock-in.
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Build custom AI or buy SaaS? A practical framework for European SME leaders weighing cost, EU AI Act risk, and vendor lock-in.
 
 ## AI Consulting for Antwerp's Industrial and Port SMEs: Practical AI Adoption in 2026
 - Date: 2026-04-16
@@ -1516,7 +1516,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-16-ai-consulting-antwerp-industrial-port-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-antwerp-industrial-port-smes-2026/index.md
 - Topics: European SME AI, France and Benelux AI, AI Strategy, EU AI Act, AI Governance, Manufacturing AI
-- Summary: This guide maps practical AI use cases for Antwerp's industrial SMEs operating in logistics, port operations, chemical manufacturing, and general manufacturing. It covers EU AI Act compliance requirements, GDPR data governance considerations specific to…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This guide maps practical AI use cases for Antwerp's industrial SMEs operating in logistics, port operations, chemical manufacturing, and general manufacturing. It covers EU AI Act compliance requirements…
 
 ## AI Consulting for Ghent's Tech and Creative SMEs in 2026
 - Date: 2026-04-16
@@ -1532,7 +1532,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-16-ai-consulting-guimaraes-textile-manufacturing-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-guimaraes-textile-manufacturing-smes-2026/index.md
 - Topics: Manufacturing AI, European SME AI, AI Consulting, EU AI Act, AI Governance
-- Summary: This article provides AI consulting guidance for Guimaraes manufacturers, focusing on technical textiles, leather goods, and metalworking SMEs. Key use cases include computer vision for defect detection, predictive maintenance, and AI-assisted demand…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This article provides AI consulting guidance for Guimaraes manufacturers, focusing on technical textiles, leather goods, and metalworking SMEs. Key use cases include computer vision for defect detection…
 
 ## AI Consulting for Linkoping: Industrial and Tech SMEs
 - Date: 2026-04-16
@@ -1556,7 +1556,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-16-ai-governance-norway-eea-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-governance-norway-eea-smes-2026/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, AI Risk Management, AI Regulation
-- Summary: Norwegian SMEs must comply with the EU AI Act despite Norway's EEA, not EU, membership. The August 2026 enforcement deadline applies. Datatilsynet will enforce the Act with the same powers as EU authorities. Companies should map their AI tools to risk…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Norwegian SMEs must comply with the EU AI Act despite Norway's EEA, not EU, membership. The August 2026 enforcement deadline applies. Datatilsynet will enforce the Act with the same powers as EU authorities…
 
 ## AI Governance for Veterinary and Animal Health SMEs: EU Compliance in 2026
 - Date: 2026-04-16
@@ -1580,7 +1580,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-16-ai-strategy-roadmap-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-strategy-roadmap-european-smes-2026/index.md
 - Topics: European SME AI, AI Strategy, AI Roadmap, EU AI Act, AI Governance
-- Summary: This guide provides European SME leaders with a three-phase AI strategy roadmap: assess your business processes and EU AI Act risks, pilot AI applications with measurable outcomes, then scale integrations and governance. Start with the business problem, not…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This guide provides European SME leaders with a three-phase AI strategy roadmap: assess your business processes and EU AI Act risks, pilot AI applications with measurable outcomes, then scale integrations and…
 
 ## AI Translation Tools for Multilingual European Businesses: What Actually Works in 2026
 - Date: 2026-04-16
@@ -1612,7 +1612,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-16-claude-managed-agents-automation-guide-european-teams-2/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-managed-agents-automation-guide-european-teams-2026/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, AI Agents, Responsible AI, AI Workflow Automation
-- Summary: Claude Managed Agents are persistent AI processes that automate document handling, research, routing, and drafting for European SMEs. Under the EU AI Act, most back-office uses are lower risk, but human review is required for high-risk areas like employment…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Claude Managed Agents are persistent AI processes that automate document handling, research, routing, and drafting for European SMEs. Under the EU AI Act, most back-office uses are lower risk, but human review…
 
 ## Claude Max for European Teams: Is the $100/Month Upgrade Worth It?
 - Date: 2026-04-16
@@ -1636,7 +1636,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-16-first-90-days-ai-adoption-checklist-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/first-90-days-ai-adoption-checklist-european-smes-2026/index.md
 - Topics: European SME AI, AI Strategy, EU AI Act, AI Governance, AI Readiness
-- Summary: This article presents a structured 90-day AI adoption roadmap designed specifically for European SME leaders. The framework is divided into three phases: Month one focuses on assessment, auditing current capabilities, and selecting appropriate AI tools. Month…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This article presents a structured 90-day AI adoption roadmap designed specifically for European SME leaders. The framework is divided into three phases: Month one focuses on assessment, auditing current…
 
 ## Fractional CTO as AI Governance Lead: What You Actually Get
 - Date: 2026-04-16
@@ -1644,7 +1644,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-16-fractional-cto-ai-governance-lead-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/fractional-cto-ai-governance-lead-european-smes-2026/index.md
 - Topics: AI Governance, European SME AI, EU AI Act, Fractional CTO, AI Policy
-- Summary: Fractional CTOs provide AI governance for European SMEs managing multiple AI tools without dedicated oversight. Engagement covers tool inventory, EU AI Act risk classification, AI use policy drafting, vendor DPA assessment, and incident response setup. Cost…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Fractional CTOs provide AI governance for European SMEs managing multiple AI tools without dedicated oversight. Engagement covers tool inventory, EU AI Act risk classification, AI use policy drafting, vendor…
 
 ## Google Gemini for European SME Teams: What You Need to Know in 2026
 - Date: 2026-04-16
@@ -1676,7 +1676,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-agentic-ai-smes-european-operators-guide-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/agentic-ai-smes-european-operators-guide-2026/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, Agentic Workflows, AI Workflow Automation, AI Strategy
-- Summary: This guide explains what agentic AI means for non-technical operators at European SMEs, which workflows are ready for deployment in 2026, and what governance is required under the EU AI Act before going live. It covers planning, tool use, memory, decision…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This guide explains what agentic AI means for non-technical operators at European SMEs, which workflows are ready for deployment in 2026, and what governance is required under the EU AI Act before going live…
 
 ## AI Coding Tools Budget Guide for European CTOs in 2026
 - Date: 2026-04-15
@@ -1700,7 +1700,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-ai-consulting-belgium-professional-services-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-belgium-professional-services-2026/index.md
 - Topics: France and Benelux AI, European SME AI, AI Strategy, EU AI Act, AI Governance, Professional Services AI
-- Summary: Belgian professional services firms face AI pressure from clients and foreign competitors. The guide addresses accounting firms, law firms, and consultancies with 15-75 employees, covering five use cases (document analysis, compliance monitoring, proposal…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Belgian professional services firms face AI pressure from clients and foreign competitors. The guide addresses accounting firms, law firms, and consultancies with 15-75 employees, covering five use cases…
 
 ## AI Consulting for Braga Manufacturing SMEs: Practical AI for Industrial Operations in 2026
 - Date: 2026-04-15
@@ -1732,7 +1732,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-ai-consulting-gothenburg-manufacturing-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-gothenburg-manufacturing-smes-2026/index.md
 - Topics: AI Consulting, Manufacturing AI, European SME AI
-- Summary: How Gothenburg manufacturing companies adopt AI in 2026. Readiness guide for Swedish industrial SMEs covering automation, quality, and governance.
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): How Gothenburg manufacturing companies adopt AI in 2026. Readiness guide for Swedish industrial SMEs covering automation, quality, and governance.
 
 ## AI Consulting for Malmö Logistics SMEs: Practical AI for Swedish Supply Chains
 - Date: 2026-04-15
@@ -1748,7 +1748,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-ai-governance-healthcare-smes-eu-ai-act-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-governance-healthcare-smes-eu-ai-act-2026/index.md
 - Topics: AI Governance, Healthcare AI, GDPR & Data Privacy
-- Summary: How European healthcare SMEs navigate EU AI Act compliance: risk classification, patient data, and clinical AI governance structures.
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): How European healthcare SMEs navigate EU AI Act compliance: risk classification, patient data, and clinical AI governance structures.
 
 ## AI Governance for Legal SMEs: EU AI Act Compliance for Law Firms
 - Date: 2026-04-15
@@ -1764,7 +1764,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-ai-incident-response-playbook-healthcare-eu-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-incident-response-playbook-healthcare-eu-2026/index.md
 - Topics: EU AI Act, AI Governance, Healthcare AI, GDPR & Data Privacy, AI Risk Management
-- Summary: European healthcare AI incidents require a structured response under EU AI Act and MDR. This playbook outlines a four-step process: detection/containment, assessment/reporting, root cause/corrective action, and documentation. Roles include clinical governance…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): European healthcare AI incidents require a structured response under EU AI Act and MDR. This playbook outlines a four-step process: detection/containment, assessment/reporting, root cause/corrective action…
 
 ## The AI Procurement Checklist Every European Healthcare Buyer Needs Before Signing
 - Date: 2026-04-15
@@ -1828,7 +1828,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-claude-code-pilot-regulated-european-company-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-pilot-regulated-european-company-2026/index.md
 - Topics: GDPR & Data Privacy
-- Summary: How to run a Claude Code pilot in a regulated European company. GDPR, EU AI Act, and compliance guardrails for finance, healthcare, and legal.
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): How to run a Claude Code pilot in a regulated European company. GDPR, EU AI Act, and compliance guardrails for finance, healthcare, and legal.
 
 ## How to Measure Claude Code ROI for Your Engineering Team
 - Date: 2026-04-15
@@ -1860,7 +1860,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-copilot-studio-human-in-loop-governance-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/copilot-studio-human-in-loop-governance-smes-2026/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, GitHub Copilot, Human-in-the-Loop, Automation Platforms
-- Summary: Copilot Studio agents performing actions like sending emails or updating records require human approval gates under the EU AI Act. The article provides a four-category risk classification system and explains how to implement approval workflows using Power…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Copilot Studio agents performing actions like sending emails or updating records require human approval gates under the EU AI Act. The article provides a four-category risk classification system and explains…
 
 ## EU AI Act Enforcement Is Active: What Q1 2026 Brought and What to Check Now
 - Date: 2026-04-15
@@ -1868,7 +1868,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-eu-ai-act-enforcement-q1-2026-sme-checklist/article.md
 - Markdown: https://articles.firstaimovers.com/articles/eu-ai-act-enforcement-q1-2026-sme-checklist/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, AI Risk Management
-- Summary: The EU AI Act enforcement began February 2026. National authorities in France, Germany, and the Netherlands issued first compliance guidance by March. Q1 enforcement focused on HR recruitment tools, credit and insurance underwriting, and education assessment…
+- Summary: Corrected 2026-12-27: Please do not rely on this article. No enforcement phase of the EU AI Act began in January or February 2026, and there is no source for the events that it describes.
 
 ## Microsoft 365 Copilot Governance for European SMEs: What to Lock Down Before Deployment
 - Date: 2026-04-15
@@ -1956,7 +1956,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-ai-consulting-stavanger-energy-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-stavanger-energy-smes-2026/index.md
 - Topics: Energy AI, AI Strategy, EU AI Act, European SME AI, AI Productivity Tools, Nordics AI
-- Summary: Stavanger energy service companies face unique AI adoption constraints due to safety culture, client data restrictions, and regulatory compliance. Safe, high-value AI use cases include document intelligence, AI-assisted coding, and internal knowledge bases…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Stavanger energy service companies face unique AI adoption constraints due to safety culture, client data restrictions, and regulatory compliance. Safe, high-value AI use cases include document intelligence…
 
 ## AI Consulting for Stockholm Tech SMEs: Build In-House or Bring in a Specialist?
 - Date: 2026-04-14
@@ -1972,7 +1972,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-ai-governance-board-reporting-template-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-governance-board-reporting-template-smes-2026/index.md
 - Topics: AI Governance, EU AI Act, European SME AI, Executive AI Literacy
-- Summary: A one-page quarterly AI governance board report template for European SMEs — covering system inventory, incident tracking, EU AI Act compliance, and inves…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): A one-page quarterly AI governance board report template for European SMEs — covering system inventory, incident tracking, EU AI Act compliance, and inves…
 
 ## AI Governance for Financial Services European SMEs: Navigating the Triple Compliance Stack in 2026
 - Date: 2026-04-14
@@ -1988,7 +1988,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-ai-governance-framework-european-sme-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-governance-framework-european-sme-2026/index.md
 - Topics: ai-governance, company-tech-strategy, digital-transformation, artificial-intelligence
-- Summary: How to build a practical AI governance framework for your European SME in 2026. Covers policy structure, EU AI Act compliance, oversight roles, and a 90-d…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): How to build a practical AI governance framework for your European SME in 2026. Covers policy structure, EU AI Act compliance, oversight roles, and a 90-d…
 
 ## AI Incident Response Playbook for European SMEs: A Step-by-Step Guide to GDPR and EU AI Act Obligations
 - Date: 2026-04-14
@@ -2004,7 +2004,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-ai-readiness-amsterdam-software-agencies-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-readiness-amsterdam-software-agencies-2026/index.md
 - Topics: EU AI Act, AI Governance, European SME AI
-- Summary: Amsterdam software agencies face three converging pressures in 2026: EU AI Act compliance requests from clients, developer demands for AI coding tools without internal policies, and competitors marketing AI-augmented delivery. For 15-30 person studios, these…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Amsterdam software agencies face three converging pressures in 2026: EU AI Act compliance requests from clients, developer demands for AI coding tools without internal policies, and competitors marketing…
 
 ## The Five-Dimension AI Tool Scorecard Every European SME Needs Before Signing a Contract
 - Date: 2026-04-14
@@ -2012,7 +2012,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-ai-tool-selection-scorecard-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-tool-selection-scorecard-european-smes-2026/index.md
 - Topics: company-tech-strategy, ai-governance, digital-transformation, artificial-intelligence
-- Summary: A structured 5-dimension scorecard for European SMEs evaluating AI tools — covering EU data compliance, TCO, workflow fit, vendor risk, and EU AI Act clas…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): A structured 5-dimension scorecard for European SMEs evaluating AI tools — covering EU data compliance, TCO, workflow fit, vendor risk, and EU AI Act clas…
 
 ## How to Write an AI Use Policy European Employees Will Actually Follow
 - Date: 2026-04-14
@@ -2124,7 +2124,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-fractional-ai-governance-consultant-vs-in-house-ai-lead-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/fractional-ai-governance-consultant-vs-in-house-ai-lead-2026/index.md
 - Topics: company-tech-strategy, ai-governance, digital-transformation, artificial-intelligence
-- Summary: Should your European SME hire an in-house AI lead or use a fractional AI governance consultant? A structured decision guide with cost, risk, and coverage…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Should your European SME hire an in-house AI lead or use a fractional AI governance consultant? A structured decision guide with cost, risk, and coverage…
 
 ## What Fractional CTOs Get Asked About Claude Code Rollouts
 - Date: 2026-04-14
@@ -2172,7 +2172,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-13-90-day-ai-adoption-brussels-cross-border-firms/article.md
 - Markdown: https://articles.firstaimovers.com/articles/90-day-ai-adoption-brussels-cross-border-firms/index.md
 - Topics: ai-governance, digital-transformation, company-tech-strategy, artificial-intelligence
-- Summary: A structured 90-day AI adoption playbook for Brussels cross-border professional services firms — covering data sovereignty, EU AI Act compliance, and mult…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): A structured 90-day AI adoption playbook for Brussels cross-border professional services firms — covering data sovereignty, EU AI Act compliance, and mult…
 
 ## AI in the Port: What Antwerp Logistics SMEs Need to Get Right Before They Scale
 - Date: 2026-04-13
@@ -2180,7 +2180,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-13-ai-advisory-antwerp-logistics-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-advisory-antwerp-logistics-smes-2026/index.md
 - Topics: ai-governance, digital-transformation, company-tech-strategy, artificial-intelligence
-- Summary: Antwerp logistics SMEs face real AI opportunity in route optimisation and customs automation — and real governance complexity. Here is how to move forward…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Antwerp logistics SMEs face real AI opportunity in route optimisation and customs automation — and real governance complexity. Here is how to move forward…
 
 ## What Belgian CTOs Get Wrong When Evaluating AI Coding Tools
 - Date: 2026-04-13
@@ -2188,7 +2188,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-13-ai-coding-tools-for-belgian-dev-teams-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-coding-tools-for-belgian-dev-teams-2026/index.md
 - Topics: ai-governance, digital-transformation, company-tech-strategy, artificial-intelligence
-- Summary: A practical guide for Belgian CTOs and engineering leads on evaluating AI coding tools in 2026 — covering EU data residency, Belgian DPA compliance, and t…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): A practical guide for Belgian CTOs and engineering leads on evaluating AI coding tools in 2026 — covering EU data residency, Belgian DPA compliance, and t…
 
 ## Why Amsterdam Accounting Firms Must Build AI Governance Before Anything Else
 - Date: 2026-04-13
@@ -2196,7 +2196,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-13-ai-consulting-amsterdam-accounting-firms-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-amsterdam-accounting-firms-2026/index.md
 - Topics: ai-governance, company-tech-strategy, digital-transformation, artificial-intelligence
-- Summary: Amsterdam accounting firms face DNB, AFM, and EU AI Act pressure in 2026. Learn how to build a compliant AI strategy that prioritises governance over spee…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Amsterdam accounting firms face DNB, AFM, and EU AI Act pressure in 2026. Learn how to build a compliant AI strategy that prioritises governance over spee…
 
 ## Why Brussels Professional Services Firms Need a Different AI Playbook
 - Date: 2026-04-13
@@ -2204,7 +2204,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-13-ai-consulting-brussels-professional-services-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-brussels-professional-services-2026/index.md
 - Topics: ai-governance, digital-transformation, company-tech-strategy, artificial-intelligence
-- Summary: Brussels professional services firms face unique AI challenges: multilingual output, cross-border data governance, and EU regulatory proximity. Here is ho…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Brussels professional services firms face unique AI challenges: multilingual output, cross-border data governance, and EU regulatory proximity. Here is ho…
 
 ## Why Lisbon Tech Startups Need a Different AI Playbook in 2026
 - Date: 2026-04-13
@@ -2212,7 +2212,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-13-ai-consulting-lisbon-tech-startups-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-lisbon-tech-startups-2026/index.md
 - Topics: ai-governance, company-tech-strategy, digital-transformation, artificial-intelligence
-- Summary: Lisbon's tech startups face unique AI adoption pressures — lean teams, GDPR obligations, and international clients. Here's how to navigate them strategica…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Lisbon's tech startups face unique AI adoption pressures — lean teams, GDPR obligations, and international clients. Here's how to navigate them strategica…
 
 ## Why Porto's Industrial SMEs Can't Afford to Wait on AI — and What to Actually Do About It
 - Date: 2026-04-13
@@ -2220,7 +2220,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-13-ai-consulting-porto-manufacturing-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-porto-manufacturing-smes-2026/index.md
 - Topics: ai-governance, company-tech-strategy, digital-transformation, artificial-intelligence
-- Summary: Porto's industrial SMEs face export pressure and supply chain automation threats. Here's how AI consulting delivers real operational gains for manufacture…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Porto's industrial SMEs face export pressure and supply chain automation threats. Here's how AI consulting delivers real operational gains for manufacture…
 
 ## How Rotterdam Logistics SMEs Can Use AI to Compete on Margin — Without Transformation Theatre
 - Date: 2026-04-13
@@ -2228,7 +2228,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-13-ai-consulting-rotterdam-logistics-companies-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-consulting-rotterdam-logistics-companies-2026/index.md
 - Topics: ai-governance, company-tech-strategy, digital-transformation, artificial-intelligence
-- Summary: Rotterdam logistics SMEs face margin pressure from port automation and EU customs reform. Learn how AI can improve document processing, routing, and excep…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Rotterdam logistics SMEs face margin pressure from port automation and EU customs reform. Learn how AI can improve document processing, routing, and excep…
 
 ## Why Flemish Manufacturers Are AI-Ready in Culture but Not in Data Infrastructure
 - Date: 2026-04-13
@@ -2244,7 +2244,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-13-ai-strategy-belgian-financial-services-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-strategy-belgian-financial-services-2026/index.md
 - Topics: ai-governance, digital-transformation, company-tech-strategy, artificial-intelligence
-- Summary: Belgian financial services SMEs face a triple compliance stack — GDPR, EU AI Act, and FSMA. Firms that navigate it correctly turn compliance into a compet…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Belgian financial services SMEs face a triple compliance stack — GDPR, EU AI Act, and FSMA. Firms that navigate it correctly turn compliance into a compet…
 
 ## EU AI Act Compliance for Belgian SMEs: A 12-Step Operational Checklist
 - Date: 2026-04-13
@@ -2252,7 +2252,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-13-eu-ai-act-operational-checklist-belgian-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/eu-ai-act-operational-checklist-belgian-smes-2026/index.md
 - Topics: ai-governance, digital-transformation, company-tech-strategy, artificial-intelligence
-- Summary: A practical 12-step EU AI Act compliance checklist for Belgian SMEs, mapped to Belgian authorities: DPA, FSMA, SPF Économie, and bilingual documentation r…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): A practical 12-step EU AI Act compliance checklist for Belgian SMEs, mapped to Belgian authorities: DPA, FSMA, SPF Économie, and bilingual documentation r…
 
 ## The Belgian Decision Matrix: Fractional CTO, AI Consultant, or Boutique Agency?
 - Date: 2026-04-13
@@ -2260,7 +2260,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-13-fractional-cto-vs-ai-consultant-belgian-company/article.md
 - Markdown: https://articles.firstaimovers.com/articles/fractional-cto-vs-ai-consultant-belgian-company/index.md
 - Topics: ai-governance, digital-transformation, company-tech-strategy, artificial-intelligence
-- Summary: Belgian SME leaders face a distinct choice between fractional CTO, AI consultant, and boutique agency. Here is the decision matrix built for Belgian conte…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Belgian SME leaders face a distinct choice between fractional CTO, AI consultant, and boutique agency. Here is the decision matrix built for Belgian conte…
 
 ## The Microsoft 365 Copilot Buying Decision No One Explains Clearly
 - Date: 2026-04-13
@@ -2268,7 +2268,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-13-microsoft-365-copilot-sme-evaluation-guide-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/microsoft-365-copilot-sme-evaluation-guide-2026/index.md
 - Topics: company-tech-strategy, digital-transformation, artificial-intelligence, ai-governance
-- Summary: Is Microsoft 365 Copilot worth £25–30/user/month for your European SME? This guide covers data prerequisites, ROI at 15–50 seats, and what the vendor won'…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Is Microsoft 365 Copilot worth £25–30/user/month for your European SME? This guide covers data prerequisites, ROI at 15–50 seats, and what the vendor won'…
 
 ## A 5-Step Shadow AI Escalation Framework European Operations Leaders Can Use This Week
 - Date: 2026-04-13
@@ -2476,7 +2476,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-06-eu-ai-act-questions-before-scaling-agentic-workflows/article.md
 - Markdown: https://articles.firstaimovers.com/articles/eu-ai-act-questions-before-scaling-agentic-workflows/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, Agentic Workflows, AI Risk Management, AI Literacy
-- Summary: A practical guide for CTOs and technical leaders on the EU AI Act questions to answer before scaling agentic workflows in 2026.
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): A practical guide for CTOs and technical leaders on the EU AI Act questions to answer before scaling agentic workflows in 2026.
 
 ## Metacognition Is the Missing Layer in Most AI Rollouts
 - Date: 2026-04-06
@@ -2972,7 +2972,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-03-26-sovereign-ai-europe-companies-control-model-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/sovereign-ai-europe-companies-control-model-2026/index.md
 - Topics: Data Sovereignty, Sovereign AI Infrastructure, AI Governance, AI Investment, AI Strategy
-- Summary: Sovereign AI for European companies means building control over five layers: data, operations, regulation, infrastructure, and decision rights. It does not mean training frontier models from scratch or banning foreign vendors. The practical approach is…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Sovereign AI for European companies means building control over five layers: data, operations, regulation, infrastructure, and decision rights. It does not mean training frontier models from scratch or banning…
 
 ## Why Your Company Needs a Sovereign Media Engine — Radar
 - Date: 2026-03-26
@@ -3172,7 +3172,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-03-12-eu-ai-act-audit-governance-model-guide/article.md
 - Markdown: https://articles.firstaimovers.com/articles/eu-ai-act-audit-governance-model-guide/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, AI Risk Management, AI Strategy, AI Literacy
-- Summary: The article guides Dutch companies through three levels of EU AI Act intervention: compliance audits for visibility into AI use and risk classification, governance setups for ongoing policies and decision processes, and full AI operating models for strategic…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): The article guides Dutch companies through three levels of EU AI Act intervention: compliance audits for visibility into AI use and risk classification, governance setups for ongoing policies and decision…
 
 ## Fractional AI CTO vs. AI Consultant vs. AI Agency: What Dutch Companies Actually Need in 2026
 - Date: 2026-03-12
@@ -3340,7 +3340,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-02-12-healthtech-os-startup-ideas-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/healthtech-os-startup-ideas-2026/index.md
 - Topics: AI Investment, Healthcare AI, AI Regulation, AI Governance, B2B SaaS Growth
-- Summary: The investment landscape for any new **HealthTech OS** is evolving rapidly. U.S. digital health startups raised **$14.2 billion** in 2025, a meaningful 35% increase over 2024's $10.5B and the highest total since 2022. However, fewer companies are capturing…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): The investment landscape for any new **HealthTech OS** is evolving rapidly. U.S. digital health startups raised **$14.2 billion** in 2025, a meaningful 35% increase over 2024's $10.5B and the highest total…
 
 ## HealthTech Startup Pitch Deck Template
 - Date: 2026-02-12
@@ -3612,7 +3612,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-01-23-the-human-element-in-ai-what-every-european-sme-must-pr/article.md
 - Markdown: https://articles.firstaimovers.com/articles/the-human-element-in-ai-what-every-european-sme-must-preserve-as-ai-scales/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, AI Strategy, Responsible AI
-- Summary: The article presents a practical framework for European SMEs to implement human oversight of AI systems under the EU AI Act. It outlines three compliance requirements—named oversight owner, override capability, and documented escalation paths—and identifies…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): The article presents a practical framework for European SMEs to implement human oversight of AI systems under the EU AI Act. It outlines three compliance requirements—named oversight owner, override…
 
 ## The Information Product Era Is Ending: What Replaces It Matters for Every Knowledge Business
 - Date: 2026-01-22
@@ -4076,7 +4076,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-01-21-eu-ai-act-hr-software-compliance-2026-sme-guide-dr-hern/article.md
 - Markdown: https://articles.firstaimovers.com/articles/eu-ai-act-hr-software-compliance-2026-sme-guide-dr-hernani-costa-oumze/index.md
 - Topics: EU AI Act, AI Governance, AI Regulation, AI for HR, European SME AI, AI Observability
-- Summary: European SMEs face penalties up to €35M or 7% of global revenue under the EU AI Act, with high-risk obligations effective August 2026. A four-step framework helps companies classify whether HR software—covering recruitment, performance management, and…
+- Summary: Corrected 2026-12-27: A guide to HR software under the EU AI Act. The rules for high-risk AI, such as AI that screens or rates people at work, start on 2 December 2027, not in August 2026.
 
 ## European AI Adoption Has Transitioned From Hype to Tangible Business in 2025
 - Date: 2026-01-21
@@ -4556,7 +4556,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-01-15-generative-search-engines-dutch-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/generative-search-engines-dutch-smes-2026/index.md
 - Topics: AI Governance, European SME AI, AI SEO and GEO, Netherlands AI, EU AI Act
-- Summary: Dutch SMEs face a fundamental shift as AI-powered search engines replace traditional rankings with direct answers. This reduces website clicks and changes how buyers discover suppliers. By August 2026, EU AI Act compliance becomes mandatory. The solution…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): Dutch SMEs face a fundamental shift as AI-powered search engines replace traditional rankings with direct answers. This reduces website clicks and changes how buyers discover suppliers. By August 2026, EU AI…
 
 ## Complete Grok AI Models Guide 2026: Grok 4, SuperGrok, and Aurora Image Generation
 - Date: 2026-01-15
@@ -4916,7 +4916,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-12-04-ai-readiness-netherlands-smbs/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-readiness-netherlands-smbs/index.md
 - Topics: Netherlands AI, European SME AI, AI Readiness, AI Strategy, AI for HR, GDPR & Data Privacy
-- Summary: This guide, authored by Dr. Hernani Costa of First AI Movers, aims to equip Dutch Small and Medium-sized Businesses (SMBs) with the knowledge and strategy to harness Artificial Intelligence (AI) for innovation and growth. It emphasizes that AI readiness is a…
+- Summary: Corrected 2026-12-27 (EU AI Act dates corrected): This guide, authored by Dr. Hernani Costa of First AI Movers, aims to equip Dutch Small and Medium-sized Businesses (SMBs) with the knowledge and strategy to harness Artificial Intelligence (AI) for innovation…
 
 ## The Expensive Mistake SMEs Are Making With AI Search (And How to Fix It in 30 Days)
 - Date: 2025-12-03
