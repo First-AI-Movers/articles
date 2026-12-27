@@ -278,7 +278,7 @@
       }
     },
     "q7_text": "Quelle est la décision aujourd’hui ?",
-    "q7_hint": "L’article est ferme sur ce point : choisissez exactement un verdict et consignez les éléments de preuve qui l’appuient. Ne repartez pas avec un « peut-être ». La recommandation ci-dessous alimente cette décision, elle n’est pas la décision.",
+    "q7_hint": "L’article est ferme sur ce point : choisissez exactement un verdict et consignez les éléments de preuve qui l’appuient. Ne repartez pas avec un « peut-être ». La recommandation ci-dessous alimente cette décision, elle n’est pas la décision. Il n’y a rien à remplir ici : écrivez votre décision sur la fiche d’une page que vous pouvez télécharger avec le résultat.",
     "record": {
       "title": "# Évaluation de l’automatisation d’un flux de travail — fiche d’une page",
       "date": "Date : {date}",

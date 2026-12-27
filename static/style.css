@@ -336,17 +336,21 @@ h2.articles-heading {
   line-height: 1.55;
   margin: 0.4rem 0 0.6rem;
 }
-.card .topics {
+.topics {
   font-family: var(--font-ui);
   font-size: 0.82rem;
 }
-.card .topics a {
+.topics span { color: var(--muted); }
+.topics a,
+.topics span { margin-right: 0.75rem; }
+.card .topics a,
+.topics a {
   color: var(--muted);
   text-decoration: none;
-  margin-right: 0.75rem;
   border-bottom: 1px dotted var(--rule);
 }
-.card .topics a:hover { color: var(--link); border-bottom-color: var(--link); }
+.card .topics a:hover,
+.topics a:hover { color: var(--link); border-bottom-color: var(--link); }
 .card .cta {
   display: inline-block;
   font-family: var(--font-ui);
@@ -895,7 +899,7 @@ html[data-theme="dark"] .search-box input[type="search"] {
   border: none;
   border-radius: 4px;
   background: var(--link);
-  color: #fff;
+  color: var(--card-bg); /* white on the light theme, near black on the light blue of the dark theme */
   cursor: pointer;
 }
 .ask-form .btn-primary:hover {
@@ -1049,7 +1053,6 @@ html[data-theme="dark"] .search-box input[type="search"] {
 }
 .assess-options input[type="radio"] { margin-top: 0.25rem; flex: none; }
 .assess-eviclabel { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 0.3rem; }
-.assess-optional { opacity: 0.75; }
 .assess-form textarea {
   width: 100%;
   box-sizing: border-box;

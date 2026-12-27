@@ -319,7 +319,7 @@
       }
     },
     "q7_text": "Qual é a decisão hoje?",
-    "q7_hint": "O artigo é firme nisto: escolha exatamente um veredicto e registe a evidência que o sustenta. Não saia com um «talvez». A recomendação abaixo é um contributo para essa decisão, não a decisão.",
+    "q7_hint": "O artigo é firme nisto: escolha exatamente um veredicto e registe a evidência que o sustenta. Não saia com um «talvez». A recomendação abaixo é um contributo para essa decisão, não a decisão. Aqui não há nada a preencher: escreva a sua decisão no documento de uma página que pode guardar com o resultado.",
     "record": {
       "title": "# Avaliação da automatização de fluxos de trabalho — registo de uma página",
       "date": "Data: {date}",
