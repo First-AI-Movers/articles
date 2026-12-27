@@ -319,7 +319,7 @@ python3 tools/audit_publisher_coverage.py --json
   ingestion then archives it) or an editorial decision to leave it out.
 - Editorial decisions are recorded in `tools/archive_exclusions.json`, each with a date and
   a reason: `posts` that stay out, `collections` whose linked posts all stay out, and
-  `originals_not_returning` for archived articles whose original will not be restored. The
+  `originals_not_returning` for archived articles whose original will not be restored; their pages then say so instead of linking to it. The
   report counts them as left out by decision and no longer lists them. The file only informs
   this report; it does not stop the ingestion from archiving a record.
 - A sitemap or page that cannot be read is reported as unread, never counted as

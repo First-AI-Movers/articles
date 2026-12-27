@@ -5,7 +5,7 @@
   {% if article.topics %}
   <div class="topics">
     {% for t in article.topics %}{% if t in topics_with_page %}<a href="{{ rel_root }}topics/{{ topic_slug(t) }}/">{{ t }}</a>{% else %}<span class="topic-tag-muted">{{ t }}</span>{% endif %}{% endfor %}
-    <a class="cta" href="{{ article.canonical_url }}" rel="noopener">Read at {{ article.canonical_host_label }} →</a>
+    {% if article.original_gone %}<a class="cta" href="{{ rel_root }}articles/{{ article.slug }}/">Read in the archive →</a>{% else %}<a class="cta" href="{{ article.canonical_url }}" rel="noopener">Read at {{ article.canonical_host_label }} →</a>{% endif %}
   </div>
   {% endif %}
 </article>

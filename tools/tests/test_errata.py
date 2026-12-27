@@ -276,6 +276,20 @@ class TestErrataRendering:
                    {"type": kind, "title": "B", "date": "2026-01-02"}]
         assert words in Environment().from_string(notice).render(errata_entries=entries)
 
+    def test_a_page_whose_original_is_gone_does_not_link_to_it(self, monkeypatch, tmp_path):
+        (tmp_path / "tools").mkdir()
+        (tmp_path / "tools" / "archive_exclusions.json").write_text(json.dumps({"originals_not_returning": [
+            {"url": "https://radar.firstaimovers.com/article-0", "decided": "2026-12-26", "reason": "r"}]}),
+            encoding="utf-8")
+        site = self._run(monkeypatch, tmp_path, self._synthetic_index(6))
+        gone, kept = ((site / "articles" / f"article-{i}" / "index.html").read_text(encoding="utf-8") for i in (0, 1))
+        assert 'href="https://radar.firstaimovers.com/article-0"' not in gone
+        assert "no longer online" in gone and "no longer online" not in kept
+        assert 'href="https://radar.firstaimovers.com/article-1"' in kept
+        hub = (site / "topics" / "ai-strategy" / "index.html").read_text(encoding="utf-8")
+        assert 'href="https://radar.firstaimovers.com/article-0"' not in hub
+        assert "Read in the archive" in hub
+
     def test_article_without_errata_has_no_errata_aside(self, monkeypatch, tmp_path):
         site = self._run(monkeypatch, tmp_path, self._synthetic_index(1), with_errata=False)
         page = (site / "articles" / "article-0" / "index.html").read_text(encoding="utf-8")
