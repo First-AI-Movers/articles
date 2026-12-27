@@ -3,13 +3,18 @@
  *
  * Strategy:
  * - Precache: app shell, core CSS/JS/fonts, key JSON feeds.
- * - Runtime cache: navigation requests (network-first with offline fallback),
- *   CSS/JS/fonts/icons (cache-first), index.json/feed.json (stale-while-revalidate).
+ * - Network first, cache only when offline: pages, CSS, JS and the JSON/text feeds.
+ *   All of these change under an unchanged URL, so a cached copy must never win
+ *   while the network answers.
+ * - Cache first: fonts and images, which do not change under the same URL.
  * - Never cache: GoatCounter, Giscus, external canonical pages, cross-origin.
  *
- * Cache version is derived from the precache URL list so it invalidates
- * deterministically when the shell changes.
+ * Cache version is derived from CACHE_REVISION and the precache URL list. Raise
+ * CACHE_REVISION to drop every visitor's cached copies, for example after an
+ * image or font changed under the same URL.
  */
+
+const CACHE_REVISION = "2";
 
 const PRECACHE_URLS = [
   "/",
@@ -34,9 +39,9 @@ const PRECACHE_URLS = [
 ];
 
 function _cacheVersion() {
-  // Deterministic version from precache list
+  // Deterministic version from the revision and the precache list
   let hash = 0;
-  for (const url of PRECACHE_URLS) {
+  for (const url of [CACHE_REVISION].concat(PRECACHE_URLS)) {
     for (let i = 0; i < url.length; i++) {
       hash = ((hash << 5) - hash + url.charCodeAt(i)) | 0;
     }
@@ -112,12 +117,17 @@ function _isNavigationRequest(request) {
   return request.mode === "navigate";
 }
 
-function _isStaticAsset(request) {
+function _isUnchangingAsset(request) {
   const dest = request.destination;
-  return dest === "style" || dest === "script" || dest === "font" || dest === "image";
+  return dest === "font" || dest === "image";
 }
 
-function _isStaleWhileRevalidate(request) {
+function _isCodeOrStyle(request) {
+  const dest = request.destination;
+  return dest === "style" || dest === "script";
+}
+
+function _isDataFeed(request) {
   const url = new URL(request.url);
   return (
     url.pathname === "/index.json" ||
@@ -128,73 +138,79 @@ function _isStaleWhileRevalidate(request) {
   );
 }
 
+function _remember(request, response) {
+  if (response.ok) {
+    const clone = response.clone();
+    return caches
+      .open(RUNTIME)
+      .then(function (cache) {
+        return cache.put(request, clone);
+      })
+      .catch(function () {
+        // A full or blocked cache must not cost the visitor the page.
+      });
+  }
+  return Promise.resolve();
+}
+
+function _cachedCopy(request) {
+  // The runtime copy is newer than the one stored at install time.
+  return caches.open(RUNTIME).then(function (runtime) {
+    return runtime.match(request).then(function (cached) {
+      return cached || caches.match(request);
+    });
+  });
+}
+
+function _networkFirst(event, offlineFallback) {
+  const request = event.request;
+  event.respondWith(
+    fetch(request)
+      .then(function (response) {
+        event.waitUntil(_remember(request, response));
+        return response;
+      })
+      .catch(function (error) {
+        return _cachedCopy(request).then(function (cached) {
+          if (cached) {
+            return cached;
+          }
+          if (offlineFallback) {
+            return caches.match(offlineFallback);
+          }
+          throw error;
+        });
+      })
+  );
+}
+
 self.addEventListener("fetch", function (event) {
   const request = event.request;
 
-  if (_shouldNeverCache(request)) {
+  if (request.method !== "GET" || _shouldNeverCache(request)) {
     return;
   }
 
   if (_isNavigationRequest(request)) {
-    // Network-first for navigation, fallback to offline page
-    event.respondWith(
-      fetch(request)
-        .then(function (response) {
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(RUNTIME).then(function (cache) {
-              cache.put(request, clone);
-            });
-          }
-          return response;
-        })
-        .catch(function () {
-          return caches.match(request).then(function (cached) {
-            if (cached) {
-              return cached;
-            }
-            return caches.match("/offline/");
-          });
-        })
-    );
+    _networkFirst(event, "/offline/");
     return;
   }
 
-  if (_isStaticAsset(request)) {
-    // Cache-first for CSS/JS/fonts/icons
+  if (_isCodeOrStyle(request) || _isDataFeed(request)) {
+    _networkFirst(event, null);
+    return;
+  }
+
+  if (_isUnchangingAsset(request)) {
     event.respondWith(
       caches.match(request).then(function (cached) {
         if (cached) {
           return cached;
         }
         return fetch(request).then(function (response) {
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(RUNTIME).then(function (cache) {
-              cache.put(request, clone);
-            });
-          }
+          event.waitUntil(_remember(request, response));
           return response;
         });
-      })
-    );
-    return;
-  }
-
-  if (_isStaleWhileRevalidate(request)) {
-    // Stale-while-revalidate for JSON feeds
-    event.respondWith(
-      caches.match(request).then(function (cached) {
-        const networkFetch = fetch(request).then(function (response) {
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(RUNTIME).then(function (cache) {
-              cache.put(request, clone);
-            });
-          }
-          return response;
-        });
-        return cached || networkFetch;
       })
     );
     return;
