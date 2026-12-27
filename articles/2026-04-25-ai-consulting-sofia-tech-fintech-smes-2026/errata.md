@@ -35,3 +35,19 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
 
 Affected section: The statements named above
+
+## 2026-12-27 — Conditions for Bulgarian grants corrected
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that grants typically require at least 50% co-financing. There is no such general minimum. In a Bulgarian call of February 2026 for micro, small and medium-sized companies, the grant covers up to 70% of the eligible costs, depending on the aid rules, the size of the company and the place. So a company can pay as little as 30% of these costs itself.
+
+This article says that a grant application takes 6 to 9 months. We found no source for this. The national rules give three months for the scoring of a competitive call, usually counted from the day the committee is appointed. In exceptional cases it can be up to four months. The time to prepare the application and to sign the contract comes on top of this.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Sources: [Bulgarian ministry on the call (in Bulgarian)](https://www.mig.government.bg/programa-konkurentosposobnost-i-inovaczii-v-predpriyatiyata/novini-proczeduri-pkip/bg16rfpr001-1-010-novi-modeli-v-proizvodstvoto-ot-strana-na-msp/), [Decree 23 of 2023 (in Bulgarian)](https://www.eufunds.bg/sites/default/files/uploads/eip/docs/2026-07/%D0%9F%D0%9C%D0%A1_23.pdf)
+
+Affected section: The statements named above

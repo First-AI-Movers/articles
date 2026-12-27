@@ -25,3 +25,17 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [Review of 2026](https://pubmed.ncbi.nlm.nih.gov/42545686/), [NIDDK on prediabetes](https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance), [University of Michigan pilot](https://diabetes.jmir.org/2020/4/e21551/), [Mayo Clinic study](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2829479), [Trial of a personalised diet](https://pubmed.ncbi.nlm.nih.gov/34301736/), [IDF factsheet for Europe](https://media.idf.org/media/uploads/sites/3/2025/08/IDF_Atlas_11_2025_EUR_Factsheet.pdf), [NIDDK on low blood glucose](https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia), [US safety information for FreeStyle Libre](https://www.freestyle.abbott/us-en/safety-information.html)
 
 Affected section: The statements named above
+
+## 2026-12-27 — What the study on fasting glucose shows
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that a fasting value that creeps up from the range of 4.4 to 5.2 mmol/L is an early warning, years before traditional tests would show a problem. The study linked in the article does not show that. It used the ordinary fasting glucose test. A value of 95 to 99 mg/dL (about 5.3 to 5.5 mmol/L) went with a 29% higher risk of diabetes than a value of 80 to 94 mg/dL. The risk itself can still be low: 7.0% over ten years for a woman aged 55 to 59 of normal weight. The study did not test a value that rises over time in one person.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Sources: [Study of fasting glucose, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11758592/)
+
+Affected section: The statements named above
