@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { fetchFullText, fullTextUrl, stripFrontMatter, FULL_TEXT_MAX_CHARS } from "../src/fulltext.js";
+import { correctionOf, fetchFullText, fullTextUrl, stripFrontMatter, FULL_TEXT_MAX_CHARS } from "../src/fulltext.js";
+import worker from "../src/index.js";
 import { archive, type ArticleRecord } from "../src/archive.js";
 
 const article: ArticleRecord = {
@@ -94,5 +95,30 @@ describe("full text for get_article (#508)", () => {
   it("strips only a leading front-matter block", () => {
     expect(stripFrontMatter("---\na: 1\n---\nBody --- with dashes")).toBe("Body --- with dashes");
     expect(stripFrontMatter("No front matter")).toBe("No front matter");
+  });
+
+  it("names the correction and where to read it, and only for a corrected article", () => {
+    const page = "https://articles.firstaimovers.com/articles/a/";
+    expect(correctionOf({ ...article, summary: "A plain summary. Corrected 2026-12-27 later." }, page)).toBeNull();
+    for (const mark of ["Corrected 2026-12-27", "Retracted 2026-12-27"]) {
+      const notice = correctionOf({ ...article, summary: `${mark} (A title): the old summary` }, page);
+      expect(notice).toContain(mark);
+      expect(notice).toContain(page);
+    }
+  });
+
+  it("puts the correction in front of the text that get_article returns", async () => {
+    stubFetch(new Response(BODY));
+    const corrected = archive.articles.find((a) => a.summary.startsWith("Corrected "))!;
+    const response = await worker.fetch(new Request("https://articles-api.firstaimovers.com/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call",
+        params: { name: "get_article", arguments: { slug: corrected.slug, include_full_text: true } } }),
+    }), env, {} as ExecutionContext);
+    const line = (await response.text()).split("\n").find((l) => l.startsWith("data: "))!;
+    const answer = JSON.parse(JSON.parse(line.slice(6)).result.content[0].text);
+    expect(Object.keys(answer.full_text)[0]).toBe("correction");
+    expect(answer.full_text.correction).toContain(corrected.local_url);
   });
 });
