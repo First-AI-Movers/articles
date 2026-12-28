@@ -78,75 +78,57 @@
     "2025-10-04-gmail-filter-setup-60-second-guide": [
       {
         "first_line": 14,
-        "last_line": 15,
-        "sha256": "46ef93949d2578ca9c1194977c2b952db16b5d40e574c86d89df7306f328a15f",
+        "last_line": 14,
+        "sha256": "f7aed7c650eee4706946fe062c171956014de0719a0a598c175e502569cfa153",
         "notice": "_The screenshots and the video of this guide were removed on 28 December 2026 for privacy reasons._"
       },
       {
-        "first_line": 16,
-        "last_line": 17,
-        "sha256": "ab9dd6e9de6ed126196281c6338cc884068c0b1a8f0ce3bd08c70513f0be4893",
+        "first_line": 15,
+        "last_line": 15,
+        "sha256": "fca77aa65f6788407b5b27b40d516e6ab310ef52ae0558c1f56f6390b15f74b6",
         "notice": "\\*\\*Step 1: Access Your Email\\*\\*"
       },
       {
-        "first_line": 20,
-        "last_line": 21,
-        "sha256": "da86340f4a9ad4ee53e2c100b881332aafed64a2958492babc87b316e7cbbc0b",
+        "first_line": 18,
+        "last_line": 18,
+        "sha256": "c0b20241d066dd5f0ed9f4fabc2d0d870e9338e8690588128b1b8940b49ef2c4",
         "notice": "\\*\\*Step 2: Create a Filter\\*\\*"
       },
       {
-        "first_line": 25,
-        "last_line": 26,
-        "sha256": "e809d34421d2c656ef935a90d553d761bc4e6ec0d76cec7f372054624976569e",
+        "first_line": 22,
+        "last_line": 22,
+        "sha256": "583ec4f0868de258d0526211adebccce186cb355680761a051ee7a2a44688e25",
         "notice": "\\*\\*Step 3: Choose Filter Actions\\*\\*"
       },
       {
-        "first_line": 31,
-        "last_line": 32,
-        "sha256": "f380d19850a840c712746bbe0037204a629b737d11c0a91dd59202da3d15684e",
+        "first_line": 27,
+        "last_line": 27,
+        "sha256": "f6e208e5f85c273d17a1b5d6734464562beed098bc39efe2e9aea825470874b6",
         "notice": "\\*\\*Step 4: Additional Filter Options\\*\\*"
       },
       {
-        "first_line": 37,
-        "last_line": 38,
-        "sha256": "2d46ea78adbadd979ffb82efe6dc98c43c8bfa07057d1b9d89e51cba8e0007e4",
+        "first_line": 32,
+        "last_line": 32,
+        "sha256": "864a0b1ea8f8ffa0a65814df72c0031b3c7c6d7053a9cf7f2eb5aa346e5976ab",
         "notice": "\\*\\*Step 5: Mark as Important\\*\\*"
       },
       {
-        "first_line": 40,
-        "last_line": 41,
-        "sha256": "5752f2db7f7b6c3e32ce45520ede5e9050e7ec0681f47c5170beb623bae93635",
+        "first_line": 34,
+        "last_line": 34,
+        "sha256": "68801bc8eba644f46347f2800483547340e21f744cd57dc1ed28d2f63df8a47a",
         "notice": "\\*\\*Step 6: Use Categories\\*\\*"
       },
       {
-        "first_line": 43,
-        "last_line": 44,
-        "sha256": "08ed7de224d454b931bdd9ee210c2923fcc1c92103bfaa16397118d956b273b1",
+        "first_line": 36,
+        "last_line": 36,
+        "sha256": "b69e69d829ce7b6bc2f6588e0c0b214eaf9d2b419474f389dd8292c60023eb1a",
         "notice": "\\*\\*Step 7: Apply Filter to Existing Emails\\*\\*"
       },
       {
-        "first_line": 46,
-        "last_line": 47,
-        "sha256": "d270caa0433bb733d40805fc07a85d21d9da4cf8982d828d60eb2c4d3fa62e03",
+        "first_line": 38,
+        "last_line": 38,
+        "sha256": "a1d87bbfec13db94c97931ec85efec88f0169142e36025fb44dbcb99e0f6f232",
         "notice": "\\*\\*Step 8: Review and Finalize\\*\\*"
-      }
-    ],
-    "2025-10-04-ai-super-agents-guide-2025": [
-      {
-        "first_line": 16,
-        "last_line": 16,
-        "sha256": "adb12bd34255d1bd7e47af9332be290bc33949dc72ce599b9bac12b0ac58974a",
-        "notice": "_Three screenshots of user accounts were removed from this article on 28 December 2026._"
-      },
-      {
-        "first_line": 31,
-        "last_line": 31,
-        "sha256": "b92fa5e0ed1d8a2da4e67c7796293bee147090ec7d9cf1b8cccbfdbf2bee8327"
-      },
-      {
-        "first_line": 39,
-        "last_line": 39,
-        "sha256": "569bd5becc88047549606bc9575013aa74f8990e3049e3f8086938c2a0649ca9"
       }
     ],
     "2025-07-12-claude-ai-no-code-app-revolution-2025": [

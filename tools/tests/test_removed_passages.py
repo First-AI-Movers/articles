@@ -16,6 +16,7 @@ import removed_passages as rp
 ARTICLES = Path(__file__).resolve().parents[2] / "articles"
 GUIDE = "2025-10-04-gmail-filter-setup-60-second-guide"
 GARMIN = "2025-07-10-unlocking-your-garmin-data-anyone-can-get-health-insigh"
+AGENTS = "2025-10-04-ai-super-agents-guide-2025"
 PARTNER = re.compile(r"[?&]pc=|partnerlinks|//pplx\.ai/|gamma\.app/signup|airtable\.com/invite|referral_?code|#via=|//try\.elevenlabs"
                      r"|/invitation[/?]|[?&]inv=|//amzn\.to/", re.I)
 TEXT = "one\ntwo\nadvert\nmore advert\nfive"
@@ -66,28 +67,35 @@ def test_the_closed_list_removes_the_share_adverts_and_nothing_else():
         assert [l for l in left if "An old paid advert was removed" not in l] == plain
 
 
-def test_the_guide_loses_its_pictures_and_video_links_and_keeps_every_step():
+def test_the_guide_loses_its_video_links_and_keeps_every_step():
     path = ARTICLES / GUIDE / "article.md"
     source, public = path.read_text(encoding="utf-8"), rl._read_public_article(path)
-    assert "loom.com" in source and source.count("media.beehiiv.com") == 9
+    assert "loom.com" in source and "media.beehiiv.com" not in source
     assert "loom.com" not in public and "media.beehiiv.com" not in public
     assert public.count("were removed on 28 December 2026 for privacy reasons") == 1
     for n in range(1, 9):
         assert public.count(f"Step {n}: ") == 1
 
 
-def test_a_privacy_removal_leaves_no_picture_and_the_words_as_they_were():
-    """The four pictures went out of the source itself (docs/ERRATA.md, the one exception).
+@pytest.mark.parametrize("folder,pictures_left,sha256", [
+    (GARMIN, 0, "b5b03a20055aadb764666dc2a172564aedde3959d1c15878b1c0dde1c50f6de1"),
+    (GUIDE, 0, "90c7ffa2572a37841ac5daf2f20be729a4a18bd697859f1dc737180739dd6d57"),
+    (AGENTS, 2, "c04958d6285f8fb23573679dda874f7e0ad671b4ac327096aac4203132c7f568"),
+])
+def test_a_privacy_removal_leaves_no_private_picture_and_the_words_as_they_were(folder, pictures_left, sha256):
+    """The pictures went out of the source itself (docs/ERRATA.md, the one exception).
 
-    The digest is the published text without those four lines. It never changes again.
+    The digest is the published text without those lines. It never changes again.
     """
+    source = (ARTICLES / folder / "article.md").read_text(encoding="utf-8")
+    assert len(re.findall(r"!\[|<img", source, re.I)) == pictures_left
+    assert hashlib.sha256(source.encode("utf-8")).hexdigest() == sha256
+    assert "Pictures removed for privacy" in [e["title"] for e in rl._parse_errata_for_article(folder)]
+
+
+def test_the_garmin_guide_needs_no_entry_in_the_list():
     path = ARTICLES / GARMIN / "article.md"
-    source = path.read_text(encoding="utf-8")
-    assert not re.search(r"!\[|<img|miro\.medium\.com", source, re.I)
-    assert hashlib.sha256(source.encode("utf-8")).hexdigest() == (
-        "b5b03a20055aadb764666dc2a172564aedde3959d1c15878b1c0dde1c50f6de1")
-    assert GARMIN not in rp.load_list() and rl._read_public_article(path) == source
-    assert "Pictures removed for privacy" in [e["title"] for e in rl._parse_errata_for_article(GARMIN)]
+    assert GARMIN not in rp.load_list() and rl._read_public_article(path) == path.read_text(encoding="utf-8")
 
 
 def test_a_partner_link_becomes_the_normal_page_and_the_text_says_so():
@@ -143,7 +151,7 @@ def test_no_article_goes_out_with_an_advert_link_or_a_signed_address():
 
 
 def test_listed_pictures_and_addresses_go_and_every_other_line_stays():
-    removed = {"2025-10-04-ai-super-agents-guide-2025": 3, "2025-07-12-claude-ai-no-code-app-revolution-2025": 1,
+    removed = {"2025-07-12-claude-ai-no-code-app-revolution-2025": 1,
                "2025-10-10-perplexity-ai-vs-google-2025-": 2, "2025-09-28-llm-limits-solved-": 1,
                "2025-07-14-beyond-prompts-": 1}
     listed = rp.load_list()
