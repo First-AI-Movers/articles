@@ -30,6 +30,10 @@ const key = (r) => { const u = new URL(typeof r === "string" ? r : r.url, ORIGIN
 const find = (entries, r, options) => entries.get(key(r)) || (options && options.ignoreSearch
   ? [...entries].filter(([k]) => k.split("?")[0] === key(r).split("?")[0]).map(([, v]) => v)[0] : undefined);
 const stores = new Map();
+// How each request treats the browser's own HTTP cache, in which the host lets a page live for ten minutes.
+const asked = [];
+const modeOf = (r, init) => (init && init.cache) || r.cache || "default";
+class Request { constructor(url, init) { this.url = new URL(url, ORIGIN).href; this.cache = modeOf({}, init); } }
 const store = (name) => {
   if (!stores.has(name)) stores.set(name, new Map());
   const entries = stores.get(name);
@@ -40,7 +44,7 @@ const store = (name) => {
       const same = (k) => k === key(r) || (options && options.ignoreSearch && k.split("?")[0] === key(r).split("?")[0]);
       return [...entries.keys()].filter(same).map((k) => entries.delete(k)).length > 0;
     },
-    addAll: async (urls) => urls.forEach((u) => entries.set(u, reply("INSTALLED " + u))),
+    addAll: async (urls) => urls.forEach((u) => { asked.push(modeOf(u)); entries.set(key(u), reply("INSTALLED " + key(u))); }),
   };
 };
 const caches = {
@@ -54,8 +58,9 @@ const caches = {
 const handlers = {};
 let network;
 const context = {
-  URL, Promise, Math, caches, setTimeout: (f, ms) => setTimeout(f, ms / 100),
-  fetch: async (r) => {
+  URL, Request, Promise, Math, caches, setTimeout: (f, ms) => setTimeout(f, ms / 100),
+  fetch: async (r, init) => {
+    asked.push(modeOf(r, init));
     if (network.offline) throw new TypeError("offline");
     if (network.slow) await new Promise((done) => setTimeout(done, 300));
     return reply("NETWORK " + key(r), network.status, network.type);
@@ -76,14 +81,16 @@ async function dispatch(type, extra) {
 }
 (async () => {
   await store("faim-sw-vold-precache").addAll(["/search.js"]);
+  asked.length = 0;
   await dispatch("install"); await dispatch("activate");
+  const installed = asked.splice(0);
   const answers = [];
   for (const visit of visits) {
     network = visit.network || {};
     const url = new URL(visit.url, ORIGIN).href;
     answers.push(await dispatch("fetch", { request: { method: "GET", mode: "no-cors", destination: "", ...visit, url } }));
   }
-  console.log(JSON.stringify({ answers, caches: await caches.keys(), stored: [...stores.values()].flatMap((e) => [...e.keys()]) }));
+  console.log(JSON.stringify({ answers, installed, asked, caches: await caches.keys(), stored: [...stores.values()].flatMap((e) => [...e.keys()]) }));
 })();
 """
 
@@ -114,6 +121,16 @@ def _page(url: str, **network) -> dict:
 @pytest.mark.parametrize("request_", CHANGING_FILES, ids=lambda r: r["url"])
 def test_the_network_wins_over_the_copy_from_the_first_visit(request_):
     assert _run(request_)["answers"] == [f"NETWORK {request_['url']}"]
+
+
+def test_the_copies_stored_at_install_time_come_from_the_server():
+    """The browser's own cache may hold a page for ten minutes; a page just replaced was stored as the new copy."""
+    assert set(_run(SCRIPT)["installed"]) == {"reload"}
+
+
+@pytest.mark.parametrize("request_", CHANGING_FILES, ids=lambda r: r["url"])
+def test_the_server_is_asked_whether_a_page_is_still_current(request_):
+    assert _run(request_)["asked"] == ["no-cache"]
 
 
 @pytest.mark.parametrize("request_", CHANGING_FILES, ids=lambda r: r["url"])

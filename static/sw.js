@@ -17,7 +17,7 @@
  * image or font changed under the same URL.
  */
 
-const CACHE_REVISION = "3";
+const CACHE_REVISION = "4";
 const NETWORK_WAIT_MS = 3000;
 
 const PRECACHE_URLS = [
@@ -62,7 +62,13 @@ self.addEventListener("install", function (event) {
     caches
       .open(PRECACHE)
       .then(function (cache) {
-        return cache.addAll(PRECACHE_URLS);
+        // "reload" goes past the browser's own HTTP cache: the host lets it keep a page for ten
+        // minutes, and an old copy from there would be stored as the new one.
+        return cache.addAll(
+          PRECACHE_URLS.map(function (url) {
+            return new Request(url, { cache: "reload" });
+          })
+        );
       })
       .then(function () {
         return self.skipWaiting();
@@ -185,7 +191,9 @@ function _storedCopy(request) {
 
 function _networkFirst(event, offlineFallback) {
   const request = event.request;
-  const network = fetch(request).then(function (response) {
+  // "no-cache" asks the server whether the browser's copy is still current (mostly a short 304),
+  // so a returning reader never gets a page that has been replaced.
+  const network = fetch(request, { cache: "no-cache" }).then(function (response) {
     event.waitUntil(_remember(request, response));
     return response;
   });
