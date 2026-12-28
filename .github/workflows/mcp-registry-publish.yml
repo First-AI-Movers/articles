@@ -96,22 +96,24 @@ jobs:
       - name: Read back the listing
         env:
           NAME: ${{ steps.server.outputs.name }}
+          VERSION: ${{ steps.server.outputs.version }}
           REMOTE: ${{ steps.server.outputs.remote }}
         run: |
           set -euo pipefail
-          # Registry search is retried a few times: a new entry can take a moment to appear.
-          count=0
+          # Reads this server's own entry. The organization may list other servers, so their number is not checked.
+          # Retried a few times: a new entry can take a moment to appear.
+          encoded="$(jq -rn --arg n "$NAME" '$n | @uri')"
+          listed=""
           for _ in 1 2 3 4 5 6; do
-            curl --fail --silent --show-error \
-              "$REGISTRY/v0/servers?search=first-ai-movers&limit=20" -o search.json
-            count="$(jq '[.servers[].server.name] | unique | length' search.json)"
-            [ "$count" -ge 1 ] && break
+            if curl --fail --silent --show-error "$REGISTRY/v0/servers/$encoded/versions/$VERSION" -o entry.json; then
+              listed="$(jq -r '.server | "\(.name) \(.version) \(.remotes[0].url)"' entry.json)"
+              break
+            fi
             sleep 10
           done
-          echo "registry entries for first-ai-movers: $count"
-          jq -r '.servers[].server | "\(.name) \(.version) \(.remotes[0].url)"' search.json
-          if [ "$count" != "1" ] || [ "$(jq -r '[.servers[].server.name] | unique | .[0]' search.json)" != "$NAME" ]; then
-            echo "::error title=READBACK_MISMATCH::expected exactly one entry named $NAME"
+          echo "registry entry: ${listed:-none}"
+          if [ "$listed" != "$NAME $VERSION $REMOTE" ]; then
+            echo "::error title=READBACK_MISMATCH::expected $NAME $VERSION at $REMOTE, read: ${listed:-none}"
             exit 1
           fi
           code="$(curl --silent --output /dev/null --write-out '%{http_code}' \
