@@ -14,6 +14,8 @@ import removed_passages as rp
 
 ARTICLES = Path(__file__).resolve().parents[2] / "articles"
 GUIDE = "2025-10-04-gmail-filter-setup-60-second-guide"
+GARMIN = "2025-07-10-unlocking-your-garmin-data-anyone-can-get-health-insigh"
+PARTNER = re.compile(r"[?&]pc=|partnerlinks|//pplx\.ai/|gamma\.app/signup|airtable\.com/invite|referral_?code|#via=|//try\.elevenlabs", re.I)
 TEXT = "one\ntwo\nadvert\nmore advert\nfive"
 
 
@@ -47,7 +49,7 @@ def test_a_list_with_overlapping_or_unordered_passages_is_refused(tmp_path, line
 
 
 def test_the_closed_list_removes_the_share_adverts_and_nothing_else():
-    listed = {f: p for f, p in rp.load_list().items() if f != GUIDE}
+    listed = {f: p for f, p in rp.load_list().items() if f not in (GUIDE, GARMIN)}
     assert len(listed) == 3
     for folder, passages in listed.items():
         source = (ARTICLES / folder / "article.md").read_text(encoding="utf-8")
@@ -58,7 +60,8 @@ def test_the_closed_list_removes_the_share_adverts_and_nothing_else():
         cut = {n for p in passages for n in range(p["first_line"], p["last_line"] + 1)}
         kept = [l for n, l in enumerate(source.split("\n"), 1) if n not in cut]
         left = rp.leave_out(folder, source).split("\n")
-        assert [l for l in left if "An old paid advert was removed" not in l] == kept
+        plain = rp.plain_links("\n".join(kept)).split("\n")  # one of them also has a partner link
+        assert [l for l in left if "An old paid advert was removed" not in l] == plain
 
 
 def test_the_guide_loses_its_pictures_and_video_links_and_keeps_every_step():
@@ -69,3 +72,32 @@ def test_the_guide_loses_its_pictures_and_video_links_and_keeps_every_step():
     assert public.count("were removed on 28 December 2026 for privacy reasons") == 1
     for n in range(1, 9):
         assert public.count(f"Step {n}: ") == 1
+
+
+def test_the_garmin_guide_loses_its_screenshots_and_nothing_else():
+    path = ARTICLES / GARMIN / "article.md"
+    source, public = path.read_text(encoding="utf-8"), rp.leave_out(GARMIN, path.read_text(encoding="utf-8"))
+    assert source.count("![](https://miro.medium.com/") == 4 and "miro.medium.com" not in public
+    assert public.count("Four screenshots of this guide were removed") == 1
+    words = lambda text: [l for l in text.split("\n") if l and "miro.medium.com" not in l and "Four screenshots" not in l]
+    assert words(public) == words(source)
+
+
+def test_a_partner_link_becomes_the_normal_page_and_the_text_says_so():
+    listed = {"notice": "_Replaced._", "normal_pages": {"https://a.example/join?pc=": "https://a.example/"}}
+    text = "Try [A](<https://a.example/join?pc=me&utm_source=x>), [A](https://a.example/join?pc=me) or [B](https://b.example/).\n"
+    assert rp.plain_links(text, listed) == (
+        "Try [A](<https://a.example/>), [A](https://a.example/) or [B](https://b.example/).\n\n_Replaced._\n")
+    assert rp.plain_links("[B](https://b.example/)\n", listed) == "[B](https://b.example/)\n"
+
+
+def test_no_article_goes_out_with_a_partner_link():
+    changed = 0
+    for path in ARTICLES.glob("*/article.md"):
+        source = path.read_text(encoding="utf-8", errors="replace")
+        public = rp.leave_out(path.parent.name, source)
+        assert not PARTNER.search(public), path.parent.name
+        has_link = bool(PARTNER.search(source))
+        assert public.count("The partner links in this article were replaced") == has_link
+        changed += has_link
+    assert changed == 22

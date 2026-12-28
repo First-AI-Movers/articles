@@ -7,9 +7,13 @@ representations leave these lines out; the source file stays as it is.
 
 Nothing here decides by itself what has to go. If the text at the named lines is
 not the text that was listed, the build stops.
+
+The same file names the partner links that the archive does not carry. Each one is
+replaced by the normal page of the provider, and the page says so in its last line.
 """
 import hashlib
 import json
+import re
 from pathlib import Path
 
 LIST_PATH = Path(__file__).resolve().parent / "removed_passages.json"
@@ -43,7 +47,7 @@ def leave_out(folder, md_text, articles=None):
     """
     passages = (load_list() if articles is None else articles).get(folder)
     if not passages:
-        return md_text
+        return plain_links(md_text)
     lines = md_text.split("\n")
     for p in reversed(passages):
         first, last = p["first_line"] - 1, p["last_line"]
@@ -51,4 +55,21 @@ def leave_out(folder, md_text, articles=None):
             raise RemovedPassageMismatch(
                 f"{folder}: lines {p['first_line']}-{p['last_line']} are not the listed text")
         lines[first:last] = [p["notice"]] if p.get("notice") else []
-    return "\n".join(lines)
+    return plain_links("\n".join(lines))
+
+
+def plain_links(md_text, partner_links=None):
+    """``md_text`` with each listed partner link replaced by the provider's normal page.
+
+    A text with such a link gets one closing line that says so. Any other text comes
+    back unchanged.
+    """
+    if partner_links is None:
+        partner_links = json.loads(LIST_PATH.read_text(encoding="utf-8"))["partner_links"]
+    replaced = 0
+    for start, normal_page in partner_links["normal_pages"].items():
+        md_text, n = re.subn(re.escape(start) + r"[^\s<>()\[\]\"]*", lambda _: normal_page, md_text)
+        replaced += n
+    if not replaced:
+        return md_text
+    return md_text.rstrip("\n") + "\n\n" + partner_links["notice"] + "\n"

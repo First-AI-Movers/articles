@@ -1,5 +1,19 @@
 {
-  "description": "Closed list of passages that the public archive leaves out: old paid adverts for shares, and pictures that show private data. Lines count from 1 in article.md. A notice stands in place of a passage. See docs/ERRATA.md.",
+  "description": "Closed list of passages that the public archive leaves out: old paid adverts for shares, and pictures that show private data. Partner links are replaced by the normal page of the provider. Lines count from 1 in article.md. A notice stands in place of a passage. See docs/ERRATA.md.",
+  "partner_links": {
+    "notice": "_The partner links in this article were replaced by links to the normal pages of the providers on 28 December 2026._",
+    "normal_pages": {
+      "https://www.make.com/en/register?pc=": "https://www.make.com/",
+      "https://n8n.partnerlinks.io/": "https://n8n.io/",
+      "https://gamma.app/signup?r=": "https://gamma.app/",
+      "https://airtable.com/invite/r/": "https://www.airtable.com/",
+      "https://perplexity.ai/pro?referral_code=": "https://www.perplexity.ai/",
+      "https://pplx.ai/": "https://www.perplexity.ai/",
+      "https://www.lovart.ai?referralCode=": "https://www.lovart.ai/",
+      "https://lovable.dev/#via=": "https://lovable.dev/",
+      "https://try.elevenlabs.io/": "https://elevenlabs.io/"
+    }
+  },
   "articles": {
     "2025-06-07-klarna-s-ai-reality-check-15b7": [
       {
@@ -94,6 +108,29 @@
         "last_line": 47,
         "sha256": "d270caa0433bb733d40805fc07a85d21d9da4cf8982d828d60eb2c4d3fa62e03",
         "notice": "\\*\\*Step 8: Review and Finalize\\*\\*"
+      }
+    ],
+    "2025-07-10-unlocking-your-garmin-data-anyone-can-get-health-insigh": [
+      {
+        "first_line": 14,
+        "last_line": 14,
+        "sha256": "c9eb2e2f701ace29bf74e47ecb4e4ea35d6340562e62c4bbb2338aa04a47a853",
+        "notice": "_Four screenshots of this guide were removed on 28 December 2026 for privacy reasons._"
+      },
+      {
+        "first_line": 40,
+        "last_line": 41,
+        "sha256": "dcc25cbe95a7e75dbab0de998bdea001ac6f89c193da199db737264fe0d6b0bf"
+      },
+      {
+        "first_line": 46,
+        "last_line": 47,
+        "sha256": "904f90ada9550575881537aa7d67fb1cf1ff2e62d6cb5846d27486a37d50266b"
+      },
+      {
+        "first_line": 50,
+        "last_line": 51,
+        "sha256": "0af9c3d6d64c0aeeda4826e88a5907ef29e225429cef5a7097b8e1f3a4e53124"
       }
     ]
   }
