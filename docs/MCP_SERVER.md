@@ -52,7 +52,7 @@ mcp-server/
 |---|---|---|
 | `corpus` | `firstaimovers://corpus` | Archive metadata (article count, date range, site URL) |
 | `article` | `firstaimovers://article/{slug}` | Individual article metadata |
-| `topic` | `firstaimovers://topic/{slug}` | Topic metadata (name, article count) |
+| `topic` | `firstaimovers://topic/{+slug}` | Topic metadata (name, article count) |
 
 ## Connecting a client
 

@@ -182,6 +182,36 @@ class TestArticlePages:
         assert "https://radar.firstaimovers.com/article-0" in topic_page
         assert "Read at Radar" in topic_page or "Read at" in topic_page
 
+    def test_article_card_without_topics_still_links_to_the_original(self, monkeypatch, tmp_path):
+        index = self._synthetic_index(1)
+        index["articles"][0]["topics"] = []
+        home = (self._run(monkeypatch, tmp_path, index) / "index.html").read_text(encoding="utf-8")
+        assert '<a class="cta" href="https://radar.firstaimovers.com/article-0"' in home
+
+    def test_home_modified_date_counts_a_later_correction(self, monkeypatch, tmp_path):
+        import rebuild_local as m
+        index = self._synthetic_index(1)
+        for errata, expected in (([], "2026-04-20"), ([{"date": "2026-12-27"}], "2026-12-27")):
+            monkeypatch.setattr(m, "_parse_errata_for_article", lambda folder, e=errata: [
+                {"type": "correction", "title": "A date", "description": "", "body": "", **x} for x in e])
+            home = (self._run(monkeypatch, tmp_path, index) / "index.html").read_text(encoding="utf-8")
+            assert f'"dateModified": "{expected}"' in home
+
+    def test_home_description_fits_a_search_result(self, monkeypatch, tmp_path):
+        home = (self._run(monkeypatch, tmp_path, self._synthetic_index(1)) / "index.html").read_text(encoding="utf-8")
+        text = re.search(r'<meta name="description" content="([^"]*)"', home)[1]
+        assert 120 <= len(text) <= 155
+
+    def test_summary_is_plain_text_without_markdown_escapes(self, monkeypatch, tmp_path):
+        import rebuild_local as m
+        (tmp_path / "a").mkdir()
+        (tmp_path / "a" / "article.md").write_text(
+            "\\## Overview \\*\\*Bold\\*\\* words end in STOP or NOT\\_EVALUABLE, for \\$5 and issue \\#7, in one paragraph that is long enough.\n",
+            encoding="utf-8")
+        monkeypatch.setattr(m, "ARTICLES_DIR", tmp_path)
+        assert m._own_summary("a", "T", "2026-01-01") == (
+            "Overview Bold words end in STOP or NOT_EVALUABLE, for $5 and issue #7, in one paragraph that is long enough.")
+
     # --- Feed stability ----------------------------------------------------
 
     def test_feed_urls_unchanged(self, monkeypatch, tmp_path):

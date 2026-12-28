@@ -57,7 +57,7 @@
     },
     {
       "name": "topic",
-      "uriTemplate": "firstaimovers://topic/{slug}",
+      "uriTemplate": "firstaimovers://topic/{+slug}",
       "mimeType": "application/json"
     }
   ],
