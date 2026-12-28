@@ -13,7 +13,7 @@ This repository is the **open-access archive of record for corrections and copie
 
 These rules must never be broken by any contribution:
 
-1. **Article text is immutable once published.** Do not edit `article.md` files after publication. Typos, corrections, and updates are handled by publishing a new article or by issuing a structured erratum (see Errata and corrections below).
+1. **Article text is immutable once published.** Do not edit `article.md` files after publication. Typos, corrections, and updates are handled by publishing a new article or by issuing a structured erratum (see Errata and corrections below). The one exception is a privacy removal, within the limits in [`docs/ERRATA.md`](docs/ERRATA.md#the-one-exception-a-privacy-removal).
 2. **Canonical URLs are permanent.** The `canonical_url` in `metadata.json` points to the primary publishing property (Radar, Insights, LinkedIn, etc.) and must never change.
 3. **Generated artifacts are never hand-edited.** `index.json`, `sitemap.xml`, `feed.xml`, `feed.json`, `llms-full.txt`, `llms-recent.txt`, and `README.md` stats patches are rebuilt by `tools/rebuild_local.py` only.
 4. **No secrets or private drafts.** Every folder under `articles/` is public. Do not commit API keys, `.env` files, or unpublished drafts.

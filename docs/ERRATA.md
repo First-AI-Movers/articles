@@ -8,7 +8,19 @@ Increase trust, scholarly posture, and editorial accountability. Readers can see
 
 ## Immutable article-body principle
 
-Article Markdown files (`articles/*/article.md`) are **never edited after publication**. This is a core archive invariant (see `CONTRIBUTING.md`). Errata live in a separate file per article and are rendered as an aside on the article page.
+Article Markdown files (`articles/*/article.md`) are **never edited after publication**, with the one exception below. This is a core archive invariant (see `CONTRIBUTING.md`). Errata live in a separate file per article and are rendered as an aside on the article page.
+
+### The one exception: a privacy removal
+
+Decided by the archive maintainers on 28 December 2026 (#423). GitHub shows every `article.md` as a public page of its own, so a passage that the website leaves out can still be read there. A picture or a line that shows the private data of a person may therefore be taken out of `article.md` itself, within these limits:
+
+- Only the lines with the private data go. Every other word, link and date stays the same.
+- The same pull request adds a published `editorial-note` to the errata of the article: what kind of thing was removed, and that the words are unchanged. If `tools/removed_passages.json` names the article for these lines, that entry goes too.
+- The note, the commit and the text of the pull request never repeat the private data, or the address of a picture.
+- A test in `tools/tests/test_removed_passages.py` pins the text that remains, so nothing comes back and nothing else changes.
+- The Git history is not rewritten. Older versions still carry the lines, so a privacy removal is not an erasure (see section 4 of [`INCIDENT_RESPONSE_RUNBOOK.md`](INCIDENT_RESPONSE_RUNBOOK.md)).
+
+A correction, a better wording or a commercial reason is never a privacy removal.
 
 ## When to issue an erratum
 

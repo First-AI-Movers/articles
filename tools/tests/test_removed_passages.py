@@ -1,5 +1,6 @@
 """Tests for removed_passages.py: the closed list of passages the archive leaves out."""
 
+import hashlib
 import json
 import re
 import sys
@@ -75,13 +76,18 @@ def test_the_guide_loses_its_pictures_and_video_links_and_keeps_every_step():
         assert public.count(f"Step {n}: ") == 1
 
 
-def test_the_garmin_guide_loses_its_screenshots_and_nothing_else():
+def test_a_privacy_removal_leaves_no_picture_and_the_words_as_they_were():
+    """The four pictures went out of the source itself (docs/ERRATA.md, the one exception).
+
+    The digest is the published text without those four lines. It never changes again.
+    """
     path = ARTICLES / GARMIN / "article.md"
-    source, public = path.read_text(encoding="utf-8"), rp.leave_out(GARMIN, path.read_text(encoding="utf-8"))
-    assert source.count("![](https://miro.medium.com/") == 4 and "miro.medium.com" not in public
-    assert public.count("Four screenshots of this guide were removed") == 1
-    words = lambda text: [l for l in text.split("\n") if l and "miro.medium.com" not in l and "Four screenshots" not in l]
-    assert words(public) == words(source)
+    source = path.read_text(encoding="utf-8")
+    assert not re.search(r"!\[|<img|miro\.medium\.com", source, re.I)
+    assert hashlib.sha256(source.encode("utf-8")).hexdigest() == (
+        "b5b03a20055aadb764666dc2a172564aedde3959d1c15878b1c0dde1c50f6de1")
+    assert GARMIN not in rp.load_list() and rl._read_public_article(path) == source
+    assert "Pictures removed for privacy" in [e["title"] for e in rl._parse_errata_for_article(GARMIN)]
 
 
 def test_a_partner_link_becomes_the_normal_page_and_the_text_says_so():
