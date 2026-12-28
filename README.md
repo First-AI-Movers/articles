@@ -3,7 +3,7 @@
   "@context": "https://schema.org",
   "@type": "CreativeWorkSeries",
   "name": "First AI Movers — Article Archive",
-  "description": "The canonical, open-access article archive of First AI Movers: 962 original articles on AI strategy, EU AI Act compliance, AI governance, agentic systems, and responsible AI adoption for European SMEs. Written by Dr. Hernani Costa, PhD.",
+  "description": "The open-access archive of record for corrections and copies of First AI Movers articles: 962 original articles on AI strategy, EU AI Act compliance, AI governance, agentic systems, and responsible AI adoption for European SMEs. Written by Dr. Hernani Costa, PhD.",
   "url": "https://github.com/First-AI-Movers/articles",
   "author": {
     "@type": "Person",
@@ -57,7 +57,7 @@
 [![Tests](https://github.com/First-AI-Movers/articles/actions/workflows/tests.yml/badge.svg)](https://github.com/First-AI-Movers/articles/actions/workflows/tests.yml)
 [![E2E](https://github.com/First-AI-Movers/articles/actions/workflows/e2e.yml/badge.svg)](https://github.com/First-AI-Movers/articles/actions/workflows/e2e.yml)
 
-> The canonical, open-access text archive of every article published by [First AI Movers](https://firstaimovers.com) — 962 original articles on AI strategy, EU AI Act compliance, AI governance, and responsible AI adoption for European businesses.
+> The open-access archive of record for corrections and copies of every article published by [First AI Movers](https://firstaimovers.com) — 962 original articles on AI strategy, EU AI Act compliance, AI governance, and responsible AI adoption for European businesses.
 
 All articles are written by **[Dr. Hernani Costa](https://drhernanicosta.com)**, PhD in Computational Linguistics, AI strategy consultant with 25+ years in technology, and founder of [First AI Movers](https://firstaimovers.com) and [Core Ventures](https://coreventures.xyz). Published under **[CC BY 4.0](LICENSE)** — free to read, cite, adapt, and redistribute with attribution.
 

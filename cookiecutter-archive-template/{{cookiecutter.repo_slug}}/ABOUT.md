@@ -1,6 +1,6 @@
 # About
 
-{{cookiecutter.project_name}} is the canonical article archive for {{cookiecutter.publisher_name}}.
+{{cookiecutter.project_name}} is the archive of record for corrections and copies of the articles of {{cookiecutter.publisher_name}}. The main version of each article is the page that the article itself names.
 
 ## Author
 

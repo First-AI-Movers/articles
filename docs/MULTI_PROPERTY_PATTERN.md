@@ -142,11 +142,11 @@ Each property is a fork of the archive pattern with its own:
 
 | Property | Scope | Decision |
 |---|---|---|
-| **First AI Movers** | AI strategy, EU AI Act, SME governance | **Stays here** — this is the canonical archive |
+| **First AI Movers** | AI strategy, EU AI Act, SME governance | **Stays here** — this is the archive of record for corrections and copies |
 | **Vos & Nos** | Dental AI, oral health technology | **Separate archive** — different audience, brand, domain |
 | **Desapega.nl** | Circular economy, marketplace sustainability | **Separate archive** — different industry, brand, domain |
 | **Core Ventures** | Corporate AI investment, venture strategy | **Separate archive** — different content scope and voice |
-| **Radar / Hashnode republications** | Same articles, different platform | **Not a new archive** — canonical stays here; republications point back |
+| **Radar / Hashnode republications** | Same articles, different platform | **Not a new archive** — each article's main version is the page it names; this archive records its corrections and copies |
 
 ## Starter template
 

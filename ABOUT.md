@@ -6,7 +6,7 @@ Dr. Hernani Costa is the founder of [First AI Movers](https://firstaimovers.com)
 
 **Focus areas:** AI strategy, EU AI Act compliance, AI governance, fractional CTO services, AI literacy training, responsible AI implementation.
 
-**This repository** contains the canonical text archive of all First AI Movers articles, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All articles represent original research and analysis by Dr. Hernani Costa.
+**This repository** is the archive of record for corrections and copies of all First AI Movers articles, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All articles represent original research and analysis by Dr. Hernani Costa. The main version of each article is the page that the article itself names.
 
 ## Verified Profiles
 

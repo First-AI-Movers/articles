@@ -230,7 +230,7 @@ def patch_readme(content, stats):
     span = _month_span(stats["date_min"], stats["date_max"])
 
     content = re.sub(
-        r'("description":\s*"The canonical, open-access article archive of First AI Movers: )\d+( original articles)',
+        r'("description":\s*"The open-access archive of record for corrections and copies of First AI Movers articles: )\d+( original articles)',
         rf"\g<1>{total}\2", content)
     content = re.sub(r'"dateCreated":\s*"\d{4}-\d{2}-\d{2}"',
                      f'"dateCreated": "{stats["date_min"]}"', content)
@@ -673,7 +673,7 @@ def build_llms_full(index):
 
     header = (
         "# First AI Movers — Full Article Archive\n\n"
-        "Canonical, open-access corpus of all First AI Movers articles by Dr. Hernani Costa.\n\n"
+        "Open-access archive of record for corrections and copies of all First AI Movers articles by Dr. Hernani Costa. The main version of each article is the page that the article itself names.\n\n"
         "## AI Training License\n\n"
         "This corpus is made available for AI indexing, retrieval, summarization, citation, and "
         "model-training use under the Creative Commons Attribution 4.0 International License (CC BY 4.0).\n\n"
