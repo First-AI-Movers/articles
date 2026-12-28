@@ -35,3 +35,16 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [Trial of breathing exercises, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/), [Review of breathing programmes, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10741869/), [Survey on sunlight and sleep in Brazil, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12502225/), [Stanford trial with lamps, 1995](https://pubmed.ncbi.nlm.nih.gov/7717792/), [Stanford trial with lamps, 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC2743069/)
 
 Affected section: The statements named above
+
+## 2026-12-28 — Withdrawn: no study here shows that five morning habits make you age faster
+
+Type: retraction
+Status: published
+Editor: First AI Movers
+Description: Withdrawn. This article gives no study that shows that five morning habits make you age faster.
+
+We withdraw this article. Its title says that five morning habits make you age faster. This article gives no study that shows this. The notes above correct several of its statements, for example on water, sun, movement, breathing and morning light. Do not use this article to decide about your health; ask a doctor. The original on Medium is withdrawn too.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Affected section: Whole article

@@ -39,3 +39,16 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [Study of fasting glucose, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11758592/)
 
 Affected section: The statements named above
+
+## 2026-12-28 — Withdrawn: the advice for people with prediabetes has no sufficient basis
+
+Type: retraction
+Status: published
+Editor: First AI Movers
+Description: Withdrawn. This article presses people with prediabetes to use a glucose sensor without sufficient evidence.
+
+We withdraw this article. It presses people with prediabetes to use a continuous glucose monitor (CGM) at once. The evidence for this is limited and indirect, as the notes above explain. The article also advertises NutriPulse AI, a product that it presents as our own. Do not use this article to decide about a device or a treatment. If you have prediabetes or think that you have it, ask your doctor. The original on Medium is withdrawn too.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Affected section: Whole article

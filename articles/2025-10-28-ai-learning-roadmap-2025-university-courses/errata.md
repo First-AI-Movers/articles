@@ -19,3 +19,15 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [Study of 4,867 developers](https://www.microsoft.com/en-us/research/publication/the-effects-of-generative-ai-on-high-skilled-work-evidence-from-three-field-experiments-with-software-developers/), [Deloitte Switzerland](https://www.deloitte.com/ch/en/about/press-room/ai-study-almost-half-of-all-employees-are-worried-about-losing-their-jobs.html), [Deloitte, Academy for AI](https://www.deloitte.com/us/en/services/consulting/services/academy-for-ai.html), [McKinsey on digital skills](https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/we-are-all-techies-now-digital-skill-building-for-the-future)
 
 Affected section: The statements named above
+
+## 2026-12-28 — No record for the number of our readers
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article describes the readers of our newsletter with the words "5,000+ executives". We have no record that proves this for that time: not the number, and not who the readers were. We withdraw it.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Affected section: The statements named above
