@@ -1,5 +1,6 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+import { ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import {
   archive,
@@ -10,13 +11,24 @@ import {
 } from "./archive.js";
 import { searchArticles } from "./search.js";
 import { handleAsk } from "./ask.js";
-import { fetchFullText, FULL_TEXT_MAX_CHARS } from "./fulltext.js";
+import { correctionOf, fetchFullText, FULL_TEXT_MAX_CHARS } from "./fulltext.js";
 import type { ArticleRecord } from "./archive.js";
 
 /** Full-text fields for get_article: the bounded page, or why it is missing. */
 async function fullTextFields(article: ArticleRecord, env: Record<string, unknown>, offset: number) {
   const result = await fetchFullText(article, env, offset);
-  return result.ok ? { full_text: result.page } : { full_text_error: result.error };
+  if (!result.ok) return { full_text_error: result.error };
+  const correction = correctionOf(article, result.page.local_url);
+  return { full_text: correction ? { correction, ...result.page } : result.page };
+}
+
+/** The slug in a resource address. Topic slugs can hold a slash (`ai-ci/cd`), sent as it is or as `%2F`. */
+function slugFrom(value: string | string[]): string {
+  try {
+    return decodeURIComponent(String(value));
+  } catch {
+    return "";
+  }
 }
 
 function createServer(env: Record<string, unknown>) {
@@ -299,21 +311,17 @@ function createServer(env: Record<string, unknown>) {
   // Resource: individual article
   server.resource(
     "article",
-    "firstaimovers://article/{slug}",
-    async (uri) => {
-      const uriStr = typeof uri === "string" ? uri : uri.toString();
-      const match = /^firstaimovers:\/\/article\/(.+)$/.exec(uriStr);
-      const slug = match ? match[1] : "";
+    new ResourceTemplate("firstaimovers://article/{slug}", { list: undefined }),
+    async (uri, variables) => {
+      const slug = slugFrom(variables.slug);
       const article = getArticleBySlug(slug);
       if (!article) {
-        return {
-          contents: [],
-        };
+        throw new McpError(ErrorCode.InvalidParams, `Resource ${uri.toString()} not found`);
       }
       return {
         contents: [
           {
-            uri: `firstaimovers://article/${slug}`,
+            uri: uri.toString(),
             mimeType: "application/json",
             text: JSON.stringify(
               {
@@ -338,21 +346,17 @@ function createServer(env: Record<string, unknown>) {
   // Resource: topic
   server.resource(
     "topic",
-    "firstaimovers://topic/{slug}",
-    async (uri) => {
-      const uriStr = typeof uri === "string" ? uri : uri.toString();
-      const match = /^firstaimovers:\/\/topic\/(.+)$/.exec(uriStr);
-      const slug = match ? match[1] : "";
+    new ResourceTemplate("firstaimovers://topic/{+slug}", { list: undefined }),
+    async (uri, variables) => {
+      const slug = slugFrom(variables.slug);
       const topic = getTopicBySlug(slug);
       if (!topic) {
-        return {
-          contents: [],
-        };
+        throw new McpError(ErrorCode.InvalidParams, `Resource ${uri.toString()} not found`);
       }
       return {
         contents: [
           {
-            uri: `firstaimovers://topic/${slug}`,
+            uri: uri.toString(),
             mimeType: "application/json",
             text: JSON.stringify(
               {

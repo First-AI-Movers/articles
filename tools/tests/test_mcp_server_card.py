@@ -42,7 +42,7 @@ def test_server_card_tools_and_resources_match_mcp_worker():
     assert card_tools == worker_tools
     assert len(card_tools) >= 5
 
-    worker_resources = re.findall(r'server\.resource\(\s*"([a-z0-9_]+)",\s*"([^"]+)"', worker_src)
+    worker_resources = re.findall(r'server\.resource\(\s*"([a-z0-9_]+)",\s*(?:new ResourceTemplate\()?"([^"]+)"', worker_src)
     card_resources = [
         (r["name"], r.get("uri") or r.get("uriTemplate"))
         for r in card["resources"]
