@@ -28,7 +28,7 @@ Dr. Hernani Costa is the founder of [First AI Movers](https://firstaimovers.com)
 
 ## Affiliations
 
-- First AI Movers — AI intelligence platform for 8,000+ executives and founders
+- First AI Movers — AI intelligence platform for executives and founders
 - Core Ventures — AI governance and strategy studio for European SMEs
 - CISUC, University of Coimbra — Computational systems research
 - LexiTrad — International Spanish Research Group

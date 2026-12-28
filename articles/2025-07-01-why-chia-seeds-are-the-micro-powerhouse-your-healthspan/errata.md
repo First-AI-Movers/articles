@@ -19,3 +19,16 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [USDA FoodData Central](https://fdc.nal.usda.gov/food-details/170554/nutrients), [European Medicines Agency on ispaghula husk](https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-plantago-ovata-forssk-seminis-tegumentum_en.pdf), [Memorial Sloan Kettering on chia](https://www.mskcc.org/cancer-care/integrative-medicine/herbs/chia), [Analysis of trials, 2024](https://pubmed.ncbi.nlm.nih.gov/39299654/), [Analysis of trials with overweight people, 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11406937/)
 
 Affected section: The statements named above
+
+## 2026-12-28 — Withdrawn: no study here shows that chia seeds bring more healthy years
+
+Type: retraction
+Status: published
+Editor: First AI Movers
+Description: Withdrawn. This article gives no study that shows that chia seeds bring more healthy years.
+
+We withdraw this article. Its title says that your healthspan, the healthy years of your life, demands chia seeds. This article gives no study that shows that chia brings more healthy years. The note above corrects several of its statements on nutrients, sugar, medicines and blood fats. The word "water" in this article links to "This 60-Second Morning Habit Could Add 10 Years to Life", which we have withdrawn. Do not use this article to decide about your food or your medicines. If you take medicine, ask your doctor or pharmacist. The original on Medium is withdrawn too.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Affected section: Whole article

@@ -106,7 +106,7 @@
     {"@type": "Organization", "@id": "https://www.desapega.nl/#organization", "name": "Desapega", "url": "https://www.desapega.nl", "sameAs": ["https://www.linkedin.com/company/desapega-nl"]}
   ],
   "affiliation": [
-    {"@type": "Organization", "name": "First AI Movers", "url": "https://www.firstaimovers.com", "description": "Daily AI intelligence for 8,000+ executives and founders", "foundingDate": "2025"},
+    {"@type": "Organization", "name": "First AI Movers", "url": "https://www.firstaimovers.com", "description": "Daily AI intelligence for executives and founders", "foundingDate": "2025"},
     {"@type": "Organization", "name": "Core Ventures", "url": "https://coreventures.xyz", "description": "AI governance and strategy studio for European SMEs", "foundingDate": "2025", "areaServed": ["NL", "EU"]},
     {"@type": "Organization", "name": "Desapega", "url": "https://www.desapega.nl", "description": "The operating system for the expats experience in the Netherlands (Food, Education and Community)", "foundingDate": "2024", "areaServed": ["NL"]},
     {"@type": "Organization", "name": "Tarucca", "url": "https://www.tarucca.com", "description": "Intelligence for critical assets in renewable energy"},

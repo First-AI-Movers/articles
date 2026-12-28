@@ -27,3 +27,16 @@ The article text is kept unchanged, as part of the archive's record.
 Sources: [CGM in children in hospital](https://pubmed.ncbi.nlm.nih.gov/40708187/), [CGM in adults](https://pubmed.ncbi.nlm.nih.gov/35157505/), [Comparison of 18 meter systems](https://pubmed.ncbi.nlm.nih.gov/32814455/), [GluFormer, preprint](https://arxiv.org/abs/2408.11876), [US safety information for FreeStyle Libre](https://www.freestyle.abbott/us-en/safety-information.html), [NIDDK on low blood glucose](https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia), [CGM checks in hospital patients](https://pmc.ncbi.nlm.nih.gov/articles/PMC11417271/)
 
 Affected section: The statements named above
+
+## 2026-12-28 — Withdrawn: the linked study does not support the accuracy figures
+
+Type: retraction
+Status: published
+Editor: First AI Movers
+Description: Withdrawn. The study that this article links does not support its figures on the accuracy of glucose sensors and meters.
+
+We withdraw this article. Its figures on the accuracy of glucose sensors (CGM) and fingerstick meters do not match the results of the study that it links, as the note above explains. The article also advertises packages from nutripulse.ai, which we presented as our own. One of them includes pills. We have no evidence that these packages or pills help with glucose. On 28 December 2026, the website was not available. Do not use this article to decide about a treatment. When two readings differ, follow the instructions of your device and the instructions that your doctor has already given you. The note above says when not to wait for an answer. The original on Medium is withdrawn too.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Affected section: Whole article
