@@ -31,6 +31,7 @@ from xml.etree.ElementTree import Element, SubElement, register_namespace, tostr
 import assess_locales
 import demo_guides
 import machine_view
+import removed_passages
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_DIR = REPO_ROOT / "articles"
@@ -415,7 +416,8 @@ def _read_public_article(md_path):
         canonical_url = meta.get("canonical_url", "") if isinstance(meta, dict) else ""
     except (OSError, ValueError):
         canonical_url = ""
-    return machine_view.public_markdown(md_path.read_text(encoding="utf-8", errors="replace"), canonical_url)
+    text = removed_passages.leave_out(md_path.parent.name, md_path.read_text(encoding="utf-8", errors="replace"))
+    return machine_view.public_markdown(text, canonical_url)
 
 
 def _strip_front_matter(text):
