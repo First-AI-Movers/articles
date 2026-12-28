@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "slug": "archive-demos",
+    "title": "Try the three free archive demos",
+    "summary": "Six steps: ask the archive a question and open its sources, connect Claude Code to the archive, and assess one workflow. The film has captions in the picture and no voice.",
+    "made_from": "First AI Movers Archive 1.0.0",
+    "made_from_url": "https://articles.firstaimovers.com/demos/",
+    "made_on": "28 December 2026"
+  }
+]

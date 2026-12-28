@@ -1,0 +1,272 @@
+{
+  "adapter": "playwright",
+  "app_name": "First AI Movers Archive",
+  "app_version": "1.0.0",
+  "artifacts": {
+    "guide_html": {
+      "bytes": 1226444,
+      "path": "sop-manual.html",
+      "sha256": "894d25bbf1ba103babab1edf08708f45ac724f39a47e1ffb640114d46fbe8cb9"
+    },
+    "guide_text": {
+      "bytes": 6974,
+      "path": "guide.json",
+      "sha256": "93b589524423353e5da165b4e0fb739ff9e6533ed9868bfef51f2c7ea92eb819"
+    },
+    "pdf": {
+      "bytes": 769049,
+      "path": "guide-v1.0.0.pdf",
+      "sha256": "c483b83d008c156157bf31797933db5824226532810c8f560eb817f372a1a3a4"
+    },
+    "poster": {
+      "bytes": 132886,
+      "path": "poster.png",
+      "sha256": "07fb6700c2a2de4bd9a3267a1d404a4b325f14a268b72ef4223072fe4498dbde"
+    },
+    "subtitles_srt": {
+      "bytes": 809,
+      "path": "walkthrough-v1.0.0.srt",
+      "sha256": "a1685235b7054541d66ab13cbe60dc7098c2aa4dc5b75245614eff31fd7958ce"
+    },
+    "subtitles_vtt": {
+      "bytes": 817,
+      "path": "walkthrough-v1.0.0.vtt",
+      "sha256": "d0a1e5e3be5b9996dab2d521ce87c04415db5251e439cb15c55b264e90fe54e7"
+    },
+    "video": {
+      "bytes": 2401074,
+      "path": "walkthrough-v1.0.0.mp4",
+      "sha256": "531bd16f1572f1eed7e4dfcf881bed6e42890bddaedb318590a3e947fd33644d"
+    }
+  },
+  "bundle_sha256": "96b8a3076d26a229be83ac068a3547bcd44c77c83e00604f8b3be9b3928b8a71",
+  "capture_spec_sha256": "19abb92fbfab391d7c11f252c7babe41a640c3a26c61b5a22f75816c06b302ed",
+  "customer_files": [
+    "guide-v1.0.0.pdf",
+    "walkthrough-v1.0.0.mp4"
+  ],
+  "customer_ready": true,
+  "pdf_engine": "chromium",
+  "privacy": {
+    "declared_regions_blurred": 0,
+    "pixel_ocr": "NOT_PERFORMED",
+    "raw_release": "LOCAL_PROVENANCE_ONLY",
+    "screen_texts_scanned": 159,
+    "text_scan": "PASS"
+  },
+  "provenance": {
+    "build_id": "5b6a0ff0bf5e",
+    "capture_revision": "articles-demos-v3",
+    "platform": "web",
+    "source_commit": "bf6f66ed629abde997a1760bbda06c09e58a395b",
+    "source_tag": "main"
+  },
+  "provenance_sha256": "3dc27a22f7b9797aa1328228bd0b4cb41fa4905a32e7651c33d6b44cd1f92fea",
+  "quality": {
+    "blank_frame_check": "PASS",
+    "metadata_strip_verify": "PASS_DERIVATIVES",
+    "raw_preservation": "BYTE_IDENTICAL",
+    "readability": "PASS"
+  },
+  "release_build": {
+    "build_sha256": "98d565c71d89d567a8de9ec415793d77291b38aaf46d57b2050ede7ccada051a",
+    "version_code": "5b6a0ff0bf5e",
+    "version_name": "1.0.0"
+  },
+  "release_stamp": "main; commit bf6f66ed629abde997a1760bbda06c09e58a395b; web build 5b6a0ff0bf5e; capture articles-demos-v3",
+  "schema": "user-guide-manifest/v1",
+  "status": "SUCCESS",
+  "steps": [
+    {
+      "adapter": "playwright",
+      "annotated": "steps/001-open-demos-annotated.png",
+      "annotated_sha256": "30d3c80d5a3ee72308f64036d6f5a6190b7c3016e16245ae149798f5bb777f33",
+      "blur_regions": [],
+      "callout": {
+        "contrast_ratio": 6.57,
+        "font_px": 84,
+        "radius_px": 80
+      },
+      "clean": "steps/001-open-demos-clean.png",
+      "clean_sha256": "dd9c9d3dbf8ebf86fbd7a4888e546134f86019c99b4852fc186e76e9fb84ad3a",
+      "height": 1600,
+      "id": "open-demos",
+      "pixel_target": {
+        "x": 503,
+        "y": 783
+      },
+      "raw": "raw/001-open-demos.png",
+      "raw_sha256": "123121ade72d44eb5382756ea65bd2829233121968b7860e9d6d56398c7d9b19",
+      "screen_texts_scanned": 25,
+      "source_sha256": "123121ade72d44eb5382756ea65bd2829233121968b7860e9d6d56398c7d9b19",
+      "target_bounds": [
+        600,
+        783,
+        1960,
+        835
+      ],
+      "target_label": "Ask the archive",
+      "width": 2560
+    },
+    {
+      "adapter": "playwright",
+      "annotated": "steps/002-ask-question-annotated.png",
+      "annotated_sha256": "882a5d4e60e6e2d24329ef027f631be0142635d05dc56fcc5263e254ec7f7f21",
+      "blur_regions": [],
+      "callout": {
+        "contrast_ratio": 6.57,
+        "font_px": 84,
+        "radius_px": 80
+      },
+      "clean": "steps/002-ask-question-clean.png",
+      "clean_sha256": "42b20efdce6ee25cb3d3ad4afef2af80ce4f978b71183822e1db0cf163f812de",
+      "height": 1600,
+      "id": "ask-question",
+      "pixel_target": {
+        "x": 503,
+        "y": 837
+      },
+      "raw": "raw/002-ask-question.png",
+      "raw_sha256": "e6c748ef469ea1f8ee1846ae40ac807537829cd23c4023a90704a44ba5ee4c6e",
+      "screen_texts_scanned": 26,
+      "source_sha256": "e6c748ef469ea1f8ee1846ae40ac807537829cd23c4023a90704a44ba5ee4c6e",
+      "target_bounds": [
+        600,
+        837,
+        733,
+        916
+      ],
+      "target_label": "The Ask button",
+      "width": 2560
+    },
+    {
+      "adapter": "playwright",
+      "annotated": "steps/003-read-citations-annotated.png",
+      "annotated_sha256": "6a76dfca8bbad1111a9b1b517c4178bfda8954687abc78f163c33120e316a520",
+      "blur_regions": [],
+      "callout": {
+        "contrast_ratio": 6.57,
+        "font_px": 84,
+        "radius_px": 80
+      },
+      "clean": "steps/003-read-citations-clean.png",
+      "clean_sha256": "873777ad3e472aeabd3445ce07d21b19b23394c8ac38f0a95b743ebff08167a1",
+      "height": 1600,
+      "id": "read-citations",
+      "pixel_target": {
+        "x": 503,
+        "y": 328
+      },
+      "raw": "raw/003-read-citations.png",
+      "raw_sha256": "dc9c3698c2c40e94f4297551eaa0458966a27fbe80c6cafc922ff4dd4c43467c",
+      "screen_texts_scanned": 24,
+      "source_sha256": "dc9c3698c2c40e94f4297551eaa0458966a27fbe80c6cafc922ff4dd4c43467c",
+      "target_bounds": [
+        600,
+        328,
+        826,
+        366
+      ],
+      "target_label": "The link to the article",
+      "width": 2560
+    },
+    {
+      "adapter": "playwright",
+      "annotated": "steps/004-connect-mcp-annotated.png",
+      "annotated_sha256": "f43066ee8c7fedccefd0ee09928629364a3460a1aa832d152f5e0de434660966",
+      "blur_regions": [],
+      "callout": {
+        "contrast_ratio": 6.57,
+        "font_px": 84,
+        "radius_px": 80
+      },
+      "clean": "steps/004-connect-mcp-clean.png",
+      "clean_sha256": "24275cf615e08a9b3de6c2690ffdde1d4ea7db1f7756253ac59cde590ed5051b",
+      "height": 1600,
+      "id": "connect-mcp",
+      "pixel_target": {
+        "x": 2057,
+        "y": 421
+      },
+      "raw": "raw/004-connect-mcp.png",
+      "raw_sha256": "c53b2c29f6e5a92848fbf3ca0d5b12e636b9899ae31c759112558c09bd5ecae1",
+      "screen_texts_scanned": 25,
+      "source_sha256": "c53b2c29f6e5a92848fbf3ca0d5b12e636b9899ae31c759112558c09bd5ecae1",
+      "target_bounds": [
+        680,
+        421,
+        1960,
+        532
+      ],
+      "target_label": "The Claude Code command",
+      "width": 2560
+    },
+    {
+      "adapter": "playwright",
+      "annotated": "steps/005-answer-questions-annotated.png",
+      "annotated_sha256": "abc285efe086ed6ceb96e8f0e3a0592b8d86917e2cc5f6f323e6871e4767b585",
+      "blur_regions": [],
+      "callout": {
+        "contrast_ratio": 6.57,
+        "font_px": 84,
+        "radius_px": 80
+      },
+      "clean": "steps/005-answer-questions-clean.png",
+      "clean_sha256": "88d6fc48867a64ab4270c913ead885a9e57d42620f6c4727568fc0ee79f6eefa",
+      "height": 1600,
+      "id": "answer-questions",
+      "pixel_target": {
+        "x": 503,
+        "y": 903
+      },
+      "raw": "raw/005-answer-questions.png",
+      "raw_sha256": "28f167e2c76e948699cb766cd4b5b47bbdda59fd90036a5b3cae958efbeb15d9",
+      "screen_texts_scanned": 31,
+      "source_sha256": "28f167e2c76e948699cb766cd4b5b47bbdda59fd90036a5b3cae958efbeb15d9",
+      "target_bounds": [
+        600,
+        903,
+        905,
+        945
+      ],
+      "target_label": "Show recommendation",
+      "width": 2560
+    },
+    {
+      "adapter": "playwright",
+      "annotated": "steps/006-download-record-annotated.png",
+      "annotated_sha256": "cae30bc4209a25a1210caa00e57354324333fa029dee3d949d8a9a08dff81a0d",
+      "blur_regions": [],
+      "callout": {
+        "contrast_ratio": 6.57,
+        "font_px": 84,
+        "radius_px": 80
+      },
+      "clean": "steps/006-download-record-clean.png",
+      "clean_sha256": "3ebf5bc34e785f187d1b472645eaabf35d86cd7926e5ff464641944e79117b31",
+      "height": 1600,
+      "id": "download-record",
+      "pixel_target": {
+        "x": 543,
+        "y": 812
+      },
+      "raw": "raw/006-download-record.png",
+      "raw_sha256": "19add3978e614c260d970fd1f82726bf7e4856855e153b2fde2a8f1ecc34fb52",
+      "screen_texts_scanned": 28,
+      "source_sha256": "19add3978e614c260d970fd1f82726bf7e4856855e153b2fde2a8f1ecc34fb52",
+      "target_bounds": [
+        640,
+        812,
+        994,
+        854
+      ],
+      "target_label": "Download one-page record",
+      "width": 2560
+    }
+  ],
+  "version_stamp": "First AI Movers Archive 1.0.0",
+  "video_duration_s": 38.246,
+  "video_mode": "screen-recorded",
+  "video_orientation": "landscape",
+  "video_resolution": "1920x1080"
+}

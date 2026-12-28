@@ -131,6 +131,8 @@ def test_page_and_markdown_show_the_same_guide(shelf):
         assert f"../guides/sample-tool/{name}" in page
         assert f"https://example.org/guides/sample-tool/{name}" in text
     assert 'kind="captions"' in page and 'preload="none"' in page
+    # The films carry their captions in the picture; a track that starts by itself shows every line twice.
+    assert "walkthrough.vtt\">" in page
     assert "Check a &lt;sample&gt;" in page and "Check a <sample>" not in page
     assert r"sample-tool \[1.0\]" in text
 
