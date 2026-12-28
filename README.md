@@ -129,7 +129,7 @@ See [ABOUT.md](ABOUT.md) and [hernanicosta.json](hernanicosta.json) for full str
 
 | Platform | URL | What It Covers |
 |---|---|---|
-| **Newsletter** | [firstaimovers.com](https://firstaimovers.com) | Daily briefings at 6:00 AM CET |
+| **Newsletter** | [firstaimovers.com](https://firstaimovers.com) | Newsletter archive (new subscriptions are paused) |
 | **Radar** | [radar.firstaimovers.com](https://radar.firstaimovers.com) | Technical deep-dives, tool analysis, architecture reviews |
 | **Insights** | [insights.firstaimovers.com](https://insights.firstaimovers.com) | Long-form technical articles |
 | **Podcast** | [Spotify](https://open.spotify.com/show/5HX1cZF7Ojikm2VWcAzTnt) | Weekly AI breakthroughs and trends |
