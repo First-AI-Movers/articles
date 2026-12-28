@@ -74,9 +74,18 @@ def test_a_partner_link_needs_a_line_at_the_top(url):
     assert _found(f"Try [it]({url}).\n\n{'word ' * 200}\n\nThis article contains affiliate links.") != []
 
 
+def test_every_known_partner_link_is_seen():
+    assert rules.KNOWN_PARTNER_LINKS
+    for start in rules.KNOWN_PARTNER_LINKS:
+        assert rules.is_partner_link(start + "x1")
+    assert rules.is_partner_link("https://other.example/?referralCode=x1")
+
+
 def test_a_branch_name_or_a_campaign_tag_is_no_partner_link():
     assert not rules.is_partner_link("https://github.com/a/b/blob/x?ref=main")
     assert not rules.is_partner_link("https://example.org/?utm_source=news")
+    assert not rules.is_partner_link("https://lovable.dev/")
+    assert not rules.is_partner_link("https://n8n.io/pricing")
 
 
 def test_pictures_need_a_person():

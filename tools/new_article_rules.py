@@ -49,7 +49,10 @@ OWN_PRICE = re.compile(r"\bour (?:own )?(?:prices?|fees?|rates?)\b", re.I)
 OWN_HOSTS = ("firstaimovers.com", "drhernanicosta.com")
 
 PARTNER_KEYS = {"via", "aff", "aff_id", "affiliate", "affiliate_id", "fpr", "fp_ref", "ref",
-                "referral", "referral_code", "partner", "a_aid", "tap_a", "tap_s"}
+                "referral", "referral_code", "referralcode", "partner", "a_aid", "tap_a", "tap_s"}
+# The forms that our own articles have used; the site replaces each by the normal page.
+KNOWN_PARTNER_LINKS = tuple(json.loads((Path(__file__).resolve().parent / "removed_passages.json")
+                                       .read_text(encoding="utf-8"))["partner_links"]["normal_pages"])
 DISCLOSURE = re.compile(r"\b(?:partner|affiliate|referral) links?\b", re.I)
 DISCLOSURE_WITHIN = 600
 
@@ -86,7 +89,10 @@ def _numbers(block):
 
 
 def is_partner_link(url):
-    """Whether a link carries a partner code in its query or fragment."""
+    """Whether a link is a known partner link, or carries a partner code in its query or
+    fragment."""
+    if url.startswith(KNOWN_PARTNER_LINKS):
+        return True
     try:
         parts = urlsplit(url)
     except ValueError:

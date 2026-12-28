@@ -75,6 +75,8 @@ A notice at the top of the article page names each published entry and links to 
 
 An old paid advert, or a picture that shows private data, can be left out of every public representation: `tools/removed_passages.json` names the passage by article, lines and SHA-256, the page says in one line what was removed, the `article.md` stays unchanged, and the build stops if the text does not match.
 
+The archive carries no partner links. The same file names them; every public representation links to the normal page of the provider instead, and the page says so in its last line.
+
 A published `correction` or `retraction` also marks the description of the article wherever it stands without the page: topic pages, feeds, `index.json`, the `llms-*.txt` files and the search data. The mark is "Corrected", the date and the title of the entry. For a withdrawn article it is "Retracted"; a retraction comes before every correction of the same article. The `article.md` stays unchanged.
 
 ## Review process
