@@ -460,7 +460,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-18-opencode-minimax-m25-claude-code-alternative-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/opencode-minimax-m25-claude-code-alternative-2026/index.md
 - Topics: developer-tools, ai-automation, company-tech-strategy, digital-transformation, business-automation
-- Summary: OpenCode with MiniMax M2.5 delivers 80.2% SWE-Bench at 1/15 the cost of Claude Opus. Setup guide, routing strategy, and honest comparison for power users.
+- Summary: Corrected 2026-12-28 (Do not run the two commands with @anthropic packages; prices and scores are wrong): OpenCode with MiniMax M2.5 delivers 80.2% SWE-Bench at 1/15 the cost of Claude Opus. Setup guide, routing strategy, and honest comparison for power users.
 
 ## Why Agentic AI Pilots Die at Production: The Implementation Layer No Vendor Replaces
 - Date: 2026-05-18
@@ -1140,7 +1140,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-23-shadow-ai-financial-services-governance-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/shadow-ai-financial-services-governance-european-smes-2026/index.md
 - Topics: Shadow AI, AI Governance, Fintech AI, European SME AI
-- Summary: MiFID II, DORA, GDPR Article 22: why financial services SMEs face higher shadow AI risk and how to govern it before your regulator finds it first.
+- Summary: Corrected 2026-12-28 (DORA does not cover every regulated firm in the same way): MiFID II, DORA, GDPR Article 22: why financial services SMEs face higher shadow AI risk and how to govern it before your regulator finds it first.
 
 ## Shadow AI in Healthcare: A Governance Framework for European SMEs
 - Date: 2026-04-23
@@ -1156,7 +1156,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-23-shadow-ai-legal-governance-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/shadow-ai-legal-governance-european-smes-2026/index.md
 - Topics: Shadow AI, Legal Tech, GDPR & Data Privacy, AI Governance, AI Risk Management, European SME AI
-- Summary: This article provides a framework for European law firms to govern shadow AI—unapproved tools used by staff. It addresses GDPR violations, CCBE professional conduct rules, and court disclosure requirements. The framework includes detection methods, a tiered…
+- Summary: Corrected 2026-12-28 (Professional secrecy, and the 72 hours for a data breach): This article provides a framework for European law firms to govern shadow AI—unapproved tools used by staff. It addresses GDPR violations, CCBE professional conduct rules, and…
 
 ## Should You Build an Internal AI Knowledge Base in 2026?
 - Date: 2026-04-23
@@ -1244,7 +1244,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-18-ai-agents-vs-workflow-automation-sme-guide-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-agents-vs-workflow-automation-sme-guide-2026/index.md
 - Topics: AI Agents, AI Workflow Automation, AI Governance, European SME AI, AI Strategy
-- Summary: This guide compares AI agents with workflow automation tools like n8n and Zapier for European SMEs. Workflow automation handles predictable, high-volume tasks with fixed steps. AI agents excel at cognitive tasks involving unstructured data and judgment. For…
+- Summary: Corrected 2026-12-28 (The conformity assessment is a duty of the provider): This guide compares AI agents with workflow automation tools like n8n and Zapier for European SMEs. Workflow automation handles predictable, high-volume tasks with fixed steps. AI…
 
 ## AI Consulting for Dublin Fintech and Tech SMEs: Strategy, Compliance, and Growth Guide
 - Date: 2026-04-18
@@ -1372,7 +1372,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-17-ai-model-selection-guide-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-model-selection-guide-european-smes-2026/index.md
 - Topics: Model Selection, European SME AI, AI Governance, Data Sovereignty, AI Cost Optimization, GDPR & Data Privacy
-- Summary: A vendor-neutral framework for European SME leaders choosing between frontier and open-source AI models, including EU data residency and cost tradeoffs.
+- Summary: Corrected 2026-12-28 (The GDPR does not require that data stays in the EU): A vendor-neutral framework for European SME leaders choosing between frontier and open-source AI models, including EU data residency and cost tradeoffs.
 
 ## AI Production Operations Runbook for European SMEs
 - Date: 2026-04-17
@@ -1500,7 +1500,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-17-shadow-ai-detection-governance-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/shadow-ai-detection-governance-european-smes-2026/index.md
 - Topics: AI Governance, Shadow AI, GDPR & Data Privacy, European SME AI, AI Risk Management
-- Summary: Shadow AI—unapproved AI tools used by employees—is a growing compliance risk in European SMEs. A 2025 Microsoft survey found 78% of knowledge workers use personal AI tools at work, often without employer knowledge. This creates GDPR violations and potential…
+- Summary: Corrected 2026-12-28 (An employee cannot waive the contract with the AI provider): Shadow AI—unapproved AI tools used by employees—is a growing compliance risk in European SMEs. A 2025 Microsoft survey found 78% of knowledge workers use personal AI tools at…
 
 ## AI Build vs Buy: A Decision Framework for European SME Leaders
 - Date: 2026-04-16
@@ -2444,7 +2444,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-08-what-ctos-should-lock-down-first-in-a-claude-code-rollo/article.md
 - Markdown: https://articles.firstaimovers.com/articles/what-ctos-should-lock-down-first-in-a-claude-code-rollout/index.md
 - Topics: Claude Code, AI Governance, European SME AI, Model Context Protocol
-- Summary: The right first step in a Claude Code rollout is locking down the control plane, not choosing which developers get access. CTOs should standardize managed settings, permission modes, hooks, MCP servers, plugin marketplaces, network egress, and sensitive-path…
+- Summary: Corrected 2026-12-28 (The network settings in this article are not those of Claude Code): The right first step in a Claude Code rollout is locking down the control plane, not choosing which developers get access. CTOs should standardize managed settings…
 
 ## When a Single Coding Agent Becomes a Bottleneck
 - Date: 2026-04-08
@@ -3052,7 +3052,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-03-23-rtk-preflight-checklist-claude-code-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/rtk-preflight-checklist-claude-code-2026/index.md
 - Topics: Claude Code, AI Workflow Automation, European SME AI, AI Strategy
-- Summary: RTK preflight checklist for Claude Code users covers eight critical steps before running `rtk init -g`. The checklist verifies the actual problem being solved, confirms authentic RTK installation, inspects config changes, reviews hook scripts, pilots with…
+- Summary: Corrected 2026-12-28 (Two commands do not do what this article says): RTK preflight checklist for Claude Code users covers eight critical steps before running `rtk init -g`. The checklist verifies the actual problem being solved, confirms authentic RTK…
 
 ## Claude Is Moving Beyond Chat. The Real Opportunity Is Job-Shaped AI.
 - Date: 2026-03-22
@@ -3252,7 +3252,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-02-19-eu-ai-act-high-risk-inventory-sprint-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/eu-ai-act-high-risk-inventory-sprint-2026/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, AI Risk Management
-- Summary: A delay in official EU AI Act guidance doesn't grant a free pass; it raises your uncertainty cost. The clock is ticking on compliance, especially for **high-risk AI system registration**. You must make defensible decisions with incomplete information. If you…
+- Summary: Corrected 2026-12-28 (Who has to register in the EU database): A delay in official EU AI Act guidance doesn't grant a free pass; it raises your uncertainty cost. The clock is ticking on compliance, especially for **high-risk AI system registration**. You must…
 
 ## The AI Industry’s Blind Spot: Deployers Are the Real Risk Surface
 - Date: 2026-02-17
@@ -3332,7 +3332,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-02-12-healthcare-pitch-decks-secrets-2025/article.md
 - Markdown: https://articles.firstaimovers.com/articles/healthcare-pitch-decks-secrets-2025/index.md
 - Topics: Healthcare AI, AI Governance, European SME AI, AI Regulation, B2B SaaS Growth
-- Summary: Analysis of top healthcare pitch decks from 2023-2025 reveals winning investor strategies. Digital health startups raised $9.9B in 2025. Successful decks showcase platform plays over point solutions, safety-first AI narratives, and bottom-up physician…
+- Summary: Corrected 2026-12-28 (Feel Therapeutics: a statement from a pitch, not a proven diagnosis): Analysis of top healthcare pitch decks from 2023-2025 reveals winning investor strategies. Digital health startups raised $9.9B in 2025. Successful decks showcase…
 
 ## HealthTech OS: Investment Landscape, Startup Ideas, System Architecture & Pitch Deck Blueprint
 - Date: 2026-02-12
@@ -6156,7 +6156,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-08-09-eu-ai-act-gpai-compliance-runbook-2025-51a15a8e2feb/article.md
 - Markdown: https://articles.firstaimovers.com/articles/eu-ai-act-gpai-compliance-runbook-2025-51a15a8e2feb/index.md
 - Topics: EU AI Act, AI Governance, B2B SaaS Growth, European SME AI, AI Risk Management
-- Summary: The EU AI Act is now law, with **[General Purpose AI](https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai) (GPAI)** obligations taking effect from **August 2, 2025**. While some requirements phase in over the next two years, the most…
+- Summary: Corrected 2026-12-28 (Who has these duties, the fines, and the new dates): The EU AI Act is now law, with **[General Purpose AI](https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai) (GPAI)** obligations taking effect from **August 2, 2025**…
 
 ## 5 Practical Ways Technology Leaders Are Getting Hands-On with Transformational Tools
 - Date: 2025-08-08
@@ -6220,7 +6220,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-08-04-openai-hospital-ai-healthtech-disruption-2025/article.md
 - Markdown: https://articles.firstaimovers.com/articles/openai-hospital-ai-healthtech-disruption-2025/index.md
 - Topics: AI Governance, European SME AI, Healthcare AI, AI Strategy, AI for HR
-- Summary: The AI-for-healthcare landscape just changed—again. OpenAI isn’t just powering third-party health apps. This summer, they’ve started marketing ChatGPT Enterprise _directly_ to hospitals and clinical leaders, bypassing startups and legacy vendors to reach the…
+- Summary: Corrected 2026-12-28 (An enterprise plan does not make you compliant with the GDPR): The AI-for-healthcare landscape just changed—again. OpenAI isn’t just powering third-party health apps. This summer, they’ve started marketing ChatGPT Enterprise _directly_…
 
 ## From UX to AX: Why Agent Experience Will Be the Defining Competitive Edge of the Next Decade
 - Date: 2025-08-03
@@ -6436,7 +6436,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-07-17-deepmind-alphagenome-ai-dna-genomics-healthcare-breakth/article.md
 - Markdown: https://articles.firstaimovers.com/articles/deepmind-alphagenome-ai-dna-genomics-healthcare-breakthrough-2025/index.md
 - Topics: Healthcare AI, AI Strategy
-- Summary: Welcome to First AI Movers Pro—the home for what’s next in AI, healthcare, and industry transformation. Today, we spotlight a pivotal moment in genomics: Google DeepMind’s AlphaGenome, a new AI system poised to do for the “dark matter” of our DNA what…
+- Summary: Corrected 2026-12-28 (AlphaGenome is a research tool, not a test for patients): Welcome to First AI Movers Pro—the home for what’s next in AI, healthcare, and industry transformation. Today, we spotlight a pivotal moment in genomics: Google DeepMind’s…
 
 ## Perplexity Comet: A Week with the AI Browser That’s Actually Useful (and a Little Scary)
 - Date: 2025-07-17
@@ -7148,7 +7148,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-06-10-the-ai-advantage-for-dental-clinic-innovators-more-than/article.md
 - Markdown: https://articles.firstaimovers.com/articles/the-ai-advantage-for-dental-clinic-innovators-more-than-just-meeting-notes-15ea9c9adb05/index.md
 - Topics: GDPR & Data Privacy, AI Governance, Healthcare AI, EU AI Act
-- Summary: Alright, dental innovators, let's talk about a game-changer for your practice: Artificial Intelligence. Specifically, AI note-taking tools that promise to slash administrative time, boost accuracy, and free you up to focus on what truly matters - your…
+- Summary: Corrected 2026-12-28 (High risk depends on the use, and consent is not the usual basis for care): Alright, dental innovators, let's talk about a game-changer for your practice: Artificial Intelligence. Specifically, AI note-taking tools that promise to slash…
 
 ## The AI Creative Suite: Unleashing Hollywood-Level Magic for Your Startup
 - Date: 2025-06-10
@@ -7308,7 +7308,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-06-02-ai-smart-supplements/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-smart-supplements/index.md
 - Topics: Healthcare AI, Manufacturing AI, AI for Operations, AI Productivity Tools
-- Summary: **Hello and happy Monday!** I hope your day is off to a great start. Welcome to the First AI Movers Pro newsletter, where we break down the biggest happenings in artificial intelligence from the past seven days. Today’s edition is packed with exciting…
+- Summary: Corrected 2026-12-28 (AI and gene tests cannot ensure the right nutrients): **Hello and happy Monday!** I hope your day is off to a great start. Welcome to the First AI Movers Pro newsletter, where we break down the biggest happenings in artificial…
 
 ## DeepSeek AI Model Breakthrough and Dell's AI Revenue Growth
 - Date: 2025-06-01
@@ -7316,7 +7316,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-06-01-deepseek-ai-model-dell-ai-revenue-global-news/article.md
 - Markdown: https://articles.firstaimovers.com/articles/deepseek-ai-model-dell-ai-revenue-global-news/index.md
 - Topics: Chinese LLMs, Healthcare AI, Education AI, Energy AI
-- Summary: Good morning! Welcome to your Sunday edition of _First AI Movers Pro_—your daily roundup of the most significant developments in artificial intelligence.
+- Summary: Corrected 2026-12-28 (Abiraterone: more men in England can get it now): Good morning! Welcome to your Sunday edition of _First AI Movers Pro_—your daily roundup of the most significant developments in artificial intelligence.
 
 ## Taming the AI Chat Chaos: Organize GPT, Gemini & More
 - Date: 2025-05-31
@@ -7340,7 +7340,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-05-29-building-the-global-ai-hospital-network-3fc1/article.md
 - Markdown: https://articles.firstaimovers.com/articles/building-the-global-ai-hospital-network-3fc1/index.md
 - Topics: Healthcare AI
-- Summary: Hello and welcome to First AI Movers Pro! I’m excited to guide you through the latest in AI. This week, we’re zooming in on a game-changing alliance that could redefine global healthcare as we know it. We’ll also hit some quick headlines – from ultra-fast…
+- Summary: Corrected 2026-12-28 (Neurocast was registered with the FDA, not cleared): Hello and welcome to First AI Movers Pro! I’m excited to guide you through the latest in AI. This week, we’re zooming in on a game-changing alliance that could redefine global…
 
 ## Top 10 YouTube Channels to Learn AI From Scratch
 - Date: 2025-05-29
@@ -7588,7 +7588,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-05-12-automating-garmin-data-integration-with-chatgpt-using-s/article.md
 - Markdown: https://articles.firstaimovers.com/articles/automating-garmin-data-integration-with-chatgpt-using-scheduled-data-feeds-b422add48e56/index.md
 - Topics: Healthcare AI, GPT Models, European SME AI
-- Summary: This report details methods to automatically integrate Garmin data (e.g. Fenix 6 Pro) into a ChatGPT-based personal coaching assistant using OpenAI's GPT-4o model. We explore both manual and fully automated approaches while addressing security, reliability…
+- Summary: Corrected 2026-12-28 (Credentials, access rights and where your health data goes): This report details methods to automatically integrate Garmin data (e.g. Fenix 6 Pro) into a ChatGPT-based personal coaching assistant using OpenAI's GPT-4o model. We explore…
 
 ## Pope Leo XIV Declares AI Humanity’s Greatest Challenge
 - Date: 2025-05-11
