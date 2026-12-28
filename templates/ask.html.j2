@@ -4,6 +4,7 @@
 {% block robots %}<meta name="robots" content="noindex, follow">{% endblock %}
 
 {% block head_extra %}
+{% include "partials/demos_version.html.j2" %}
 {% if markdown_url %}<link rel="alternate" type="text/markdown" href="{{ markdown_url }}">{% endif %}
 <script type="application/ld+json">
 {
