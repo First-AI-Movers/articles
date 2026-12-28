@@ -110,7 +110,7 @@ The [`index.json`](index.json) file at the repo root provides a machine-readable
 
 He doesn't just write about AI — he builds AI-first companies. His portfolio includes:
 
-- **[First AI Movers](https://firstaimovers.com)** — Daily AI intelligence for 8,000+ executives and founders
+- **[First AI Movers](https://firstaimovers.com)** — Daily AI intelligence for executives and founders
 - **[Core Ventures](https://coreventures.xyz)** — AI governance and strategy studio for European SMEs
 - **[Tarucca](https://tarucca.com)** — AI-powered wind turbine monitoring and renewable energy intelligence
 - **[Desapega](https://desapega.nl)** — Circular economy marketplace for the Netherlands
@@ -123,7 +123,7 @@ See [ABOUT.md](ABOUT.md) and [hernanicosta.json](hernanicosta.json) for full str
 
 ## What Is First AI Movers?
 
-**First AI Movers** is a daily AI intelligence platform serving 8,000+ executives, founders, and decision-makers. It delivers original analysis, tool reviews, compliance insights, and strategic frameworks — not news aggregation.
+**First AI Movers** is a daily AI intelligence platform for executives, founders, and decision-makers. It delivers original analysis, tool reviews, compliance insights, and strategic frameworks — not news aggregation.
 
 **Tagline:** *Your 5-Minute AI Edge, Delivered Before Your First Meeting.*
 

@@ -31,3 +31,15 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [IBM, Cost of a Data Breach 2025, copy on another site](https://www.bakerdonelson.com/webfiles/Publications/20250822_Cost-of-a-Data-Breach-Report-2025.pdf), [CX Today on the Gartner prediction](https://www.cxtoday.com/contact-center/agentic-ai-gartner-predicts-80-of-customer-problems-solved-without-human-help-by-2029/), [Study on automation in a small company](https://aak.slu.cz/pdfs/aak/2022/02/07.pdf)
 
 Affected section: The statements named above
+
+## 2026-12-28 — No record for the number of our clients
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article mentions our own work with "dozens of SMEs". We have no written record of this number, so please do not rely on it.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Affected section: The statement named above
