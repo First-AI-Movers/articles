@@ -78,13 +78,16 @@ def test_every_known_partner_link_is_seen():
     assert rules.KNOWN_PARTNER_LINKS
     for start in rules.KNOWN_PARTNER_LINKS:
         assert rules.is_partner_link(start + "x1")
-    assert rules.is_partner_link("https://other.example/?referralCode=x1")
+    for url in ("https://other.example/?referralCode=x1", "https://amzn.to/x1", "https://other.example/invitation/x1",
+                "https://www.amazon.nl/dp/1?tag=x-21", "https://www.googleadservices.com/pagead/aclk?ai=x1"):
+        assert rules.is_partner_link(url), url
 
 
 def test_a_branch_name_or_a_campaign_tag_is_no_partner_link():
     assert not rules.is_partner_link("https://github.com/a/b/blob/x?ref=main")
     assert not rules.is_partner_link("https://example.org/?utm_source=news")
     assert not rules.is_partner_link("https://lovable.dev/")
+    assert not rules.is_partner_link("https://www.amazon.nl/dp/0061339202")
     assert not rules.is_partner_link("https://n8n.io/pricing")
 
 
