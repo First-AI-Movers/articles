@@ -1,0 +1,71 @@
+"""Tests for removed_passages.py: the closed list of passages the archive leaves out."""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import rebuild_local as rl
+import removed_passages as rp
+
+ARTICLES = Path(__file__).resolve().parents[2] / "articles"
+GUIDE = "2025-10-04-gmail-filter-setup-60-second-guide"
+TEXT = "one\ntwo\nadvert\nmore advert\nfive"
+
+
+def _entry(first, last, lines, **extra):
+    return {"first_line": first, "last_line": last, "sha256": rp.digest(lines), **extra}
+
+
+def test_a_listed_passage_goes_and_the_notice_takes_its_place():
+    listed = {"a": [_entry(1, 1, ["one"]), _entry(3, 4, ["advert", "more advert"], notice="_Removed._")]}
+    assert rp.leave_out("a", TEXT, listed) == "two\n_Removed._\nfive"
+
+
+def test_an_article_that_is_not_listed_is_unchanged():
+    assert rp.leave_out("b", TEXT, {"a": [_entry(3, 3, ["advert"])]}) == TEXT
+
+
+@pytest.mark.parametrize("first,last", [(2, 3), (3, 3), (4, 5), (5, 9)])
+def test_a_mismatch_stops_and_cuts_nothing(first, last):
+    entry = {**_entry(3, 4, ["advert", "more advert"]), "first_line": first, "last_line": last}
+    with pytest.raises(rp.RemovedPassageMismatch):
+        rp.leave_out("a", TEXT, {"a": [entry]})
+
+
+@pytest.mark.parametrize("lines", [[(3, 4), (4, 5)], [(4, 5), (1, 2)], [(3, 2)], [(0, 1)]])
+def test_a_list_with_overlapping_or_unordered_passages_is_refused(tmp_path, lines):
+    path = tmp_path / "list.json"
+    path.write_text(json.dumps({"articles": {"a": [
+        {"first_line": a, "last_line": b, "sha256": "0"} for a, b in lines]}}))
+    with pytest.raises(rp.RemovedPassageMismatch):
+        rp.load_list(path)
+
+
+def test_the_closed_list_removes_the_share_adverts_and_nothing_else():
+    listed = {f: p for f, p in rp.load_list().items() if f != GUIDE}
+    assert len(listed) == 3
+    for folder, passages in listed.items():
+        source = (ARTICLES / folder / "article.md").read_text(encoding="utf-8")
+        public = rl._read_public_article(ARTICLES / folder / "article.md")
+        assert re.search(r"pacaso|boxabl", source, re.I)
+        assert not re.search(r"pacaso|boxabl|offering circular|per share|/share\\b", public, re.I)
+        assert public.count("An old paid advert was removed here on ") == 1
+        cut = {n for p in passages for n in range(p["first_line"], p["last_line"] + 1)}
+        kept = [l for n, l in enumerate(source.split("\n"), 1) if n not in cut]
+        left = rp.leave_out(folder, source).split("\n")
+        assert [l for l in left if "An old paid advert was removed" not in l] == kept
+
+
+def test_the_guide_loses_its_pictures_and_video_links_and_keeps_every_step():
+    path = ARTICLES / GUIDE / "article.md"
+    source, public = path.read_text(encoding="utf-8"), rl._read_public_article(path)
+    assert "loom.com" in source and source.count("media.beehiiv.com") == 9
+    assert "loom.com" not in public and "media.beehiiv.com" not in public
+    assert public.count("were removed on 28 December 2026 for privacy reasons") == 1
+    for n in range(1, 9):
+        assert public.count(f"Step {n}: ") == 1
