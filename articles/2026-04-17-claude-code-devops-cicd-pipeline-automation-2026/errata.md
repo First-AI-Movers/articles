@@ -27,3 +27,19 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [Claude Code, data usage, archived page of 14 April 2026](https://web.archive.org/web/20260414191057/https://code.claude.com/docs/en/data-usage), [Claude Code, permissions](https://code.claude.com/docs/en/permissions), [Claude Code, sandbox](https://code.claude.com/docs/en/sandboxing)
 
 Affected section: The statements named above
+
+## 2026-12-27 — Claude Code can change infrastructure
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that Claude Code does not run `terraform apply` or `kubectl apply` unless you tell it to. Do not rely on this. Claude Code can run shell commands. In December 2026, new sessions in the terminal normally start in a mode in which a second model checks many actions, and Claude Code does not ask you each time. Anthropic says that this does not guarantee safety. A push to the main branch is allowed by default. If your pipeline deploys after such a push, protect the branch and require the approval of a person. Do not give the session keys for production.
+
+This article also says that you can sign in with a Claude Max plan. Anthropic's consumer terms cover individual plans such as Claude Pro and Max. The version for the EEA and Switzerland, effective 8 October 2025, says that you may not use them "for any commercial or business purposes". A help page of Anthropic says "at work and at home" and does not mention this limit. We follow the terms. For an automated pipeline, use an API key.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [Claude Code, permission modes](https://code.claude.com/docs/en/permission-modes), [Claude Code, GitHub Actions](https://code.claude.com/docs/en/github-actions), [Anthropic, consumer terms, version for the EEA and Switzerland](https://www.anthropic.com/legal/consumer-terms), [Anthropic, help page on Claude Code with Pro, Max and Ultra](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)
+
+Affected section: The statements named above

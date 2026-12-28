@@ -29,3 +29,17 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [Anthropic, prices, archived page of 11 April 2026](https://web.archive.org/web/20260411004030/https://claude.com/pricing), [Claude Code in VS Code, archived page of 18 April 2026](https://web.archive.org/web/20260418092028/https://code.claude.com/docs/en/vs-code)
 
 Affected section: The statements named above
+
+## 2026-12-27 — Individual Claude plans are not for company work in the EEA and Switzerland
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article calculates the cost for teams of 10 and 20 engineers with Claude Pro. Anthropic's consumer terms cover individual plans such as Claude Pro and Max. The version for the EEA and Switzerland, effective 8 October 2025, says that you may not use them "for any commercial or business purposes". A help page of Anthropic says "at work and at home" and does not mention this limit. We follow the terms. A company in this region should compare the Team plan, the Enterprise plan and the API. In December 2026, a standard seat of the Team plan costs $25 a month with monthly payment, before tax. That is $250 for 10 people and $500 for 20.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [Anthropic, consumer terms, version for the EEA and Switzerland](https://www.anthropic.com/legal/consumer-terms), [Anthropic, help page on Claude Code with Pro, Max and Ultra](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan), [Anthropic, Team plan](https://support.claude.com/en/articles/9266767-what-is-the-team-plan)
+
+Affected section: The statements named above

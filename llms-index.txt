@@ -1804,7 +1804,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-claude-code-data-science-analytics-teams-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-data-science-analytics-teams-2026/index.md
 - Topics: Claude Code, AI Governance
-- Summary: Claude Code helps data science teams work with Python, pandas, Jupyter, and SQL by reading entire project contexts rather than single files. It generates data cleaning code, refactors notebooks into reusable functions, writes SQL queries matching database…
+- Summary: Corrected 2026-12-27 (Output of scripts is sent to Anthropic, too): Claude Code helps data science teams work with Python, pandas, Jupyter, and SQL by reading entire project contexts rather than single files. It generates data cleaning code, refactors…
 
 ## Multi-File Refactoring With Claude Code: A Practical Guide for Growing Codebases
 - Date: 2026-04-15
@@ -1820,7 +1820,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-claude-code-one-person-dev-shop-guide-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-one-person-dev-shop-guide-2026/index.md
 - Topics: Claude Code, AI Productivity Tools
-- Summary: This guide explains how solo developers can use Claude Code as a force multiplier. It covers effective session patterns like specification-first development and test generation, billing options from $20 to $200/month, and the critical oversight gap when…
+- Summary: Corrected 2026-12-27 (Paid work, and the use of your code for training): This guide explains how solo developers can use Claude Code as a force multiplier. It covers effective session patterns like specification-first development and test generation, billing…
 
 ## How to Set Up a Claude Code Pilot in a Regulated European Company
 - Date: 2026-04-15
@@ -1836,7 +1836,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-claude-code-roi-measurement-sme-engineering-teams-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-code-roi-measurement-sme-engineering-teams-2026/index.md
 - Topics: AI ROI, AI Productivity Tools
-- Summary: Measure Claude Code ROI for your engineering team: time saved, quality metrics, and cost per developer. A practical 30-day framework.
+- Summary: Corrected 2026-12-27 (The price, and the plan for a company): Measure Claude Code ROI for your engineering team: time saved, quality metrics, and cost per developer. A practical 30-day framework.
 
 ## Claude Code vs Microsoft Copilot: A Decision Framework for European Engineering Teams
 - Date: 2026-04-15
@@ -4732,7 +4732,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-12-25-ai-model-comparison-guide-smbs-2026-chatgpt-claude-gemi/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-model-comparison-guide-smbs-2026-chatgpt-claude-gemini-part-2/index.md
 - Topics: European SME AI, AI Strategy, AI Workflow Automation, AI Cost Optimization, Model Selection, France and Benelux AI
-- Summary: Read Part 1/2 here. Part one laid the groundwork: most SMBs don’t need a single “best” model—they need a clear use‑case, tight integrations, and a multi‑model strategy that avoids lock‑in while driving quick ROI. We compared ChatGPT, Claude, Gemini, and…
+- Summary: Corrected 2026-12-27 (Check the terms of a plan, and savings without a source): Read Part 1/2 here. Part one laid the groundwork: most SMBs don’t need a single “best” model—they need a clear use‑case, tight integrations, and a multi‑model strategy that avoids…
 
 ## The Ultimate AI Model Guide for SMBs 2026: ChatGPT, Claude, Gemini, Perplexity & Beyond (Part 1/2)
 - Date: 2025-12-24
@@ -6708,7 +6708,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-06-23-ai-hardware-2025-photonics-analog-green-compute/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-hardware-2025-photonics-analog-green-compute/index.md
 - Topics: European SME AI, Sovereign AI Infrastructure, AI Geopolitics, Energy AI
-- Summary: Giant models grab the headlines, yet the _plumbing_ beneath them is changing even faster. Today’s issue unpacks three strategic—but still under-the-radar—hardware moves that could tilt the AI race. Let’s jump in.
+- Summary: Corrected 2026-12-27 (The carbon-aware scheduler does not start jobs, and has no measured saving): Giant models grab the headlines, yet the _plumbing_ beneath them is changing even faster. Today’s issue unpacks three strategic—but still…
 
 ## AI's Dual Edge: Innovation Meets Accountability Across Industries
 - Date: 2025-06-23
