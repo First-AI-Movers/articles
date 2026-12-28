@@ -48,11 +48,31 @@ Articles must conform to `tools/article_schema.json`:
   "status": "published | ready | approved",
   "word_count": 1234,
   "read_time_minutes": 5,
-  "license": "CC BY 4.0"
+  "license": "CC BY 4.0",
+  "pictures_checked": "YYYY-MM-DD",
+  "independent_reader": "model, maker, date, GO"
 }
 ```
 
 See [`tools/article_schema.json`](../tools/article_schema.json) for the authoritative schema.
+
+## Rules for new articles
+
+An article published on or after 1 January 2027 is refused when:
+
+1. a percentage or an amount of money has no outside link in the same paragraph, list or table. The same number with a link elsewhere in the article is enough. Call your own example what it is ("assume", "hypothetical");
+2. a price has no date (month and year) in the same paragraph, list or table;
+3. it has a partner link, but no line at the top that says "partner link" or "affiliate link";
+4. it has pictures, but no `pictures_checked`: the date on which a person looked at each picture for adverts and private data;
+5. it sets Claude or Anthropic next to a competitor in its title, address or headings, but has no `independent_reader`: a reader of another model family, with GO.
+
+The rules are in [`tools/new_article_rules.py`](../tools/new_article_rules.py). Both intake tools use them, and the test suite applies them to every article in `articles/`, so an article added by hand is held to them too. To see each passage before you send an article:
+
+```bash
+python3 tools/new_article_rules.py --payload-file my-payload.json
+```
+
+A tool sees that a link is there. It does not see that the page opens or says the same as the article: a reader still compares them.
 
 ## Example `repository_dispatch` call
 

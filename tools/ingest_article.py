@@ -16,6 +16,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import new_article_rules  # noqa: E402
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_DIR = REPO_ROOT / "articles"
 SCHEMA_PATH = Path(__file__).resolve().parent / "article_schema.json"
@@ -113,6 +116,9 @@ def _validate_payload(payload, schema):
     if status and status not in ALLOWED_STATUSES:
         warnings.append(f"Status '{status}' is not in allowed set {ALLOWED_STATUSES}; record will be skipped")
 
+    # By rule name only: the workflow's log is public, and a sender may be early.
+    errors.extend(f"{kind} (see tools/new_article_rules.py --payload-file)"
+                  for kind in new_article_rules.kinds(new_article_rules.problems(payload)))
     return errors, warnings
 
 
@@ -175,6 +181,8 @@ def _write_article(payload, dry_run, articles_dir):
         "funnel_stage": payload.get("funnel_stage"),
         "first_ai_movers_services": payload.get("first_ai_movers_services", []),
         "status": payload.get("status", "published"),
+        "pictures_checked": payload.get("pictures_checked"),
+        "independent_reader": payload.get("independent_reader"),
         "topics": [],
     }
     metadata = {k: v for k, v in metadata.items() if v is not None}
