@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 from rebuild_local import _mark_corrected
+from removed_passages import leave_out
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 INDEX_PATH = REPO_ROOT / "index.json"
@@ -102,7 +103,7 @@ def export_data(out_dir: Path, check_mode: bool) -> int:
         summary = ""
         excerpt = ""
         if article_path.exists():
-            body = _strip_front_matter(article_path.read_text(encoding="utf-8"))
+            body = _strip_front_matter(leave_out(folder, article_path.read_text(encoding="utf-8")))
             summary = _mark_corrected(folder, _extract_tldr(body))
             excerpt = _mark_corrected(folder, _build_excerpt(body))
 

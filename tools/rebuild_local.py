@@ -29,7 +29,9 @@ from xml.dom.minidom import parseString
 from xml.etree.ElementTree import Element, SubElement, register_namespace, tostring
 
 import assess_locales
+import demo_guides
 import machine_view
+import removed_passages
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_DIR = REPO_ROOT / "articles"
@@ -414,7 +416,8 @@ def _read_public_article(md_path):
         canonical_url = meta.get("canonical_url", "") if isinstance(meta, dict) else ""
     except (OSError, ValueError):
         canonical_url = ""
-    return machine_view.public_markdown(md_path.read_text(encoding="utf-8", errors="replace"), canonical_url)
+    text = removed_passages.leave_out(md_path.parent.name, md_path.read_text(encoding="utf-8", errors="replace"))
+    return machine_view.public_markdown(text, canonical_url)
 
 
 def _strip_front_matter(text):
@@ -1753,6 +1756,8 @@ def build_site(index):
         return f"{name}?v={hashlib.sha256((STATIC_DIR / name).read_bytes()).hexdigest()[:10]}"
 
     shared["script"] = _script
+    shared["guides"] = demo_guides.load_guides()
+    shared["demos_version"], shared["demos_build"] = demo_guides.demo_pages_version()
 
     def _render(template_name, output_relpath, **ctx):
         tmpl = env.get_template(template_name)
@@ -1848,7 +1853,7 @@ def build_site(index):
     # Try the demos / How it works (#508 step 6)
     _render("demos.html.j2", "demos/index.html")
     _write_markdown("demos/index.md", machine_view.build_demos_sidecar(
-        stats["total"], site_base=SITE_BASE))
+        stats["total"], site_base=SITE_BASE, guides=shared["guides"]))
 
     # Offline fallback page
     _render("offline.html.j2", "offline/index.html")

@@ -497,6 +497,7 @@ def _collection_front_matter(title, archive_url, article_count, latest_article_d
         "title": title,
         "publisher": DEFAULT_PUBLISHER,
         "publisher_url": DEFAULT_PUBLISHER_URL,
+        "canonical_url": archive_url,
         "archive_url": archive_url,
         "markdown_url": f"{archive_url}index.md",
         "article_count": article_count,
@@ -585,7 +586,23 @@ def _static_page_front_matter(title, archive_url, *, canonical_url=None,
     return "\n".join(lines) + "\n"
 
 
-def build_demos_sidecar(article_count, *, site_base=SITE_BASE):
+def _guide_lines(guides, site_base):
+    """The step-by-step guides (``demo_guides.load_guides``) as Markdown; empty when there is none."""
+    if not guides:
+        return []
+    out = ["## Step-by-step guides", ""]
+    for guide in guides:
+        base = f"{site_base}/{guide['path']}"
+        out.append(
+            f"- **{_link_text(guide['title'])}**: {guide['summary']} "
+            f"[PDF, {guide['pdf_size']}]({base}guide.pdf), "
+            f"[video, {guide['duration']}]({base}walkthrough.mp4), [captions]({base}walkthrough.vtt). "
+            f"Made on {guide['made_on']} from [{_link_text(guide['made_from'])}]({guide['made_from_url']})."
+        )
+    return [*out, ""]
+
+
+def build_demos_sidecar(article_count, *, site_base=SITE_BASE, guides=()):
     """Return the text of ``demos/index.md``: working demos, MCP endpoint, and tools."""
     url = page_url_for("demos", site_base)
     out = [
@@ -608,6 +625,7 @@ def build_demos_sidecar(article_count, *, site_base=SITE_BASE):
         "answer seven questions about one workflow for a provisional BUILD, REPAIR_FIRST, DEFER, or STOP verdict. "
         "Runs entirely in the browser with zero network calls.",
         "",
+        *_guide_lines(guides, site_base),
         "## Free open-source tools (Apache License 2.0)",
         "",
         "- [access-path-audit](https://github.com/First-AI-Movers/access-path-audit): "

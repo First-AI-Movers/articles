@@ -1,0 +1,100 @@
+{
+  "description": "Closed list of passages that the public archive leaves out: old paid adverts for shares, and pictures that show private data. Lines count from 1 in article.md. A notice stands in place of a passage. See docs/ERRATA.md.",
+  "articles": {
+    "2025-06-07-klarna-s-ai-reality-check-15b7": [
+      {
+        "first_line": 17,
+        "last_line": 19,
+        "sha256": "305dabf77720edb422ac4f7e25600572aa73bbd97fdce09a5c399078ed640515"
+      },
+      {
+        "first_line": 70,
+        "last_line": 86,
+        "sha256": "9b163bd6322367dbf6f4662adaf89e5787a6e5e4beb286bd9d1876db56043e2d",
+        "notice": "_An old paid advert was removed here on 28 December 2026._"
+      }
+    ],
+    "2025-08-05-perplexity-labs-guide-2025": [
+      {
+        "first_line": 40,
+        "last_line": 40,
+        "sha256": "34547c62f4f08a513371c0eefde09b7cec686afad6bae02a0242001deb73d7ac"
+      },
+      {
+        "first_line": 219,
+        "last_line": 235,
+        "sha256": "b7ef70e8b453780af86a06275b3aafc1a9ec6122c36a7bd6d62b45b479c2b759",
+        "notice": "_An old paid advert was removed here on 28 December 2026._"
+      }
+    ],
+    "2025-08-06-founders-learning-stack-2025": [
+      {
+        "first_line": 18,
+        "last_line": 20,
+        "sha256": "beb479bd5f146082753285e7fcccba8222167e9850f585556b89f7c25a74641a"
+      },
+      {
+        "first_line": 59,
+        "last_line": 75,
+        "sha256": "c2ca4b266c536e59cacaf424fb1c9eb6c947d79aee921274552fe6193694d65a",
+        "notice": "_An old paid advert was removed here on 28 December 2026._"
+      }
+    ],
+    "2025-10-04-gmail-filter-setup-60-second-guide": [
+      {
+        "first_line": 14,
+        "last_line": 15,
+        "sha256": "46ef93949d2578ca9c1194977c2b952db16b5d40e574c86d89df7306f328a15f",
+        "notice": "_The screenshots and the video of this guide were removed on 28 December 2026 for privacy reasons._"
+      },
+      {
+        "first_line": 16,
+        "last_line": 17,
+        "sha256": "ab9dd6e9de6ed126196281c6338cc884068c0b1a8f0ce3bd08c70513f0be4893",
+        "notice": "\\*\\*Step 1: Access Your Email\\*\\*"
+      },
+      {
+        "first_line": 20,
+        "last_line": 21,
+        "sha256": "da86340f4a9ad4ee53e2c100b881332aafed64a2958492babc87b316e7cbbc0b",
+        "notice": "\\*\\*Step 2: Create a Filter\\*\\*"
+      },
+      {
+        "first_line": 25,
+        "last_line": 26,
+        "sha256": "e809d34421d2c656ef935a90d553d761bc4e6ec0d76cec7f372054624976569e",
+        "notice": "\\*\\*Step 3: Choose Filter Actions\\*\\*"
+      },
+      {
+        "first_line": 31,
+        "last_line": 32,
+        "sha256": "f380d19850a840c712746bbe0037204a629b737d11c0a91dd59202da3d15684e",
+        "notice": "\\*\\*Step 4: Additional Filter Options\\*\\*"
+      },
+      {
+        "first_line": 37,
+        "last_line": 38,
+        "sha256": "2d46ea78adbadd979ffb82efe6dc98c43c8bfa07057d1b9d89e51cba8e0007e4",
+        "notice": "\\*\\*Step 5: Mark as Important\\*\\*"
+      },
+      {
+        "first_line": 40,
+        "last_line": 41,
+        "sha256": "5752f2db7f7b6c3e32ce45520ede5e9050e7ec0681f47c5170beb623bae93635",
+        "notice": "\\*\\*Step 6: Use Categories\\*\\*"
+      },
+      {
+        "first_line": 43,
+        "last_line": 44,
+        "sha256": "08ed7de224d454b931bdd9ee210c2923fcc1c92103bfaa16397118d956b273b1",
+        "notice": "\\*\\*Step 7: Apply Filter to Existing Emails\\*\\*"
+      },
+      {
+        "first_line": 46,
+        "last_line": 47,
+        "sha256": "d270caa0433bb733d40805fc07a85d21d9da4cf8982d828d60eb2c4d3fa62e03",
+        "notice": "\\*\\*Step 8: Review and Finalize\\*\\*"
+      }
+    ]
+  }
+}

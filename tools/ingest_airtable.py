@@ -30,6 +30,9 @@ from urllib.parse import urlencode
 
 import requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import new_article_rules  # noqa: E402
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_DIR = REPO_ROOT / "articles"
 SCHEMA_PATH = Path(__file__).resolve().parent / "article_schema.json"
@@ -66,6 +69,10 @@ AIRTABLE_FIELD_MAP = {
     "word_count": "Word Count",
     "read_time_minutes": "Read Time",
     "license": "License",
+    # Two records that tools/new_article_rules.py asks for. A base without these fields
+    # simply yields no value, and the rule then refuses the article.
+    "pictures_checked": "Pictures Checked",
+    "independent_reader": "Independent Reader",
 }
 
 # Status values that are allowed for archive ingestion.
@@ -581,6 +588,8 @@ def _write_article(payload, record_id, dry_run, receipt=None):
         # convention already used across the archive (existing 829 articles
         # all store status as lowercase "published").
         "status": payload.get("status", "published").lower(),
+        "pictures_checked": payload.get("pictures_checked"),
+        "independent_reader": payload.get("independent_reader"),
         "topics": [],  # populated by normalize_tags.py
     }
     if receipt:
@@ -677,6 +686,15 @@ def _ingest_from(records, schema, *, dry_run, allow_no_status_gate, max_created,
             counters["skipped"] += 1
             classes = counters.setdefault("classes", {})
             classes[elig.klass] = classes.get(elig.klass, 0) + 1
+            continue
+
+        # After eligibility, and by rule name only: this log is public, and a record
+        # may hold text that is not published yet.
+        refused = new_article_rules.kinds(new_article_rules.problems(payload))
+        if refused:
+            print(f"[REFUSED] {record_id}: {'; '.join(refused)}. "
+                  f"See tools/new_article_rules.py", file=sys.stderr)
+            counters["invalid"] += 1
             continue
 
         folder, was_created = _write_article(payload, record_id, dry_run, receipt=elig.receipt)
