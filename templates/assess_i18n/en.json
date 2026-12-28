@@ -39,6 +39,7 @@
     "notice_2": "It is a structured aid to your own judgement, not advice, an audit, or any form of certification. It produces no estimate of savings, cost or time: the article is explicit that the baseline must be measured by you, and this page cannot measure it.",
     "optional": "(optional)",
     "submit": "Show recommendation",
+    "needs_script": "This page needs JavaScript to show a recommendation. Nothing you enter is sent.",
     "reset": "Clear answers",
     "download": "Download one-page record",
     "print": "Print",

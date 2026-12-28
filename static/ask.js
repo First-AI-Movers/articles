@@ -164,4 +164,7 @@
         showError('Failed to reach the answer endpoint. ' + err.message);
       });
   });
+
+  // The page ships with the button off, so that nothing is sent before this script is ready.
+  if (submitBtn) submitBtn.disabled = false;
 })();

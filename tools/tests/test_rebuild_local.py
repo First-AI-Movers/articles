@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tests for <MODULE>."""
 
+import hashlib
 import json
 import re
 import shutil
@@ -1272,6 +1273,16 @@ class TestAskPage:
         assert 'ask.js' in page
         assert 'ASK_ARCHIVE_ENDPOINT' in page
         assert 'https://articles-api.firstaimovers.com/api/ask' in page
+
+    @pytest.mark.parametrize("name", ["ask", "assess"])
+    def test_a_form_waits_for_the_current_copy_of_its_script(self, monkeypatch, tmp_path, name):
+        site = self._run(monkeypatch, tmp_path, {"articles": [], "topics": []})
+        page = (site / name / "index.html").read_text(encoding="utf-8")
+        button = re.search(rf'<button[^>]*id="{name}-submit"[^>]*>', page).group(0)
+        assert " disabled" in button, "without its script the browser would send what the visitor typed"
+        # The address follows the content: an old stored script would leave the button off for good.
+        digest = hashlib.sha256((site / f"{name}.js").read_bytes()).hexdigest()[:10]
+        assert f'src="../{name}.js?v={digest}"' in page
 
     def test_ask_page_has_disabled_banner(self, monkeypatch, tmp_path):
         site = self._run(monkeypatch, tmp_path, {"articles": [], "topics": []})

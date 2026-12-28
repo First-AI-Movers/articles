@@ -100,6 +100,7 @@ def _render_page(ctx: dict, lang: str, whole: bool = True) -> str:
         "site_description": "d",
         "stats": {"total": 1, "date_min": "a", "date_max": "b"},
         "topics_with_page": [],
+        "script": lambda name: name,
     }
     full = tmpl.new_context({**shared, **ctx})
     if whole:

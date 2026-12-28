@@ -349,5 +349,8 @@
     }
 
     rebuildRegionOptions();
+
+    // The page ships with the button off, so that no answer is sent before this script is ready.
+    document.getElementById('assess-submit').disabled = false;
   });
 })();
