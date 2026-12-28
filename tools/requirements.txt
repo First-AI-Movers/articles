@@ -7,4 +7,4 @@ fastembed>=0.10.0
 pyarrow>=26.0.1
 numpy>=2.5.5  # Python 3.14 is canonical; current NumPy releases are eligible
 Pillow>=13.0.0
-PyYAML>=6.0.4  # workflow-shape tests (tools/tests/test_workflows_*.py) parse .github/workflows/*.yml; pin so importorskip never silently skips the safety rail
+PyYAML>=6.0.5  # workflow-shape tests (tools/tests/test_workflows_*.py) parse .github/workflows/*.yml; pin so importorskip never silently skips the safety rail
