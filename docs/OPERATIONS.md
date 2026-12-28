@@ -216,7 +216,7 @@ See [`docs/COMMENTS.md`](docs/COMMENTS.md) for the Giscus comments setup, GitHub
 
 ## Analytics
 
-See [`docs/ANALYTICS.md`](docs/ANALYTICS.md) for the GoatCounter setup, privacy posture, path override rationale, and rollback procedure.
+The site counts no visitors. See [`docs/ANALYTICS.md`](ANALYTICS.md).
 
 ## Embedding Index
 

@@ -70,10 +70,6 @@ class TestServiceWorker:
         text = (STATIC_DIR / "sw.js").read_text(encoding="utf-8")
         assert "/offline/" in text
 
-    def test_sw_does_not_cache_goatcounter(self):
-        text = (STATIC_DIR / "sw.js").read_text(encoding="utf-8")
-        assert "gc.zgo.at" in text or "goatcounter" in text.lower()
-
     def test_sw_does_not_cache_giscus(self):
         text = (STATIC_DIR / "sw.js").read_text(encoding="utf-8")
         assert "giscus" in text.lower()

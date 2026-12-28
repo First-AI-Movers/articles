@@ -48,7 +48,6 @@ The following URLs are cached during service worker installation:
 
 ### Never cached
 
-- GoatCounter analytics (`gc.zgo.at`)
 - Giscus comments (if enabled)
 - MCP server endpoint (`/mcp`)
 - Cross-origin requests
@@ -64,7 +63,7 @@ When a navigation request fails and no cached version exists, the service worker
 - Uses the same base layout, theme support, and accessibility landmarks
 - Is marked `noindex, nofollow`
 - Links back to home and topics
-- Does not load GoatCounter or Giscus
+- Does not load Giscus
 
 ## Local testing
 

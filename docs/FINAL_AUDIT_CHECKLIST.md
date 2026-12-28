@@ -146,9 +146,9 @@ Open one translated article for each of the 5 languages (DE, ES, FR, IT, PT). Su
 
 ### 3.5 Analytics / trust
 
-- [ ] GoatCounter script is present in `<head>` with path override
-- [ ] No cookie banner is displayed (GoatCounter is cookie-less)
-- [ ] No tracking pixels from third parties other than GoatCounter
+- [ ] No visitor counter and no analytics script on any page
+- [ ] No cookie banner is displayed (the site sets no cookies)
+- [ ] No tracking pixels from third parties
 
 ### 3.6 Accessibility (spot check)
 

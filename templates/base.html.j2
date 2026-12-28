@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {#- privacy_strict (the /assess/ pages): nothing is read from or written to device storage,
-    and no analytics script is loaded, so the page's "no network request, stores nothing"
+    and no script of another host is loaded, so the page's "no network request, stores nothing"
     promise is true of the whole page, not only of the tool script. -#}
 {% if not privacy_strict %}<script>
 (function() {
@@ -41,19 +41,7 @@
 <link rel="stylesheet" href="{{ rel_root }}style.css">
 {% block hreflang %}{% endblock %}
 {% block head_extra %}{% endblock %}
-{% if not privacy_strict %}<script>
-window.goatcounter = window.goatcounter || {};
-window.goatcounter.path = function () {
-  return location.pathname + location.search;
-};
-</script>
-<script
-  data-goatcounter="https://firstaimovers.goatcounter.com/count"
-  async
-  src="https://gc.zgo.at/count.v5.js"
-  crossorigin="anonymous"
-  integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
-{% endif %}</head>
+</head>
 <body>
 <a href="#main-content" class="skip-link"{% if chrome_lang %} lang="{{ chrome_lang }}"{% endif %}>Skip to content</a>
 <header class="site"{% if chrome_lang %} lang="{{ chrome_lang }}"{% endif %}>

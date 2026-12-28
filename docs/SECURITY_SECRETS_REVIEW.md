@@ -41,7 +41,6 @@
 | ZENODO_SANDBOX_API_TOKEN | tools/mint_dois.py | Sandbox DOI testing | Environment variable only; not configured in CI | Low | No | Set locally for testing |
 | GITHUB_TOKEN | All workflows | Checkout, PR creation, artifact upload | Auto-provided by GitHub Actions | Low | No | Auto-rotated by GitHub |
 | Giscus repo_id / category_id | tools/comments_config.json | Comments rendering | Config file has empty strings; enabled: false | None | No | Fill IDs and set enabled: true after installing Giscus app |
-| GoatCounter endpoint | templates/base.html.j2 | Analytics | Public endpoint; SRI hash pinned; no secret | None | No | None |
 | OP_ITEM_REF | .env.example | 1Password secret reference (for add_tldr.py) | Documented placeholder only; not set in CI | None | No | Optional local dev convenience |
 
 ---
