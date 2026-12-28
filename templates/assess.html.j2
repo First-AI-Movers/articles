@@ -87,9 +87,11 @@
   </fieldset>
 
   <div class="assess-actions">
-    <button type="submit" id="assess-submit" class="btn-primary" data-i18n="submit">{{ T('submit') }}</button>
+    {# Off until assess.js is ready: without it the browser would put the answers in the page address. #}
+    <button type="submit" id="assess-submit" class="btn-primary" data-i18n="submit" disabled autocomplete="off">{{ T('submit') }}</button>
     <button type="button" id="assess-reset" class="assess-secondary" data-i18n="reset">{{ T('reset') }}</button>
   </div>
+  <noscript><p class="assess-hint">{{ T('needs_script') }}</p></noscript>
 </form>
 
 <section id="assess-result" class="assess-result" hidden aria-live="polite">
@@ -129,5 +131,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ rel_root }}assess.js"></script>
+<script src="{{ rel_root }}{{ script('assess.js') }}"></script>
 {% endblock %}
