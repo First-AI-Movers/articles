@@ -36,7 +36,10 @@ const store = (name) => {
   return {
     match: async (r, options) => find(entries, r, options),
     put: async (r, response) => void entries.set(key(r), response),
-    delete: async (r) => entries.delete(key(r)),
+    delete: async (r, options) => {
+      const same = (k) => k === key(r) || (options && options.ignoreSearch && k.split("?")[0] === key(r).split("?")[0]);
+      return [...entries.keys()].filter(same).map((k) => entries.delete(k)).length > 0;
+    },
     addAll: async (urls) => urls.forEach((u) => entries.set(u, reply("INSTALLED " + u))),
   };
 };
@@ -145,6 +148,13 @@ def test_a_page_that_is_gone_loses_its_stored_copy(status):
     page = "/articles/withdrawn/"
     result = _run(_page(page), _page(page, status=status), _page(page, offline=True))
     assert result["answers"] == [f"NETWORK {page}", f"NETWORK {page}", "INSTALLED /offline/"]
+
+
+@pytest.mark.parametrize("first, then", [("?utm_source=x", ""), ("", "?utm_source=x")])
+def test_a_page_that_is_gone_loses_the_copies_from_campaign_links_too(first, then):
+    page = "/articles/withdrawn/"
+    result = _run(_page(page + first), _page(page + then, status=404), _page(page, offline=True))
+    assert result["answers"][-1] == "INSTALLED /offline/"
 
 
 def test_a_file_opened_from_a_link_is_not_stored():

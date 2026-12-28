@@ -202,7 +202,8 @@ Then ask for `search_articles` with a `query` (optional `limit` and `topic`), or
 changes `server.json` (or by `workflow_dispatch` on `main`). It authenticates with the job's GitHub
 OIDC token (`id-token: write` on that job only), installs a pinned `mcp-publisher` after verifying its
 Sigstore bundle, skips publishing when that exact version is already listed, and ends with a readback:
-the registry search for `first-ai-movers` must return exactly one entry, and the remote must answer
+the registry must return this server's own entry at that version and remote URL (other
+organization listings do not matter), and the remote must answer
 `initialize` with HTTP 200. A refusal fails the run with `REGISTRY_PUBLISH_REFUSED` and the registry's
 own message. The registry rejects a republished version, so **change `version` in `server.json` for
 every change to the listing.**

@@ -109,6 +109,16 @@
       "pattern": "^10\\.[0-9]{4,9}/.+$",
       "description": "Optional Zenodo DOI. Write-once after minting."
     },
+    "pictures_checked": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date on which a person looked at every picture for adverts and private data. Required for a new article with pictures (tools/new_article_rules.py)."
+    },
+    "independent_reader": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Model, maker, date and GO of a reader of another model family. Required for a new article that compares Anthropic with a competitor (tools/new_article_rules.py)."
+    },
     "summary_short": {
       "type": "string",
       "minLength": 1,
