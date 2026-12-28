@@ -10,6 +10,6 @@ This article credits Gartner with the term "execution gap", and with the finding
 
 The article text in this archive is kept unchanged, as part of the archive's record.
 
-Sources: [Gartner on the value of AI](https://www.gartner.com/en/articles/ai-value)
+Sources: [Gartner on the value of AI, archived page of May 2025](https://web.archive.org/web/20250524132823/https://www.gartner.com/en/articles/ai-value)
 
 Affected section: The statements named above

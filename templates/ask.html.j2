@@ -4,13 +4,28 @@
 {% block robots %}<meta name="robots" content="noindex, follow">{% endblock %}
 
 {% block head_extra %}
+{% if markdown_url %}<link rel="alternate" type="text/markdown" href="{{ markdown_url }}">{% endif %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site_url }}/"},
-    {"@type": "ListItem", "position": 2, "name": "Ask the Archive", "item": "{{ site_url }}/ask/"}
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site_url }}/"},
+        {"@type": "ListItem", "position": 2, "name": "Ask the Archive", "item": "{{ site_url }}/ask/"}
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Ask the Archive",
+      "description": "Ask a question and get quoted, cited answers grounded in the First AI Movers article archive.",
+      "url": "{{ site_url }}/ask/",
+      "applicationCategory": "ReferenceApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "provider": {"@type": "Organization", "name": "First AI Movers", "url": "https://firstaimovers.com"}
+    }
   ]
 }
 </script>

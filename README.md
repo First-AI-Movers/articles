@@ -259,7 +259,18 @@ This archive is structured for machine readability:
 - **`llms-recent.txt`** — Rolling 30-day window of the corpus for small-context LLM ingestion
 - All content is plain Markdown — no JavaScript rendering required
 
-The repo is mirrored at **[articles.firstaimovers.com](https://articles.firstaimovers.com)** as a raw-data surface — `index.json`, `llms.txt`, `llms-full.txt`, `feed.xml`, `hernanicosta.json`, `ABOUT.md`, and every `article.md` are served directly for machine consumption. Human reading of individual articles happens on the canonical properties below (**Radar**, **Insights**, the newsletter, **Voices**), each declared in the article's `metadata.json` `canonical_url`. The `sitemap.xml` advertises those canonicals, not the raw-data mirror paths.
+The live archive is **[articles.firstaimovers.com](https://articles.firstaimovers.com)**. It serves every article as a web page and as Markdown:
+
+| What you need | Address |
+|---|---|
+| One article as Markdown | `https://articles.firstaimovers.com/articles/{slug}/index.md`; `index.json` gives the exact `markdown_url` of each article |
+| Every article on one topic, as Markdown | [`/topics/index.md`](https://articles.firstaimovers.com/topics/index.md) lists the topics |
+| Search from an AI assistant | the public, read-only MCP server `https://articles-api.firstaimovers.com/mcp`, with no account or key ([setup](docs/MCP_SERVER.md)) |
+| A question answered with sources | [`/ask/`](https://articles.firstaimovers.com/ask/) |
+
+**Which address to cite:** use the `canonical_url` in the article's `metadata.json`. That is the original on **Radar**, **Insights**, the newsletter or **Voices**; the article page in this archive is a copy marked `noindex`. The archive's `sitemap.xml` therefore lists only its own pages (home, about, topics, demos), not the articles. To list the articles, use `index.json` or `llms-index.txt`.
+
+**Free command-line tools from the same team**, both Apache-2.0: [access-path-audit](https://github.com/First-AI-Movers/access-path-audit) lists what your AI tool configuration can reach, and [kev-exposure-check](https://github.com/First-AI-Movers/kev-exposure-check) compares your product list with the CISA catalog of exploited vulnerabilities. [Try them and the demos](https://articles.firstaimovers.com/demos/).
 
 ---
 

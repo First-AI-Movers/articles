@@ -49,3 +49,17 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [BCG, The Widening AI Value Gap, September 2025](https://media-publications.bcg.com/The-Widening-AI-Value-Gap-Sept-2025.pdf)
 
 Affected section: The statements named above
+
+## 2026-12-27 — A figure on workflows is not from BCG
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that BCG's leading companies are more than three times as likely to have fundamentally redesigned individual workflows. The BCG report does not say this. It has a different figure: the leading companies put 2.5 times more focus than the laggards on reshaping and inventing workflows. The sentence is close to one from McKinsey: in its 2025 survey, the respondents whose companies gain most from AI are nearly three times as likely as others to say that their companies have fundamentally redesigned individual workflows.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [BCG, The Widening AI Value Gap, September 2025](https://media-publications.bcg.com/The-Widening-AI-Value-Gap-Sept-2025.pdf), [McKinsey, The state of AI in 2025](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)
+
+Affected section: The statements named above

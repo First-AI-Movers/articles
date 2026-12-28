@@ -269,7 +269,7 @@
       }
     },
     "q7_text": "¿Cuál es la decisión hoy?",
-    "q7_hint": "El artículo es firme en esto: elija exactamente un veredicto y anote la evidencia que lo respalda. No se vaya con un «quizá». La recomendación de abajo es un insumo para esa decisión, no la decisión.",
+    "q7_hint": "El artículo es firme en esto: elija exactamente un veredicto y anote la evidencia que lo respalda. No se vaya con un «quizá». La recomendación de abajo es un insumo para esa decisión, no la decisión. Aquí no hay nada que rellenar: escriba su decisión en el registro de una página que puede descargar con el resultado.",
     "record": {
       "title": "# Evaluación de automatización de flujos de trabajo — registro de una página",
       "date": "Fecha: {date}",

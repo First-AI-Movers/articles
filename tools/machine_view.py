@@ -553,3 +553,162 @@ def build_topics_index_sidecar(topics, article_count, *, site_base=SITE_BASE):
     out += [f"- [{_link_text(name)}]({topic_url_for(slug, site_base)}index.md) — {count} articles"
             for name, slug, count in topics]
     return "\n".join(out) + "\n"
+
+
+# ---------------------------------------------------------------------------
+# Public demo and hub pages: /demos/, /ask/, /assess/, /about/
+# ---------------------------------------------------------------------------
+def page_url_for(path_segment, site_base=SITE_BASE):
+    """Absolute URL of a top-level archive page such as ``demos`` or ``ask``."""
+    clean = path_segment.strip("/")
+    return f"{site_base}/{clean}/"
+
+
+def _static_page_front_matter(title, archive_url, *, canonical_url=None,
+                              author=DEFAULT_AUTHOR, language=LANGUAGE):
+    fields = {
+        "title": title,
+        "author": author,
+        "publisher": DEFAULT_PUBLISHER,
+        "publisher_url": DEFAULT_PUBLISHER_URL,
+        "canonical_url": canonical_url or archive_url,
+        "archive_url": archive_url,
+        "markdown_url": f"{archive_url}index.md",
+        "license": LICENSE_NAME,
+        "license_url": LICENSE_URL,
+        "language": language,
+    }
+    lines = ["---"]
+    for key, value in fields.items():
+        lines.append(f"{key}: {_yaml_scalar(value)}")
+    lines.append("---")
+    return "\n".join(lines) + "\n"
+
+
+def build_demos_sidecar(article_count, *, site_base=SITE_BASE):
+    """Return the text of ``demos/index.md``: working demos, MCP endpoint, and tools."""
+    url = page_url_for("demos", site_base)
+    out = [
+        _static_page_front_matter("Try the demos: how they work", url),
+        "# Try the demos",
+        "",
+        f"Three working demonstrations built on this public archive of {article_count} articles. "
+        "None of them calls an AI model, so none of them can invent an answer.",
+        "",
+        "## Demos",
+        "",
+        f"- [Ask the archive]({page_url_for('ask', site_base)}) ([Markdown]({page_url_for('ask', site_base)}index.md)): "
+        "ask a practical question and get quoted passages from matching articles with each source's title, date, and link.",
+        "- **Connect your AI assistant (public read-only MCP server):** "
+        "Streamable HTTP endpoint `https://articles-api.firstaimovers.com/mcp` (no account or API key required). "
+        "Tools: `search_articles`, `get_article`, `list_topics`, `get_topic_intro`, `get_quick_reads`. "
+        "Claude Code setup: `claude mcp add --transport http faim-articles https://articles-api.firstaimovers.com/mcp`. "
+        "Docs: <https://github.com/First-AI-Movers/articles/blob/main/docs/MCP_SERVER.md>.",
+        f"- [Assess one workflow]({page_url_for('assess', site_base)}) ([Markdown]({page_url_for('assess', site_base)}index.md)): "
+        "answer seven questions about one workflow for a provisional BUILD, REPAIR_FIRST, DEFER, or STOP verdict. "
+        "Runs entirely in the browser with zero network calls.",
+        "",
+        "## Free open-source tools (Apache License 2.0)",
+        "",
+        "- [access-path-audit](https://github.com/First-AI-Movers/access-path-audit): "
+        "reads AI tool configuration files locally and lists the connections and credentials they open up, by name only: it never prints or stores a value and does not use the network.",
+        "- [kev-exposure-check](https://github.com/First-AI-Movers/kev-exposure-check): "
+        "compares a user-supplied product list with the official CISA Known Exploited Vulnerabilities (KEV) catalog without scanning hosts or networks.",
+        "",
+        "## Further links",
+        "",
+        f"- [Archive home]({site_base}/)",
+        f"- [Topics Markdown index]({topics_index_url(site_base)}index.md)",
+        f"- [llms.txt]({site_base}/llms.txt)",
+        "- [First AI Movers services](https://www.firstaimovers.com/services)",
+        "- [Contact](https://www.firstaimovers.com/contact)",
+    ]
+    return "\n".join(out) + "\n"
+
+
+def build_ask_sidecar(*, site_base=SITE_BASE):
+    """Return the text of ``ask/index.md``: Machine View of Ask the Archive."""
+    url = page_url_for("ask", site_base)
+    out = [
+        _static_page_front_matter("Ask the Archive", url),
+        "# Ask the Archive",
+        "",
+        "Ask a practical question about AI strategy, governance, or adoption for European SMEs. "
+        "Answers quote matching articles' summaries or opening text with each source's title, date, and link. "
+        "No AI model writes the answer; if nothing supports the question, the service says so.",
+        "",
+        "## Endpoint and privacy",
+        "",
+        "- Interactive page: " + url,
+        "- Answer endpoint: `https://articles-api.firstaimovers.com/api/ask`",
+        "- Programmatic MCP endpoint: `https://articles-api.firstaimovers.com/mcp`",
+        "- Do not submit private, client, or personal information. Ask about public topics only.",
+        "- The answer service stores no questions and keeps no question history. "
+        "The hosting platform (Cloudflare Workers) keeps its standard request logs, which can include request metadata "
+        "such as time, URL path, status and approximate location.",
+        "",
+        "## Related",
+        "",
+        f"- [Try the demos]({page_url_for('demos', site_base)}) ([Markdown]({page_url_for('demos', site_base)}index.md))",
+        f"- [Topics index]({topics_index_url(site_base)}index.md)",
+    ]
+    return "\n".join(out) + "\n"
+
+
+def build_assess_sidecar(*, site_base=SITE_BASE):
+    """Return the text of ``assess/index.md``: Machine View of Workflow Automation Assessment."""
+    url = page_url_for("assess", site_base)
+    out = [
+        _static_page_front_matter("Workflow Automation Assessment", url),
+        "# Workflow Automation Assessment",
+        "",
+        "Answer seven structured questions about one workflow to get a provisional "
+        "BUILD, REPAIR_FIRST, DEFER, or STOP recommendation and a downloadable one-page record.",
+        "",
+        "## Method and privacy",
+        "",
+        f"- Interactive browser tool: {url} (also available in Spanish, Portuguese, and French).",
+        f"- Method article: [Before You Automate a Workflow]({site_base}/articles/before-you-automate-a-workflow-7-questions/)",
+        "- Everything stays in the browser: zero network requests, no AI model calls, no storage, no analytics.",
+        "- Provisional decision aid only; not advice, an audit, or a certification.",
+        "",
+        "## Related",
+        "",
+        f"- [Try the demos]({page_url_for('demos', site_base)}) ([Markdown]({page_url_for('demos', site_base)}index.md))",
+    ]
+    return "\n".join(out) + "\n"
+
+
+def build_about_sidecar(*, site_base=SITE_BASE):
+    """Return the text of ``about/index.md``: Machine View of About the Author."""
+    url = page_url_for("about", site_base)
+    out = [
+        _static_page_front_matter(
+            "About the Author — Dr. Hernani Costa, PhD",
+            url,
+            canonical_url=DEFAULT_AUTHOR_URL,
+        ),
+        "# About the Author",
+        "",
+        "Dr. Hernani Costa is an AI strategy consultant, builder, and entrepreneur based in Amsterdam, Netherlands. "
+        "This archive collects his writing for [First AI Movers](https://firstaimovers.com).",
+        "",
+        "## Credentials",
+        "",
+        "- Education: PhD in Computational Linguistics (University of Malaga), MSc and BSc in Computer Science (University of Coimbra)",
+        "- Experience: 25+ years in technology, AI systems, NLP research, and venture building",
+        "- Expertise: AI strategy, EU AI Act compliance, AI governance, agentic systems, RAG architectures, MCP protocols",
+        "",
+        "## Verified profiles",
+        "",
+        "- Personal site (canonical): <https://drhernanicosta.com>",
+        "- ORCID: <https://orcid.org/0000-0002-6813-4641>",
+        "- LinkedIn: <https://www.linkedin.com/in/hernani-costa-ai-ceo-firstaimovers/>",
+        "- GitHub: <https://github.com/hpcosta>",
+        "",
+        "## Citing this archive",
+        "",
+        f"- Machine-readable citation: {site_base}/CITATION.cff",
+        "- License: CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>)",
+    ]
+    return "\n".join(out) + "\n"

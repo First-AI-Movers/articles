@@ -14,17 +14,27 @@ Order of pre-flight checks (any failure aborts the merge):
 
   1. `AUTO_MERGE_INGESTION_PRS == "1"` — variable kill switch.
      Silent skip when off; no incident issue.
-  2. An open PR exists with head ref starting with `ingest/airtable-`.
-     Silent skip when none found (nothing was created this run).
-  3. PR title is exactly `EXPECTED_TITLE`.
-  4. Every changed path matches `ALLOWED_PATHS`.
-  5. `mergeable == "MERGEABLE"`.
-  6. All `REQUIRED_CHECKS` finished and `conclusion == "SUCCESS"`.
-     Polled with timeout.
+  2. An open PR from this repository (not a fork) exists with head ref
+     `ingest/airtable-articles`. Fork PRs are ignored, whatever their
+     branch name or title. Silent skip when none found (nothing was
+     created this run).
+  3. Head ref starts with `HEAD_BRANCH_PREFIX`.
+  4. PR title is exactly `EXPECTED_TITLE`.
+  5. Base branch is `BASE_BRANCH`.
+  6. The head commit is known.
+  7. The listed files number exactly `changedFiles` (no truncated list).
+  8. Every changed path matches `ALLOWED_PATHS`.
+  9. `mergeable == "MERGEABLE"` with a mergeable `mergeStateStatus`.
+  10. All `REQUIRED_CHECKS` finished and `conclusion == "SUCCESS"`.
+      Polled with timeout.
+
+Gates (3)-(8) run again on every refetch while polling.
 
 When checks (1)-(2) cause a skip, exit 0 with `[skip] reason`.
-When checks (3)+ block, exit 1 and open an `E41 auto-merge blocked`
-issue. Merge uses squash and deletes the head branch.
+When gates (3)-(8) block, exit 1 and open an `E41 auto-merge blocked`
+issue. A failed check, a timeout or a rejected merge opens the same
+issue and exits 0. Merge uses squash, is tied to the commit whose checks
+were read (`--match-head-commit`) and deletes the head branch.
 
 Environment:
   GH_TOKEN                       — passed by the workflow.
@@ -66,12 +76,16 @@ BLOCKED_TITLE_PREFIX = "E41 auto-merge blocked:"
 # also reject them (different EXPECTED_TITLE) but defense-in-depth: tightening
 # this prefix means `branch_matches()` alone correctly rejects them.
 HEAD_BRANCH_PREFIX = "ingest/airtable-articles"
+BASE_BRANCH = "main"
 ALLOWED_PATHS = [
     # Articles: only the two canonical files per folder.
     ("articles/", "/article.md"),
     ("articles/", "/metadata.json"),
     # Generated artifacts (rebuilt by rebuild_local.py).
     ("README.md", None),
+    # Rebuilt by rebuild_local.py on every run (abstract article count), so a
+    # new article's updated citation metadata ships with the ingest PR (#679).
+    ("CITATION.cff", None),
     ("index.json", None),
     ("sitemap.xml", None),
     ("feed.xml", None),
@@ -160,6 +174,35 @@ def branch_matches(head_ref: str) -> bool:
     return bool(head_ref) and head_ref.startswith(HEAD_BRANCH_PREFIX)
 
 
+def gate_violation(pr) -> str | None:
+    """Return why `pr` must not be auto-merged, or None. CI is not judged here."""
+    head_ref = pr.get("headRefName") or ""
+    if not branch_matches(head_ref):
+        return (
+            f"head branch '{pr.get('headRefName')}' does not start with "
+            f"'{HEAD_BRANCH_PREFIX}'"
+        )
+    if not title_matches(pr.get("title") or ""):
+        return (
+            f"PR title '{pr.get('title')}' does not match expected "
+            f"'{EXPECTED_TITLE}'"
+        )
+    if pr.get("baseRefName") != BASE_BRANCH:
+        return f"base branch '{pr.get('baseRefName')}' is not '{BASE_BRANCH}'"
+    if not pr.get("headRefOid"):
+        return "head commit is unknown"
+    paths = [f.get("path") for f in pr.get("files") or []]
+    if pr.get("changedFiles") != len(paths):
+        return (
+            f"PR reports {pr.get('changedFiles')} changed files but "
+            f"{len(paths)} are listed"
+        )
+    bad = first_disallowed_path(paths)
+    if bad:
+        return f"file '{bad}' not in ingestion allowlist"
+    return None
+
+
 def required_checks_status(rollup):
     """Classify `statusCheckRollup` against REQUIRED_CHECKS.
 
@@ -213,7 +256,11 @@ def _run_gh(args, repo=None):
 
 
 def find_open_pr(head_branch, repo=None):
-    """Return the PR object for the head branch, or None."""
+    """Return this repository's open PR for the head branch, or None.
+
+    `--head` matches the branch name only, so a fork can offer the same one.
+    Anything not positively same-repository is ignored.
+    """
     out = _run_gh(
         [
             "pr",
@@ -223,14 +270,18 @@ def find_open_pr(head_branch, repo=None):
             "--head",
             head_branch,
             "--limit",
-            "1",
+            "100",
             "--json",
-            "number,title,headRefName,baseRefName,mergeable,mergeStateStatus,files,statusCheckRollup,url",
+            "number,title,headRefName,baseRefName,headRefOid,isCrossRepository,"
+            "author,changedFiles,mergeable,mergeStateStatus,files,"
+            "statusCheckRollup,url",
         ],
         repo=repo,
     )
-    data = json.loads(out)
-    return data[0] if data else None
+    own = [p for p in json.loads(out) if p.get("isCrossRepository") is False]
+    # One head can have a PR per base; prefer the one into BASE_BRANCH.
+    own.sort(key=lambda p: p.get("baseRefName") != BASE_BRANCH)
+    return own[0] if own else None
 
 
 def _open_blocked_issues(repo=None):
@@ -450,10 +501,13 @@ def open_incident_issue(reason, pr=None, repo=None):
         print(f"[warn] failed to file incident issue: {e}", file=sys.stderr)
 
 
-def squash_merge(pr_number, repo=None):
-    """Squash-merge the PR and delete the head branch."""
+def squash_merge(pr_number, head_commit, repo=None):
+    """Squash-merge the PR at `head_commit` only and delete the head branch."""
     _run_gh(
-        ["pr", "merge", str(pr_number), "--squash", "--delete-branch"],
+        [
+            "pr", "merge", str(pr_number), "--squash", "--delete-branch",
+            "--match-head-commit", head_commit,
+        ],
         repo=repo,
     )
 
@@ -497,44 +551,21 @@ def main():
         close_resolved_blocked_issues(repo=repo)
         return 0
 
-    pr_number = pr.get("number")
-    pr_url = pr.get("url")
-    print(f"[info] candidate PR #{pr_number}: {pr_url}")
-
-    if not branch_matches(pr.get("headRefName") or ""):
-        reason = (
-            f"head branch '{pr.get('headRefName')}' does not start with "
-            f"'{HEAD_BRANCH_PREFIX}'"
-        )
-        print(f"[block] {reason}")
-        open_incident_issue(reason, pr=pr, repo=repo)
-        return 1
-
-    if not title_matches(pr.get("title") or ""):
-        reason = (
-            f"PR title '{pr.get('title')}' does not match expected "
-            f"'{EXPECTED_TITLE}'"
-        )
-        print(f"[block] {reason}")
-        open_incident_issue(reason, pr=pr, repo=repo)
-        return 1
-
-    paths = [f.get("path") for f in pr.get("files") or []]
-    bad = first_disallowed_path(paths)
-    if bad:
-        reason = f"file '{bad}' not in ingestion allowlist"
-        print(f"[block] {reason}")
-        open_incident_issue(reason, pr=pr, repo=repo)
-        return 1
+    author = (pr.get("author") or {}).get("login")
+    print(f"[info] candidate PR #{pr.get('number')} by {author}: {pr.get('url')}")
 
     # Poll for CI completion + mergeability.
     deadline = time.monotonic() + max(0, timeout_s)
-    last_state = None
-    last_detail = None
     while True:
+        # Every refetch is judged afresh: a later push can change any of these.
+        reason = gate_violation(pr)
+        if reason:
+            print(f"[block] {reason}")
+            open_incident_issue(reason, pr=pr, repo=repo)
+            return 1
+
         rollup = pr.get("statusCheckRollup") or []
         state, detail = required_checks_status(rollup)
-        last_state, last_detail = state, detail
         mergeable = (pr.get("mergeable") or "").upper()
         merge_state = (pr.get("mergeStateStatus") or "").upper()
         print(f"[poll] checks={state} ({detail}); mergeable={mergeable}/{merge_state}")
@@ -612,9 +643,11 @@ def main():
             close_resolved_blocked_issues(repo=repo)
             return 0
 
-    print(f"[merge] squash-merging PR #{pr_number}")
+    pr_number = pr.get("number")
+    head_commit = pr.get("headRefOid")
+    print(f"[merge] squash-merging PR #{pr_number} at {head_commit}")
     try:
-        squash_merge(pr_number, repo=repo)
+        squash_merge(pr_number, head_commit, repo=repo)
     except GhError as e:
         # Same rationale as the complete-failure / timeout branches: a merge
         # rejection (e.g. a late mergeStateStatus flip back to BLOCKED) is

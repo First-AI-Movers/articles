@@ -17,3 +17,17 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [Forrester, summary](https://www.forrester.com/report/the-top-10-emerging-technologies-in-2025/RES182332), [PwC, update of the AI predictions](https://www.pwc.com/us/en/tech-effect/ai-analytics/ai-predictions-update.html), [Deloitte, press release, 19 November 2024](https://www.deloitte.com/global/en/about/press-room/deloitte-globals-2025-predictions-report.html)
 
 Affected section: The statements named above
+
+## 2026-12-27 — The condition is ours, not from McKinsey
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article says that McKinsey puts the potential of AI at $4.4 trillion, "but only if we use the right tools". The McKinsey page that it links gives the amount. The condition is our own view.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [McKinsey, Superagency in the workplace](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/superagency-in-the-workplace-empowering-people-to-unlock-ais-full-potential-at-work)
+
+Affected section: The statements named above

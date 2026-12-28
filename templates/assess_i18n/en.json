@@ -228,7 +228,7 @@
       }
     },
     "q7_text": "What is the decision today?",
-    "q7_hint": "The article is firm on this: pick exactly one verdict and record the evidence behind it. Do not leave with a \"maybe\". The recommendation below is an input to that decision, not the decision.",
+    "q7_hint": "The article is firm on this: pick exactly one verdict and record the evidence behind it. Do not leave with a \"maybe\". The recommendation below is an input to that decision, not the decision. There is nothing to fill in here: write your decision on the one-page record you can download with the result.",
     "record": {
       "title": "# Workflow automation assessment — one-page record",
       "date": "Date: {date}",

@@ -486,6 +486,18 @@ class TestLlmsTxtPointers:
             "middle-context corpus catalog."
         )
 
+    def test_llms_txt_advertises_public_mcp_demos_and_tools(self):
+        text = (REPO_ROOT_FOR_LLMS_TXT / "llms.txt").read_text(encoding="utf-8")
+        for expected in (
+            "https://articles.firstaimovers.com/demos/",
+            "https://articles.firstaimovers.com/ask/",
+            "https://articles.firstaimovers.com/assess/",
+            "https://articles-api.firstaimovers.com/mcp",
+            "https://github.com/First-AI-Movers/access-path-audit",
+            "https://github.com/First-AI-Movers/kev-exposure-check",
+        ):
+            assert expected in text, f"llms.txt must advertise public surface {expected}"
+
 
 # =========================================================================
 # Tests: E8 hardening — XSS resistance
