@@ -73,9 +73,9 @@ python3 tools/check_errata.py --json
 
 A notice at the top of the article page names each published entry and links to it, so a reader sees it before the text. The entries themselves render as an `<aside class="errata">` near the bottom of the page, before the article footer. The Markdown version lists them in its front matter under `corrections` and carries the full text after the article. Articles without `errata.md` render unchanged.
 
-An old paid advert, or a picture that shows private data, can be left out of every public representation: `tools/removed_passages.json` names the passage by article, lines and SHA-256, the page says in one line what was removed, the `article.md` stays unchanged, and the build stops if the text does not match.
+An old paid advert, a picture that shows private data or a number without a record, or an address that must not be public, can be left out of every public representation: `tools/removed_passages.json` names the passage by article, lines and SHA-256, the page says in one line what was removed (an audio player that no longer works, or the invisible counting picture of Medium, goes without a line), the `article.md` stays unchanged, and the build stops if the text does not match.
 
-The archive carries no partner links. The same file names them; every public representation links to the normal page of the provider instead, and the page says so in its last line.
+The archive carries no partner links and no links to paid search adverts. The same file names them; every public representation links to the normal page of the provider instead, and the page says so at its end.
 
 A published `correction` or `retraction` also marks the description of the article wherever it stands without the page: topic pages, feeds, `index.json`, the `llms-*.txt` files and the search data. The mark is "Corrected", the date and the title of the entry. For a withdrawn article it is "Retracted"; a retraction comes before every correction of the same article. The `article.md` stays unchanged.
 

@@ -15,7 +15,8 @@ import removed_passages as rp
 ARTICLES = Path(__file__).resolve().parents[2] / "articles"
 GUIDE = "2025-10-04-gmail-filter-setup-60-second-guide"
 GARMIN = "2025-07-10-unlocking-your-garmin-data-anyone-can-get-health-insigh"
-PARTNER = re.compile(r"[?&]pc=|partnerlinks|//pplx\.ai/|gamma\.app/signup|airtable\.com/invite|referral_?code|#via=|//try\.elevenlabs", re.I)
+PARTNER = re.compile(r"[?&]pc=|partnerlinks|//pplx\.ai/|gamma\.app/signup|airtable\.com/invite|referral_?code|#via=|//try\.elevenlabs"
+                     r"|/invitation[/?]|[?&]inv=|//amzn\.to/", re.I)
 TEXT = "one\ntwo\nadvert\nmore advert\nfive"
 
 
@@ -49,7 +50,7 @@ def test_a_list_with_overlapping_or_unordered_passages_is_refused(tmp_path, line
 
 
 def test_the_closed_list_removes_the_share_adverts_and_nothing_else():
-    listed = {f: p for f, p in rp.load_list().items() if f not in (GUIDE, GARMIN)}
+    listed = {f: p for f, p in rp.load_list().items() if any("old paid advert" in x.get("notice", "") for x in p)}
     assert len(listed) == 3
     for folder, passages in listed.items():
         source = (ARTICLES / folder / "article.md").read_text(encoding="utf-8")
@@ -86,9 +87,9 @@ def test_the_garmin_guide_loses_its_screenshots_and_nothing_else():
 def test_a_partner_link_becomes_the_normal_page_and_the_text_says_so():
     listed = {"notice": "_Replaced._", "normal_pages": {"https://a.example/join?pc=": "https://a.example/"}}
     text = "Try [A](<https://a.example/join?pc=me&utm_source=x>), [A](https://a.example/join?pc=me) or [B](https://b.example/).\n"
-    assert rp.plain_links(text, listed) == (
+    assert rp.plain_links(text, [listed]) == (
         "Try [A](<https://a.example/>), [A](https://a.example/) or [B](https://b.example/).\n\n_Replaced._\n")
-    assert rp.plain_links("[B](https://b.example/)\n", listed) == "[B](https://b.example/)\n"
+    assert rp.plain_links("[B](https://b.example/)\n", [listed]) == "[B](https://b.example/)\n"
 
 
 def test_no_article_goes_out_with_a_partner_link():
@@ -100,4 +101,56 @@ def test_no_article_goes_out_with_a_partner_link():
         has_link = bool(PARTNER.search(source))
         assert public.count("The partner links in this article were replaced") == has_link
         changed += has_link
-    assert changed == 22
+    assert changed == 28
+
+
+def test_no_article_reports_its_readers_to_medium():
+    counter = "medium.com/_/stat"
+    changed = 0
+    for path in ARTICLES.glob("*/article.md"):
+        source = path.read_text(encoding="utf-8", errors="replace")
+        if counter not in source:
+            continue
+        changed += 1
+        assert counter not in rp.leave_out(path.parent.name, source)
+        kept = [line for line in source.split("\n") if counter not in line]
+        assert rp.without_counter(source).rstrip("\n") == "\n".join(kept).rstrip("\n")
+    assert changed == 4
+
+
+def test_only_the_counter_goes_and_a_link_to_medium_stays():
+    text = "One\n![](<https://medium.com/_/stat?event=post.clientViewed&postId=1>)\nTwo ![x](https://miro.medium.com/1.png)\n"
+    assert rp.without_counter(text) == "One\nTwo ![x](https://miro.medium.com/1.png)\n"
+
+
+def test_no_article_goes_out_with_an_advert_link_or_a_signed_address():
+    changed = 0
+    for path in ARTICLES.glob("*/article.md"):
+        source = path.read_text(encoding="utf-8", errors="replace")
+        public = rp.leave_out(path.parent.name, source)
+        for gone in ("googleadservices", "X-Amz-Signature", "fisrtaimovers"):
+            assert gone not in public, path.parent.name
+        has_link = "googleadservices" in source
+        assert public.count("The links to paid search adverts in this article were replaced") == has_link
+        changed += has_link
+    assert changed == 2
+
+
+def test_listed_pictures_and_addresses_go_and_every_other_line_stays():
+    removed = {"2025-10-04-ai-super-agents-guide-2025": 3, "2025-07-12-claude-ai-no-code-app-revolution-2025": 1,
+               "2025-10-10-perplexity-ai-vs-google-2025-": 2, "2025-09-28-llm-limits-solved-": 1,
+               "2025-07-14-beyond-prompts-": 1}
+    listed = rp.load_list()
+    for start, count in removed.items():
+        [folder] = [f for f in listed if f.startswith(start)]
+        source = (ARTICLES / folder / "article.md").read_text(encoding="utf-8")
+        passages = listed[folder]
+        assert [p["first_line"] == p["last_line"] for p in passages] == [True] * count
+        gone = {p["first_line"] for p in passages}
+        kept = [l for n, l in enumerate(source.split("\n"), 1) if n not in gone]
+        notices = [p["notice"] for p in passages if p.get("notice")]
+        public = rp.leave_out(folder, source).split("\n")
+        for notice in notices:
+            public.remove(notice)
+        expected = rp.plain_links(rp.without_counter("\n".join(kept))).split("\n")
+        assert public == expected, folder

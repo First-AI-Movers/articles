@@ -1,5 +1,5 @@
 {
-  "description": "Closed list of passages that the public archive leaves out: old paid adverts for shares, and pictures that show private data. Partner links are replaced by the normal page of the provider. Lines count from 1 in article.md. A notice stands in place of a passage. See docs/ERRATA.md.",
+  "description": "Closed list of what the public archive leaves out: old paid adverts for shares, pictures that show private data or numbers without a record, an audio player whose signed address has expired, and a mistyped address of our own. Partner links and links to paid search adverts are replaced by the normal page of the provider. Lines count from 1 in article.md. A notice stands in place of a passage. See docs/ERRATA.md.",
   "partner_links": {
     "notice": "_The partner links in this article were replaced by links to the normal pages of the providers on 28 December 2026._",
     "normal_pages": {
@@ -11,7 +11,28 @@
       "https://pplx.ai/": "https://www.perplexity.ai/",
       "https://www.lovart.ai?referralCode=": "https://www.lovart.ai/",
       "https://lovable.dev/#via=": "https://lovable.dev/",
-      "https://try.elevenlabs.io/": "https://elevenlabs.io/"
+      "https://try.elevenlabs.io/": "https://elevenlabs.io/",
+      "https://monica.im/invitation?c=": "https://monica.im/",
+      "https://manus.im/invitation/": "https://manus.im/",
+      "https://flowith.io?inv=": "https://flowith.io/",
+      "https://chat.lindy.ai/signup?rc=": "https://www.lindy.ai/",
+      "https://ref.wisprflow.ai/": "https://wisprflow.ai/",
+      "https://buffer.com/join/": "https://buffer.com/",
+      "https://amzn.to/4gQNAql": "https://www.amazon.nl/dp/0061339202",
+      "https://amzn.to/46ANdwp": "https://www.amazon.nl/dp/1591846994",
+      "https://amzn.to/41V4rlD": "https://www.amazon.nl/dp/1800750641",
+      "https://amzn.to/3GP0hV5": "https://www.amazon.nl/dp/0566076896",
+      "https://amzn.to/4lF2Bgn": "https://www.amazon.nl/dp/1492180742",
+      "https://amzn.to/4lF9nCN": "https://www.amazon.nl/dp/0670922854"
+    }
+  },
+  "ad_links": {
+    "notice": "_The links to paid search adverts in this article were replaced by links to the normal pages of the providers on 28 December 2026._",
+    "normal_pages": {
+      "https://www.googleadservices.com/pagead/aclk?sa=L&ai=DChsSEwiUkrGvmsyOAxX-dUc": "https://www.avoma.com/",
+      "https://www.googleadservices.com/pagead/aclk?sa=L&ai=DChsSEwiJwMbPmsyOAxUkZkc": "https://fathom.video/",
+      "https://www.googleadservices.com/pagead/aclk?sa=L&ai=DChsSEwj5kfiEnMyOAxVBXEc": "https://www.wealthbox.com/",
+      "https://www.googleadservices.com/pagead/aclk?sa=L&ai=DChsSEwjWr_C8jeKNAxU7U0c": "https://www.llamaindex.ai/"
     }
   },
   "articles": {
@@ -131,6 +152,60 @@
         "first_line": 50,
         "last_line": 51,
         "sha256": "0af9c3d6d64c0aeeda4826e88a5907ef29e225429cef5a7097b8e1f3a4e53124"
+      }
+    ],
+    "2025-10-04-ai-super-agents-guide-2025": [
+      {
+        "first_line": 16,
+        "last_line": 16,
+        "sha256": "adb12bd34255d1bd7e47af9332be290bc33949dc72ce599b9bac12b0ac58974a",
+        "notice": "_Three screenshots of user accounts were removed from this article on 28 December 2026._"
+      },
+      {
+        "first_line": 31,
+        "last_line": 31,
+        "sha256": "b92fa5e0ed1d8a2da4e67c7796293bee147090ec7d9cf1b8cccbfdbf2bee8327"
+      },
+      {
+        "first_line": 39,
+        "last_line": 39,
+        "sha256": "569bd5becc88047549606bc9575013aa74f8990e3049e3f8086938c2a0649ca9"
+      }
+    ],
+    "2025-07-12-claude-ai-no-code-app-revolution-2025": [
+      {
+        "first_line": 41,
+        "last_line": 41,
+        "sha256": "f2c608c341c8751979fdf7a7a0268e315a766ac9ae58578ca63948998f076256",
+        "notice": "_A picture with a QR code was removed here on 28 December 2026._"
+      }
+    ],
+    "2025-10-10-perplexity-ai-vs-google-2025-complete-research-guide": [
+      {
+        "first_line": 14,
+        "last_line": 14,
+        "sha256": "b405c87065959eb10d6bc8c948213e9fd4479c04565e03892b4192ce77b945be",
+        "notice": "_Two pictures with our own numbers, for which we have no record, were removed from this article on 28 December 2026._"
+      },
+      {
+        "first_line": 16,
+        "last_line": 16,
+        "sha256": "7e0ac6223f24ae15be3e1a7bc91b1c7f83f3c168b1769e3fce90a811f1c6b6d2"
+      }
+    ],
+    "2025-09-28-llm-limits-solved-ai-workarounds-guide-2025": [
+      {
+        "first_line": 17,
+        "last_line": 17,
+        "sha256": "c0e76d18b133917a906fc31bbb861b2463d1f06c8cdad4619c1eeba40883ee12"
+      }
+    ],
+    "2025-07-14-beyond-prompts-how-context-engineering-is-shaping-the-n": [
+      {
+        "first_line": 96,
+        "last_line": 96,
+        "sha256": "47f3a0ccd5c1f8026c50aa907b8c6e75a7099d8e597025668e6c5696d58c85f9",
+        "notice": "_— by [Dr. Hernani Costa](https://www.firstaimovers.com/)_"
       }
     ]
   }
