@@ -10,7 +10,7 @@ This article says that all AI used in the management and operation of energy sup
 
 This article says that most duties apply from 2 August 2026. That is wrong for high-risk AI in energy supply: these rules apply from 2 December 2027.
 
-This article says that DORA applies to energy companies that trade energy. That is wrong. DORA applies only to the financial entities listed in its Article 2, such as investment firms. Trading energy is not enough by itself.
+This article says that DORA applies to energy companies that trade energy. That is wrong. DORA applies to the financial entities listed in its Article 2, such as investment firms, and to companies that provide ICT services to them. Trading energy is not enough by itself.
 
 This article names only essential entities for the NIS2 duties in energy. That is not complete: they apply to essential and important entities.
 

@@ -15,3 +15,15 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [Anthropic, consumer terms for the EEA and Switzerland](https://assets.claude.com/399b2834d66aef85393d3c0ebe02a68c58dd59a3.pdf), [Anthropic, consumer terms for the UK](https://assets.claude.com/cd099a54334ea9929bbd4747c17a95fdfe654021.pdf), [Anthropic, help page on Claude Code with Pro, Max and Ultra](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan), [OpenAI, terms of use for Europe](https://openai.com/policies/eu-terms-of-use/)
 
 Affected section: The statements named above
+
+## 2026-12-28 — No record for the number of our readers
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article describes the readers of our newsletter with the words "5,000+ AI-adopting business leaders" and "5,000+ SMB leaders". We have no record that proves this for that time: not the number, and not who the readers were. We withdraw it.
+
+The article text is kept unchanged, as part of the archive's record.
+
+Affected section: The statements named above
