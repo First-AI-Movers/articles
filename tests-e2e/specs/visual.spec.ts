@@ -94,6 +94,9 @@ test.describe('Visual regression baselines', () => {
   test('article page', async ({ page }) => {
     // Use a stable article slug (first alphabetically, hash-based)
     await prepareStablePage(page, '/articles/09a0404f9db0/');
+    // A correction can be added to any article at any time. Its notice pushes the text down, so it is
+    // left out of the picture; tools/tests/test_errata.py checks that it is shown.
+    await page.addStyleTag({ content: '.errata-notice { display: none; }' });
     await expect(page).toHaveScreenshot('article.png', {
       fullPage: false,
       maxDiffPixels: 35000,
