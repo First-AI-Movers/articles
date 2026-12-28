@@ -89,14 +89,14 @@
 
 {% if guides %}
 <h2 id="guides">Step-by-step guides</h2>
-<p>Each guide shows the real product. Watch the video with captions, or keep the PDF next to you.</p>
+<p>Each guide shows the real product. Watch the short film, or keep the PDF next to you.</p>
 {% for guide in guides %}
 <section class="card" aria-labelledby="guide-{{ guide.slug }}">
   <h3 id="guide-{{ guide.slug }}">{{ guide.title }}</h3>
   <p>{{ guide.summary }}</p>
   <video controls preload="none" playsinline poster="{{ rel_root }}{{ guide.path }}{{ guide.poster }}" style="width:100%;height:auto;aspect-ratio:16/9" aria-label="Video: {{ guide.title }}">
     <source src="{{ rel_root }}{{ guide.path }}walkthrough.mp4" type="video/mp4">
-    <track kind="captions" srclang="en" label="English" src="{{ rel_root }}{{ guide.path }}walkthrough.vtt" default>
+    <track kind="captions" srclang="en" label="English" src="{{ rel_root }}{{ guide.path }}walkthrough.vtt">
   </video>
   <p><a href="{{ rel_root }}{{ guide.path }}guide.pdf">PDF guide ({{ guide.pdf_size }})</a> · <a href="{{ rel_root }}{{ guide.path }}walkthrough.mp4">Video file ({{ guide.duration }}, {{ guide.video_size }})</a> · <a href="{{ rel_root }}{{ guide.path }}walkthrough.vtt">Text of the video</a></p>
   <p class="card-meta">Made on {{ guide.made_on }} from <a href="{{ guide.made_from_url }}">{{ guide.made_from }}</a>.</p>
