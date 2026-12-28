@@ -8,5 +8,5 @@
 {% if privacy_strict -%}
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
 {%- else -%}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at{{ comments_host }}; style-src 'self' 'unsafe-inline'{{ comments_host }}; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://firstaimovers.goatcounter.com https://gc.zgo.at https://articles-api.firstaimovers.com{{ comments_host }}; frame-src{% if comments_host %}{{ comments_host }}{% else %} 'none'{% endif %}; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'{{ comments_host }}; style-src 'self' 'unsafe-inline'{{ comments_host }}; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://articles-api.firstaimovers.com{{ comments_host }}; frame-src{% if comments_host %}{{ comments_host }}{% else %} 'none'{% endif %}; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'">
 {%- endif %}

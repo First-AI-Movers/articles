@@ -68,7 +68,6 @@ Set `"enabled": false` in `tools/comments_config.json`, rebuild, and deploy. No 
 
 ## Relationship to other systems
 
-- **Analytics (E24):** Comments do not trigger analytics events. The Giscus script is independent of GoatCounter.
 - **Article metadata:** No per-article metadata changes are required. Comments are controlled at the repository level via `tools/comments_config.json`.
 
 ## What is not included

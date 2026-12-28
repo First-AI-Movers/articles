@@ -10,14 +10,14 @@
  * - Cache first: fonts and images, which do not change under the same URL.
  * - Never store: the workflow assessment, which promises to leave nothing on the
  *   device; and a page that is gone (404 or 410) loses its stored copy.
- * - Never cache: GoatCounter, Giscus, external canonical pages, cross-origin.
+ * - Never cache: Giscus, external canonical pages, cross-origin.
  *
  * Cache version is derived from CACHE_REVISION and the precache URL list. Raise
  * CACHE_REVISION to drop every visitor's cached copies, for example after an
  * image or font changed under the same URL.
  */
 
-const CACHE_REVISION = "2";
+const CACHE_REVISION = "3";
 const NETWORK_WAIT_MS = 3000;
 
 const PRECACHE_URLS = [
@@ -96,11 +96,6 @@ function _shouldNeverCache(request) {
 
   // Never cache cross-origin
   if (url.origin !== self.location.origin) {
-    return true;
-  }
-
-  // Never cache GoatCounter
-  if (url.hostname === "gc.zgo.at" || url.pathname.startsWith("/count")) {
     return true;
   }
 

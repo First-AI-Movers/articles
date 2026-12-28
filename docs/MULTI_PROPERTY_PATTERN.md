@@ -15,7 +15,7 @@ Each property gets its own repository, domain, and archive. Reuse the tooling pa
 | **Canonical clarity** | Mixed canonical domains confuse crawlers | One canonical policy per property |
 | **LLM ingestion clarity** | `llms-full.txt` and embeddings mix unrelated corpora | Clean, property-specific training datasets |
 | **License / citation cleanliness** | CC BY 4.0 attribution gets muddled across authors | Clear attribution per property and author |
-| **Analytics clarity** | GoatCounter / GSC data blends unrelated traffic | Actionable, property-specific metrics |
+| **Analytics clarity** | GSC data blends unrelated traffic | Actionable, property-specific metrics |
 | **Search Console / Bing isolation** | One property's penalties affect another | Independent verification and indexing |
 | **Operational rollback** | One property's issue requires archive-wide deploy | Per-property deploy and rollback |
 
@@ -68,7 +68,6 @@ Each property is a fork of the archive pattern with its own:
 - `CNAME` and DNS
 - Google Search Console / Bing Webmaster property
 - `robots.txt` and AI-training policy
-- GoatCounter site (or equivalent analytics)
 - `llms.txt`, `llms-full.txt`, `CITATION.cff`
 - Issue templates and governance docs
 
@@ -114,9 +113,7 @@ Each property is a fork of the archive pattern with its own:
    - [ ] Configure IndexNow key
 
 8. **Analytics**
-   - [ ] Create GoatCounter site (or equivalent)
-   - [ ] Update analytics script in `templates/base.html.j2`
-   - [ ] Configure `window.goatcounter.path` override
+   - [ ] No visitor counter by default; adding one needs a privacy review first
 
 9. **Robots / AI training policy**
    - [ ] Customize `robots.txt`

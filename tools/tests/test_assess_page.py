@@ -164,11 +164,11 @@ def test_every_page_loads_nothing_third_party_and_touches_no_storage(rendered_pa
                 assert not re.match(r"(?:https?:)?//", url), f"{lang}: external resource {url}"
 
 
-def test_other_pages_keep_their_analytics_and_theme_storage():
+def test_other_pages_keep_their_theme_storage():
     """The strict mode is the assessment's alone; the archive's other pages are unchanged."""
     base = BASE_TEMPLATE.read_text(encoding="utf-8")
-    assert base.count("{% if not privacy_strict %}") >= 3
-    assert "data-goatcounter" in base and "localStorage.setItem('theme'" in base
+    assert base.count("{% if not privacy_strict %}") >= 2
+    assert "localStorage.setItem('theme'" in base
 
 
 def test_the_form_declares_no_submission_target(rendered_content):

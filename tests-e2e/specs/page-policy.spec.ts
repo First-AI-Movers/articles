@@ -13,8 +13,6 @@ async function recordViolations(page: Page): Promise<string[]> {
       (window as any).__policyViolation(`${e.effectiveDirective} ${e.blockedURI}`);
     });
   });
-  // Never count a test visit.
-  await page.route('https://firstaimovers.goatcounter.com/**', (r) => r.fulfill({ status: 200, body: '' }));
   return seen;
 }
 

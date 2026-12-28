@@ -139,7 +139,7 @@ See [`docs/search-visibility-monitoring.md`](docs/search-visibility-monitoring.m
 
 ### Analytics changes
 
-Changes to analytics scripts, tracking endpoints, or privacy-related configuration require explicit privacy review. See [`docs/ANALYTICS.md`](docs/ANALYTICS.md) for the current setup and rollback procedure.
+Changes to analytics scripts, tracking endpoints, or privacy-related configuration require explicit privacy review. The site counts no visitors; see [`docs/ANALYTICS.md`](docs/ANALYTICS.md).
 
 ### Comments moderation
 

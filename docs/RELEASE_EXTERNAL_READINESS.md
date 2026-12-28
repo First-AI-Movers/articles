@@ -32,7 +32,6 @@
 | **External article ingestion (E18)** | `ready` | `ARTICLE_INGESTION_PR_TOKEN` (optional) | `repository_dispatch` with `new-article` type; schema validation; always opens PR (never pushes to main); fixture payload for testing | None | Monitor incoming PRs; optional token improves CI triggering | No |
 | **OG image renderer** | `deferred` | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (for deploy) | Worker scaffold complete (`og-worker/`); SVG generation working; 24 tests; PNG via `resvg-wasm` wired but not enabled; no CI workflow; no DNS; `tools/og_config.json` has `"enabled": false` | None (implicitly deferred to v2) | Enable PNG → deploy → enable `og_config.json` → add CI | No |
 | **Giscus comments** | `deferred` | `repo_id`, `category_id` (from giscus.app) | Scaffold complete; `tools/comments_config.json` has `"enabled": false`; GitHub Discussions not enabled; Giscus app not installed | D5 — Enable comments for v1 or defer? | If "enable", enable Discussions → install Giscus → fill IDs → rebuild | No |
-| **GoatCounter analytics** | `ready` | None (endpoint is public) | Script present in `templates/base.html.j2` with SRI hash; path override ensures local paths tracked; GDPR-compliant; no cookie banner | None | Monitor dashboard periodically | No |
 | **GEO / AI-search readiness** | `ready` | None | `geo_audit.py` runs deterministic local checks (H1, heading hierarchy, TL;DR, outbound links, statistics, metadata); CI soft-gate uploads reports; no external APIs | None | Continue running as soft gate; upgrade to hard gate after editorial baseline stable | No |
 
 ---
@@ -43,7 +42,6 @@
 - CITATION.cff
 - Embeddings (`embeddings.parquet` + weekly CI)
 - External article ingestion (E18)
-- GoatCounter analytics
 - GEO / AI-search readiness
 
 ### `ready but gated` — needs a secret, variable, or owner flip
@@ -72,10 +70,9 @@
 These are the only external surfaces that must be in a known-good state before the archive is frozen as v1:
 
 1. **CITATION.cff is valid** — `check_citation.py` passes, metadata is accurate. ✅
-2. **Analytics are live** — GoatCounter script renders, path override works. ✅
-3. **GEO audit runs** — Soft gate produces reports, no catastrophic failures. ✅
-4. **Embeddings regenerate weekly** — CI opens PRs, never pushes to main. ✅
-5. **External ingestion creates PRs** — E18 flow validated with fixture payload. ✅
+2. **GEO audit runs** — Soft gate produces reports, no catastrophic failures. ✅
+3. **Embeddings regenerate weekly** — CI opens PRs, never pushes to main. ✅
+4. **External ingestion creates PRs** — E18 flow validated with fixture payload. ✅
 
 ### Optional before v1 (owner-decided)
 These can be enabled before v1 if the owner decides, but the archive is professionally complete without them:
@@ -174,7 +171,6 @@ To freeze archive v1 without expanding scope:
 | Airtable dry-run default | CI-reviewed | `.github/workflows/ingest-airtable.yml` line 13 |
 | Giscus disabled | Config-reviewed | `tools/comments_config.json` `"enabled": false` |
 | OG disabled | Config-reviewed | `tools/og_config.json` `"enabled": false` |
-| GoatCounter live | Template-reviewed | `templates/base.html.j2` script block with SRI |
 | GEO audit soft-gate | CI-reviewed | `.github/workflows/geo-audit.yml` uploads artifacts, does not block merges |
 
 ---
