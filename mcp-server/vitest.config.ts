@@ -13,6 +13,11 @@ export default defineConfig({
     }),
   ],
   test: {
+    // The MCP SDK answers a missing resource with this error, but attaches its handler one step late.
+    // The tests check the answer itself; every other unhandled error still fails the run.
+    onUnhandledError(error): boolean | void {
+      if ((error as { code?: number }).code === -32602 && /^MCP error -32602: Resource .* not found$/.test(error.message ?? "")) return false;
+    },
     server: {
       deps: {
         inline: ["ajv", "ajv-formats"],

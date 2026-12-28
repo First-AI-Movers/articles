@@ -481,7 +481,19 @@ def _extract_summary(folder, title, published_date):
     return _truncate(summary, SUMMARY_MAX_CHARS)
 
 
+# A Markdown escape in the source: escaped heading or bold marks are not words at all; any
+# other escaped punctuation stands for the character itself.
+_ESCAPED_MARKS_RE = re.compile(r"(?:\\#)#*\s+|(?:\\\*){2}")
+_ESCAPED_CHAR_RE = re.compile(r"\\([\\`*_{}\[\]()#+.!|<>~$-])")
+
+
 def _own_summary(folder, title, published_date):
+    """The article's own summary as plain text, without the source's Markdown escapes."""
+    summary = _source_summary(folder, title, published_date)
+    return _ESCAPED_CHAR_RE.sub(r"\1", _ESCAPED_MARKS_RE.sub("", summary)).strip()
+
+
+def _source_summary(folder, title, published_date):
     """Return a ≤SUMMARY_MAX_CHARS plain-text summary from the article itself.
 
     Priority: TL;DR blockquote → TL;DR heading → first prose paragraph →
@@ -1756,7 +1768,10 @@ def build_site(index):
 
     # Home
     latest = articles[:HOME_LATEST_COUNT]
-    _render("home.html.j2", "index.html", latest=latest)
+    # An erratum changes what the archive says, so the newest one counts as a change too.
+    changes = [machine_view.modified_date(a, _parse_errata_for_article(a["folder"])) for a in articles]
+    _render("home.html.j2", "index.html", latest=latest,
+            date_modified=max([stats["date_max"], *filter(None, changes)]))
 
     # Topics index
     _render("topics_index.html.j2", "topics/index.html", topic_entries=topic_entries,
