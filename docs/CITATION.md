@@ -20,7 +20,7 @@ If you cite the archive before a Zenodo DOI is minted, use the GitHub repository
   publisher    = {GitHub},
   url          = {https://github.com/First-AI-Movers/articles},
   license      = {CC-BY-4.0},
-  note         = {Canonical open-access archive of 829+ articles on AI strategy,
+  note         = {Open-access archive of record for corrections and copies of 829+ articles on AI strategy,
                   EU AI Act compliance, AI governance, and responsible AI
                   adoption for European SMEs.}
 }

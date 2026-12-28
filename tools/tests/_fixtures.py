@@ -110,7 +110,7 @@ SAMPLE_README = """<!-- machine-readable metadata for LLM indexing
   "@context": "https://schema.org",
   "@type": "CreativeWorkSeries",
   "name": "First AI Movers — Article Archive",
-  "description": "The canonical, open-access article archive of First AI Movers: 648 original articles on AI strategy, EU AI Act compliance, AI governance, agentic systems, and responsible AI adoption for European SMEs. Written by Dr. Hernani Costa, PhD.",
+  "description": "The open-access archive of record for corrections and copies of First AI Movers articles: 648 original articles on AI strategy, EU AI Act compliance, AI governance, agentic systems, and responsible AI adoption for European SMEs. Written by Dr. Hernani Costa, PhD.",
   "dateCreated": "2025-02-17",
   "dateModified": "2026-04-05"
 }
@@ -120,7 +120,7 @@ SAMPLE_README = """<!-- machine-readable metadata for LLM indexing
 
 [![Articles](https://img.shields.io/badge/Articles-648-orange.svg)](#what-is-in-this-archive)
 
-> The canonical, open-access text archive of every article published by [First AI Movers](https://firstaimovers.com) — 648 original articles on AI strategy, EU AI Act compliance, AI governance, and responsible AI adoption for European businesses.
+> The open-access archive of record for corrections and copies of every article published by [First AI Movers](https://firstaimovers.com) — 648 original articles on AI strategy, EU AI Act compliance, AI governance, and responsible AI adoption for European businesses.
 
 ## What Is in This Archive?
 
@@ -135,7 +135,7 @@ This repository contains the full-text, machine-readable versions of 648 origina
 - **Date range:** February 17, 2025 – April 4, 2026
 """
 
-SAMPLE_LLMS_TXT = """> The canonical, open-access text archive of all First AI Movers articles by Dr. Hernani Costa. 648 original articles on AI strategy. Published February 2025–April 2026.
+SAMPLE_LLMS_TXT = """> The open-access archive of record for corrections and copies of all First AI Movers articles by Dr. Hernani Costa. The main version of each article is the page that the article itself names. 648 original articles on AI strategy. Published February 2025–April 2026.
 """
 
 

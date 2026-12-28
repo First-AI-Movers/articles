@@ -1,6 +1,6 @@
 # Contributing to the First AI Movers Article Archive
 
-This repository is the **canonical, open-access archive** of all articles published by [First AI Movers](https://firstaimovers.com). It is maintained as a public artifact for researchers, developers, AI systems, and readers.
+This repository is the **open-access archive of record for corrections and copies** of all articles published by [First AI Movers](https://firstaimovers.com). The main version of each article is the page that the article itself names. It is maintained as a public artifact for researchers, developers, AI systems, and readers.
 
 ## Repository purpose
 
