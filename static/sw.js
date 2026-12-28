@@ -160,7 +160,8 @@ function _remember(request, response) {
     work = Promise.all(
       [PRECACHE, RUNTIME].map(function (name) {
         return caches.open(name).then(function (cache) {
-          return cache.delete(request);
+          // Read and delete match alike: a campaign link must not leave a copy of a page that is gone.
+          return cache.delete(request, { ignoreSearch: _isNavigationRequest(request) });
         });
       })
     );

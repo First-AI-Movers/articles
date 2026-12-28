@@ -514,7 +514,7 @@ def real_site(tmp_path_factory):
 class TestTopicSidecars:
     """The Markdown view of the topic hubs: /topics/index.md and /topics/<slug>/index.md."""
 
-    COLLECTION_KEYS = ["title", "publisher", "publisher_url", "archive_url", "markdown_url",
+    COLLECTION_KEYS = ["title", "publisher", "publisher_url", "canonical_url", "archive_url", "markdown_url",
                        "article_count", "latest_article_date", "license", "license_url", "language"]
     HUB = "topics/ai-strategy/index.md"   # five fixture articles carry "AI Strategy"
 
@@ -522,6 +522,7 @@ class TestTopicSidecars:
         front, body = _split_sidecar(plain.read(self.HUB))
         assert list(front) == self.COLLECTION_KEYS
         assert front["title"] == "AI Strategy" and front["article_count"] == 5
+        assert front["canonical_url"] == front["archive_url"]
         assert front["archive_url"] == f"{MV_SITE_BASE}/topics/ai-strategy/"
         assert front["markdown_url"] == f"{MV_SITE_BASE}/topics/ai-strategy/index.md"
         assert front["latest_article_date"] == "2026-04-01"
