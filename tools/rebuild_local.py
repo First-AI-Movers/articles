@@ -23,6 +23,7 @@ import shutil
 import sys
 import unicodedata
 from datetime import date, datetime
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 from xml.dom.minidom import parseString
@@ -1425,6 +1426,30 @@ def _render_markdown(md_text):
     return _sanitize_html(raw_html)
 
 
+class _PictureHosts(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.hosts = set()
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in ("img", "source", "video"):
+            return
+        for name, value in attrs:
+            if name in ("src", "srcset", "poster"):
+                self.hosts.update(h.lower() for h in _PICTURE_HOST_RE.findall(value or ""))
+
+
+# Only letters, digits, dots and hyphens, so that no address can write into the policy.
+_PICTURE_HOST_RE = re.compile(r"(?:^|[\s,])https://([a-z0-9.-]+)(?=[/?#\s,]|$)", re.IGNORECASE)
+
+
+def _picture_hosts(html_text):
+    """The https hosts of a text's pictures: the page's policy allows these and no other."""
+    parser = _PictureHosts()
+    parser.feed(html_text or "")
+    return [f"https://{host}" for host in sorted(parser.hosts)]
+
+
 # ---------------------------------------------------------------------------
 # Article-page helpers (E7)
 # ---------------------------------------------------------------------------
@@ -1764,7 +1789,8 @@ def build_site(index):
         depth = output_relpath.count("/")
         rel_root = "../" * depth if depth else ""
         page_path = "/" + output_relpath.replace("index.html", "") if output_relpath != "index.html" else "/"
-        html = tmpl.render(rel_root=rel_root, page_path=page_path, **shared, **ctx)
+        html = tmpl.render(rel_root=rel_root, page_path=page_path,
+                           picture_hosts=_picture_hosts(ctx.get("body_html")), **shared, **ctx)
         out = staging / output_relpath
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
