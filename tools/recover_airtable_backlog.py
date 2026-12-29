@@ -59,9 +59,8 @@ import ingest_airtable as ing  # noqa: E402
 import audit_airtable_reconciliation as recon  # noqa: E402
 
 HARD_MAX_BATCH = 5
-#: The archive's own article base, the only one this tool opens
-#: (docs/AUTONOMOUS_AIRTABLE_PUBLISHING_PLAN.md).
-OWN_BASE_ID = "apphbuWvlyV6KM4Hr"
+#: The archive's own article base, the only one this tool opens.
+OWN_BASE_ID = ing.OWN_BASE_ID
 
 
 def own_base_id():

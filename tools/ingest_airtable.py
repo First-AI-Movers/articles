@@ -194,6 +194,18 @@ def _load_schema():
         return json.load(f)
 
 
+#: The archive's own article base and table (docs/AUTONOMOUS_AIRTABLE_PUBLISHING_PLAN.md).
+OWN_BASE_ID = "apphbuWvlyV6KM4Hr"
+OWN_TABLE_ID = "tbluKwm5UcUhRmyNq"
+
+
+def _own_source_line(base_id, table_name):
+    """Say whether the settings name our own base and table, without repeating a value."""
+    word = {True: "same", False: "not the same"}
+    return (f"[source] own base: {word[base_id == OWN_BASE_ID]}; "
+            f"own table by its number: {word[table_name == OWN_TABLE_ID]}")
+
+
 def _env_required(name):
     value = os.environ.get(name, "").strip()
     if not value:
@@ -781,6 +793,7 @@ def main(argv=None):
     gate = eligibility_gate()
     verifier = build_receipt_verifier() if gate == GATE_RECEIPT else None
     print(f"[gate] archive eligibility gate: {gate}")
+    print(_own_source_line(base_id, table_name))
 
     try:
         recent = _fetch_records(pat, base_id, table_name, view_name,

@@ -1579,3 +1579,20 @@ class TestPresenceBeforeReceipt:
         assert counters["skipped"] == 1 and counters["created"] == 1
         assert [c[1] for c in v.calls] == ["https://www.firstaimovers.com/p/new"], (
             "the present row must not reach the verifier at all")
+
+
+@pytest.mark.parametrize("own", [True, False])
+def test_the_import_says_whether_it_reads_our_own_source_and_shows_no_value(own, monkeypatch, tmp_path, capsys):
+    import ingest_airtable as ing
+    base, table = (ing.OWN_BASE_ID, ing.OWN_TABLE_ID) if own else ("app_other", "Other table")
+    monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
+    monkeypatch.setenv("AIRTABLE_BASE_ID", base)
+    monkeypatch.setenv("AIRTABLE_TABLE_NAME", table)
+    monkeypatch.setattr(ing, "ARTICLES_DIR", tmp_path / "articles")
+    monkeypatch.setattr(ing, "SUMMARY_PATH", tmp_path / "ingest-summary.json")
+    monkeypatch.setattr(ing, "_fetch_records", lambda *a, **k: iter([]))
+    assert ing.main(["--dry-run"]) == 0
+    out = "".join(capsys.readouterr())
+    word = "same" if own else "not the same"
+    assert f"own base: {word}; own table by its number: {word}" in out
+    assert base not in out and table not in out
