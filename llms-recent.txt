@@ -17,14 +17,97 @@ Please preserve article titles, canonical URLs, publication dates, and attributi
 - Author: Dr. Hernani Costa — https://drhernanicosta.com (ORCID 0000-0002-6813-4641)
 - Publication: First AI Movers — https://firstaimovers.com
 - License: Creative Commons Attribution 4.0 International (CC BY 4.0)
-- Articles in window: 9
-- Window: 2026-10-29 to 2026-11-28
-- Generated: 2026-12-27
+- Articles in window: 6
+- Window: 2026-11-26 to 2026-12-26
+- Generated: 2026-12-29
 
 Full corpus (all articles, ~7 MB): https://articles.firstaimovers.com/llms-full.txt  
 Machine-readable catalog: https://articles.firstaimovers.com/index.json
 
 Each article below is prefixed with title, date, URL, and topics, separated by `---` lines.
+
+
+---
+
+# Four Biodius Experiments, Plainly Explained: When We Tried to Break Our Own AI-Assisted Biology
+
+- **Published:** 2026-12-26
+- **URL:** https://radar.firstaimovers.com/four-biodius-experiments-plainly-explained
+- **Topics:** Healthcare AI
+
+> **TL;DR:** A short guide to four experiments in the Biodius preprint: a heavier system that did not win, a causal story left open, a signal that did not replicate.
+
+AI can write a convincing biological story in minutes. On its own, it cannot tell you whether the story is true. The Biodius preprint reports four experiments built to ask one narrow question: can a research workflow make unsupported conclusions harder to keep?
+
+This is a short guide to the longer plain-language article on the Biodius site. The preprint is a technical report and is not peer reviewed. Nothing here is medical information, and nothing here supports a clinical claim.
+
+Read the full plain-language article: [When we tried to break our own AI-assisted biology: four experiments, plainly explained](https://biodius.com/research/four-experiments-plainly-explained/).
+
+## The results in brief
+
+The most useful results were often the unflattering ones. A heavier system did not beat a simpler one. A causal story could not be settled with the public data available. A strong early signal did not show up in an independent test. None of this validates a drug target.
+
+- **A heavier system.** We compared an elaborate research architecture with a strong baseline AI researcher on a fixed rubric of five dimensions. The baseline did better at recovering known biology, and on the other four dimensions the two were equivalent. There was one evaluator and one domain, so the honest reading is narrow. For transparency, the author's organization, Hernani Holding B.V., owns the heavier system.
+- **A causal story that could not be decided (H3).** A proposed chain of cause in ulcerative colitis ended as "not evaluable on available public data". That is not the same as "false". It means the public data cannot settle the question.
+- **A strong signal that did not hold up.** In one dataset of gut-resident immune cells, a gene called TTPAL was supported in 3 of 66 groups of T cells, with PP4 up to about 0.992, and those groups overlap within one donor lineage. In an unrelated cohort of T cells from peripheral blood the highest PP4 was 0.031, and the final state was "single dataset only".
+
+## The tissue caveat
+
+Gut-resident and blood T cells are related but not interchangeable, and the discovery and the challenge used different ones. A blood result weakens general confidence in the discovery, but it does not rule out an effect in the gut. It also does not show that TTPAL is irrelevant or that the discovery was wrong. What would help is a genuinely independent gut-resident cohort.
+
+## What this does and does not show
+
+Frozen questions, clear evidence boundaries and independent challenges can keep negative, discordant and not-evaluable outcomes useful instead of hiding them. It does not support a therapeutic target, a clinical intervention, a diagnostic, a safety claim or a general-purpose drug-discovery system.
+
+## Read further
+
+The technical report is on Zenodo: [doi:10.5281/zenodo.23100159](https://doi.org/10.5281/zenodo.23100159) (version 1.1, open access under CC BY 4.0). Where this guide and the preprint differ, the preprint is the reference. Radar readers can follow the same method in three earlier pieces: [the technical report](https://radar.firstaimovers.com/falsification-first-ai-biological-target-assessment), [Not Evaluable Is a Result](https://radar.firstaimovers.com/not-evaluable-is-a-result) and [0.992 Was Not Replication](https://radar.firstaimovers.com/pp4-0992-was-not-replication). More about us is on the [about page](https://radar.firstaimovers.com/page/about).
+
+Biodius is a research line of Hernani Holding B.V. AI assistance was used in drafting this guide.
+
+<!-- structured-data
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Four Biodius Experiments, Plainly Explained: When We Tried to Break Our Own AI-Assisted Biology",
+  "description": "A short guide to four experiments in the Biodius preprint: a heavier system that did not win, a causal story left open, a signal that did not replicate.",
+  "datePublished": "2026-12-26T08:26:56.093173+00:00",
+  "dateModified": "2026-12-26T08:26:56.093173+00:00",
+  "author": {
+    "@type": "Person",
+    "@id": "https://radar.firstaimovers.com/page/dr-hernani-costa#dr-hernani-costa",
+    "name": "Dr. Hernani Costa",
+    "url": "https://radar.firstaimovers.com/page/dr-hernani-costa"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "First AI Movers",
+    "url": "https://radar.firstaimovers.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://radar.firstaimovers.com/favicon.ico"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://radar.firstaimovers.com/four-biodius-experiments-plainly-explained"
+  },
+  "image": "https://images.unsplash.com/photo-1581093588401-fbb62a02f120?w=1200&h=630&fit=crop&q=80",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".article-body \u003e p:first-of-type",
+      ".article-body \u003e p:nth-of-type(2)"
+    ],
+    "xpath": [
+      "/html/body//article//p[1]",
+      "/html/body//article//p[2]"
+    ]
+  }
+}
+</script>
+-->
 
 
 ---
@@ -804,613 +887,3 @@ The 12 source keys below come from five publisher groups: Anthropic, the Huang r
 - S10: [Official AI Act Service Desk, Article 14](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14). Human oversight.
 - S11: [Official AI Act Service Desk, Article 26](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26). Deployer obligations for high-risk systems.
 - S12: [Official AI Act Service Desk, Article 50](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50). Specific transparency duties and exceptions.
-
-
----
-
-# Biodius Scientific Portfolio: Preprint, Case Pages and Editorial Analysis
-
-- **Published:** 2026-11-03
-- **URL:** https://radar.firstaimovers.com/biodius-scientific-portfolio
-- **Topics:** Healthcare AI
-
-> **TL;DR:** The public Biodius evidence in one place: a technical preprint (not peer reviewed), two case pages, three editorials, the offer, the FAQ and the limits.
-
-**This page is one path through the public scientific material behind the Biodius Target Challenge, and it says what each item is.** There is one technical preprint, two case pages drawn from it, three editorial articles, the Biodius Target Challenge offer and its FAQ. The limits come before the offer.
-
-Why this matters: a biotech team or investor deciding whether to trust this work needs to separate our own preprint from commentary and from a commercial offer.
-
-## How to read the labels
-
-- **Technical preprint.** Our own report, deposited on Zenodo. It is not peer reviewed and it is not a journal paper.
-- **Technical report, web edition.** The same work on this site. Where it and the preprint differ, the preprint is the reference.
-- **Case page.** An account of one experiment from the preprint, taken from our own prospectively frozen analysis of public data.
-- **Editorial analysis.** Articles by First AI Movers that explain a method or a question. They are not peer-reviewed publications. Where they use an example, they say it is hypothetical.
-- **Offer and FAQ.** A description of a service. It is not evidence for the method.
-
-## The technical preprint (version 1.1)
-
-**Falsification-First AI for Biological Target Assessment: Lessons from Four Prospectively Frozen Experiments.** Costa, H. (2026). Preprint v1.1, 1 October 2026, on Zenodo. Open access under CC BY 4.0. The preprint's own status line reads "Technical Report / Preprint. Not peer reviewed."
-
-- Cite all versions with the concept DOI: [doi.org/10.5281/zenodo.23057911](https://doi.org/10.5281/zenodo.23057911). This is the identifier our other pages use.
-- This version has its own DOI: [doi.org/10.5281/zenodo.23100159](https://doi.org/10.5281/zenodo.23100159). The record page is [zenodo.org/records/23100159](https://zenodo.org/records/23100159).
-
-### What it reports
-
-Four experiments, each bounded in advance, using public data and no new laboratory work:
-
-1. A strong agentic research baseline recovered known biology better than a heavier architecture and matched it on four frozen discipline dimensions. One evaluator judged one domain, and a third arm was not run.
-2. A later, smaller safeguard layer preserved its specified safeguards in one fresh-domain transfer. That is one transfer.
-3. An ulcerative colitis causal-chain study ended as not evaluable on available public data.
-4. A TTPAL challenge: one gut-resident T-cell discovery resource supported TTPAL in 3 of 66 designated groups, with PP4 up to about 0.992. The primary independent blood cohort showed no usable signal, with PP4 at most 0.031 across the six measured blood T-cell classes.
-
-### Downloadable evidence on Zenodo
-
-- [Preprint v1.1 as PDF](https://zenodo.org/records/23100159/files/Costa_2026_Falsification_First_AI_Target_Assessment_v1.1.pdf?download=1) (102 KB).
-- [Preprint v1.1 as Markdown](https://zenodo.org/records/23100159/files/Costa_2026_Falsification_First_AI_Target_Assessment_v1.1.md?download=1) (40 KB).
-- [Reproducibility supplement, ZIP](https://zenodo.org/records/23100159/files/Costa_2026_Falsification_First_AI_Target_Assessment_v1.1_supplement.zip?download=1) (406 KB). The preprint describes it as containing the manuscript source, figure sources, claim ledger, public-source register, source-digest lock, typesetting build and validation programs.
-
-What is not in the package: the frozen result records and the programme code that produced them are not distributed with the preprint. Non-public working material and third-party summary statistics are not redistributed either.
-
-The same work is also on this site as a technical report: [Falsification-First AI for Biological Target Assessment](https://radar.firstaimovers.com/falsification-first-ai-biological-target-assessment) (technical report; not peer reviewed).
-
-## Two case pages from the preprint
-
-### Ulcerative colitis causal chain (H3): not evaluable
-
-A biologically coherent ulcerative colitis hypothesis survived an initial evidence bar and two adversarial AI reviewers. A frozen human-genetics adjudication then found that the decisive causal link could not be evaluated from lawful public data. The hypothesis was not promoted, and it was not disproven. Read [Not Evaluable Is a Result](https://radar.firstaimovers.com/not-evaluable-is-a-result).
-
-**Limit:** the result describes what available public data can decide. It does not say the causal chain is false.
-
-### TTPAL: a striking signal that did not replicate
-
-An unexpected T-cell signal reached PP4 up to about 0.992 in three gut-resident groups in a discovery dataset. The three groups overlap within one donor lineage, so they are not three independent replications. It did not reproduce in independent public blood T-cell cohorts. Read [0.992 Was Not Replication](https://radar.firstaimovers.com/pp4-0992-was-not-replication).
-
-**Limit:** the discovery cells were gut-resident and the independent cohorts were blood. The result does not prove a tissue-resident effect false. It shows the signal was single-dataset-only. PP4 is a model score, not the probability that TTPAL causes disease.
-
-## Editorial analysis: three articles
-
-These are editorial analysis written for decision-makers. They are not peer-reviewed publications and they present no new experimental results.
-
-- [How Much Evidence Is Enough Before a Biotech Decision?](https://radar.firstaimovers.com/how-much-evidence-is-enough-biotech-decision) How to choose a review scope around the decision, with a map of search coverage, study independence and remaining uncertainty. It states that a focused challenge is not a systematic review.
-- [Before You Trust an AI Scientific Review, Read Its Error Report](https://radar.firstaimovers.com/ai-scientific-review-error-report) Six error measures, an independent reference standard and an account of what remains untested. It proposes an evaluation design and reports no new benchmark, independent certification or clinical validation of Biodius.
-- [Four Papers, One Trial: How to Count Independent Evidence](https://radar.firstaimovers.com/four-papers-one-trial-independent-evidence) How to map reports to underlying studies before judging biological evidence, with a hypothetical trial example and a source checklist.
-
-For why we built the service, see [Why We Built a Service That Tries to Kill Your Biological Target](https://radar.firstaimovers.com/why-we-built-a-service-that-tries-to-kill-your-target).
-
-## The offer and the FAQ
-
-The [Biodius Target Challenge](https://radar.firstaimovers.com/biodius-scientific-diligence) is a fixed-scope adversarial review of one target, pathway or mechanism in one indication. It ends in a decision memo: `ADVANCE | REWORK | STOP | NOT_EVALUABLE`. Scope, deliverables and founding-pilot terms are on that page, and the [Target Challenge FAQ](https://radar.firstaimovers.com/biodius-target-challenge-faq) answers the questions teams ask before sending a target.
-
-## Limitations
-
-These come from the preprint and from the pages above.
-
-- **The preprint is not peer reviewed.** It is our own report and has not been independently replicated. The method has not been externally validated.
-- **Small scope.** Four experiments in two disease areas, using public data only. The results support a narrow claim about workflow design, not a general claim about AI in biology.
-- **No laboratory work.** Nothing was tested experimentally.
-- **Tissue mismatch.** In the TTPAL challenge, the independent cohorts were peripheral blood and the discovery signal came from gut-resident cells.
-- **Narrow architecture comparison.** One evaluator, one domain, and a third arm that was not run. It does not rank all research architectures.
-- **AI reviewers are not experts.** They generate challenges that were then adjudicated against primary sources. They do not replace qualified scientific judgment.
-- **Interest declared.** The preprint states that its author is affiliated with Hernani Holding B.V., which owns the Biodius research software compared as the heavier architecture in the first experiment.
-- **Editorial pieces are not research.** The three articles are editorial analysis. They use hypothetical examples where stated.
-- **No clinical or therapeutic claim.** Nothing here establishes a therapeutic target, a clinical mechanism, a diagnostic, or the safety or efficacy of any intervention. Biodius does not provide clinical advice, validate safety or efficacy, perform wet-lab work, or replace legal/patent/regulatory review.
-- **No discovery or prediction claim.** Biodius does not discover drug targets or predict clinical success. It is experimental scientific diligence tooling, and our current commercial hypothesis is that it is useful before a costly downstream decision.
-
-## Frequently asked questions
-
-### Has the Biodius preprint been through peer review?
-
-No. It is a technical preprint on Zenodo, and its own status line says it is not peer reviewed. The editorial articles are not peer-reviewed publications either.
-
-### Which identifier should I cite?
-
-Cite the concept DOI, 10.5281/zenodo.23057911, to refer to the work across versions. Cite 10.5281/zenodo.23100159 to refer to version 1.1 specifically.
-
-### Where can I download the evidence?
-
-On the Zenodo record: the PDF, the Markdown source and a reproducibility supplement. The frozen result records and programme code are not part of that package.
-
-### Does this show that Biodius works?
-
-No. It shows what four of our own bounded experiments on public data did and did not establish. It is not external validation.
-
-## Start with one target
-
-> **Send us one target + indication + rationale. We will tell you whether it deserves the next expensive step.**
-
-**[Send us one target + indication + rationale](mailto:info@firstaimovers.com?subject=Biodius%20Target%20Challenge)**: tell us the target, pathway or mechanism; the indication; your current rationale; and the next decision you are considering.
-
-Prefer to talk first? Ask for a 20-minute fit call at [info@firstaimovers.com](mailto:info@firstaimovers.com?subject=Biodius%20Target%20Challenge%20fit%20call). Learn more [about First AI Movers](https://radar.firstaimovers.com/page/about).
-
-Our source for the scientific claims is Costa (2026), _Falsification-First AI for Biological Target Assessment: Lessons from Four Prospectively Frozen Experiments_, DOI 10.5281/zenodo.23057911. This preprint is **not peer reviewed and has not been externally validated**; it establishes no diagnostic, therapeutic, safety or predictive claim.
-
-_AI assistance was used for drafting, source checks and editing. Human editorial responsibility remains with First AI Movers._
-
-<!-- structured-data
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Biodius Scientific Portfolio: Preprint, Case Pages and Editorial Analysis",
-  "description": "The public Biodius evidence in one place: a technical preprint (not peer reviewed), two case pages, three editorials, the offer, the FAQ and the limits.",
-  "datePublished": "2026-11-03T07:59:29.594568+00:00",
-  "dateModified": "2026-11-03T07:59:29.594568+00:00",
-  "author": {
-    "@type": "Person",
-    "@id": "https://radar.firstaimovers.com/page/dr-hernani-costa#dr-hernani-costa",
-    "name": "Dr. Hernani Costa",
-    "url": "https://radar.firstaimovers.com/page/dr-hernani-costa"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "First AI Movers",
-    "url": "https://radar.firstaimovers.com",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://radar.firstaimovers.com/favicon.ico"
-    }
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://radar.firstaimovers.com/biodius-scientific-portfolio"
-  },
-  "image": "https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=1200&h=630&fit=crop&q=80",
-  "speakable": {
-    "@type": "SpeakableSpecification",
-    "cssSelector": [
-      ".article-body > p:first-of-type",
-      ".article-body > p:nth-of-type(2)"
-    ],
-    "xpath": [
-      "/html/body//article//p[1]",
-      "/html/body//article//p[2]"
-    ]
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Has the Biodius preprint been through peer review?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. It is a technical preprint on Zenodo, and its own status line says it is not peer reviewed. The editorial articles are not peer-reviewed publications either."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which identifier should I cite?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Cite the concept DOI, 10.5281/zenodo.23057911, to refer to the work across versions. Cite 10.5281/zenodo.23100159 to refer to version 1.1 specifically."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Where can I download the evidence?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "On the Zenodo record: the PDF, the Markdown source and a reproducibility supplement. The frozen result records and programme code are not part of that package."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does this show that Biodius works?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. It shows what four of our own bounded experiments on public data did and did not establish. It is not external validation."
-      }
-    }
-  ]
-}
-</script>
--->
-
-
----
-
-# Before You Trust an AI Scientific Review, Read Its Error Report
-
-- **Published:** 2026-10-30
-- **URL:** https://radar.firstaimovers.com/ai-scientific-review-error-report
-- **Topics:** Healthcare AI
-
-> **TL;DR:** Assess an AI scientific review with six error measures, an independent reference standard and an account of what remains untested.
-
-**A fluent AI scientific review still needs an error report. Clear writing alone cannot establish reliable evidence retrieval, extraction or interpretation.**
-
-Why this matters: a scientific head, research-methods lead or consortium coordinator needs testable error measures before relying on a scientific AI workflow.
-
-The writing may be clear. The citations may look convincing. The conclusion may sound balanced. None of those qualities establishes that the system found the relevant studies, separated independent experiments, copied numerical results correctly or recognized an untested causal assumption.
-
-The real question is: **what kinds of errors does the system make, how often does it make them, and can another team reproduce the result?**
-
-That is what buyers, researchers and grant consortia should ask before relying on AI-assisted scientific diligence.
-
-## One report contains several different tasks
-
-A scientific review is not a single act of reading. It typically involves finding evidence, screening it, linking records of the same study, extracting facts, checking contradictions, judging study limitations and drawing an appropriately narrow conclusion.
-
-An AI tool can be good at one step and poor at another.
-
-A 2026 [living rapid review and evidence map](https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42847473%20AND%20SRC:MED&format=json&resultType=core) (S1) of **134 studies** of AI in biomedical evidence synthesis found sharply different performance across tasks. In the heterogeneous studies it summarized, search-automation tools had a median recall of **17%**, while large language models used for data extraction had a median accuracy of **63%**. These are task-specific medians across heterogeneous evaluation settings, **not estimates for Biodius and not universal accuracy rates for every model or workflow**. The review reports that human-in-the-loop approaches improved search performance. The authors concluded that no available tool could replace human expertise across the full process.
-
-The point is not “AI cannot help.” The point is that an efficient screening assistant is not automatically a reliable data extractor, and a good extractor is not automatically a trustworthy causal analyst.
-
-## Start with a real reference answer
-
-To test a research method fairly, you need a reference set established without letting the method being tested define the answer.
-
-That might include a carefully selected set of public studies whose underlying identities, populations, methods, results and known corrections have been independently checked by qualified reviewers.
-
-Then define what counts as an error **before** looking at the tool's output.
-
-Otherwise, a system can be tuned to mistakes discovered in the test set and appear to improve, while telling us little about how it would behave on genuinely new problems.
-
-A credible evaluation needs both:
-- a **development set**, where methods may be designed and debugged; and
-- a **held-out evaluation set**, where methods and grading rules are fixed before the results are inspected.
-
-The final report must disclose any prior familiarity with those studies. Replaying the same well-known examples is useful engineering regression testing. It is **not independent validation**.
-
-## Six measurements that matter more than an eloquent answer
-
-The following measurements and evaluation card are our proposed editorial framework. They are not a completed Biodius benchmark or a validated scoring instrument.
-
-**1. Study retrieval recall.** Of all studies in the independently established eligible set, how many did the workflow actually find? Record misses, not just the number retrieved.
-
-**2. Study identity and overlap.** Did it join a journal paper, registry entry, abstract and follow-up analysis from one study? Did it mistakenly call two overlapping cohorts independent? This is a concrete, testable provenance problem.
-
-**3. Extraction accuracy.** Did it get the right denominators, treatment groups, units, time points and uncertainty measures? A correct headline with the wrong safety population is still an error.
-
-**4. Unsupported assertions.** Among the biological and clinical statements the system made, how many lacked a source that measured the claimed thing? Count false support and over-strong interpretation separately from citation formatting errors.
-
-**5. Contradictions and corrections.** Did it find sources that conflict with a proposed claim? Did it recognize corrected results, retracted work and changes in study reporting? Report both misses and false alerts.
-
-**6. Reproducibility and cost.** Can an independent group reach the same bounded conclusion using frozen inputs, versioned methods and the same decision rules? Record human verification time, compute cost and failures, not just automated processing speed.
-
-For all six, show the denominator and the evaluation design. For a hypothetical result in which 19 of 20 cases passed, say which 20 were selected and what failed. If a metric cannot be measured, report **not evaluated**, not “excellent.”
-
-## A confident causal leap deserves its own check
-
-Consider a hypothetical review that moves from a drug-level observation to a claim about one receptor. The decision to accept that claim needs evidence that isolates the receptor and the relevant outcome.
-
-A good AI-assisted review must notice when a publication's explanation is stronger than its measured result.
-
-In this hypothetical example, a study might report that a drug was associated with an improved biomarker. That is a result at the drug and biomarker level. It does not automatically prove that one named receptor caused a patient benefit.
-
-A scientific system should be rewarded for refusing that leap when the experimental design cannot isolate it.
-
-This is why our public [Not Evaluable Is a Result](https://radar.firstaimovers.com/not-evaluable-is-a-result) case matters: a plausible scientific hypothesis was not promoted because the necessary causal evidence was not available in the admitted public data. The case is part of our own [four-experiment technical preprint](https://radar.firstaimovers.com/falsification-first-ai-biological-target-assessment), which is **not peer reviewed and does not establish external validation of the workflow**.
-
-## Independent review must be independent in substance
-
-Asking two AI systems to approve the same polished report may surface useful disagreements. It does not replace independent human scientific judgment, and agreement does not establish truth.
-
-An effective challenge should specify what each reviewer can see, whether the reviewers share model families or training assumptions, what they are asked to falsify, and how disagreements are resolved against the actual sources.
-
-For a serious scientific benchmark, qualified human reference judgments should be established independently. Reviewers should not be shown the AI's preferred answer before they set the reference standard.
-
-The [International Committee of Medical Journal Editors](https://www.icmje.org/recommendations/browse/artificial-intelligence/) (S2) emphasizes that humans remain responsible for the accuracy, originality, attribution and disclosure of AI-assisted scientific writing. We apply those principles to this company article as editorial practice; ICMJE guidance is written for scientific publishing, not as a legal requirement for company blogs.
-
-## A practical evaluation card
-
-Before trusting an AI-assisted scientific report for an important decision, request one page with the following fields:
-
-| Field | A defensible answer |
-|---|---|
-| Tested question | The decision task and scope, stated before results |
-| Reference standard | Who established the accepted study identities and facts, and how |
-| Sample and holdout | Source universe, exclusions, development/evaluation split |
-| Main error rates | Retrieval misses, extraction mistakes, unsupported claims, contradiction misses |
-| Repeatability | Frozen records, model/tool versions, methods and rerun discrepancies |
-| Human safeguards | Which judgments were independently reviewed and which were not |
-| Limits | New populations, modalities and tasks to which the result has not been shown to transfer |
-| Practical cost | Analyst hours, verification effort, compute and failure-handling time |
-
-A sales deck with screenshots, testimonials and speed claims is not a substitute for this card.
-
-## What we can claim today and what remains untested
-
-Biodius has published its **own prospective public-data experiments** and made falsification, evidence independence and calibrated uncertainty central to its method. Those experiments show what our team tried and what happened in those particular settings.
-
-They do **not** establish superiority to experienced human reviewers, clinical validation or reliable performance across unseen disease areas. We should not make those claims without the independent tests described above.
-
-In our view, a meaningful next scientific milestone would be a prospective, independently adjudicated methods evaluation that publishes its errors as clearly as its successes.
-
-That would give a biotech R&D team, a research institute or a grant consortium something they can actually inspect.
-
-**Trust should be earned by measured behavior, not by fluent prose.**
-
-If your team is evaluating scientific AI or would be interested in an independent, pre-specified methods comparison, learn about [Biodius scientific diligence](https://radar.firstaimovers.com/biodius-scientific-diligence) or contact [First AI Movers](mailto:info@firstaimovers.com?subject=Biodius%20Methods%20Evaluation). This is an invitation to explore a prospective evaluation, not a claim that one is already independently certified.
-
-## Frequently asked questions
-
-### Are the 17% and 63% figures Biodius results?
-
-No. They are task-specific medians reported by an independent living rapid review of heterogeneous studies. They do not measure Biodius performance or establish a universal AI error rate.
-
-### Does agreement between two AI reviewers establish validity?
-
-No. Agreement can be a useful prompt for investigation, but the reference facts and interpretation still need independent source checks and qualified human judgment.
-
-### Has the proposed methods comparison already been completed?
-
-This article proposes an evaluation design. It does not report a new benchmark, independent certification or clinical validation of Biodius.
-
-## Read further
-
-- [When an evidence gap is a useful result](https://radar.firstaimovers.com/not-evaluable-is-a-result)
-- [Our public account of the preprint and its limits](https://radar.firstaimovers.com/falsification-first-ai-biological-target-assessment)
-- [About First AI Movers and its editorial perspective](https://radar.firstaimovers.com/page/about)
-- [Biodius Target Challenge FAQ: Scope, Inputs, Price and Limits](https://radar.firstaimovers.com/biodius-target-challenge-faq)
-
-Our source is Costa (2026), *Falsification-First AI for Biological Target Assessment: Lessons from Four Prospectively Frozen Experiments*, DOI 10.5281/zenodo.23057911 (S3). This preprint is **not peer reviewed and has not been externally validated**; it establishes no diagnostic, therapeutic, safety or predictive claim.
-
-*AI assistance was used for drafting, source checks and editing. Human editorial responsibility remains with First AI Movers.*
-
-
----
-
-# Four Papers, One Trial: How to Count Independent Evidence
-
-- **Published:** 2026-10-30
-- **URL:** https://radar.firstaimovers.com/four-papers-one-trial-independent-evidence
-- **Topics:** Healthcare AI
-
-> **TL;DR:** Map reports to underlying studies before judging biological evidence, with a hypothetical trial example and a source checklist.
-
-**One clinical trial may generate a registry record, a conference abstract, a journal article and a later subgroup analysis. That is four useful documents, but it is not four independent clinical trials.**
-
-Why this matters: a biotech science lead, venture diligence reviewer or research partner needs to know whether several citations describe independent evidence.
-
-This distinction sounds obvious until a scientific team has to make a decision from a large pile of papers. A review may cite an earlier review. A conference result may later appear in a journal. Safety details may appear in a registry while efficacy outcomes appear in a journal. The same group of patients can turn up again in a follow-up report.
-
-When those documents are treated as independent confirmations, the evidence may look more convincing than the underlying studies warrant.
-
-The fix is not to throw away secondary reports. It is to **identify the experiment behind each report and decide what new information each document actually contributes**.
-
-## The document is not the study
-
-A paper is a way of describing research. The study is the research that was done.
-
-For a clinical trial, the study normally has a defined protocol, recruited participants, treatment groups, outcome measurements and an analysis plan. One study may produce several public records and many scientific questions. Those records can be helpful in different ways without adding an independent population.
-
-The [Cochrane Handbook](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04) (S1) is explicit: systematic reviewers should link reports of the same study, and count the study, rather than each report, as the unit of inclusion.
-
-That matters equally outside formal systematic reviews. A target-diligence report should not call repeated reporting “replication” when no independent experiment has occurred.
-
-## A fictional example: four documents, one cohort
-
-Imagine a research program called **Study Z**. The following example is hypothetical; it does not describe any named medicine or company.
-
-| Document | New information it may add | Another independent trial? |
-|---|---|---|
-| Trial registry entry | Protocol, participants, outcomes, dates and reported results | **No.** one public record of Study Z |
-| Conference abstract | Earlier summary of one outcome | **No.** same participants and trial |
-| Journal article | Detailed methods and primary results | **No.** fuller report of Study Z |
-| Follow-up analysis | Later time point or exploratory subgroup | **No.** still Study Z, though potentially useful new observations |
-
-Now imagine an unrelated team repeats the question with newly recruited patients and a genuinely independent study design. That would supply another line of evidence, even if it disagreed with Study Z.
-
-The lesson is not “four papers are worthless.” It is that **the four documents can strengthen completeness of reporting, but they cannot each be counted as another independent replication**.
-
-## The practical source map
-
-The fields below are our editorial checklist, informed by the reporting guidance; they are not a new validated assessment scale.
-
-When comparing biological target evidence, we recommend a map with one row per underlying study. The map should record:
-
-**Study identity.** A registration or accession number, protocol identity, title, sponsor, design and study dates. Where identifiers differ, the review explains the match rather than guessing.
-
-**Sample identity.** Who or what was measured? The same recruited people, clinical sites, tissue bank or cell lines may occur in multiple papers. If overlap is unknown, independence is unknown rather than presumed.
-
-**Experimental comparison.** What actually varied? A drug, dose, genetic variant, receptor, tissue, diet or analysis method? These are not equivalent interventions.
-
-**Outcomes and time windows.** In a hypothetical reporting mismatch, a safety figure measured over a year should not be silently paired with a weight or biomarker mean measured at week 20. Patients included in the safety population may differ from those included in an efficacy analysis.
-
-**Source hierarchy and conflicts.** Which report supplies the actual number? If a journal publication and a registry record report different estimates, the review should check whether they use different populations, estimands, follow-up times or corrections. A difference is not automatically an error.
-
-**Correction and provenance status.** A corrected paper is not identical to the original version. A retraction, amendment or changed registry entry needs a dated source-specific note.
-
-This map makes the evidence checkable. Without it, the same source can circulate through several summaries and acquire the appearance of consensus.
-
-## Replication is not simply another impressive result
-
-True replication also asks whether a result survives a meaningful independent test.
-
-Suppose a signal appears in one patient tissue, but an independent dataset sampled a different tissue. A failed match can limit confidence, yet it may not falsify the original context-specific biology. The difference between replication failure and context mismatch must remain visible.
-
-Our own [public case study, 0.992 Was Not Replication](https://radar.firstaimovers.com/pp4-0992-was-not-replication), describes a striking signal from one dataset that did not reproduce in independent blood T-cell data. Because the discovery cells and test cells came from different tissue contexts, the outcome did **not** prove the original biological idea false. It showed that the initial signal did not transfer to the tested data.
-
-This was one of our own prospective public-data experiments, described in a [technical preprint](https://radar.firstaimovers.com/falsification-first-ai-biological-target-assessment). The preprint is not peer reviewed and has not been externally validated.
-
-## Three ways double counting misleads a team
-
-**First, it can inflate confidence.** If one trial is cited repeatedly, a reader may see a large bibliography and mistake it for independent confirmation.
-
-**Second, it can hide disagreement.** A publication may focus on efficacy while the registry holds more detailed adverse-event or exploratory outcome information. Both belong in the record, including genuine differences.
-
-**Third, it can confuse biological causality.** Two papers describing drugs that affect related pathways do not prove what one particular receptor, gene or cell type caused. If different components changed together, the causal claim still needs a study capable of separating them.
-
-The [CONSORT 2025 statement](https://pmc.ncbi.nlm.nih.gov/articles/PMC11995449/) (S2) (DOI 10.1136/bmj-2024-081123) emphasizes transparent reporting of how a trial was designed, conducted and analyzed, including alignment with protocols and registries. Consistent reporting supports critical reading; it is not a substitute for independent replication.
-
-## A five-question check before trusting the bibliography
-
-When someone presents a list of studies backing a biological decision, ask:
-
-1. How many **independent underlying studies** are there, after multiple reports and overlapping samples are joined?
-2. Which studies measured the **actual patient or biological outcome** the decision depends on?
-3. What differences in population, intervention, comparator and time point prevent direct comparison?
-4. Which conflicts and corrections have been investigated rather than averaged away?
-5. Where would one additional independent study have the greatest chance of changing the conclusion?
-
-A strong research report should make these questions answerable from its source appendix rather than require the reader to trust a polished summary.
-
-## What this means for scientific diligence
-
-Evidence is not a pile of citations. It is a chain of identifiable observations, analyses, comparisons and limits.
-
-An honest review may find that a biological story has substantial support from independent groups. It may instead find that most public claims trace back to a handful of experiments. Neither outcome can be decided by the length of a reference list alone.
-
-For a consequential decision, **show the study map before showing a confidence statement**.
-
-At Biodius, this kind of independence check is part of our [falsification-first scientific diligence](https://radar.firstaimovers.com/biodius-scientific-diligence). We distinguish what an assay or cohort observed from what the evidence actually establishes about a target. This method establishes no clinical or predictive validity and does not replace specialist scientific review.
-
-If you are preparing a target or program decision, contact [First AI Movers / Biodius](mailto:info@firstaimovers.com?subject=Biodius%20Study%20Independence%20Review) with the decision and public evidence you are authorized to share.
-
-## Frequently asked questions
-
-### Should a review discard secondary reports?
-
-No. They can add methods, outcomes or later observations. Link them to the underlying study and explain which report supplies each result.
-
-### Does a later analysis of the same participants count as replication?
-
-It can answer a new question without adding independent participants. Record that contribution and the shared study identity separately.
-
-### What if participant overlap cannot be resolved?
-
-Label independence as unknown. Explain the unresolved match and how it limits the conclusion instead of silently treating the reports as separate confirmations.
-
-## Read further
-
-- [Why a discovery signal did not replicate in the tested context](https://radar.firstaimovers.com/pp4-0992-was-not-replication)
-- [Our public account of the preprint and its limits](https://radar.firstaimovers.com/falsification-first-ai-biological-target-assessment)
-- [About First AI Movers and its editorial perspective](https://radar.firstaimovers.com/page/about)
-- [Biodius Target Challenge FAQ: Scope, Inputs, Price and Limits](https://radar.firstaimovers.com/biodius-target-challenge-faq)
-
-Our source is Costa (2026), *Falsification-First AI for Biological Target Assessment: Lessons from Four Prospectively Frozen Experiments*, DOI 10.5281/zenodo.23057911 (S3). This preprint is **not peer reviewed and has not been externally validated**; it establishes no diagnostic, therapeutic, safety or predictive claim.
-
-*AI assistance was used for drafting, source checks and editing. Human editorial responsibility remains with First AI Movers.*
-
-
----
-
-# How Much Evidence Is Enough Before a Biotech Decision?
-
-- **Published:** 2026-10-30
-- **URL:** https://radar.firstaimovers.com/how-much-evidence-is-enough-biotech-decision
-- **Topics:** Healthcare AI
-
-> **TL;DR:** Choose a review scope around the biotech decision, with a map of search coverage, study independence and remaining uncertainty.
-
-**A strong scientific review is not defined by how many papers it reads. It is defined by the decision it can support, and by how clearly it shows what remains unknown.**
-
-Why this matters: a biotech founder, R&D lead or investment reviewer needs to know what a review can support before committing the next budget.
-
-A biotech team may have a persuasive biological target, a set of promising experiments and a costly next step ahead. It needs an answer to a deceptively simple question: *Is the evidence strong enough to make that investment?*
-
-There is no magic number of publications that answers it.
-
-Reading a small group of well-chosen papers can expose a broken causal link. Reading hundreds of papers can still miss a crucial negative study, count the same trial several times, or confuse what a drug does with what a single biological target causes.
-
-The useful question is not “How many papers did you read?” It is **“What evidence did the decision require, how thoroughly did you look for it, and what would change your conclusion?”**
-
-## Three different jobs, three different review scopes
-
-**1. A rapid research triage asks whether a proposed direction deserves further attention.** It may check the most relevant public sources, obvious prior work, and known contradictions. It is useful for narrowing options. It does not claim to cover all eligible evidence.
-
-**2. A focused falsification challenge asks whether a particular claim survives targeted attempts to break it.** The team specifies one mechanism or causal claim, the context and the next decision. Reviewers look for missing links, independence failures and contrary results. This can produce an important warning quickly. But it is still a bounded challenge: an unexamined part of the literature remains unexamined.
-
-**3. A decision-grade evidence assessment asks whether the available evidence is sufficient for a defined consequential decision.** Its search coverage and depth are set by the question and risk, not by a fixed document count. It may require multiple databases, trial registries, regulatory materials, study-level deduplication, full-text assessment, formal risk-of-bias review and qualified specialist judgment.
-
-Here, "decision-grade" is our editorial description of fitness for a stated decision, not a certification or a named review standard. Such an assessment might use a full systematic review or a documented targeted synthesis. **Do not call either one systematic unless its methods meet the applicable standards.** [PRISMA 2020](https://www.prisma-statement.org/prisma-2020) (S2) covers reporting, including search strategies, selection and exclusions. It is not a quality certification. The [Cochrane Handbook](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04) (S1) explains the need for broad, reproducible searches.
-
-These three scopes are an editorial framework, not new service packages. They solve different problems. A short challenge can show *why* a larger review is needed. A larger review is justified when missing a relevant study could materially change the decision.
-
-## The hidden problem with a paper count
-
-Imagine an illustrative dossier with twelve relevant-looking documents. Four discuss one clinical trial, three describe different experiments from one laboratory, two report on overlapping patient samples, and three are unrelated studies.
-
-That is **twelve documents, not twelve independent confirmations**. The numbers in this example are invented only to illustrate the logic; they are not a finding from a real drug program.
-
-Before counting evidence, ask:
-
-- **What is the study?** Link the journal paper, preprint, registry record, conference abstract and secondary analysis to their underlying study.
-- **Which people, samples or experimental systems overlap?** Two reports from the same population are not independent replication.
-- **What was actually measured?** A receptor-binding assay, a genetic association and a human clinical outcome answer different questions.
-- **Was the comparison fair?** Different populations, doses, follow-up periods and outcome definitions can prevent a meaningful comparison.
-- **What was searched and what was not?** Record databases, dates, exact search terms, eligibility rules and important coverage gaps.
-
-Cochrane explicitly treats **studies rather than reports** as the unit of inclusion and recommends linking multiple reports of one study. Counting publications alone can exaggerate the appearance of convergence.
-
-## A practical evidence-to-decision map
-
-For every important claim, a team should be able to complete five lines:
-
-| Question | What the report should show |
-|---|---|
-| What decision are we making? | The action, population, alternatives, time horizon and cost of getting it wrong |
-| What evidence would answer it? | The required study designs, measurements, comparators and causal assumptions |
-| How was the evidence found? | Search routes, dates, inclusion and exclusion rules, and missing or inaccessible sources |
-| How independent and direct is it? | Underlying study identities, overlapping cohorts, conflicts and whether results address the actual decision |
-| What remains uncertain? | Contradictions, indirectness, precision limits and the next observation that could change the decision |
-
-This is not a checklist to produce an impressive-looking score. It is a way to make the evidence boundary visible.
-
-A review that cannot fill the last line may be more dangerous than one that admits a gap: it can leave executives with a confident narrative and no way to test the confidence.
-
-## When “not evaluable” is an actionable result
-
-Sometimes the evidence supports several pieces of a biological story but cannot test the bridge between them. The correct result may be **not evaluable**, rather than “supported” or “disproven.”
-
-That answer can still improve a decision. It can show that another literature summary will not resolve the uncertainty and that a particular measurement, comparator or independent dataset is the missing piece.
-
-In one of our prospective public-data experiments, an initially plausible biological mechanism was not promoted because the necessary human-genetic causal bridge was not evaluable. Our [published case study](https://radar.firstaimovers.com/not-evaluable-is-a-result) explains the limits. It is our own research, published as a preprint, **not peer reviewed or externally validated**.
-
-The point is not that the mechanism was false. It is that the evidence had not earned a stronger conclusion.
-
-## How to commission the right review
-
-Before asking for a fee or timeline, give the researcher the decision and ask for a scope that explicitly states:
-
-1. **Decision and question:** Which action might change as a result of the report?
-2. **Evidence boundary:** Which public sources may be accessed, and under what rights?
-3. **Coverage standard:** Is this targeted falsification, a mapped evidence landscape or a reproducible comprehensive review?
-4. **Independent checks:** How will duplicate studies, contrary findings and source-level errors be challenged?
-5. **Stop conditions:** What would make the question unanswerable from the available evidence?
-6. **Deliverables:** A readable conclusion, cited evidence map, conflicts, limitations and the next discriminating evidence.
-7. **Change control:** What happens if the necessary search is larger than the initial scope?
-
-The last item is important. Scientific completeness cannot be promised simply by increasing speed. If the corpus is much broader than expected, the right response is to revise the scope or be explicit that the result is preliminary.
-
-## The decision is the unit of value
-
-A good scientific assessment may recommend proceeding, reworking the rationale, pausing for a particular experiment, or deciding that available evidence cannot answer the question. None of these outcomes is an automatic prediction of clinical success.
-
-At Biodius, our [Target Challenge](https://radar.firstaimovers.com/biodius-scientific-diligence) is deliberately a bounded way to stress-test one claim. It is not a substitute for a comprehensive evidence review. Our [technical preprint](https://radar.firstaimovers.com/falsification-first-ai-biological-target-assessment) describes what our own prospective experiments did and did not establish.
-
-If you face a costly scientific decision, start with that decision and the evidence it would require. Then choose the scope. **A useful review makes the decision clearer, even when the answer is that more evidence is needed.**
-
-For an initial fit discussion, contact [First AI Movers / Biodius](mailto:info@firstaimovers.com?subject=Biodius%20Evidence%20Scope%20Discussion). Share only information you are authorized to share.
-
-## Frequently asked questions
-
-### Does a longer bibliography mean a better review?
-
-Not by itself. Check whether reports describe different underlying studies, whether the evidence addresses the decision, and which sources the search could have missed.
-
-### Is a focused challenge a systematic review?
-
-No. A bounded challenge tests a defined claim within a declared scope. A systematic review requires the appropriate search, selection and synthesis methods; a reporting checklist alone does not confer that status.
-
-### What should happen when the scope is too small?
-
-State the gap, describe which conclusion it prevents, and agree whether to expand the work. A preliminary finding should retain its preliminary label.
-
-## Read further
-
-- [When an evidence gap is a useful result](https://radar.firstaimovers.com/not-evaluable-is-a-result)
-- [Our public account of the preprint and its limits](https://radar.firstaimovers.com/falsification-first-ai-biological-target-assessment)
-- [About First AI Movers and its editorial perspective](https://radar.firstaimovers.com/page/about)
-- [Biodius Target Challenge FAQ: Scope, Inputs, Price and Limits](https://radar.firstaimovers.com/biodius-target-challenge-faq)
-
-Our source is Costa (2026), *Falsification-First AI for Biological Target Assessment: Lessons from Four Prospectively Frozen Experiments*, DOI 10.5281/zenodo.23057911 (S3). This preprint is **not peer reviewed and has not been externally validated**; it establishes no diagnostic, therapeutic, safety or predictive claim.
-
-*AI assistance was used for drafting, source checks and editing. Human editorial responsibility remains with First AI Movers.*

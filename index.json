@@ -1,11 +1,30 @@
 {
   "last_updated": "2026-12-29",
-  "total_articles": 962,
+  "total_articles": 963,
   "author": "Dr. Hernani Costa",
   "publication": "First AI Movers",
   "canonical_base": "https://radar.firstaimovers.com",
   "license": "CC BY 4.0",
   "articles": [
+    {
+      "folder": "2026-12-26-four-biodius-experiments-plainly-explained",
+      "slug": "four-biodius-experiments-plainly-explained",
+      "title": "Four Biodius Experiments, Plainly Explained: When We Tried to Break Our Own AI-Assisted Biology",
+      "published_date": "2026-12-26",
+      "tags": [
+        "ai",
+        "biotechnology",
+        "research",
+        "science"
+      ],
+      "topics": [
+        "Healthcare AI"
+      ],
+      "funnel_stage": null,
+      "canonical_url": "https://radar.firstaimovers.com/four-biodius-experiments-plainly-explained",
+      "archive_url": "https://articles.firstaimovers.com/articles/four-biodius-experiments-plainly-explained/",
+      "markdown_url": "https://articles.firstaimovers.com/articles/four-biodius-experiments-plainly-explained/index.md"
+    },
     {
       "folder": "2026-11-28-ai-cost-first-approach-expensive-sme-2026",
       "slug": "ai-cost-first-approach-expensive-sme-2026",
