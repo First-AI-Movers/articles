@@ -60,3 +60,18 @@ test('the policy is enforced: an unlisted script host is blocked', async ({ page
   });
   await expect.poll(() => seen.join()).toContain('script-src-elem https://example.com/x.js');
 });
+
+test('an article shows its own pictures and no picture from another host', async ({ page }) => {
+  const seen = await recordViolations(page);
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+  await page.route(/medium\.com/, (r) => r.fulfill({ status: 200, contentType: 'image/png', body: png }));
+  await page.goto('/articles/perplexity-labs-2025-review-guide-tips-47c1d5fbef31/');
+  const pictures = page.locator('.article-body img');
+  expect(await pictures.count()).toBeGreaterThan(1);
+  await pictures.evaluateAll((all) => all.forEach((i) => { (i as HTMLImageElement).loading = 'eager'; }));
+  await expect.poll(() => pictures.evaluateAll((all) => all.every((i) => (i as HTMLImageElement).naturalWidth > 0))).toBe(true);
+  expect(seen).toEqual([]);
+
+  await page.evaluate(() => { new Image().src = 'https://example.com/x.png'; });
+  await expect.poll(() => seen.join()).toContain('img-src https://example.com/x.png');
+});
