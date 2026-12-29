@@ -264,3 +264,27 @@ class TestReceiptGateRecovery:
             archive, schema, gate="receipt", verifier=v)
         assert [c["record_id"] for c in cands] == ["rec2"]
         assert v.calls == ["https://www.firstaimovers.com/p/missing"]
+
+
+class TestOwnBaseOnly:
+    @pytest.fixture
+    def reads(self, mod, monkeypatch):
+        """Every base the tool would read; nothing goes to the network."""
+        seen = []
+        monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
+        monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+        monkeypatch.setattr(mod.ing, "_fetch_records", lambda pat, base, *a, **k: seen.append(base) or [])
+        return seen
+
+    def test_another_base_is_refused_before_anything_is_read(self, mod, monkeypatch, reads):
+        monkeypatch.setenv("AIRTABLE_BASE_ID", "app_another_base")
+        with pytest.raises(SystemExit) as stop:
+            mod.main([])
+        assert "not the archive's own" in str(stop.value)
+        assert "app_another_base" not in str(stop.value)
+        assert reads == []
+
+    def test_the_own_base_is_read(self, mod, monkeypatch, reads):
+        monkeypatch.setenv("AIRTABLE_BASE_ID", mod.OWN_BASE_ID)
+        assert mod.main([]) == 0
+        assert reads == [mod.OWN_BASE_ID]
