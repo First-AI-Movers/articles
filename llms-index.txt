@@ -13,7 +13,7 @@ Creative Commons Attribution 4.0 International (CC BY 4.0). Reuse and citation e
 - Articles: 962
 - Date range: 2025-02-17 to 2026-11-28
 - Topic count: 103
-- Generated: 2026-12-28
+- Generated: 2026-12-29
 
 ## Companion files
 
@@ -260,7 +260,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-07-17-harness-engineering-pr-quality-gates-european-companies-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/harness-engineering-pr-quality-gates-european-companies-2026/index.md
 - Topics: AI Governance, AI Change Management
-- Summary: Harness engineering wraps an AI coding agent in guides (CLAUDE.md, AGENTS.md) and sensors (tests, linters, security scans, PR review) so its output stays safe, compliant, and auditable before production.
+- Summary: Corrected 2026-12-29 (Which article of the EU AI Act gives a right to an explanation): Harness engineering wraps an AI coding agent in guides (CLAUDE.md, AGENTS.md) and sensors (tests, linters, security scans, PR review) so its output stays safe, compliant…
 
 ## A Two-Person Team Out-Built 300 Rivals in 12 Hours, Because They Mapped First
 - Date: 2026-07-17
@@ -460,7 +460,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-18-opencode-minimax-m25-claude-code-alternative-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/opencode-minimax-m25-claude-code-alternative-2026/index.md
 - Topics: developer-tools, ai-automation, company-tech-strategy, digital-transformation, business-automation
-- Summary: Corrected 2026-12-28 (Do not run the two commands with @anthropic packages; prices and scores are wrong): OpenCode with MiniMax M2.5 delivers 80.2% SWE-Bench at 1/15 the cost of Claude Opus. Setup guide, routing strategy, and honest comparison for power users.
+- Summary: Corrected 2026-12-29 (MiniMax M2.5 is not only available through an API): OpenCode with MiniMax M2.5 delivers 80.2% SWE-Bench at 1/15 the cost of Claude Opus. Setup guide, routing strategy, and honest comparison for power users.
 
 ## Why Agentic AI Pilots Die at Production: The Implementation Layer No Vendor Replaces
 - Date: 2026-05-18
@@ -996,7 +996,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-24-how-to-choose-ai-vendor-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/how-to-choose-ai-vendor-european-smes-2026/index.md
 - Topics: AI Vendor Evaluation, AI Governance, European SME AI, AI Strategy, GDPR & Data Privacy
-- Summary: A five-stage framework helps European SMEs select AI vendors systematically: define requirements precisely, map the market to find 5-10 candidates, evaluate through structured demos and pilots, negotiate contracts with specific data and compliance terms, and…
+- Summary: Corrected 2026-12-29 (Sensitive data under the GDPR, and the declaration of conformity): A five-stage framework helps European SMEs select AI vendors systematically: define requirements precisely, map the market to find 5-10 candidates, evaluate through…
 
 ## Should You Redesign Your Business Processes to Be AI-First?
 - Date: 2026-04-24
@@ -1060,7 +1060,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-23-ai-spend-audit-checklist-european-smes-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-spend-audit-checklist-european-smes-2026/index.md
 - Topics: European SME AI, AI Cost Optimization, GDPR & Data Privacy, AI Governance, AI Productivity Tools
-- Summary: This is a practical checklist for European SMEs (20-50 employees) to audit their AI tool spending. The 90-120 minute process identifies duplicate subscriptions, unused seats, and GDPR compliance gaps. A Netherlands agency case study shows how consolidating…
+- Summary: Corrected 2026-12-29 (Without a data processing agreement, do not wait for the renewal date): This is a practical checklist for European SMEs (20-50 employees) to audit their AI tool spending. The 90-120 minute process identifies duplicate subscriptions…
 
 ## AI Spend Is Now an Operations Problem. Here Is How to Manage It.
 - Date: 2026-04-23
@@ -1068,7 +1068,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-23-ai-spend-management-framework-sme-operations-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-spend-management-framework-sme-operations-2026/index.md
 - Topics: European SME AI
-- Summary: Managing AI costs across your whole organisation: a practical spend taxonomy, 5 control levers, and ROI measurement for 20-50 person European firms.
+- Summary: Corrected 2026-12-29 (A budget in Azure does not stop the spending by itself): Managing AI costs across your whole organisation: a practical spend taxonomy, 5 control levers, and ROI measurement for 20-50 person European firms.
 
 ## Retail AI Is a Different Category: What European SMEs Need to Evaluate in 2026
 - Date: 2026-04-23
@@ -1164,7 +1164,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-23-should-you-build-internal-ai-knowledge-base-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/should-you-build-internal-ai-knowledge-base-2026/index.md
 - Topics: RAG Architecture, European SME AI, GDPR & Data Privacy, AI Governance, AI Strategy
-- Summary: European SMEs (20-50 people) considering an internal AI knowledge base in 2026 have three options: plug-and-play tools (Notion AI, Copilot) for low effort, custom RAG pipelines for multi-platform flexibility, or fine-tuning for niche tasks. GDPR data…
+- Summary: Corrected 2026-12-29 (Transfers to the US, and the price of embeddings): European SMEs (20-50 people) considering an internal AI knowledge base in 2026 have three options: plug-and-play tools (Notion AI, Copilot) for low effort, custom RAG pipelines for…
 
 ## Should You Hire a Fractional CTO to Lead Your AI Transformation?
 - Date: 2026-04-23
@@ -1244,7 +1244,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-18-ai-agents-vs-workflow-automation-sme-guide-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-agents-vs-workflow-automation-sme-guide-2026/index.md
 - Topics: AI Agents, AI Workflow Automation, AI Governance, European SME AI, AI Strategy
-- Summary: Corrected 2026-12-28 (The conformity assessment is a duty of the provider): This guide compares AI agents with workflow automation tools like n8n and Zapier for European SMEs. Workflow automation handles predictable, high-volume tasks with fixed steps. AI…
+- Summary: Corrected 2026-12-29 (Transfers to the US, and the cost of one model call): This guide compares AI agents with workflow automation tools like n8n and Zapier for European SMEs. Workflow automation handles predictable, high-volume tasks with fixed steps. AI…
 
 ## AI Consulting for Dublin Fintech and Tech SMEs: Strategy, Compliance, and Growth Guide
 - Date: 2026-04-18
@@ -1852,7 +1852,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-claude-routines-sme-guide-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-routines-sme-guide-2026/index.md
 - Topics: Claude Models, AI Workflow Automation, European SME AI, EU AI Act, AI Governance
-- Summary: Claude Routines are reusable instruction sets that automate context-setting in Claude sessions. Released in April 2026 by Anthropic, they help small and mid-sized teams achieve consistent AI outputs without re-explaining context each time. Routines address…
+- Summary: Retracted 2026-12-29: Withdrawn. This guide described Claude routines wrongly: they are automations, not saved instructions.
 
 ## Copilot Studio Agents Take Actions: Here Is the Governance Layer You Need Before They Do
 - Date: 2026-04-15
@@ -3284,7 +3284,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-02-14-health-wearable-llm-fine-tuning-vs-rag-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/health-wearable-llm-fine-tuning-vs-rag-2026/index.md
 - Topics: Healthcare AI, RAG Architecture, Fine-Tuning, AI Governance, AI Strategy
-- Summary: In 2026, we’re seeing a clear pattern: the best digital health products don't just call a generic chatbot API. They build a domain-specific **health wearable LLM** (often a small, fine‑tuned one) that deeply understands wearable time‑series data, behavior…
+- Summary: Corrected 2026-12-29 (Llama 4 has no small model, and its licence excludes companies in the EU): In 2026, we’re seeing a clear pattern: the best digital health products don't just call a generic chatbot API. They build a domain-specific **health wearable…
 
 ## Time-Series LLMs: Your Body's Timeline Gets Its Own AI Interpreter
 - Date: 2026-02-14
@@ -7308,7 +7308,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-06-02-ai-smart-supplements/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-smart-supplements/index.md
 - Topics: Healthcare AI, Manufacturing AI, AI for Operations, AI Productivity Tools
-- Summary: Corrected 2026-12-28 (AI and gene tests cannot ensure the right nutrients): **Hello and happy Monday!** I hope your day is off to a great start. Welcome to the First AI Movers Pro newsletter, where we break down the biggest happenings in artificial…
+- Summary: Corrected 2026-12-29 (IBM stopped selling Watson for Drug Discovery in 2019): **Hello and happy Monday!** I hope your day is off to a great start. Welcome to the First AI Movers Pro newsletter, where we break down the biggest happenings in artificial…
 
 ## DeepSeek AI Model Breakthrough and Dell's AI Revenue Growth
 - Date: 2025-06-01
@@ -7444,7 +7444,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-05-22-healing-green-sustainable-ai-transforming-healthcare-cd/article.md
 - Markdown: https://articles.firstaimovers.com/articles/healing-green-sustainable-ai-transforming-healthcare-cd22/index.md
 - Topics: Healthcare AI, Energy AI, AI Ethics, AI Strategy
-- Summary: Good morning and welcome to First AI Movers Pro! Today, we will start with the news and save the main story for last, as it is a bit long, and you might not have the time right now. We will delve into how companies are deploying AI ethically and sustainably…
+- Summary: Corrected 2026-12-29 (One question to ChatGPT does not use the power of 11 phone charges): Good morning and welcome to First AI Movers Pro! Today, we will start with the news and save the main story for last, as it is a bit long, and you might not have the…
 
 ## AI Agents Join the Workforce: Firecrawl's $1M Experiment
 - Date: 2025-05-21

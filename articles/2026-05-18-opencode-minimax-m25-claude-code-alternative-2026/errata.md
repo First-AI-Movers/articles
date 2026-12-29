@@ -17,3 +17,17 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [npm registry, @anthropic/mcp-filesystem](https://registry.npmjs.org/@anthropic%2fmcp-filesystem), [Official file system server](https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md), [opencode-ai/opencode, archived](https://github.com/opencode-ai/opencode), [MiniMax, M2.5](https://www.minimax.io/news/minimax-m25), [Vellum, report on Claude Opus 4.7](https://www.vellum.ai/blog/claude-opus-4-7-benchmarks-explained)
 
 Affected section: The statements named above
+
+## 2026-12-29 — MiniMax M2.5 is not only available through an API
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+The table in this article says that MiniMax M2.5 is not open and is available through the API only. That is wrong. MiniMax has published the model weights on Hugging Face under a modified MIT licence. A company can download them and run the model on its own servers. Check first whether the licence allows your use.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [MiniMax M2.5 on Hugging Face](https://huggingface.co/MiniMaxAI/MiniMax-M2.5)
+
+Affected section: The statements named above

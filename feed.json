@@ -331,7 +331,7 @@
         "AI Governance",
         "AI Change Management"
       ],
-      "content_text": "Harness engineering wraps an AI coding agent in guides (CLAUDE.md, AGENTS.md) and sensors (tests, linters, security scans, PR review) so its output stays safe, compliant, and auditable before production."
+      "content_text": "Corrected 2026-12-29 (Which article of the EU AI Act gives a right to an explanation): Harness engineering wraps an AI coding agent in guides (CLAUDE.md, AGENTS.md) and sensors (tests, linters, security scans, PR review) so its output stays safe, compliant, and auditable before…"
     },
     {
       "id": "tag:articles.firstaimovers.com,2026-07-17:2026-07-17-map-before-you-build-ai-project-planning-sme-2026",

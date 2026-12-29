@@ -15,3 +15,17 @@ The article text in this archive is kept unchanged, as part of the archive's rec
 Sources: [Lab Manager on the position of the Academy, 2014](https://www.labmanager.com/emerging-science-with-potential-to-influence-dietary-advice-14037)
 
 Affected section: The statements named above
+
+## 2026-12-29 — IBM stopped selling Watson for Drug Discovery in 2019
+
+Type: correction
+Status: published
+Editor: First AI Movers
+
+This article presents IBM's Watson for Drug Discovery as a product that supplement makers can use. STAT reported in April 2019 that IBM was halting the development and sales of it. The link in the article goes to a different product, Watson Discovery.
+
+The article text in this archive is kept unchanged, as part of the archive's record.
+
+Sources: [STAT, April 2019](https://www.statnews.com/2019/04/18/ibm-halting-sales-of-watson-for-drug-discovery/)
+
+Affected section: The statements named above
