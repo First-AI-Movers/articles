@@ -242,6 +242,9 @@ jobs:
           # The App token, because this is a PR OPERATION and not an alert. It merges the PR
           # the step above opened, so it belongs to the publication credential.
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          # The alarms about a blocked merge are issues, and the App has no right to issues:
+          # it could open one on this public repository, but never close it.
+          ISSUES_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AUTO_MERGE_INGESTION_PRS: ${{ vars.AUTO_MERGE_INGESTION_PRS || '0' }}
         run: python3 tools/auto_merge_ingestion_pr.py
 
