@@ -50,7 +50,15 @@ Articles must conform to `tools/article_schema.json`:
   "read_time_minutes": 5,
   "license": "CC BY 4.0",
   "pictures_checked": "YYYY-MM-DD",
-  "independent_reader": "model, maker, date, GO"
+  "independent_reader": "model, maker, date, GO",
+  "sources_checked": [
+    {
+      "statement": "the exact words of the article",
+      "source": "https://the-page-that-carries-it",
+      "read": "YYYY-MM-DD",
+      "checked_by": "who compared both, never the writer"
+    }
+  ]
 }
 ```
 
@@ -64,7 +72,12 @@ An article published on or after 1 January 2027 is refused when:
 2. a price has no date (month and year) in the same paragraph, list or table;
 3. it has a partner link, but no line at the top that says "partner link" or "affiliate link";
 4. it has pictures, but no `pictures_checked`: the date on which a person looked at each picture for adverts and private data;
-5. it sets Claude or Anthropic next to a competitor in its title, address or headings, but has no `independent_reader`: a reader of another model family, with GO.
+5. it sets Claude or Anthropic next to a competitor in its title, address or headings, but has no `independent_reader`: a reader of another model family, with GO;
+6. it has no `sources_checked`: the list of its statements on law, price, product function, security and health. The list may be empty when a reader found no such statement. Each entry needs its four parts, the words must stand in the article, the source must be an outside page (for "our price", our own page counts), and it must have been read in the 14 days before publication. The list is public, so `checked_by` names a role and never a private name.
+
+Rule 6 does not apply yet to articles whose canonical address is on `radar.firstaimovers.com`, because the publisher there cannot write the list so far.
+
+In Airtable, the list is JSON in a text field named `Sources Checked`.
 
 The rules are in [`tools/new_article_rules.py`](../tools/new_article_rules.py). Both intake tools use them, and the test suite applies them to every article in `articles/`, so an article added by hand is held to them too. To see each passage before you send an article:
 

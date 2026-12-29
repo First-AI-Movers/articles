@@ -119,6 +119,20 @@
       "minLength": 1,
       "description": "Model, maker, date and GO of a reader of another model family. Required for a new article that compares Anthropic with a competitor (tools/new_article_rules.py)."
     },
+    "sources_checked": {
+      "type": "array",
+      "description": "The article's statements on law, price, product function, security and health, each compared with the page that carries it. Required for a new article; empty when it has no such statement (tools/new_article_rules.py). This record is public: checked_by names a role, never a private name.",
+      "items": {
+        "type": "object",
+        "required": ["statement", "source", "read", "checked_by"],
+        "properties": {
+          "statement": {"type": "string", "minLength": 1, "description": "The exact words of the article."},
+          "source": {"type": "string", "format": "uri", "description": "The page that carries the statement."},
+          "read": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Date on which that page was read."},
+          "checked_by": {"type": "string", "minLength": 1, "description": "Who compared both. Never the writer."}
+        }
+      }
+    },
     "summary_short": {
       "type": "string",
       "minLength": 1,
