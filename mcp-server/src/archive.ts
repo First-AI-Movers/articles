@@ -15,7 +15,7 @@ export interface ArticleRecord {
 
 export interface ArchiveData {
   articles: ArticleRecord[];
-  topics: Array<{ slug: string; name: string; count: number; local_url: string }>;
+  topics: Array<{ slug: string; name: string; count: number; local_url?: string }>;
 }
 
 export interface EmbeddingMap {
@@ -36,7 +36,10 @@ export function topicSlug(text: string): string {
     .replace(/^-|-$/g, "");
 }
 
-// Build topic index from article records
+/** Same number as MIN_ARTICLES_FOR_TOPIC_PAGE in tools/rebuild_local.py: a smaller topic has no page. */
+export const MIN_ARTICLES_FOR_TOPIC_PAGE = 5;
+
+// Build topic index from article records. A topic without a page gets no `local_url`.
 function buildTopics(articles: ArticleRecord[]) {
   const topicMap = new Map<string, { name: string; count: number }>();
   for (const art of articles) {
@@ -52,7 +55,9 @@ function buildTopics(articles: ArticleRecord[]) {
   return Array.from(topicMap.values())
     .map(({ name, count }) => {
       const slug = topicSlug(name);
-      return { slug, name, count, local_url: `/topics/${slug}/` };
+      return count >= MIN_ARTICLES_FOR_TOPIC_PAGE
+        ? { slug, name, count, local_url: `/topics/${slug}/` }
+        : { slug, name, count };
     })
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }

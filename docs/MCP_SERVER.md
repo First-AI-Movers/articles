@@ -48,6 +48,8 @@ mcp-server/
 
 Topic slugs are the ones in the site's `/topics/<slug>/` addresses, for example `gdpr-and-data-privacy`. Every tool and resource that takes a topic also accepts the topic's name and the slugs this server gave out earlier (`gdpr-&-data-privacy`, `ai-ci/cd`).
 
+The site has a page only for topics with at least 5 articles. A smaller topic is listed without `local_url`.
+
 ## Resources
 
 | Resource | URI Pattern | Description |
