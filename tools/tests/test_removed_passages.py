@@ -51,13 +51,24 @@ def test_a_list_with_overlapping_or_unordered_passages_is_refused(tmp_path, line
         rp.load_list(path)
 
 
-def test_the_closed_list_removes_the_share_adverts_and_nothing_else():
-    listed = {f: p for f, p in rp.load_list().items() if any("old paid advert" in x.get("notice", "") for x in p)}
-    assert len(listed) == 3
+SHARES = re.compile(r"pacaso|boxabl", re.I)
+NEWSLETTER = re.compile(r"_bhiiv=opp_|ad_network/advertiser|in partnership with|(?:from|our) (?:our |your )?(?:partner|sponsor):", re.I)
+
+
+def _with_notice(words):
+    return {f: p for f, p in rp.load_list().items() if any(words in x.get("notice", "") for x in p)}
+
+
+def test_the_closed_list_removes_the_adverts_and_nothing_else():
+    listed = _with_notice("old paid advert")
+    assert len(listed) == 24
+    shares = 0
     for folder, passages in listed.items():
         source = (ARTICLES / folder / "article.md").read_text(encoding="utf-8")
         public = rl._read_public_article(ARTICLES / folder / "article.md")
-        assert re.search(r"pacaso|boxabl", source, re.I)
+        shares += bool(SHARES.search(source))
+        assert SHARES.search(source) or NEWSLETTER.search(source)
+        assert not NEWSLETTER.search(public)
         assert not re.search(r"pacaso|boxabl|offering circular|per share|/share\\b", public, re.I)
         assert public.count("An old paid advert was removed here on ") == 1
         cut = {n for p in passages for n in range(p["first_line"], p["last_line"] + 1)}
@@ -65,6 +76,23 @@ def test_the_closed_list_removes_the_share_adverts_and_nothing_else():
         left = rp.leave_out(folder, source).split("\n")
         plain = rp.plain_links("\n".join(kept)).split("\n")  # one of them also has a partner link
         assert [l for l in left if "An old paid advert was removed" not in l] == plain
+    assert shares == 3
+
+
+def test_no_public_text_carries_a_newsletter_advert():
+    """Also for an article that nobody has listed: a new one would show up here."""
+    found = [p.parent.name for p in ARTICLES.glob("*/article.md")
+             if re.search(r"_bhiiv=opp_|ad_network/advertiser", rl._read_public_article(p))]
+    assert found == []
+
+
+def test_a_picture_that_no_longer_opens_goes_and_only_the_picture():
+    listed = _with_notice("no longer opened")
+    assert len(listed) == 9
+    for folder, passages in listed.items():
+        assert [p["last_line"] - p["first_line"] for p in passages] == [0]
+        line = (ARTICLES / folder / "article.md").read_text(encoding="utf-8").split("\n")[passages[0]["first_line"] - 1]
+        assert re.fullmatch(r"!\[[^\]]*\]\(<?https://media\.beehiiv\.com/\S+\)", line.strip())
 
 
 def test_the_guide_loses_its_video_links_and_keeps_every_step():
