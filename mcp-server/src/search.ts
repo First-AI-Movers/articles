@@ -1,6 +1,7 @@
 import {
   archive,
   getEmbeddings,
+  topicSlug,
   type ArticleRecord,
   type EmbeddingMap,
 } from "./archive.js";
@@ -135,13 +136,9 @@ export async function searchArticles(
 
   let candidates = archive.articles;
   if (topicFilter) {
-    const topicName = topicFilter.replace(/-/g, " ");
+    const wanted = topicSlug(topicFilter);
     candidates = candidates.filter((a) =>
-      a.topics.some(
-        (t) =>
-          t.toLowerCase().replace(/\s+/g, "-") === topicFilter.toLowerCase() ||
-          t.toLowerCase() === topicName.toLowerCase()
-      )
+      a.topics.some((t) => topicSlug(t) === wanted)
     );
   }
 

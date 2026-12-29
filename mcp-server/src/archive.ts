@@ -22,6 +22,20 @@ export interface EmbeddingMap {
   [slug: string]: number[];
 }
 
+/**
+ * The URL slug of a topic. It must equal `_slugify` in tools/rebuild_local.py, which
+ * names the published `/topics/<slug>/` pages. This server's older slugs
+ * (`gdpr-&-data-privacy`, `ai-ci/cd`) and plain topic names give the same slug, so
+ * every lookup compares `topicSlug(input)` and keeps accepting them.
+ */
+export function topicSlug(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 // Build topic index from article records
 function buildTopics(articles: ArticleRecord[]) {
   const topicMap = new Map<string, { name: string; count: number }>();
@@ -35,13 +49,11 @@ function buildTopics(articles: ArticleRecord[]) {
       }
     }
   }
-  return Array.from(topicMap.entries())
-    .map(([slug, info]) => ({
-      slug: slug.toLowerCase().replace(/\s+/g, "-"),
-      name: info.name,
-      count: info.count,
-      local_url: `/topics/${slug.toLowerCase().replace(/\s+/g, "-")}/`,
-    }))
+  return Array.from(topicMap.values())
+    .map(({ name, count }) => {
+      const slug = topicSlug(name);
+      return { slug, name, count, local_url: `/topics/${slug}/` };
+    })
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
@@ -106,21 +118,16 @@ export function listTopics(minArticles: number) {
 }
 
 export function getTopicBySlug(slug: string) {
-  return archive.topics.find((t) => t.slug === slug);
+  const wanted = topicSlug(slug);
+  return archive.topics.find((t) => t.slug === wanted);
 }
 
 export function getArticlesByTopic(
-  topicSlug: string,
+  topic: string,
   limit: number
 ): ArticleRecord[] {
-  const topicName = topicSlug.replace(/-/g, " ");
+  const wanted = topicSlug(topic);
   return archive.articles
-    .filter((a) =>
-      a.topics.some(
-        (t) =>
-          t.toLowerCase().replace(/\s+/g, "-") === topicSlug ||
-          t.toLowerCase() === topicName.toLowerCase()
-      )
-    )
+    .filter((a) => a.topics.some((t) => topicSlug(t) === wanted))
     .slice(0, limit);
 }

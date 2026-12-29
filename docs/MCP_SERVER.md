@@ -46,6 +46,8 @@ mcp-server/
 | `get_topic_intro` | Get overview for a topic including sample articles. |
 | `get_quick_reads` | Get short summaries for articles in a topic, ordered by recency. |
 
+Topic slugs are the ones in the site's `/topics/<slug>/` addresses, for example `gdpr-and-data-privacy`. Every tool and resource that takes a topic also accepts the topic's name and the slugs this server gave out earlier (`gdpr-&-data-privacy`, `ai-ci/cd`).
+
 ## Resources
 
 | Resource | URI Pattern | Description |

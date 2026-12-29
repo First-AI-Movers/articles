@@ -58,6 +58,21 @@ test.describe("Ask the Archive page", () => {
     await expect(page.locator("#ask-disabled")).toBeHidden();
   });
 
+  for (const { name, status, body, shown } of [
+    { name: "the server's own message", status: 400, body: '{"error":"Question must not exceed 500 characters"}', shown: "Question must not exceed 500 characters" },
+    { name: "the status when the body is not JSON", status: 502, body: "<html>Bad gateway</html>", shown: "Server error (502)" },
+    { name: "the status when the body has no message", status: 500, body: "null", shown: "Server error (500)" },
+  ]) {
+    test(`an error answer shows ${name}`, async ({ page }) => {
+      await page.route("**/api/ask", (route) => route.fulfill({ status, contentType: "application/json", body }));
+      await page.goto("/ask/");
+      await page.locator("#ask-question").fill("How should SMEs approach AI governance?");
+      await page.locator("#ask-submit").click();
+      await expect(page.locator("#ask-error")).toHaveText(shown);
+      await expect(page.locator("#ask-submit")).toBeEnabled();
+    });
+  }
+
   test("privacy and retention notice is visible", async ({ page }) => {
     await page.goto("/ask/");
     const notice = page.locator("#ask-privacy");

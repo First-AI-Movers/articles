@@ -22,7 +22,7 @@ async function fullTextFields(article: ArticleRecord, env: Record<string, unknow
   return { full_text: correction ? { correction, ...result.page } : result.page };
 }
 
-/** The slug in a resource address. Topic slugs can hold a slash (`ai-ci/cd`), sent as it is or as `%2F`. */
+/** The slug in a resource address. Older topic slugs can hold a slash (`ai-ci/cd`), sent as it is or as `%2F`. */
 function slugFrom(value: string | string[]): string {
   try {
     return decodeURIComponent(String(value));

@@ -32,14 +32,29 @@ describe("Archive resources over MCP", () => {
   });
 
   it("reads every topic by its slug", async () => {
-    expect(archive.topics.some((topic) => topic.slug.includes("/"))).toBe(true);
     for (const topic of archive.topics) {
-      for (const slug of [topic.slug, encodeURIComponent(topic.slug)]) {
+      // The slug this server gave out before it used the site's own.
+      const older = topic.name.toLowerCase().replace(/\s+/g, "-");
+      for (const slug of new Set([topic.slug, older, encodeURIComponent(older)])) {
         const answer = await rpc("resources/read", { uri: `firstaimovers://topic/${slug}` });
         expect(answer.error, slug).toBeUndefined();
-        expect(JSON.parse(answer.result.contents[0].text)).toMatchObject({ name: topic.name, article_count: topic.count });
+        expect(JSON.parse(answer.result.contents[0].text)).toMatchObject({
+          slug: topic.slug, name: topic.name, article_count: topic.count, local_url: `/topics/${topic.slug}/`,
+        });
       }
     }
+  });
+
+  it.each(["gdpr-and-data-privacy", "gdpr-&-data-privacy"])("every topic tool accepts %s", async (topic) => {
+    const call = async (name: string, args: Record<string, unknown>) =>
+      JSON.parse((await rpc("tools/call", { name, arguments: args })).result.content[0].text);
+    expect(await call("get_topic_intro", { topic })).toMatchObject({
+      slug: "gdpr-and-data-privacy", local_url: "/topics/gdpr-and-data-privacy/",
+    });
+    expect((await call("get_quick_reads", { topic, limit: 3 })).count).toBe(3);
+    expect((await call("search_articles", { query: "GDPR", topic, limit: 3 })).count).toBe(3);
+    const listed = await call("list_topics", {});
+    expect(listed.topics.map((t: { slug: string }) => t.slug)).toContain("gdpr-and-data-privacy");
   });
 
   it.each(["article/no-such-article", "topic/no-such-topic", "article/%E0%A4%A"])("answers an unknown or broken address with an error: %s", async (path) => {
