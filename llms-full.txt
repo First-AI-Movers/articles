@@ -97963,7 +97963,7 @@ SMBs should choose n8n Cloud when prioritizing speed-to-market and lacking DevOp
 Self-hosted n8n offers compelling advantages for technically capable SMBs: unlimited workflows and executions without per-run charges, complete data control satisfying compliance requirements (HIPAA, GDPR, SOC 2), custom node development for proprietary integrations, and infrastructure costs often lower than cloud subscriptions at scale. A self-hosted instance processing 100,000+ monthly executions costs server hosting fees (typically $50-200/month) versus n8n Business cloud pricing, scaling to €667/month for 40,000 executions.​
 The critical trade-off: n8n Cloud provides 24/7 support, guaranteed uptime, and zero maintenance burden, while self-hosting requires technical staff handling Docker/Kubernetes deployment, security patches, backup management, and troubleshooting. SMBs with in-house technical talent find self-hosting dramatically more cost-effective long-term, while those lacking DevOps capacity pay cloud premiums for operational simplicity.​
 Compliance-sensitive SMBs in regulated industries (fintech processing payment data, healthcare managing PHI, legal tech handling client files) often mandate self-hosting to satisfy data residency requirements that cloud platforms cannot guarantee. For these organizations, self-hosting isn't optional—it's a compliance-driven necessity.​
-![](<https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/836fa421-d2a4-48ac-9992-6d4274790d05/Screenshot2025-12-07at7.33.48PM.png?t=1765132450>)
+_A picture that no longer opened was removed here on 29 December 2026._
 <https://n8n.io/pricing/>
 \-  
 What Are n8n's Pricing Options for Small Businesses?
@@ -99526,7 +99526,7 @@ What DeepSeek AI models are available in December 2025?
 DeepSeek offers three primary model families as of December 2025: DeepSeek-V3.2 (general purpose), DeepSeek-V3.2-Speciale (high-performance variant), and DeepSeek-R1 (reasoning-focused). V3.2 represents the flagship open-weight model with 671 billion total parameters using a Mixture-of-Experts architecture, activating 37 billion parameters per token for efficient processing. V3.2-Speciale adds enhanced capabilities for agentic workflows, tool-calling, and autonomous task execution with extended 2-million-token context windows. DeepSeek-R1 focuses specifically on chain-of-thought reasoning through reinforcement learning, matching OpenAI's o1 performance on complex mathematical proofs, coding challenges, and multi-step problem-solving without requiring supervised fine-tuning examples. All models are accessible via chat.deepseek.com with free tier access or through API with competitive token-based pricing.​
 How does DeepSeek's pricing compare to competitors?
 DeepSeek costs $0.27 per million input tokens (cache miss) and $1.10 per million output tokens—dramatically cheaper than GPT-4's ~$30-60 per million tokens. The breakthrough DeepSeek Sparse Attention mechanism cuts inference costs by approximately 50% compared to traditional architectures while maintaining performance, particularly for long-context tasks. Processing 128,000 tokens (roughly a 300-page book) costs about $0.35 for decoding versus $2.40 for previous models, representing a 70% cost reduction. Cache-hit pricing drops further to just $0.07 per million tokens for repeated queries, enabling substantial savings for applications with common patterns. Free users access limited chat capabilities through the web interface, while API users pay only for actual token consumption without subscription fees. This aggressive pricing strategy positions "open-source power" as DeepSeek's competitive advantage against proprietary competitors requiring expensive enterprise licenses.​
-![](<https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/4df971c1-7490-40ea-a9bc-ed660098d2bb/Screenshot2025-12-07at11.47.35AM.png?t=1765104477>)
+_A picture that no longer opened was removed here on 29 December 2026._
 <https://openrouter.ai/models?fmt=table&q=deepseek>
 What is DeepThink mode and when should I use it?
 DeepThink mode activates DeepSeek's reasoning capabilities to solve complex problems through extended chain-of-thought processing before responding. Unlike standard chat mode optimized for quick responses, DeepThink explicitly "thinks before responding to solve reasoning problems," making it ideal for mathematical proofs, logic puzzles, code debugging, strategic planning, or multi-step analysis requiring verification and reflection. The mode leverages DeepSeek-R1's reinforcement learning training that naturally emerged sophisticated behaviors: generating longer responses incorporating self-verification, exploring alternative approaches, and correcting errors through internal reasoning chains. Users should activate DeepThink for tasks where accuracy outweighs speed—complex calculations, architectural decisions, research analysis, or creative problem-solving, benefiting from deliberate contemplation. Standard chat mode remains better suited for straightforward questions, factual retrieval, or conversational interactions requiring immediate responses.​
@@ -99558,7 +99558,7 @@ Founder & CEO of First AI Movers
 Understanding Grok's model tiers, SuperGrok pricing, and how to access Elon Musk's AI. Elon Musk's xAI developed Grok as a "truth-seeking AI" integrated with X (formerly Twitter) for real-time access to information and conversational assistance. Unlike competitors, Grok offers direct integration with X's social media data stream, providing current information and unique personality-driven responses. Understanding Grok's model options, subscription tiers, and access methods helps you determine whether this AI assistant fits your research, content creation, or business intelligence needs in late 2025.
 What Grok AI models are available in December 2025?
 Grok offers five model tiers as of December 2025: Auto, Fast, Expert, Grok 4.1 (beta), and Heavy, plus specialized variants for different tasks. Auto mode intelligently switches between Fast and Expert based on query complexity, automatically optimizing for speed or depth. Fast provides quick responses to straightforward questions, while Expert mode (labeled "Think hard") tackles complex reasoning tasks that require deeper analysis. Grok 4.1 represents the latest beta release with improved reasoning and reduced hallucinations, and Heavy offers extended thinking capabilities with the longest context memory at 428,000 tokens. Free users access limited chat capabilities, while SuperGrok subscribers ($30 monthly) unlock increased access to Grok 4.1 and Grok 3, and SuperGrok Heavy ($300 monthly) provides exclusive preview access to Grok 4 Heavy.
-![](<https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/1747115c-ccc3-4ffc-b271-850a2e5c213c/Screenshot2025-12-07at11.35.35AM.png?t=1765103749>)
+_A picture that no longer opened was removed here on 29 December 2026._
 How do I access Grok AI?
 Access Grok through the standalone app at grok.com or via X Premium subscriptions that include Grok integration. The standalone Grok app offers direct access with a clean interface featuring Chat, Voice, Imagine (image generation), and Projects sections, available on the web, iOS, and Android. X Premium users (starting at $8 monthly) receive Grok access directly within X's social platform, while X Premium+ subscribers ($40 monthly) get priority responses and higher usage limits. Free Grok accounts provide limited chat model access with restricted context memory and the Aurora image model, suitable for casual exploration. SuperGrok subscriptions unlock the full model lineup independently of X Premium, though many users combine both for integrated social media and AI capabilities across xAI's ecosystem.
 What's the difference between SuperGrok and SuperGrok Heavy?
@@ -99604,7 +99604,7 @@ Free tier includes up to 40 tasks monthly, 1M character knowledge base, 100+ int
 Business tier ($199.99/month) provides everything in Pro plus 100 monthly phone calls, 30+ supported languages for voice, 50M character knowledge base, unlimited phone calls option, and priority features. Enterprise offers unlimited users, custom credit allocations, dedicated success managers, priority support, unlimited phone calls, unlimited character knowledge base, enterprise integrations, and volume-based credit discounts.​
 The phone call feature distinguishes Lindy from competitors—Business and Enterprise tiers include voice AI agents handling inbound/outbound calls with real-time reasoning, post-call CRM updates, and meeting scheduling. This positions Lindy uniquely for sales/support teams wanting conversational automation beyond text-based workflows.​
 The unpredictable element: credit consumption varies based on agent complexity, model selection (premium models like GPT-4 consume more credits), and conversation length. Unlike Zapier/Make's per-task pricing or n8n's per-execution model, Lindy's costs fluctuate based on AI reasoning depth required per interaction, making budget forecasting harder without usage pattern history.​
-![](<https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/aefc1d24-2bc1-425d-a68c-b92301ad8469/Screenshot2025-12-07at7.20.27PM.png?t=1765131645>)
+_A picture that no longer opened was removed here on 29 December 2026._
 <https://www.lindy.ai/pricing>
 \-  
 What Can Lindy's AI Agents Automate?
@@ -99783,7 +99783,7 @@ Zapier offers four unified tiers: Free ($0/month with 100 tasks), Professional (
 The Free tier includes unlimited Zaps, Tables, and Interfaces with 100 monthly tasks, two-step Zaps only, and Zapier Copilot AI assistance—suitable for individuals exploring automation. Professional ($19.99/month when billed annually) unlocks multi-step Zaps, unlimited Premium app access, webhooks, AI fields, and email/live chat support, designed for individuals with growing automation needs.​
 Team ($69/month annually) adds 25 users, shared Zaps/folders/connections, SAML SSO, and Premier Support for SMB teams collaborating on workflows. Enterprise provides unlimited users, advanced admin permissions, deployment options, annual task limits, observability features, and Technical Account Manager support.​
 The critical pricing consideration: Zapier charges per "task" where each action in a workflow counts as one task. A Zap watching Gmail, parsing data, adding to Google Sheets, and sending Slack notification uses four tasks per execution. This task-based model becomes expensive at scale—the $19.99 Professional plan provides only 750 tasks monthly, compared to Make's 10,000 operations at $9/month. Organizations running high-volume automations face substantially higher costs on Zapier versus operation-based alternatives.​
-![](<https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/a5292a8b-7842-436b-8b11-4d5c224f1cb8/Screenshot2025-12-07at7.11.14PM.png?t=1765131101>)
+_A picture that no longer opened was removed here on 29 December 2026._
 <https://zapier.com/app/planbuilder/plans>
 \-  
 How Does Zapier Compare to Make for Automation?
@@ -99889,7 +99889,7 @@ What is GPT-5.2 Thinking mode, and when should I use it?
 GPT-5.2 Thinking mode allocates extended reasoning time before responding, ideal for complex problems requiring multi-step analysis, verification, or exploring alternative approaches. Unlike Instant mode, optimized for immediate answers, Thinking explicitly processes queries through extended internal reasoning chains—showing its work for mathematical proofs, strategic planning, code architecture, research synthesis, or creative problem-solving, benefiting from deliberation. The mode "thinks longer for better answers," similar to o1 and o3 models that revolutionized reasoning capabilities earlier in 2025. Users should activate Thinking for tasks where accuracy outweighs speed: tax scenarios, legal document analysis, scientific hypothesis evaluation, business strategy formulation, or complex debugging where mistakes carry consequences. Auto mode intelligently switches between Instant and Thinking based on query characteristics, while Instant remains superior for factual retrieval, translations, quick edits, or conversational interactions requiring immediate responses without extended reasoning overhead.​
 How does GPT-5 compare to competitors like Claude and Gemini?
 GPT-5 competes aggressively on pricing at $1.25 per million input tokens and $10 output—significantly cheaper than GPT-4o's $2.50 input while matching capabilities. OpenAI positioned GPT-5 to reclaim market share lost to competitors offering better value, with GPT-5 Mini ($0.25/$2.00) and GPT-5 Nano ($0.05/$0.40) providing ultra-competitive options for high-volume applications. Performance benchmarks show GPT-5 achieving 89.3 on MMLU versus GPT-4's 86.5, with improvements in reasoning, reduced hallucinations, and enhanced "EQ" for nuanced conversations. Compared to Claude Opus 4.5 ($15/$75 per million), GPT-5 offers dramatically lower costs with competitive reasoning, though Claude may edge ahead in certain long-context analysis tasks. Versus Gemini 3 Pro, GPT-5 maintains stronger coding capabilities and broader third-party integrations, while Gemini excels at vision understanding and Google Workspace integration. The unified GPT-5.1 release streamlines what competitors spread across multiple model families, providing a consistent experience whether users need quick responses or deep reasoning.​
-![](<https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/904366b1-53d6-4567-a926-9b2b98b3e081/Screenshot2025-12-07at1.09.12PM.png?t=1765109376>)
+_A picture that no longer opened was removed here on 29 December 2026._
 <https://openrouter.ai/models?fmt=table&order=pricing-high-to-low&q=openai>
 Is ChatGPT Plus or Pro worth the subscription cost?
 ChatGPT Plus justifies $20 monthly if you regularly need GPT-5.2 access, higher message limits, or Advanced Voice for professional work, while Pro's $200 monthly targets power users requiring unlimited usage. Plus provides clear value for content creators, developers, researchers, consultants, and business professionals using AI extensively—improved output quality, faster iteration cycles, and eliminated rate limiting typically recover costs within days through productivity gains. The subscription includes GPT-5.2 Thinking mode for complex analysis, GPT-4o for vision tasks, Canvas for collaborative document editing, and Advanced Voice for natural conversations. Pro makes sense primarily for organizations, development teams, or individuals processing hundreds of queries daily, where rate limits disrupt workflows. Free ChatGPT serves casual users adequately for occasional questions, basic writing assistance, or learning, but professionals who depend on AI for income-generating activities typically find Plus essential. The decision mirrors similar choices across competitors (Claude Pro, Gemini Advanced, both $20), making selection dependent on ecosystem preference and specific feature requirements rather than pure pricing comparison.  
@@ -100012,7 +100012,7 @@ Looking for more great writing in your inbox? 👉 Discover the newsletters busy
 Mistral AI emerged as Europe's leading open-source AI challenger, releasing models that compete with GPT-5 and Claude while maintaining transparency through Apache licensing and dramatically lower costs. Founded in France and backed by NVIDIA partnerships, Mistral specializes in efficient models spanning edge devices (3B parameters) to frontier systems (Mistral Large 3), accessible via Le Chat interface or developer APIs. Their December 2025 Mistral 3 family introduces multimodal reasoning models that deliver "state-of-the-art performance relative to their size", enabling enterprises to run sophisticated AI on single GPUs rather than expensive clusters, making advanced capabilities accessible without Big Tech dependency.​
 What Mistral AI models are available in December 2025?
 Mistral offers the Mistral 3 family spanning Mistral Large 3 (flagship), Medium 3.1 (balanced), Small 3.2 (efficient), plus specialized Ministral variants at 14B, 8B, and 3B parameters. Mistral Large 3 represents their "state-of-the-art, open-weight, general-purpose multimodal model" for high-complexity tasks that require top-level reasoning. Medium 3.1 (released August 2025) provides frontier-class multimodal capabilities at $0.40 input/$2.00 output per million tokens—up to 8× cheaper than competitors while maintaining comparable performance. The Ministral 3 lineup includes Base (pre-trained foundation), Instruct (chat-optimized), and Reasoning (analytical) variants, designed to run on single GPUs and minimize operational costs. Specialized models include Codestral for programming, Voxtral for audio transcription, Magistral for reasoning tasks, and Devstral for software engineering, providing tailored solutions beyond generic chat assistants.​
-![](<https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/2e7d603e-7256-4659-b962-8d19181cf51e/Screenshot2025-12-07at12.12.50PM.png?t=1765106075>)
+_A picture that no longer opened was removed here on 29 December 2026._
 <https://openrouter.ai/models?fmt=table&order=pricing-high-to-low&q=mistral>
 How much does Le Chat cost and what do you get?
 Le Chat offers completely free access to most features with daily usage limits, while Le Chat Pro costs €14.99/$14.99 monthly for unlimited access to high-performance models. The free tier provides conversational AI, image generation, document uploads, and access to Mistral's core models without requiring credit cards—genuinely free for casual users exploring AI capabilities. Pro subscribers unlock unlimited daily messages, uncapped Flash Answers, higher file upload limits, increased image generations, and priority access to newest models like Mistral Large 3. Team plans start at $24.99 per user ($19.99 annually), with 200 messages per user, 30GB of storage, and Google Drive/SharePoint connectors, and are targeted at collaborative professional environments. Enterprise pricing remains custom with on-premises deployment options, enhanced security, and EU data residency—rare advantages for organizations requiring GDPR compliance and data sovereignty that American providers cannot match.​
@@ -100063,7 +100063,7 @@ Opus 4.1 delivers superior results for complex coding projects, architectural de
 For balanced coding work—building features, reviewing pull requests, writing documentation—Sonnet 4 delivers excellent performance at a lower cost than Opus. Pro users also access Claude Code, a specialized coding environment integrated into terminals and IDEs that enhances all models' programming assistance. Haiku works well for simple scripting, basic syntax questions, and rapid code snippet generation when speed outweighs complexity requirements.
 How do I switch between Claude models?
 Click the model selector button in the chat interface to choose from available models in a dropdown menu. The selector displays your current model (e.g., "Opus 4.1") and lets you switch to Opus 4.5, Sonnet 4.5, Haiku 3.5, or legacy versions, depending on your subscription tier. Free users see limited options with Haiku as the primary model, while Pro and Max subscribers access the complete lineup. Switch models when task requirements change—use Opus for complex analysis requiring deep reasoning, Sonnet for standard professional work, or Haiku when rapid responses matter more than sophistication. Your model selection persists across conversations until you manually change it.
-![](<https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/fcf54061-12fd-4040-9b66-a34d2d094740/Screenshot2025-12-07at11.28.24AM.png?t=1765103322>)
+_A picture that no longer opened was removed here on 29 December 2026._
 How do I switch between Claude models?
 Is Claude Pro worth it for accessing all models?
 Claude Pro justifies its $20 monthly cost if you regularly need Opus or Sonnet's advanced capabilities beyond free-tier Haiku limits. Pro unlocks access to Opus 4.1 for sophisticated reasoning tasks, unlimited Projects for organizing work, Research mode for comprehensive analysis, and Google Workspace integration for productivity workflows. The subscription includes significantly higher usage limits than the free tier, priority access during busy periods, and Claude Code for enhanced development. Casual users satisfied with basic assistance can remain on the free tier, while professionals handling complex content creation, coding, analysis, or research typically recover Pro's value within days of intensive use.  
@@ -100741,7 +100741,7 @@ TLDR: Japan’s yield spike threatens the yen carry trade, which could lift US b
 Google's Gemini represents the company's flagship AI platform, evolved through 2025 into a multi-tier system offering free and premium access to various model configurations. From the lightning-fast Gemini 2.0 Flash to the reasoning-focused Gemini 3 Pro with Deep Think mode, Google offers options that span quick responses to complex analysis. Understanding which model fits your needs—whether free Gemini meets your needs or Gemini Advanced justifies its $20 monthly cost—helps optimize both performance and budget for personal productivity, content creation, or business applications.
 What Gemini models are available in December 2025?
 Google offers three primary model tiers in December 2025: Gemini 2.0 Flash (fast), Gemini 2.5 Flash (balanced), and Gemini 3 Pro (advanced reasoning). Gemini 2.0 Flash delivers rapid responses at $0.10 per million input tokens and $0.40 per million output tokens, targeting speed-critical applications with a 1-million-token context window and 182 tokens-per-second output. Gemini 2.5 Flash balances cost and capability for production workloads, while Gemini 3 Pro represents the "most intelligent model yet" with state-of-the-art reasoning for complex tasks. Free users access Gemini Flash 1.5, while Gemini Advanced subscribers ($20 monthly via Google One AI Premium) unlock Gemini Pro 1.5 plus exclusive features like Gemini Live voice conversations and priority access. The interface offers simple mode selection: "Fast" for quick answers, or "Thinking with 3 Pro" for complex topics that require extended reasoning.
-![](<https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/f47f5cab-a310-4ab7-80a4-9164dc7497ce/Screenshot2025-12-07at12.02.24PM.png?t=1765105377>)
+_A picture that no longer opened was removed here on 29 December 2026._
 <https://openrouter.ai/models?fmt=table&order=pricing-high-to-low&q=gemini>
 What's the difference between Gemini free and Gemini Advanced?
 Gemini Advanced costs $20 monthly and provides access to more capable models, Gemini Live, deeper integration, and priority processing compared to the free tier. Free Gemini uses Gemini Flash 1.5 for basic queries, image generation, and plugin access without cost limitations, serving casual users adequately for everyday tasks. Gemini Advanced subscribers access Gemini Pro 1.5—a significantly more sophisticated model with enhanced reasoning, nuance, and accuracy for professional work. Advanced includes Gemini Live for natural voice conversations, unlimited project organization, Google Workspace integration (Gmail, Docs, Calendar), and 2 TB of cloud storage through Google One. Performance differences manifest in complex reasoning, coding assistance, creative writing quality, and handling ambiguous queries where Pro's additional training shows clear advantages. Free tier users encounter occasional rate limiting during peak times, while Advanced subscribers receive priority queue access ensuring consistent availability.
@@ -109599,23 +109599,7 @@ _By Dr. Hernani Costa — Sep 9, 2025_
 
 Channel perfectionist energy into customer value, not comfort zones. Learn the decision framework 40% of founders use to beat analysis paralysis.
 
-**In partnership with**
-
-![Logo](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/ad_network/advertiser/logo/cee8e405-0abd-421d-954b-f047edbabb5e/Logo.png)
-
-### The Simplest Way To Create and Launch AI Agents
-
-![](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/asset/file/da2f743e-422c-4ade-842f-e53ae18e1c50/1st_Banner1_.png?t=1754587578)
-
-Imagine if ChatGPT and Zapier had a baby. It’d be ridiculously smart… and probably named [Lindy](https://lindy.ai?utm_source=beehiiv&utm_medium=newsletter&utm_campaign={{publication_alphanumeric_id}}&utm_content=beehiiv-campaign-homepage&_bhiiv=opp_83c65bb7-9d15-46b4-b579-a449ed9fc55b_6504fed6&bhcl_id=38f92ee1-1b6a-4709-b986-8485f6703e0c_{{subscriber_id}}_{{email_address_id}})
-
-With Lindy, you can spin up AI agents in minutes to handle all the stuff you’d rather not—like lead qual, cold outreach, web scraping, and other “ugh” tasks. It’s like hiring a whole team that never sleeps, never complains, and never asks for PTO.
-
-[Lindy’s](https://lindy.ai?utm_source=beehiiv&utm_medium=newsletter&utm_campaign={{publication_alphanumeric_id}}&utm_content=beehiiv-campaign-homepage&_bhiiv=opp_83c65bb7-9d15-46b4-b579-a449ed9fc55b_6504fed6&bhcl_id=38f92ee1-1b6a-4709-b986-8485f6703e0c_{{subscriber_id}}_{{email_address_id}}) agents are ready to take on support tickets, data entry, lead enrichment, scheduling, and more. All so you can get back to the fun part: building your business.
-
-Ready to hand off the busy work? [Build your first AI agent today](https://lindy.ai?utm_source=beehiiv&utm_medium=newsletter&utm_campaign={{publication_alphanumeric_id}}&utm_content=beehiiv-campaign-homepage&_bhiiv=opp_83c65bb7-9d15-46b4-b579-a449ed9fc55b_6504fed6&bhcl_id=38f92ee1-1b6a-4709-b986-8485f6703e0c_{{subscriber_id}}_{{email_address_id}}) and join thousands of businesses already saving time (and sanity) with automation that actually works.
-
-[Learn More About Lindy](https://lindy.ai?utm_source=beehiiv&utm_medium=newsletter&utm_campaign={{publication_alphanumeric_id}}&utm_content=beehiiv-campaign-homepage&_bhiiv=opp_83c65bb7-9d15-46b4-b579-a449ed9fc55b_6504fed6&bhcl_id=38f92ee1-1b6a-4709-b986-8485f6703e0c_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 
@@ -110796,9 +110780,6 @@ _By Dr. Hernani Costa — Sep 1, 2025_
 
 Why Emotional Attachment Shapes Our AI Preferences — Plus Surprising Lessons for Leaders Navigating AI Change in 2025
 
-**In partnership with**
-
-![Shutterstock](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/ad_network/advertiser/logo/643d4b60-dcb1-4c83-a4c1-542e5d3e6d48/Shutterstock.png)
 
 _A blind testing app shows users often prefer GPT-5 responses over GPT-4o when they can't tell which is which, contradicting the vocal complaints about GPT-5's launch. This psychological disconnect reveals how brand attachment and aversion to change can override actual performance preferences, highlighting deeper patterns in how we relate to AI systems._
 
@@ -110939,17 +110920,7 @@ The lesson for SMEs and Enterprise AI adoption is clear: invest as much effort i
 
 ---
 
-### Training cutting edge AI? Unlock the data advantage today.
-
-![Primary_Guide_1.png](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/asset/file/da9e74e2-c06e-4f7e-ad46-710c756926b4/Primary_Guide_1.png)
-
-If you’re building or fine-tuning generative AI models, **this guide is your shortcut to smarter AI model training**. Learn how [Shutterstock’s](https://www.shutterstock.com/business/unlock-the-data-advantage/?utm_campaign={{publication_alphanumeric_id}}&utm_source=beehiiv&utm_medium=primary3&_bhiiv=opp_16fe52e3-e02b-4bee-93f2-f5781505150e_7cca0502&bhcl_id=0dc3caf5-c7ac-420b-9b45-f759f5bf60d6_{{subscriber_id}}_{{email_address_id}}) multimodal datasets—grounded in measurable user behavior—can help you reduce legal risk, boost creative diversity, and improve model reliability.
-
-Inside, you’ll uncover why scraped data and aesthetic proxies often fall short—and how to use clustering methods and semantic evaluation to refine your dataset and your outputs. Designed for AI leaders, product teams, and ML engineers, [this guide](https://www.shutterstock.com/business/unlock-the-data-advantage/?utm_campaign={{publication_alphanumeric_id}}&utm_source=beehiiv&utm_medium=primary3&_bhiiv=opp_16fe52e3-e02b-4bee-93f2-f5781505150e_7cca0502&bhcl_id=0dc3caf5-c7ac-420b-9b45-f759f5bf60d6_{{subscriber_id}}_{{email_address_id}}) walks through how to identify refinement-worthy data, align with generative preferences, and validate progress with confidence.
-
-Whether you're optimizing alignment, output quality, or time-to-value, this playbook gives you a data advantage. **Download the guide and train your models with data built for performance.**
-
-[Download the guide](https://www.shutterstock.com/business/unlock-the-data-advantage/?utm_campaign={{publication_alphanumeric_id}}&utm_source=beehiiv&utm_medium=primary3&_bhiiv=opp_16fe52e3-e02b-4bee-93f2-f5781505150e_7cca0502&bhcl_id=0dc3caf5-c7ac-420b-9b45-f759f5bf60d6_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 
@@ -114088,9 +114059,6 @@ _By Dr. Hernani Costa — Aug 16, 2025_
 
 Why you should care about Socratic AI tutoring, real learning outcomes, and new monetization plays
 
-**In partnership with**
-
-![Logo](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/ad_network/advertiser/logo/de735b5a-a054-4c83-8f54-3176f0fcb6ee/Logo.png)
 
 In today’s brief, [ChatGPT](https://www.firstaimovers.com/archive?tags=OpenAI)’s new Study Mode drives real learning and new SaaS revenue. See features, ROI, and next steps.
 
@@ -114128,19 +114096,7 @@ OpenAI’s partnership with Stanford’s [SCALE](https://news.stanford.edu/stori
 
 Want more executive-ready analysis on AI features that move the P&L? **Subscribe to [First AI Movers Newsletter](http://firstaimovers.com/subscribe) and [First AI Movers Insights](http://insights.firstaimovers.com)** and stay two steps ahead of the market.
 
-_This expert insight is brought to you with support from our sponsor:_
-
-### The Enterprise Guide to Secure Voice AI Rollouts
-
-![The Enterprise Guide to Secure Voice AI Rollouts](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/e0bd7301-1b30-4322-8b8d-dedcb58d172d/A.png?t=1753981153)
-
-Deploying Voice AI in a regulated industry? [This guide](https://synthflow.ai/guides/security-as-voice-ai-strategy-multi-location-businesses/?utm_campaign={{publication_alphanumeric_id}}&utm_source=beehiiv_whitepaper_security&utm_medium=paid_newsletter&utm_content=a&_bhiiv=opp_3f76c0a6-4a3e-416d-9e94-63444d065ac7_3dd25ab4&bhcl_id=d3b1d20d-80e4-490f-8d4f-98ddfcfe0242_{{subscriber_id}}_{{email_address_id}}) shows how security isn’t just a requirement—it’s your rollout strategy.
-
-Learn how HIPAA and GDPR compliance can accelerate adoption, reduce risk, and scale across 100+ locations.
-
-From encryption and audit logs to procurement readiness, [this guide](https://synthflow.ai/guides/security-as-voice-ai-strategy-multi-location-businesses/?utm_campaign={{publication_alphanumeric_id}}&utm_source=beehiiv_whitepaper_security&utm_medium=paid_newsletter&utm_content=a&_bhiiv=opp_3f76c0a6-4a3e-416d-9e94-63444d065ac7_3dd25ab4&bhcl_id=d3b1d20d-80e4-490f-8d4f-98ddfcfe0242_{{subscriber_id}}_{{email_address_id}}) outlines what enterprise IT, ops, and CX teams need to launch AI voice agents with confidence.
-
-[Download The Free Guide](https://synthflow.ai/guides/security-as-voice-ai-strategy-multi-location-businesses/?utm_campaign={{publication_alphanumeric_id}}&utm_source=beehiiv_whitepaper_security&utm_medium=paid_newsletter&utm_content=a&_bhiiv=opp_3f76c0a6-4a3e-416d-9e94-63444d065ac7_3dd25ab4&bhcl_id=d3b1d20d-80e4-490f-8d4f-98ddfcfe0242_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 
@@ -114458,9 +114414,6 @@ _By Dr. Hernani Costa — Aug 14, 2025_
 
 Unlock business impact with GPT-5—essential strategies, benchmarks, and executive workflows for digital leaders and Google-focused enterprises.
 
-**In partnership with**
-
-![Shutterstock.png](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/ad_network/advertiser/logo/643d4b60-dcb1-4c83-a4c1-542e5d3e6d48/Shutterstock.png)
 
 _Good morning, First AI Movers, _
 
@@ -114535,19 +114488,7 @@ Subscribe to **[First AI Movers](https://www.firstaimovers.com/subscribe)** for 
 
 **Be the first. Move fast. Shape what’s next.**
 
-_Now, a word from your partner:_
-
-### Training cutting edge AI? Unlock the data advantage today.
-
-![Primary_Guide_1.png](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/asset/file/da9e74e2-c06e-4f7e-ad46-710c756926b4/Primary_Guide_1.png?t=1752259357)
-
-If you’re building or fine-tuning generative AI models, **this guide is your shortcut to smarter AI model training**. Learn how [Shutterstock’s](https://www.shutterstock.com/business/unlock-the-data-advantage/?utm_campaign={{publication_alphanumeric_id}}&utm_source=beehiiv&utm_medium=primary3&_bhiiv=opp_7a8aa3e3-0475-41eb-ba67-fe0301d9fb90_7cca0502&bhcl_id=07df900c-f9a2-4bd2-9bb5-be809bc6bab6_{{subscriber_id}}_{{email_address_id}}) multimodal datasets—grounded in measurable user behavior—can help you reduce legal risk, boost creative diversity, and improve model reliability.
-
-Inside, you’ll uncover why scraped data and aesthetic proxies often fall short—and how to use clustering methods and semantic evaluation to refine your dataset and your outputs. Designed for AI leaders, product teams, and ML engineers, [this guide](https://www.shutterstock.com/business/unlock-the-data-advantage/?utm_campaign={{publication_alphanumeric_id}}&utm_source=beehiiv&utm_medium=primary3&_bhiiv=opp_7a8aa3e3-0475-41eb-ba67-fe0301d9fb90_7cca0502&bhcl_id=07df900c-f9a2-4bd2-9bb5-be809bc6bab6_{{subscriber_id}}_{{email_address_id}}) walks through how to identify refinement-worthy data, align with generative preferences, and validate progress with confidence.
-
-Whether you're optimizing alignment, output quality, or time-to-value, this playbook gives you a data advantage. **Download the guide and train your models with data built for performance.**
-
-[Download the guide](https://www.shutterstock.com/business/unlock-the-data-advantage/?utm_campaign={{publication_alphanumeric_id}}&utm_source=beehiiv&utm_medium=primary3&_bhiiv=opp_7a8aa3e3-0475-41eb-ba67-fe0301d9fb90_7cca0502&bhcl_id=07df900c-f9a2-4bd2-9bb5-be809bc6bab6_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 
 ---
@@ -115341,9 +115282,6 @@ _By Dr. Hernani Costa — Aug 12, 2025_
 
 OpenAI’s GPT‐OSS unlocks compliant, on‐prem AI for C‐suites—cut costs, boost productivity, and deploy safely across regulated industries.
 
-**In partnership with**
-
-![Syllaby_BlackText**1**_1_.png](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/ad_network/advertiser/logo/0cb8f8ca-1d51-445e-9082-a0868057c341/Syllaby_BlackText**1**_1\_.png)
 
 _Good morning,_
 
@@ -115362,23 +115300,7 @@ Entire workflows that were impossible under cloud constraints—HIPAA-grade diag
 
 Read the full article on [First AI Movers Insights](https://medium.com/@firstaimovers/ai-land-grab-openai-gpt-oss-2025-ef759edfe808).
 
-_This expert insight is brought to you with support from our sponsor:_
-
-### Go From Idea to Video in Minutes—Not Hours
-
-![Primary_Placement1.png](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/asset/file/d8a94746-3969-4089-a1da-49e45e915199/Primary_Placement\_\_1.png)
-
-Creating content daily shouldn’t feel like a full-time job.
-
-[Syllaby.io](https://syllaby.io/?utm_campaign={{publication_alphanumeric_id}}&utm_source=beehiiv&_bhiiv=opp_bf3bca41-6a69-47b7-9676-88442fd99712_f43ae5cc&bhcl_id=d3ad4069-858c-43b8-8b55-d75f284a3d3e_{{subscriber_id}}_{{email_address_id}}) helps you generate faceless videos in just minutes—no editing, no filming, and no burnout.
-
-✅ Auto-generate engaging short or long-form scripts
-✅ Add captions, voiceovers, B-roll & character-consistent avatars
-✅ Schedule and publish to TikTok, YouTube, Reels, and more
-
-Whether you're a solopreneur or agency, [Syllaby](https://syllaby.io/?utm_campaign={{publication_alphanumeric_id}}&utm_source=beehiiv&_bhiiv=opp_bf3bca41-6a69-47b7-9676-88442fd99712_f43ae5cc&bhcl_id=d3ad4069-858c-43b8-8b55-d75f284a3d3e_{{subscriber_id}}_{{email_address_id}}) gives you everything you need to scale your content—fast.
-
-[Get 7-days free!](https://syllaby.io/?utm_campaign={{publication_alphanumeric_id}}&utm_source=beehiiv&_bhiiv=opp_bf3bca41-6a69-47b7-9676-88442fd99712_f43ae5cc&bhcl_id=d3ad4069-858c-43b8-8b55-d75f284a3d3e_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 
@@ -115722,13 +115644,7 @@ Connect today for bespoke prompt consults—lead the market, don’t chase it.
 
 
 
-### Download our guide on AI-ready training data.
-
-![AI-ready training data](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/fb41dca5-92c5-440d-9edb-ee534e175d3f/Secondary_Guide_2A.png?t=1752506898)
-
-**AI teams need more than big data—they need the right data**. [This guide](https://www.shutterstock.com/business/unlock-the-data-advantage/?utm_campaign=VHJECYUCJS&utm_source=beehiiv&utm_medium=secondary1&_bhiiv=opp_746870b8-0f82-419a-903f-a4cc1c6f2151_7cca0502&bhcl_id=b9c2f1f8-677d-46e7-8e97-019260fcdb8c_SUBSCRIBER_ID_{{email_address_id}}) breaks down what makes training datasets high-performing: real-world behavior signals, semantic scoring, clustering methods, and licensed assets. Learn to avoid scraped content, balance quality and diversity, and evaluate outputs using human-centric signals for scalable deployment.
-
-[Download the guide now](https://www.shutterstock.com/business/unlock-the-data-advantage/?utm_campaign=VHJECYUCJS&utm_source=beehiiv&utm_medium=secondary1&_bhiiv=opp_746870b8-0f82-419a-903f-a4cc1c6f2151_7cca0502&bhcl_id=b9c2f1f8-677d-46e7-8e97-019260fcdb8c_SUBSCRIBER_ID_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 
 ---
@@ -117573,9 +117489,6 @@ _By Dr. Hernani Costa — Aug 3, 2025_
 
 What Happens When You Ditch 2015 Tactics? Proven Steps for Fresh Growth—With ChatGPT, TubeBuddy, and a New Era Mindset
 
-In partnership with
-
-![Mindstream_HSMedia.png](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/ad_network/advertiser/logo/4fc3461a-2b06-44de-9688-088d25d77194/Mindstream\_HSMedia.png)
 
 Good morning, First AI Movers!
 Have you felt like your YouTube channel is stuck in a time capsule, chasing trends that no longer work, or struggling to break out in a hyper-saturated creator ecosystem? You’re not alone. In this actionable guide, I’ll pull real-world learnings from Renee Amberg’s honest and strategic YouTube refresh in 2025, which I find super relevant, and I can see that works for other content creators, so you can fast-track your own channel results, leverage the latest tech, and create content that truly resonates with your audience—yes, I will also use this strategies soon.
@@ -117682,15 +117595,7 @@ _— by [Dr. Hernani Costa](https://www.firstaimovers.com/c/connect) | [First AI
 
 ---
 
-_This expert insight is brought to you with support from our sponsor:_
-
-### Master ChatGPT for Work Success
-
-![Essential_Resources_Opt1_1_HD_1200x628.png](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/asset/file/e788668b-6ebf-45df-8e90-541a40da6775/Essential_Resources_Opt1_1_HD_1200x628.png?t=1753305651)
-
-ChatGPT is revolutionizing how we work, but most people barely scratch the surface. Subscribe to [Mindstream](https://www.mindstream.news/subscribe?utm_medium=incentivized-signup&utm_source=beehiivads&utm_campaign={{publication_alphanumeric_id}}&utm_term=Version-B&_bhiiv=opp_d0657f6d-2300-42a7-a659-91f20e0c3015_8c74c9cb&bhcl_id=e2eb9a43-8a6e-42bc-a43b-792f8268e5eb_{{subscriber_id}}_{{email_address_id}}) for free and unlock 5 essential resources including templates, workflows, and expert strategies for 2025. Whether you're writing emails, analyzing data, or streamlining tasks, this bundle shows you exactly how to save hours every week.
-
-[Subscribe for Your Free Bundle](https://www.mindstream.news/subscribe?utm_medium=incentivized-signup&utm_source=beehiivads&utm_campaign={{publication_alphanumeric_id}}&utm_term=Version-B&_bhiiv=opp_d0657f6d-2300-42a7-a659-91f20e0c3015_8c74c9cb&bhcl_id=e2eb9a43-8a6e-42bc-a43b-792f8268e5eb_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 
@@ -119473,25 +119378,7 @@ To explore the complete in-depth analysis, tools matrix, and the full set of pra
 
 _— by Dr. Hernani Costa_
 
-_Today’s article is brought to you with support from our sponsor:_
-
-### Find out why 1M+ professionals read Superhuman AI daily.
-
-![AI in 3 Minutes](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/asset/file/1a894cae-ce4b-4849-8426-d978ddb6a887/Learn_AI_in_3_Minutes_Beehive.jpg)
-
-In 2 years you will be working for AI 
-
-Or an AI will be working for you
-
-Here's how you can future-proof yourself:
-
-1.  Join the [Superhuman AI](https://magic.beehiiv.com/v1/faa6a747-8c1c-43c1-8155-91aa43268f01?email={{email}}&redirect_to=https%3A%2F%2Fwww.superhuman.ai%2Fc%2Fconfirmation%3Fmagiclink_subscription&utm_source=beehiiv&utm_campaign={{publication_alphanumeric_id}}&redirect_delay=3&_bhiiv=opp_72ed029d-c9e4-440a-94fc-560d9bddbcda_d22f5b49&bhcl_id=6fc1315a-3569-4ae4-a55b-166eb6f5d5a5_{{subscriber_id}}_{{email_address_id}}) newsletter – read by 1M+ people at top companies
-2.  Master AI tools, tutorials, and news in just 3 minutes a day
-3.  Become 10X more productive using AI
-
-Join 1,000,000+ pros at companies like Google, Meta, and Amazon that are using AI to get ahead.
-
-[Sign up and start learning AI](https://magic.beehiiv.com/v1/faa6a747-8c1c-43c1-8155-91aa43268f01?email={{email}}&redirect_to=https%3A%2F%2Fwww.superhuman.ai%2Fc%2Fconfirmation%3Fmagiclink_subscription&utm_source=beehiiv&utm_campaign={{publication_alphanumeric_id}}&redirect_delay=3&_bhiiv=opp_72ed029d-c9e4-440a-94fc-560d9bddbcda_d22f5b49&bhcl_id=6fc1315a-3569-4ae4-a55b-166eb6f5d5a5_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 
 ---
@@ -119622,25 +119509,7 @@ GPT-4o is great for everyday tasks, multitasking, and fully multimodal work (inc
 
 Yes! With [Agent Mode](https://www.firstaimovers.com/p/chatgpt-agent-hacks-business-2025), ChatGPT can now automate workflows across apps, manage emails, schedule tasks, fill out forms, and even generate presentations or reports from your data—all with you in control. Simply describe your workflow, connect your tools, and let the agent handle the busywork.
 
-_This expert insight is brought to you with support from our sponsor:_
-
-## Find out why 1M+ professionals read Superhuman AI daily.
-
-![Image](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/asset/file/0b3375ee-5a1e-4a5d-ac98-e0e0342be692/AI_News_Facts.jpg)
-
-In 2 years you will be working for AI 
-
-Or an AI will be working for you
-
-Here's how you can future-proof yourself:
-
-1.  Join the [Superhuman AI](https://magic.beehiiv.com/v1/faa6a747-8c1c-43c1-8155-91aa43268f01?email={{email}}&redirect_to=https%3A%2F%2Fwww.superhuman.ai%2Fc%2Fconfirmation%3Fmagiclink_subscription&utm_source=beehiiv&utm_campaign=VHJECYUCJS&redirect_delay=3&_bhiiv=opp_35f63e4b-b05c-4279-aa90-a086935ece1c_d22f5b49&bhcl_id=0e2701a4-af53-45e4-9618-b3478dba999a_{{subscriber_id}}_{{email_address_id}}) newsletter – read by 1M+ people at top companies
-2.  Master AI tools, tutorials, and news in just 3 minutes a day
-3.  Become 10X more productive using AI
-
-Join 1,000,000+ pros at companies like Google, Meta, and Amazon that are using AI to get ahead.
-
-[Sign up and start learning AI](https://magic.beehiiv.com/v1/faa6a747-8c1c-43c1-8155-91aa43268f01?email={{email}}&redirect_to=https%3A%2F%2Fwww.superhuman.ai%2Fc%2Fconfirmation%3Fmagiclink_subscription&utm_source=beehiiv&utm_campaign=VHJECYUCJS&redirect_delay=3&_bhiiv=opp_35f63e4b-b05c-4279-aa90-a086935ece1c_d22f5b49&bhcl_id=0e2701a4-af53-45e4-9618-b3478dba999a_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 
@@ -121045,19 +120914,7 @@ Keep building, keep optimizing, and, above all, keep moving first.
 
 — Dr. Hernani Costa
 
-_This insight is made possible by our sponsor:_
-
-### Start learning AI in 2025
-
-Keeping up with AI is hard – we get it!
-
-That’s why over 1M professionals read [Superhuman AI](https://magic.beehiiv.com/v1/faa6a747-8c1c-43c1-8155-91aa43268f01?email={{email}}&redirect_to=https%3A%2F%2Fwww.superhuman.ai%2Fc%2Fconfirmation%3Fmagiclink_subscription&utm_source=beehiiv&utm_campaign={{publication_alphanumeric_id}}&redirect_delay=3&_bhiiv=opp_46acff37-bf67-4d77-9144-9d87245b882a_d22f5b49&bhcl_id=52041ce9-28e0-4dee-b090-0a1809ec93ea_{{subscriber_id}}_{{email_address_id}}) to stay ahead.
-
-- Get daily AI news, tools, and tutorials
-- Learn new AI skills you can use at work in 3 mins a day
-- Become 10X more productive
-
-[Sign up and start mastering AI](https://magic.beehiiv.com/v1/faa6a747-8c1c-43c1-8155-91aa43268f01?email={{email}}&redirect_to=https%3A%2F%2Fwww.superhuman.ai%2Fc%2Fconfirmation%3Fmagiclink_subscription&utm_source=beehiiv&utm_campaign={{publication_alphanumeric_id}}&redirect_delay=3&_bhiiv=opp_46acff37-bf67-4d77-9144-9d87245b882a_d22f5b49&bhcl_id=52041ce9-28e0-4dee-b090-0a1809ec93ea_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 
@@ -121806,21 +121663,7 @@ Have questions, insights, or success stories? Hit reply — I love hearing from 
 Stay curious, keep moving first,
 — Dr Hernani Costa
 
-_This insight is made possible by our sponsor:_
-
-### Unlock the Power of AI With the Complete Marketing Automation Playbook
-
-![AI Marketing Automation Playbook](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/b96ee044-12b8-4311-ba5c-f166597e8864/Offer_2_Modern_1_1200x628__1_.png?t=1750102393)
-
-Discover how to scale smarter with [AI-driven workflows that actually work](https://offers.hubspot.com/ai-marketing-automation?utm_source=beehiiv&utm_medium=paid&utm_campaign=Marketing_Leads_EN_NAM_NAM_FutureOfAIMarketing_cm464_VHJECYUCJS&utm_term=versionD&_bhiiv=opp_042db52a-8713-475d-ac0e-4e949ddcf501_0e6d8a62&bhcl_id=f1e3ba63-db55-4f57-b50e-ecc32a7a0abe_SUBSCRIBER_ID_{{email_address_id}}). This playbook delivers:
-
--   A detailed audit framework for your current marketing workflows
--   Step-by-step guidance for choosing the right AI-powered automations
--   Pro tips for improving personalization without losing the human touch
-
-[Built to help you automate the busy work](https://offers.hubspot.com/ai-marketing-automation?utm_source=beehiiv&utm_medium=paid&utm_campaign=Marketing_Leads_EN_NAM_NAM_FutureOfAIMarketing_cm464_VHJECYUCJS&utm_term=versionD&_bhiiv=opp_042db52a-8713-475d-ac0e-4e949ddcf501_0e6d8a62&bhcl_id=f1e3ba63-db55-4f57-b50e-ecc32a7a0abe_SUBSCRIBER_ID_{{email_address_id}}) and focus on work that actually makes an impact.
-
-[Steal the Playbook](https://offers.hubspot.com/ai-marketing-automation?utm_source=beehiiv&utm_medium=paid&utm_campaign=Marketing_Leads_EN_NAM_NAM_FutureOfAIMarketing_cm464_VHJECYUCJS&utm_term=versionD&_bhiiv=opp_042db52a-8713-475d-ac0e-4e949ddcf501_0e6d8a62&bhcl_id=f1e3ba63-db55-4f57-b50e-ecc32a7a0abe_SUBSCRIBER_ID_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 
@@ -121841,7 +121684,6 @@ Never lose context again!
 
 _By Dr. Hernani Costa — Jul 13, 2025_
 
-![](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/ad_network/advertiser/logo/37521527-9351-4750-93e4-14cb5cd91d46/Transparent_logo.png)
 
 Ever wish your AI assistant could remember everything and organize your chaos? The new ChatGPT _Projects_ feature is more than an upgrade—it’s a complete reinvention of how we accomplish tasks with AI.
 
@@ -121930,27 +121772,7 @@ What’s the first workflow Projects will help you with? Drop a story or comment
 
 _— [Dr. Hernani Costa](https://www.firstaimovers.com/c/connect)_
 
-_Now, a word from our partner:_
-
-\*\*\*
-
-### The Future of AI in Marketing. Your Shortcut to Smarter, Faster Marketing.
-
-![In partnership with](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/ad_network/advertiser/logo/37521527-9351-4750-93e4-14cb5cd91d46/Transparent_logo.png)
-
-Unlock a focused set of AI strategies built to streamline your work and maximize impact. This guide delivers the [practical tactics and tools marketers need](https://offers.hubspot.com/matg-ai-strategies?utm_source=beehiiv&utm_medium=paid&utm_campaign=Marketing_Leads_EN_NAM_NAM_FutureOfAIMarketing_cm464_{{publication_alphanumeric_id}}&utm_term=versionA&_bhiiv=opp_112a5bf2-de72-4e0d-8211-e01f6c84b328_a60b6612&bhcl_id=ab833142-76d1-43b9-9fa8-99922eb7dbfc_{{subscriber_id}}_{{email_address_id}}) to start seeing results right away:
-
--   7 high-impact AI strategies to accelerate your marketing performance
-
--   Practical use cases for content creation, lead gen, and personalization
-
--   Expert insights into how top marketers are using AI today
-
--   A framework to evaluate and implement AI tools efficiently
-
-[Stay ahead of the curve with these top strategies](https://offers.hubspot.com/matg-ai-strategies?utm_source=beehiiv&utm_medium=paid&utm_campaign=Marketing_Leads_EN_NAM_NAM_FutureOfAIMarketing_cm464_{{publication_alphanumeric_id}}&utm_term=versionA&_bhiiv=opp_112a5bf2-de72-4e0d-8211-e01f6c84b328_a60b6612&bhcl_id=ab833142-76d1-43b9-9fa8-99922eb7dbfc_{{subscriber_id}}_{{email_address_id}}) AI helped develop for marketers, built for real-world results.
-
-[Download the Free Report](https://offers.hubspot.com/matg-ai-strategies?utm_source=beehiiv&utm_medium=paid&utm_campaign=Marketing_Leads_EN_NAM_NAM_FutureOfAIMarketing_cm464_{{publication_alphanumeric_id}}&utm_term=versionA&_bhiiv=opp_112a5bf2-de72-4e0d-8211-e01f6c84b328_a60b6612&bhcl_id=ab833142-76d1-43b9-9fa8-99922eb7dbfc_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 
@@ -122155,13 +121977,7 @@ _The following three tools are exclusive to premium members._ _Want AI insights 
 
 ---
 
-### The free newsletter making HR less lonely
-
-![Misery](https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/a261f650-e32f-4e80-9290-03ed30ce614c/Misery__1_.png)
-
-The best HR advice comes from those in the trenches. That’s what this is: real-world HR insights delivered in a newsletter from [Hebba Youssef](https://hateithere.co/newsletter-subscription/?utm_source=beehiiv&utm_medium=email&utm_campaign={{publication_alphanumeric_id}}&utm_content=free_lonely_misery&_bhiiv=opp_cf124e5c-bf9c-4ab7-96e5-c8afa6b8ab20_8781bbef&bhcl_id=e773cd47-ecc2-436a-bf68-07f59a033aa7_{{subscriber_id}}_{{email_address_id}}), a Chief People Officer who’s been there. Practical, real strategies with a dash of humor. Because HR shouldn’t be thankless—and you shouldn’t be alone in it.
-
-[Sign Up Free](https://hateithere.co/newsletter-subscription/?utm_source=beehiiv&utm_medium=email&utm_campaign={{publication_alphanumeric_id}}&utm_content=free_lonely_misery&_bhiiv=opp_cf124e5c-bf9c-4ab7-96e5-c8afa6b8ab20_8781bbef&bhcl_id=e773cd47-ecc2-436a-bf68-07f59a033aa7_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 
@@ -123455,9 +123271,6 @@ _By Dr. Hernani Costa — Jun 30, 2025_
 
 Master AI token limits, pricing models, and when to use large context windows vs standard models. Complete guide to optimizing LLM costs and performance.
 
-In partnership with
-
-![SHAI.png](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/ad_network/advertiser/logo/326a9193-12cd-4dcf-8b6c-7d26fbda699e/SHAI.png)
 
 Welcome to a special deep-dive edition where we tackle one of AI's most fundamental yet misunderstood concepts: **tokens**. If you've ever wondered why ChatGPT sometimes "forgets" earlier parts of your conversation, or why some AI tools charge different rates for similar tasks, the answer lies in understanding token limits.
 
@@ -123527,23 +123340,7 @@ _by [Dr. Hernani Costa](https://www.linkedin.com/in/hernani-costa-ai-ceo-firstai
 
 ---
 
-### Find out why 1M+ professionals read Superhuman AI daily.
-
-![Learn_AI_in_3_Minutes_Beehive.jpg](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/1a894cae-ce4b-4849-8426-d978ddb6a887/Learn_AI_in_3_Minutes_Beehive.jpg?t=1739301736)
-
-In 2 years you will be working for AI 
-
-Or an AI will be working for you 
-
-Here's how you can future-proof yourself: 
-
-1.  Join the [Superhuman AI](https://magic.beehiiv.com/v1/faa6a747-8c1c-43c1-8155-91aa43268f01?email={{email}}&redirect_to=https%3A%2F%2Fwww.superhuman.ai%2Fc%2Fconfirmation%3Fmagiclink_subscription&utm_source=beehiiv&utm_campaign=VHJECYUCJS&redirect_delay=3&_bhiiv=opp_63f4736f-0761-484a-b071-d3245698c5e6_d22f5b49&bhcl_id=3d6bde1d-5440-48c2-8eea-a751eaec5dd8_{{subscriber_id}}_{{email_address_id}}) newsletter – read by 1M+ people at top companies 
-2.  Master AI tools, tutorials, and news in just 3 minutes a day 
-3.  Become 10X more productive using AI 
-
-Join 1,000,000+ pros at companies like Google, Meta, and Amazon that are using AI to get ahead. 
-
-[Sign up and start learning AI](https://magic.beehiiv.com/v1/faa6a747-8c1c-43c1-8155-91aa43268f01?email={{email}}&redirect_to=https%3A%2F%2Fwww.superhuman.ai%2Fc%2Fconfirmation%3Fmagiclink_subscription&utm_source=beehiiv&utm_campaign=VHJECYUCJS&redirect_delay=3&_bhiiv=opp_63f4736f-0761-484a-b071-d3245698c5e6_d22f5b49&bhcl_id=3d6bde1d-5440-48c2-8eea-a751eaec5dd8_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 
@@ -123600,11 +123397,7 @@ Stay reflective, keep your GPUs cool, and we’ll reconvene tomorrow at the same
 Until then,
 **_[The AI Sailor](https://www.firstaimovers.com/c/connect)_ at First AI Movers**
 
-### Seeking impartial news? Meet 1440.
-
-Every day, 3.5 million readers turn to [1440](https://l.join1440.com/bh?utm_source=beehiiv&utm_medium=cpc&utm_campaign=VHJECYUCJS&utm_content=prospecting_impartial&_bhiiv=opp_de488782-6ce0-42b5-8898-7b6d3c29bc31_1b75ca79&bhcl_id=8367dfe0-9e05-4010-a54f-6f22e3e09a39_SUBSCRIBER_ID_{{email_address_id}}) for their factual news. We sift through 100+ sources to bring you a complete summary of politics, global events, business, and culture, all in a brief 5-minute email. Enjoy an impartial news experience.
-
-[Join for free today!](https://l.join1440.com/bh?utm_source=beehiiv&utm_medium=cpc&utm_campaign=VHJECYUCJS&utm_content=prospecting_impartial&_bhiiv=opp_de488782-6ce0-42b5-8898-7b6d3c29bc31_1b75ca79&bhcl_id=8367dfe0-9e05-4010-a54f-6f22e3e09a39_SUBSCRIBER_ID_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ### About the Author
 Hi, I’m [Dr. Hernani Costa](http://www.firstaimovers.com/c/connect?utm_source=www.firstaimovers.com&utm_medium=referral&utm_campaign=sme-business-automation-eliminate-manual-work-in-2025-with-first-ai-movers), founder of [First AI Movers](https://www.linkedin.com/company/first-ai-movers?utm_source=www.firstaimovers.com&utm_medium=referral&utm_campaign=sme-business-automation-eliminate-manual-work-in-2025-with-first-ai-movers). With a PhD and over 25 years of hands-on experience in technology, AI consulting, and Venture Building. I help leaders and founders create real business value through practical and ethical AI solutions. If you want to know more about what’s possible, visit [Core Ventures](https://coreventures.xyz). Don’t forget to follow us on [LinkedIn](https://www.linkedin.com/company/first-ai-movers/). To partner with us: [info@firstaimovers.com](mailto:info@firstaimovers.com).
@@ -123733,11 +123526,7 @@ Until next time—keep prompts sharp and endpoints secure.
 
 \*\*\*
 
-### What Top Execs Read Before the Market Opens
-
-[The Daily Upside](https://www.thedailyupside.com/welcome/?utm_source=Beehivv&utm_medium=Newsletter&utm_campaign={{publication_alphanumeric_id}}&_bhiiv=opp_78b9ad81-86b7-49eb-a466-2dbe52fd3cfe_fa05091c&bhcl_id=ba355886-f315-4c0c-bc1a-17cef5f65d4e_{{subscriber_id}}_{{email_address_id}}) was built by investment pros to give execs the intel they need—no fluff, just sharp insights on trends, deals, and strategy. Join 1M+ professionals and subscribe for free.
-
-[Join 1M+ professionals and subscribe for free.](https://www.thedailyupside.com/welcome/?utm_source=Beehivv&utm_medium=Newsletter&utm_campaign={{publication_alphanumeric_id}}&_bhiiv=opp_78b9ad81-86b7-49eb-a466-2dbe52fd3cfe_fa05091c&bhcl_id=ba355886-f315-4c0c-bc1a-17cef5f65d4e_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 
 ---
@@ -124224,9 +124013,6 @@ _— The First AI Movers Pro Team_
 _By Dr. Hernani Costa — Jun 16, 2025_
 Apple's WWDC 2025 unveiled Liquid Glass interface and new AI features, but Siri delays to 2026 left analysts calling the event lukewarm.
 
-In partnership with
-
-![SHAI.png](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/ad_network/advertiser/logo/326a9193-12cd-4dcf-8b6c-7d26fbda699e/SHAI.png)
 
 Apple’s Worldwide Developers Conference ([WWDC](https://developer.apple.com/wwdc25/)) 2025 unveiled a suite of new AI features branded **Apple Intelligence** and showcased a significant visual redesign called **Liquid Glass**, which applies translucent, glass-like effects to menus and toolbars across all major Apple platforms. Apple also announced a shift in its OS naming scheme — the next iPhone software will be known as **iOS 26**, aligning with a model-year format.
 
@@ -124287,23 +124073,7 @@ If Apple can deliver a smarter Siri and show true model innovation by next year,
 
 ---
 
-### Find out why 1M+ professionals read Superhuman AI daily.
-
-![Learn_AI_in_3_Minutes_Beehive.jpg](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/asset/file/1a894cae-ce4b-4849-8426-d978ddb6a887/Learn_AI_in_3_Minutes_Beehive.jpg)
-
-In 2 years you will be working for AI
-
-Or an AI will be working for you
-
-Here's how you can future-proof yourself:
-
-1.  Join the [Superhuman AI](https://magic.beehiiv.com/v1/faa6a747-8c1c-43c1-8155-91aa43268f01?email={{email}}&redirect_to=https%3A%2F%2Fwww.superhuman.ai%2Fc%2Fconfirmation%3Fmagiclink_subscription&utm_source=beehiiv&utm_campaign=VHJECYUCJS&redirect_delay=3&_bhiiv=opp_a00e2f34-453e-447f-8821-b42dfabaecc1_d22f5b49&bhcl_id=99b07ba0-8578-4fbf-926b-a922af78d159_SUBSCRIBER_ID_{{email_address_id}}) newsletter – read by 1M+ people at top companies
-2.  Master AI tools, tutorials, and news in just 3 minutes a day
-3.  Become 10X more productive using AI
-
-Join 1,000,000+ pros at companies like Google, Meta, and Amazon that are using AI to get ahead.
-
-[Sign up and start learning AI](https://magic.beehiiv.com/v1/faa6a747-8c1c-43c1-8155-91aa43268f01?email={{email}}&redirect_to=https%3A%2F%2Fwww.superhuman.ai%2Fc%2Fconfirmation%3Fmagiclink_subscription&utm_source=beehiiv&utm_campaign=VHJECYUCJS&redirect_delay=3&_bhiiv=opp_a00e2f34-453e-447f-8821-b42dfabaecc1_d22f5b49&bhcl_id=99b07ba0-8578-4fbf-926b-a922af78d159_SUBSCRIBER_ID_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 
@@ -124620,9 +124390,6 @@ _By Dr. Hernani Costa — Jun 5, 2025_
 India expands AI infrastructure; DeepSeek transforms China's healthcare; global policies adapt to AI's rapid evolution.
 
 
-**In partnership with**
-
-![Artisan_Logo_horizontal**1_.png](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/ad_network/advertiser/logo/198b06a2-39fa-401c-82e8-e9414f1f604e/Artisan_Logo_horizontal**1\_.png)
 
 Good morning! Welcome to your Thursday edition of _First AI Movers Pro_—your daily roundup of the most significant developments in artificial intelligence. Let's dive into today's top stories.
 
@@ -124661,19 +124428,7 @@ _If you enjoyed today's update, feel free to share it with a colleague!_
 Until tomorrow,
 _[Dr. Hernani Costa](https://whatsapp.com/channel/0029VbB259Y5Ui2fqnZtgY3P) at First AI Movers_
 
-### Try Artisan’s All-in-one Outbound Sales Platform & AI BDR
-
-![Beehiiv_Asset_1.png](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/asset/file/ac965574-dac1-442f-8edd-2957cac116c7/Beehiiv_Asset_1.png?t=1739895441)
-
-Ava automates your entire outbound demand generation so you can get leads delivered to your inbox on autopilot. She operates within the [Artisan](https://artisan.co/talk-to-sales?utm_campaign=8593553-Beehiiv+2025&utm_source=sponsored_email&utm_term={{publication_alphanumeric_id}}&_bhiiv=opp_841dbaaf-6a6a-4710-888a-b2c4d0af7203_1becabb6&bhcl_id=0b1affe5-ed59-4c9a-9735-dc712f9920b8_{{subscriber_id}}_{{email_address_id}}) platform, which consolidates every tool you need for outbound:
-
--   300M+ High-Quality B2B Prospects, including E-Commerce and Local Business Leads
--   Automated Lead Enrichment With 10+ Data Sources
--   Full Email Deliverability Management
--   Multi-Channel Outreach Across Email & LinkedIn
--   Human-Level Personalization 
-
-[Book a demo to see what Ava can do.](https://artisan.co/talk-to-sales?utm_campaign=8593553-Beehiiv+2025&utm_source=sponsored_email&utm_term={{publication_alphanumeric_id}}&_bhiiv=opp_841dbaaf-6a6a-4710-888a-b2c4d0af7203_1becabb6&bhcl_id=0b1affe5-ed59-4c9a-9735-dc712f9920b8_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 
@@ -126227,11 +125982,7 @@ To empowered intelligence—where agents work for you,
 
 \*\*\*
 
-### What Top Execs Read Before the Market Opens
-
-[The Daily Upside](https://www.thedailyupside.com/welcome/?utm_source=Beehivv&utm_medium=Newsletter&utm_campaign={{publication_alphanumeric_id}}&_bhiiv=opp_59cdabe4-f572-499e-944b-c64931ab868b_fa05091c&bhcl_id=41ba4db5-1988-42b3-b469-735f6abb06d3_{{subscriber_id}}_{{email_address_id}}) was built by investment pros to give execs the intel they need—no fluff, just sharp insights on trends, deals, and strategy. Join 1M+ professionals and subscribe for free.
-
-[Join 1M+ professionals and subscribe for free.](https://www.thedailyupside.com/welcome/?utm_source=Beehivv&utm_medium=Newsletter&utm_campaign={{publication_alphanumeric_id}}&_bhiiv=opp_59cdabe4-f572-499e-499e-944b-c64931ab868b_fa05091c&bhcl_id=41ba4db5-1988-42b3-b469-735f6abb06d3_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 
@@ -127374,11 +127125,7 @@ _Dr. Hernani Costa @ First AI Movers_
 
 ---
 
-### Seeking impartial news? Meet 1440.
-
-Every day, 3.5 million readers turn to [1440](https://l.join1440.com/bh?utm_source=beehiiv&utm_medium=cpc&utm_campaign=VHJECYUCJS&utm_content=prospecting_impartial&_bhiiv=opp_5ca8f22a-7ed4-4be7-afa1-fe5b795c1892_1b75ca79&bhcl_id=32679b8a-6ba2-4f6f-a4b1-d9ef7d3cb7ca_SUBSCRIBER_ID_{{email_address_id}}) for their factual news. We sift through 100+ sources to bring you a complete summary of politics, global events, business, and culture, all in a brief 5-minute email. Enjoy an impartial news experience.
-
-[Join for free today!](https://l.join1440.com/bh?utm_source=beehiiv&utm_medium=cpc&utm_campaign=VHJECYUCJS&utm_content=prospecting_impartial&_bhiiv=opp_5ca8f22a-7ed4-4be7-afa1-fe5b795c1892_1b75ca79&bhcl_id=32679b8a-6ba2-4f6f-a4b1-d9ef7d3cb7ca_SUBSCRIBER_ID_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 
@@ -130687,9 +130434,6 @@ _By Dr. Hernani Costa — May 20, 2025_
 
 Plus: Microsoft Hosts Elon Musk's Grok on Azure
 
-**In partnership with**
-
-![Rundown_Logo.png](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/ad_network/advertiser/logo/56b8a672-c9fc-4c4d-91c1-699492131bce/Rundown\_Logo.png)
 
 Welcome to today's edition of First AI Movers, your trusted source for the latest developments in AI innovation, strategy, and market dynamics. Let's get into the key stories shaping the AI landscape.
 
@@ -130720,17 +130464,7 @@ As AI continues to permeate various sectors, staying informed and adaptable is c
 
 _Stay ahead with First AI Movers – your daily digest of AI advancements and insights._
 
-### Learn AI in 5 minutes a day
-
-![Banner_2.png](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/81826e33-9f55-4e89-be2a-d882f2a77bd2/Banner_2.png?t=1732571457)
-
-This is the easiest way for a busy person wanting to learn AI in as little time as possible:
-
-1.  Sign up for [The Rundown AI](https://magic.beehiiv.com/v1/4d03390d-2481-4299-b949-ffd8b38b4c38?email={{email}}&utm_campaign={{publication_alphanumeric_id}}&redirect_to=https%3A%2F%2Fsubscribe.therundown.ai%2F%3Fform%3Dopen&redirect_delay=1&_gl=1*1qqix25*_gcl_au*MTYwNDc0Mjg2OC4xNzI5NTMyNjYw*_ga*MTk2YzU4MDctZGFlZi00MjQ3LWIzZDYtYTQ1MTUwMmJiZTQ0*_ga_E6Y4WLQ2EC*MTczMjUxMTg2Ny4yNTkzLjEuMTczMjUxMzM4My42MC4wLjE4NTk3NDE3MTE.&_bhiiv=opp_baa021f6-84b9-4a5d-b469-54e3477f2066_e4221c46&bhcl_id=749bc41b-a6c1-4698-9b22-267cff570604_{{subscriber_id}}_{{email_address_id}}) newsletter
-2.  They send you 5-minute email updates on the latest AI news and how to use it
-3.  You learn how to become 2x more productive by leveraging AI
-
-[Sign up to start learning.](https://magic.beehiiv.com/v1/4d03390d-2481-4299-b949-ffd8b38b4c38?email={{email}}&utm_campaign={{publication_alphanumeric_id}}&redirect_to=https%3A%2F%2Fsubscribe.therundown.ai%2F%3Fform%3Dopen&redirect_delay=1&_gl=1*1qqix25*_gcl_au*MTYwNDc0Mjg2OC4xNzI5NTMyNjYw*_ga*MTk2YzU4MDctZGFlZi00MjQ3LWIzZDYtYTQ1MTUwMmJiZTQ0*_ga_E6Y4WLQ2EC*MTczMjUxMTg2Ny4yNTkzLjEuMTczMjUxMzM4My42MC4wLjE4NTk3NDE3MTE.&_bhiiv=opp_baa021f6-84b9-4a5d-b469-54e3477f2066_e4221c46&bhcl_id=749bc41b-a6c1-4698-9b22-267cff570604_{{subscriber_id}}_{{email_address_id}})
+_An old paid advert was removed here on 29 December 2026._
 
 ---
 

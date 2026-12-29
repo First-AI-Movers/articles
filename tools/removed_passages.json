@@ -1,5 +1,5 @@
 {
-  "description": "Closed list of what the public archive leaves out: old paid adverts for shares, pictures that show private data or numbers without a record, an audio player whose signed address has expired, and a mistyped address of our own. Partner links and links to paid search adverts are replaced by the normal page of the provider. Lines count from 1 in article.md. A notice stands in place of a passage. See docs/ERRATA.md.",
+  "description": "Closed list of what the public archive leaves out: old paid adverts, pictures that show private data or numbers without a record, an audio player whose signed address has expired, pictures that no longer open, and a mistyped address of our own. Partner links and links to paid search adverts are replaced by the normal page of the provider. Lines count from 1 in article.md. A notice stands in place of a passage. See docs/ERRATA.md.",
   "partner_links": {
     "notice": "_The partner links in this article were replaced by links to the normal pages of the providers on 28 December 2026._",
     "normal_pages": {
@@ -36,6 +36,19 @@
     }
   },
   "articles": {
+    "2025-05-20-nvidia-announced-the-launch-of-lepton-7ed3": [
+      {
+        "first_line": 17,
+        "last_line": 19,
+        "sha256": "4e7f0a382c90289c38f2d29c28bd08f3d856896c7c4aa2711863321f717aee6a"
+      },
+      {
+        "first_line": 50,
+        "last_line": 60,
+        "sha256": "f6a9ca8d65307861d1bc490bf224a7e533183eabe9e671eec50c12c29d1568c8",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
     "2025-06-07-klarna-s-ai-reality-check-15b7": [
       {
         "first_line": 17,
@@ -47,6 +60,159 @@
         "last_line": 86,
         "sha256": "9b163bd6322367dbf6f4662adaf89e5787a6e5e4beb286bd9d1876db56043e2d",
         "notice": "_An old paid advert was removed here on 28 December 2026._"
+      }
+    ],
+    "2025-06-13-google-io-2025-ai-founder-essentials": [
+      {
+        "first_line": 79,
+        "last_line": 83,
+        "sha256": "5fd5ca5f6e459562d81801c27d2ea20f2606cffeb01e236ff2b1fd4616ab89ef",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-06-18-y-combinator-agentic-ai-explosion": [
+      {
+        "first_line": 54,
+        "last_line": 58,
+        "sha256": "98290d1de294e694b341c04f5d141fad9366d1f98535d5163caec29bbf6f1b95",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-06-23-apple-wwdc-2025-liquid-glass-design-ai-delays": [
+      {
+        "first_line": 16,
+        "last_line": 18,
+        "sha256": "8dd91c20929a801f4396c547014a5e7ddbb6da101cbf831505ab39575352f3b2"
+      },
+      {
+        "first_line": 79,
+        "last_line": 95,
+        "sha256": "28da10526902be4500a4f2fa29e0cdc43559d03fb8f5d9b34834a99206a25d8d",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-06-23-healthcare-innovations-deepseek": [
+      {
+        "first_line": 18,
+        "last_line": 20,
+        "sha256": "b41a0ed87f2fa789436b91a9c2ede246c868665bad638ad6797b43833db408c5"
+      },
+      {
+        "first_line": 59,
+        "last_line": 71,
+        "sha256": "7bdece682b0b52137336bb2b7929d64819b1f4cbf51b6c0dd0d171f91473f428",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-06-27-the-api-era-of-agents-mcp-mariner-are-your-new-secret-w": [
+      {
+        "first_line": 69,
+        "last_line": 73,
+        "sha256": "495d6255d7252d8cacd85be338bf6583a80c898230e8239c5be9feb1f1ec4e04",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-06-29-pope-cautions-on-ai-impact": [
+      {
+        "first_line": 53,
+        "last_line": 57,
+        "sha256": "de9875d5d9d1c82c509ed9ac97212d174e143619f3808398099939644ec239f1",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-06-30-llm-token-limits-deep-research-vs-standard-models": [
+      {
+        "first_line": 17,
+        "last_line": 19,
+        "sha256": "8dd91c20929a801f4396c547014a5e7ddbb6da101cbf831505ab39575352f3b2"
+      },
+      {
+        "first_line": 89,
+        "last_line": 105,
+        "sha256": "18007d51fd6b1d7d55034dd32a33b2f73396c672f70088d5bbe151d5448651be",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-07-11-top-ai-app-launches-updates": [
+      {
+        "first_line": 65,
+        "last_line": 71,
+        "sha256": "61e3408caab0d44f521f5454304785b31f8f9e0bbc9ae0ef778684165b63e64d",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-07-12-claude-ai-no-code-app-revolution-2025": [
+      {
+        "first_line": 41,
+        "last_line": 41,
+        "sha256": "f2c608c341c8751979fdf7a7a0268e315a766ac9ae58578ca63948998f076256",
+        "notice": "_A picture with a QR code was removed here on 28 December 2026._"
+      }
+    ],
+    "2025-07-13-chatgpt-projects-productivity-hub": [
+      {
+        "first_line": 18,
+        "last_line": 18,
+        "sha256": "300ce7ab0d71070c0be2de2e5fb27f7ed2d4016eb3dcfd36d0b8f5408681951e"
+      },
+      {
+        "first_line": 107,
+        "last_line": 127,
+        "sha256": "896027f450d55e5c5149a090cdf3b8c3192ef97f5b22f55489caf02df1dde23c",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-07-14-beyond-prompts-how-context-engineering-is-shaping-the-n": [
+      {
+        "first_line": 96,
+        "last_line": 96,
+        "sha256": "47f3a0ccd5c1f8026c50aa907b8c6e75a7099d8e597025668e6c5696d58c85f9",
+        "notice": "_— by [Dr. Hernani Costa](https://www.firstaimovers.com/)_"
+      }
+    ],
+    "2025-07-14-google-gemini-ai-classroom-education-transformation": [
+      {
+        "first_line": 52,
+        "last_line": 66,
+        "sha256": "b526154f4b2927468cfe05a8e737cf1771ae7420828954673e05b6ca1a248b92",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-07-19-openai-shopify-chatgpt-ecommerce-integration": [
+      {
+        "first_line": 61,
+        "last_line": 73,
+        "sha256": "01ebd3f5589a4dd88008c1c9d1ec7f63b94c613e6c5898d17354d72b78758fc9",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-07-23-chatgpt-productivity-hacks-2025": [
+      {
+        "first_line": 126,
+        "last_line": 144,
+        "sha256": "1064c7c5619069888f95690a271459306ebf98fea04cafda40286d03036cca27",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-07-24-ai-meeting-assistants-fintech-compliance-2025": [
+      {
+        "first_line": 85,
+        "last_line": 103,
+        "sha256": "8ed165edc09f9d7da75b65bcec601298ea2a7ee28fa0f38239a71806473d928c",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-08-03-youtube-growth-ai-strategies": [
+      {
+        "first_line": 18,
+        "last_line": 20,
+        "sha256": "781fc418bb79e7d6246a7f9611d0712483d1f479a02cce5f809069739e25029d"
+      },
+      {
+        "first_line": 127,
+        "last_line": 135,
+        "sha256": "89885507759fb4e7c2291ccd64393a5a39777605d0a75bbf47f7eb50c4c06158",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
       }
     ],
     "2025-08-05-perplexity-labs-guide-2025": [
@@ -73,6 +239,81 @@
         "last_line": 75,
         "sha256": "c2ca4b266c536e59cacaf424fb1c9eb6c947d79aee921274552fe6193694d65a",
         "notice": "_An old paid advert was removed here on 28 December 2026._"
+      }
+    ],
+    "2025-08-11-gpt5-business-impact-ai-strategy": [
+      {
+        "first_line": 115,
+        "last_line": 121,
+        "sha256": "a02dbd5beab05802dfd1ad6464ea26270d529301c68ddab0fe8ae49920b86b55",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-08-12-gpt-oss-enterprise-ai-land-grab": [
+      {
+        "first_line": 17,
+        "last_line": 19,
+        "sha256": "a10418bd93173a9f6b50ccd322c17af55c189c78be1c9bb174ab24194716ce07"
+      },
+      {
+        "first_line": 38,
+        "last_line": 54,
+        "sha256": "4fb646c48e06d9769c5a60f3ab15281797374df5384ac0f4bcd7f8ad78cf5ff8",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-08-14-gpt5-ai-strategy-roi-2025": [
+      {
+        "first_line": 17,
+        "last_line": 19,
+        "sha256": "1846e29950c2f26f667286e88d43832d9887ebe1fe302b4a5f7049f3aba9796c"
+      },
+      {
+        "first_line": 94,
+        "last_line": 106,
+        "sha256": "c4b74532667645ac848edd36afe6663be9b52029df6816b1dd42a5df901b9fab",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-08-16-chatgpt-study-mode-turning-ai-answers-into-knowledge": [
+      {
+        "first_line": 17,
+        "last_line": 19,
+        "sha256": "4faab7ae8ed76c1414b32be34c4d2d3546d08fa55dbee15ecd14b659b1885c5e"
+      },
+      {
+        "first_line": 57,
+        "last_line": 69,
+        "sha256": "50aecfb3dfb8a6ffbc520f6d4c3e21d83fb181931e59273055459b62448755a4",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-09-01-gpt5-vs-gpt4o-user-psychology-blind-test-2025": [
+      {
+        "first_line": 17,
+        "last_line": 19,
+        "sha256": "26ba9e614bec280d785b2acecd78697d71beb745793c02baad58d807c885c796"
+      },
+      {
+        "first_line": 160,
+        "last_line": 170,
+        "sha256": "c0ecb2dfbee78b05fa8241f44cafebaa371596099727c9f4f208348851476eaf",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-09-09-why-selective-perfectionism-beats-fear-based-delay-ever": [
+      {
+        "first_line": 17,
+        "last_line": 33,
+        "sha256": "7e74af1d97565b62ac33565b96d0a9489cecd48782a6126ecf3e0127db7e288b",
+        "notice": "_An old paid advert was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-09-28-llm-limits-solved-ai-workarounds-guide-2025": [
+      {
+        "first_line": 17,
+        "last_line": 17,
+        "sha256": "c0e76d18b133917a906fc31bbb861b2463d1f06c8cdad4619c1eeba40883ee12"
       }
     ],
     "2025-10-04-gmail-filter-setup-60-second-guide": [
@@ -131,14 +372,6 @@
         "notice": "\\*\\*Step 8: Review and Finalize\\*\\*"
       }
     ],
-    "2025-07-12-claude-ai-no-code-app-revolution-2025": [
-      {
-        "first_line": 41,
-        "last_line": 41,
-        "sha256": "f2c608c341c8751979fdf7a7a0268e315a766ac9ae58578ca63948998f076256",
-        "notice": "_A picture with a QR code was removed here on 28 December 2026._"
-      }
-    ],
     "2025-10-10-perplexity-ai-vs-google-2025-complete-research-guide": [
       {
         "first_line": 14,
@@ -152,19 +385,76 @@
         "sha256": "7e0ac6223f24ae15be3e1a7bc91b1c7f83f3c168b1769e3fce90a811f1c6b6d2"
       }
     ],
-    "2025-09-28-llm-limits-solved-ai-workarounds-guide-2025": [
+    "2025-12-07-google-gemini-models-3-pro-advanced-2025": [
+      {
+        "first_line": 15,
+        "last_line": 15,
+        "sha256": "af92c62aaa51bcd08d54dc274df41e67bc5cf975d471b98cfc91d6c2a8b4da8b",
+        "notice": "_A picture that no longer opened was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-12-14-claude-ai-models-opus-sonnet-haiku-2025": [
+      {
+        "first_line": 31,
+        "last_line": 31,
+        "sha256": "3fce09bef3458ee6a7b1149093c72103ce2f4255bad5e55964a8a32f0ec161ce",
+        "notice": "_A picture that no longer opened was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-12-15-mistral-ai-le-chat-models-pricing-2025": [
+      {
+        "first_line": 15,
+        "last_line": 15,
+        "sha256": "dc1add5bc5ebb6fb2271c627dcf08028a942d60f4c12a1fbad867fea6c33946e",
+        "notice": "_A picture that no longer opened was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-12-16-chatgpt-models-gpt5-plus-pro-2025": [
+      {
+        "first_line": 21,
+        "last_line": 21,
+        "sha256": "9a45b02ae0621833074f50372cd95960cf39f8993ae992154c8a7f3547b4f3ce",
+        "notice": "_A picture that no longer opened was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-12-18-zapier-pricing-platform-comparison-guide-2026": [
+      {
+        "first_line": 19,
+        "last_line": 19,
+        "sha256": "cfd83468efc8a887ad733390da3c7fd333a0a3725d8625ed41fab0f167d95f3d",
+        "notice": "_A picture that no longer opened was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-12-19-lindy-ai-agents-automation-guide-2026": [
+      {
+        "first_line": 26,
+        "last_line": 26,
+        "sha256": "d0f5ccd64cbbdfc03918a3e587c0ab4b560ff08dda7befccefe32ea20990e996",
+        "notice": "_A picture that no longer opened was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-12-20-grok-ai-models-supergrok-pricing-2025": [
+      {
+        "first_line": 15,
+        "last_line": 15,
+        "sha256": "75649d089cf49fb1ac1d719bd5cdc266b41ed3f61b79f0dc2da9f4af6e60a9a5",
+        "notice": "_A picture that no longer opened was removed here on 29 December 2026._"
+      }
+    ],
+    "2025-12-21-deepseek-ai-models-v32-r1-pricing-2025": [
       {
         "first_line": 17,
         "last_line": 17,
-        "sha256": "c0e76d18b133917a906fc31bbb861b2463d1f06c8cdad4619c1eeba40883ee12"
+        "sha256": "e4c0db06ac1d63bcd114d9c43b93c09b564763cd31e80a2771b0da9a414eef4f",
+        "notice": "_A picture that no longer opened was removed here on 29 December 2026._"
       }
     ],
-    "2025-07-14-beyond-prompts-how-context-engineering-is-shaping-the-n": [
+    "2025-12-29-n8n-smb-automation-guide-2026": [
       {
-        "first_line": 96,
-        "last_line": 96,
-        "sha256": "47f3a0ccd5c1f8026c50aa907b8c6e75a7099d8e597025668e6c5696d58c85f9",
-        "notice": "_— by [Dr. Hernani Costa](https://www.firstaimovers.com/)_"
+        "first_line": 19,
+        "last_line": 19,
+        "sha256": "577fea5b88caec49956c7685e843502b6bf8db562bd3f0b3b84aca59ef318e9e",
+        "notice": "_A picture that no longer opened was removed here on 29 December 2026._"
       }
     ]
   }
