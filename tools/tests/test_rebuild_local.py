@@ -448,6 +448,12 @@ class TestBuildSite:
         for name in names:
             assert (site / name).read_text(encoding="utf-8") == f"{name} body\n"
 
+    def test_mcp_server_links_the_same_topics_as_the_site(self):
+        import rebuild_local as m
+        source = Path(m.__file__).resolve().parents[1] / "mcp-server/src/archive.ts"
+        number = re.search(r"MIN_ARTICLES_FOR_TOPIC_PAGE = (\d+);", source.read_text(encoding="utf-8"))
+        assert int(number.group(1)) == m.MIN_ARTICLES_FOR_TOPIC_PAGE
+
     def test_slugify_produces_stable_urls(self):
         m = self._mod()
         assert m._slugify("AI Governance") == "ai-governance"

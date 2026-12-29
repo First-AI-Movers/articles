@@ -6,6 +6,7 @@ import {
   getArticlesByTopic,
   archive,
   topicSlug,
+  MIN_ARTICLES_FOR_TOPIC_PAGE,
 } from "../src/archive.js";
 
 describe("archive", () => {
@@ -20,8 +21,11 @@ describe("archive", () => {
       expect(topicSlug(name)).toBe(slug);
     });
 
-    it("links every topic to a plain site path", () => {
-      for (const t of archive.topics) {
+    it("links a topic to a plain site path only when the site has its page", () => {
+      const small = archive.topics.filter((t) => t.count < MIN_ARTICLES_FOR_TOPIC_PAGE);
+      expect(small.length).toBeGreaterThan(0);
+      for (const t of small) expect(t, t.name).not.toHaveProperty("local_url");
+      for (const t of archive.topics.filter((t) => !small.includes(t))) {
         expect(t.local_url).toMatch(/^\/topics\/[a-z0-9]+(-[a-z0-9]+)*\/$/);
       }
       expect(new Set(archive.topics.map((t) => t.slug)).size).toBe(archive.topics.length);
@@ -34,7 +38,7 @@ describe("archive", () => {
       const count = archive.articles.filter((a) => a.topics.includes(name)).length;
       expect(count).toBeGreaterThan(0);
       for (const input of [slug, older, name]) {
-        expect(getTopicBySlug(input), input).toMatchObject({ name, slug, count, local_url: `/topics/${slug}/` });
+        expect(getTopicBySlug(input), input).toMatchObject({ name, slug, count });
         expect(getArticlesByTopic(input, 1000), input).toHaveLength(count);
       }
     });

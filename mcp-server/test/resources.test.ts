@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import worker from "../src/index.js";
-import { archive } from "../src/archive.js";
+import { archive, MIN_ARTICLES_FOR_TOPIC_PAGE } from "../src/archive.js";
 
 const env = { ARCHIVE_SITE_URL: "https://articles.firstaimovers.com" };
 const ctx = {} as ExecutionContext;
@@ -38,9 +38,9 @@ describe("Archive resources over MCP", () => {
       for (const slug of new Set([topic.slug, older, encodeURIComponent(older)])) {
         const answer = await rpc("resources/read", { uri: `firstaimovers://topic/${slug}` });
         expect(answer.error, slug).toBeUndefined();
-        expect(JSON.parse(answer.result.contents[0].text)).toMatchObject({
-          slug: topic.slug, name: topic.name, article_count: topic.count, local_url: `/topics/${topic.slug}/`,
-        });
+        const read = JSON.parse(answer.result.contents[0].text);
+        expect(read).toMatchObject({ slug: topic.slug, name: topic.name, article_count: topic.count });
+        expect(read.local_url, slug).toBe(topic.count >= MIN_ARTICLES_FOR_TOPIC_PAGE ? `/topics/${topic.slug}/` : undefined);
       }
     }
   });
