@@ -921,3 +921,38 @@ class TestOnlyOwnPrAtCheckedCommit:
         assert rc == 0
         assert len(merges) == 1
         assert merges[0][merges[0].index("--match-head-commit") + 1] == "b" * 40
+
+
+class TestIssueToken:
+    """The App token merges, but it has no right to issues: two resolved alarms stayed open."""
+
+    @staticmethod
+    def _tokens(mod, monkeypatch):
+        used = []
+
+        def _run(cmd, *, env=None, **_):
+            used.append((cmd[1], (env or mod.os.environ).get("GH_TOKEN")))
+            return mod.subprocess.CompletedProcess(cmd, 0, stdout="[]", stderr="")
+
+        monkeypatch.setattr(mod.subprocess, "run", _run)
+        monkeypatch.setenv("GH_TOKEN", "app")
+        mod._run_gh(["issue", "close", "1"])
+        mod._run_gh(["pr", "merge", "1"])
+        return used
+
+    def test_issues_use_their_own_token_and_the_merge_does_not(self, mod, monkeypatch):
+        monkeypatch.setenv("ISSUES_GH_TOKEN", "run")
+        assert self._tokens(mod, monkeypatch) == [("issue", "run"), ("pr", "app")]
+
+    def test_without_one_the_same_token_is_used(self, mod, monkeypatch):
+        monkeypatch.delenv("ISSUES_GH_TOKEN", raising=False)
+        assert self._tokens(mod, monkeypatch) == [("issue", "app"), ("pr", "app")]
+
+    def test_the_workflow_hands_over_both(self):
+        import yaml
+        path = Path(__file__).resolve().parents[2] / ".github/workflows/ingest-airtable.yml"
+        workflow = yaml.safe_load(path.read_text(encoding="utf-8"))
+        step = next(s for s in workflow["jobs"]["ingest"]["steps"] if "auto_merge_ingestion_pr.py" in s.get("run", ""))
+        assert step["env"]["GH_TOKEN"] == "${{ steps.app_token.outputs.token }}"
+        assert step["env"]["ISSUES_GH_TOKEN"] == "${{ secrets.GITHUB_TOKEN }}"
+        assert workflow["permissions"]["issues"] == "write"

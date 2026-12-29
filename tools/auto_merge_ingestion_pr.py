@@ -37,7 +37,10 @@ issue and exits 0. Merge uses squash, is tied to the commit whose checks
 were read (`--match-head-commit`) and deletes the head branch.
 
 Environment:
-  GH_TOKEN                       — passed by the workflow.
+  GH_TOKEN                       — passed by the workflow; reads and merges the PR.
+  ISSUES_GH_TOKEN                — used for every `gh issue` call. The App token
+                                   in GH_TOKEN has no right to issues, so it
+                                   cannot close one. Falls back to GH_TOKEN.
   AUTO_MERGE_INGESTION_PRS       — repo variable; default "0".
   AUTO_MERGE_HEAD_BRANCH         — override head branch (testing).
   AUTO_MERGE_TIMEOUT_SECONDS     — polling deadline (default 900).
@@ -246,7 +249,10 @@ def _run_gh(args, repo=None):
     cmd = ["gh"] + args
     if repo:
         cmd += ["-R", repo]
-    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    env = None
+    if args[0] == "issue" and os.environ.get("ISSUES_GH_TOKEN"):
+        env = {**os.environ, "GH_TOKEN": os.environ["ISSUES_GH_TOKEN"]}
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False, env=env)
     if proc.returncode != 0:
         raise GhError(
             f"gh {' '.join(args)} exited {proc.returncode}: "
