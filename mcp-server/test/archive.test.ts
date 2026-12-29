@@ -5,9 +5,41 @@ import {
   getTopicBySlug,
   getArticlesByTopic,
   archive,
+  topicSlug,
 } from "../src/archive.js";
 
 describe("archive", () => {
+  describe("topic slugs", () => {
+    // Expected values come from `_slugify` in tools/rebuild_local.py (see test_rebuild_local.py).
+    it.each([
+      ["GDPR & Data Privacy", "gdpr-and-data-privacy"],
+      ["AI CI/CD", "ai-ci-cd"],
+      ["European SME AI", "european-sme-ai"],
+      ["  (R&D)  ", "randd"],
+    ])("gives %s the slug of its site page", (name, slug) => {
+      expect(topicSlug(name)).toBe(slug);
+    });
+
+    it("links every topic to a plain site path", () => {
+      for (const t of archive.topics) {
+        expect(t.local_url).toMatch(/^\/topics\/[a-z0-9]+(-[a-z0-9]+)*\/$/);
+      }
+      expect(new Set(archive.topics.map((t) => t.slug)).size).toBe(archive.topics.length);
+    });
+
+    it.each([
+      ["GDPR & Data Privacy", "gdpr-and-data-privacy", "gdpr-&-data-privacy"],
+      ["AI CI/CD", "ai-ci-cd", "ai-ci/cd"],
+    ])("finds %s by site slug, older slug and name", (name, slug, older) => {
+      const count = archive.articles.filter((a) => a.topics.includes(name)).length;
+      expect(count).toBeGreaterThan(0);
+      for (const input of [slug, older, name]) {
+        expect(getTopicBySlug(input), input).toMatchObject({ name, slug, count, local_url: `/topics/${slug}/` });
+        expect(getArticlesByTopic(input, 1000), input).toHaveLength(count);
+      }
+    });
+  });
+
   describe("getArticleBySlug", () => {
     it("returns an article for a known slug", () => {
       const article = archive.articles[0];
@@ -64,11 +96,7 @@ describe("archive", () => {
       expect(articles.length).toBeLessThanOrEqual(5);
       for (const a of articles) {
         expect(
-          a.topics.some(
-            (t) =>
-              t.toLowerCase().replace(/\s+/g, "-") === topic.slug ||
-              t.toLowerCase() === topic.name.toLowerCase()
-          )
+          a.topics.some((t) => topicSlug(t) === topic.slug)
         ).toBe(true);
       }
     });

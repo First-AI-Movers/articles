@@ -27,6 +27,15 @@ describe("searchArticles", () => {
     }
   });
 
+  it.each(["gdpr-and-data-privacy", "gdpr-&-data-privacy", "GDPR & Data Privacy"])(
+    "filters by a topic whose name has a sign in it: %s",
+    async (topic) => {
+      const results = await searchArticles("GDPR", 10, topic, {});
+      expect(results).toHaveLength(10);
+      for (const r of results) expect(r.topics).toContain("GDPR & Data Privacy");
+    }
+  );
+
   it("limits results", async () => {
     const results = await searchArticles("the", 3, undefined, {});
     expect(results.length).toBeLessThanOrEqual(3);

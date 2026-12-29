@@ -141,10 +141,9 @@
         }
 
         if (!res.ok) {
-          return res.json().then(function(data) {
-            throw new Error(data.error || 'Server error (' + res.status + ')');
-          }).catch(function() {
-            throw new Error('Server error (' + res.status + ')');
+          // The server was reached, so show its own message; a body that is not JSON has none.
+          return res.json().catch(function() { return null; }).then(function(data) {
+            return { error: (data && data.error) || 'Server error (' + res.status + ')' };
           });
         }
 
