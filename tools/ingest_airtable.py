@@ -69,10 +69,11 @@ AIRTABLE_FIELD_MAP = {
     "word_count": "Word Count",
     "read_time_minutes": "Read Time",
     "license": "License",
-    # Two records that tools/new_article_rules.py asks for. A base without these fields
+    # Three records that tools/new_article_rules.py asks for. A base without these fields
     # simply yields no value, and the rule then refuses the article.
     "pictures_checked": "Pictures Checked",
     "independent_reader": "Independent Reader",
+    "sources_checked": "Sources Checked",  # a text field that holds a JSON list
 }
 
 # Status values that are allowed for archive ingestion.
@@ -226,6 +227,18 @@ def _to_str(value):
     if value is None:
         return None
     return str(value).strip()
+
+
+def _json_list(value):
+    """The list that a text field holds as JSON. Other text is returned as it is, and
+    _validate_payload then says that the field must be a list."""
+    text = _to_str(value)
+    if not text:
+        return None
+    try:
+        return json.loads(text)
+    except ValueError:
+        return text
 
 
 def _normalize_date(value):
@@ -439,6 +452,8 @@ def _record_to_payload(record):
             payload[key] = _to_list(raw)
         elif key in ("word_count", "read_time_minutes"):
             payload[key] = _to_int(raw)
+        elif key == "sources_checked":
+            payload[key] = _json_list(raw)
         elif key == "published_date":
             payload[key] = _normalize_date(raw)
         elif key == "article_markdown":
@@ -590,6 +605,7 @@ def _write_article(payload, record_id, dry_run, receipt=None):
         "status": payload.get("status", "published").lower(),
         "pictures_checked": payload.get("pictures_checked"),
         "independent_reader": payload.get("independent_reader"),
+        "sources_checked": payload.get("sources_checked"),
         "topics": [],  # populated by normalize_tags.py
     }
     if receipt:

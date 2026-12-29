@@ -183,6 +183,7 @@ def _write_article(payload, dry_run, articles_dir):
         "status": payload.get("status", "published"),
         "pictures_checked": payload.get("pictures_checked"),
         "independent_reader": payload.get("independent_reader"),
+        "sources_checked": payload.get("sources_checked"),
         "topics": [],
     }
     metadata = {k: v for k, v in metadata.items() if v is not None}

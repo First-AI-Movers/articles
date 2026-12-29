@@ -17,15 +17,22 @@ their text; corrections to them follow docs/ERRATA.md.
    at each one for adverts and private data. A tool cannot see that safely.
 5. An article that sets Claude or Anthropic next to a competitor in its title, address
    or headings needs `independent_reader`: a reader of another model family, with GO.
+6. An article needs `sources_checked`: the list of its statements on law, price, product
+   function, security and health, each with the page that carries it, the date on which
+   that page was read, and who compared the two. An empty list means that a reader found
+   no such statement; a missing list stops the article. SOURCES_NOT_YET names the hosts
+   whose publisher cannot write the list yet.
 
-What these rules do not show: that the page behind a link opens, or that it says the
-same as the article. A person or a reader still has to compare them.
+What these rules do not show: that the page behind a link opens, that it says the same
+as the article, or that a list is complete. A person or a reader still has to compare.
 """
 
 import argparse
+import html
 import json
 import re
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
@@ -62,6 +69,10 @@ CLAUDE = re.compile(r"\b(?:claude|anthropic)\b", re.I)
 COMPETITOR = re.compile(r"\b(?:openai|chatgpt|codex|gpt-?\d\w*|gemini|copilot|cursor|grok|mistral|llama|"
                         r"deepseek|perplexity|junie|windsurf|opencode)\b", re.I)
 
+SOURCE_PARTS = ("statement", "source", "read", "checked_by")
+SOURCE_MAX_AGE = timedelta(days=14)
+SOURCES_NOT_YET = ("radar.firstaimovers.com",)
+
 
 def _blocks(text):
     """The article's blocks: paragraphs, lists and tables, without code and comments."""
@@ -77,9 +88,12 @@ def _host(url):
         return ""
 
 
+def _is_own(host):
+    return any(host == own or host.endswith("." + own) for own in OWN_HOSTS)
+
+
 def _has_outside_link(block):
-    return any(host and not any(host == own or host.endswith("." + own) for own in OWN_HOSTS)
-               for host in map(_host, URL.findall(block)))
+    return any(host and not _is_own(host) for host in map(_host, URL.findall(block)))
 
 
 def _numbers(block):
@@ -117,6 +131,48 @@ def _short(block):
     return line if len(line) <= 80 else line[:77] + "..."
 
 
+def _plain(text):
+    """The words that a reader sees, without HTML, link addresses and emphasis, so that a
+    copied sentence is found whichever way the article was marked up."""
+    text = re.sub(r"</?[a-z][^>]*>", "", COMMENT.sub("", text), flags=re.I)
+    text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", html.unescape(text))
+    return " ".join(re.sub(r"[*_`\\]", "", text).split())
+
+
+def _day(value):
+    value = str(value or "").strip()
+    try:
+        return date.fromisoformat(value) if re.fullmatch(r"\d{4}-\d\d-\d\d", value) else None
+    except ValueError:
+        return None
+
+
+def _source_problems(payload, text):
+    """Rule 6."""
+    if _host(str(payload.get("canonical_url") or "")) in SOURCES_NOT_YET:
+        return []
+    entries = payload.get("sources_checked")
+    if not isinstance(entries, list):
+        return ["No 'sources_checked', the list of checked statements with their sources"]
+    found, words, published = [], _plain(text), _day(payload.get("published_date"))
+    for number, entry in enumerate(entries, 1):
+        parts = {k: str(entry.get(k) or "").strip() for k in SOURCE_PARTS} if isinstance(entry, dict) else {}
+        missing = [k for k in SOURCE_PARTS if not parts.get(k)]
+        if missing:
+            found.append(f"Incomplete entry in 'sources_checked': number {number} lacks {', '.join(missing)}")
+            continue
+        statement, host = _plain(parts["statement"]), _host(parts["source"])
+        if not statement or statement not in words:
+            found.append(f"Checked statement that is not in the article: {_short(parts['statement'])}")
+        if not URL.fullmatch(parts["source"]) or "." not in host or (_is_own(host) and not OWN_PRICE.search(statement)):
+            found.append(f"Checked statement without an outside page as its source: {_short(parts['statement'])}")
+        read = _day(parts["read"])
+        if not read or not published or not timedelta(0) <= published - read <= SOURCE_MAX_AGE:
+            found.append(f"Source not read within {SOURCE_MAX_AGE.days} days before publication: "
+                         f"{_short(parts['statement'])}")
+    return found
+
+
 def problems(payload):
     """What a new article must still fix, as readable sentences. Empty means it may enter."""
     if str(payload.get("published_date") or "") < RULES_FROM:
@@ -151,7 +207,7 @@ def problems(payload):
         if not re.search(r"\bGO\b", reader) or CLAUDE.search(reader):
             found.append("Compares Anthropic with a competitor, without 'independent_reader': "
                          "a reader of another model family, with GO")
-    return found
+    return found + _source_problems(payload, text)
 
 
 def kinds(found):

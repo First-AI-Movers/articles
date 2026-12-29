@@ -108,11 +108,75 @@ def test_a_comparison_with_anthropic_needs_another_reader():
     assert _found("Claude and Codex are named here only.") == []
 
 
+ELSEWHERE = "https://www.firstaimovers.com/p/a-title"
+ENTRY = {"statement": "The act applies.", "source": "https://example.org/law", "read": "2026-12-31",
+         "checked_by": "a second session"}
+
+
+def _listed(text, *entries, **more):
+    return _found(text, canonical_url=ELSEWHERE, sources_checked=list(entries), **more)
+
+
+def test_a_new_article_needs_its_list_of_sources():
+    assert _found("Text.", canonical_url=ELSEWHERE) == ["No 'sources_checked'"]
+    assert _found("Text.", canonical_url=ELSEWHERE, sources_checked="yes") == ["No 'sources_checked'"]
+    assert _listed("Text.") == []
+    assert _found("Text.", canonical_url=ELSEWHERE, published_date="2026-12-31") == []
+
+
+def test_radar_is_not_asked_for_the_list_yet():
+    assert rules.SOURCES_NOT_YET == ("radar.firstaimovers.com",)
+    assert _found("Text.") == []
+
+
+@pytest.mark.parametrize("part", rules.SOURCE_PARTS)
+def test_an_entry_needs_its_four_parts(part):
+    assert _listed("The act applies.", ENTRY) == []
+    assert _listed("The act applies.", {**ENTRY, part: " "}) == ["Incomplete entry in 'sources_checked'"]
+    assert _listed("The act applies.", "The act applies.") == ["Incomplete entry in 'sources_checked'"]
+
+
+@pytest.mark.parametrize("text", [
+    "<p>The <strong>act</strong>&nbsp;applies.</p>",
+    "The [act](https://example.org/law)\n**applies**.",
+])
+def test_the_words_are_found_in_any_markup(text):
+    assert _listed(text, ENTRY) == []
+
+
+@pytest.mark.parametrize("text", ["The act does not apply.", "The Act applies.", "<!-- The act applies. -->"])
+def test_other_words_are_not_the_checked_statement(text):
+    assert _listed(text, ENTRY) == ["Checked statement that is not in the article"]
+
+
+@pytest.mark.parametrize("source", ["example.org/law", "https://law", "the law", "https://radar.firstaimovers.com/x"])
+def test_the_source_is_an_outside_page(source):
+    assert _listed("The act applies.", {**ENTRY, "source": source}) == [
+        "Checked statement without an outside page as its source"]
+
+
+def test_our_own_price_may_have_our_own_page_as_its_source():
+    own = {**ENTRY, "statement": "Our price is on the page.", "source": "https://www.firstaimovers.com/offer"}
+    assert _listed("Our price is on the page.", own) == []
+
+
+@pytest.mark.parametrize("read, passes", [("2027-01-01", True), ("2026-12-18", True), ("2026-12-17", False),
+                                          ("2027-01-02", False), ("20261231", False), ("2026-12-32", False)])
+def test_the_source_was_read_shortly_before_publication(read, passes):
+    found = _listed("The act applies.", {**ENTRY, "read": read})
+    assert found == ([] if passes else ["Source not read within 14 days before publication"])
+
+
 def test_kinds_never_repeat_the_text_of_the_article():
     text = "Secretword grew 40%.\n\nSecretword costs $5 per month.\n\n[x](https://secretword.example/?via=me) ![s](s.png)"
     found = rules.problems(_article(text, title="Claude and Codex"))
     assert len(rules.kinds(found)) == 5
     assert "secretword" not in " ".join(rules.kinds(found)).lower()
+    wrong = {"statement": "Secretword is safe, for all: yes", "source": "https://secretword", "read": "never",
+             "checked_by": "x"}
+    kinds = _listed("Text.", wrong, {"statement": "Secretword"})
+    assert len(kinds) == 4
+    assert "secretword" not in " ".join(kinds).lower()
 
 
 def test_the_external_intake_refuses(tmp_path):
@@ -150,3 +214,29 @@ def test_the_nightly_intake_refuses(monkeypatch, tmp_path, capsys):
     meta = json.loads((tmp_path / "articles" / f"{rules.RULES_FROM}-good" / "metadata.json").read_text())
     assert meta["pictures_checked"] == "2027-01-02"
     assert "independent_reader" not in meta
+
+
+def test_the_nightly_intake_keeps_the_list(monkeypatch, tmp_path, capsys):
+    import ingest_airtable
+    monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
+    monkeypatch.delenv(ingest_airtable.ELIGIBILITY_GATE_ENV, raising=False)
+    names = ingest_airtable.AIRTABLE_FIELD_MAP
+
+    def record(rid, field):
+        values = {**_article("The act applies.", slug=rid, title=rid), "status": "Posted", "sources_checked": field}
+        values["canonical_url"] = f"https://www.firstaimovers.com/p/{rid}"
+        return {"id": rid, "fields": {names[k]: v for k, v in values.items()}}
+
+    counters = {"seen": 0, "created": 0, "skipped": 0, "invalid": 0}
+    ingest_airtable._ingest_from(
+        [record("listed", json.dumps([ENTRY])), record("nothing-to-list", "[]"), record("empty", ""),
+         record("no-json", "Secretword")],
+        ingest_airtable._load_schema(), dry_run=False, allow_no_status_gate=False, max_created=None, counters=counters)
+    said = capsys.readouterr()
+    assert counters == {"seen": 4, "created": 2, "skipped": 0, "invalid": 2}
+    assert "[REFUSED] empty: No 'sources_checked'." in said.err
+    assert "Field sources_checked must be a list" in said.err
+    assert "Secretword" not in said.err + said.out
+    for rid, expected in (("listed", [ENTRY]), ("nothing-to-list", [])):
+        meta = json.loads((tmp_path / "articles" / f"{rules.RULES_FROM}-{rid}" / "metadata.json").read_text())
+        assert meta["sources_checked"] == expected
