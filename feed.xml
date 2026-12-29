@@ -601,7 +601,7 @@
     <category term="system-calls"/>
     <category term="sandboxing"/>
     <category term="defense-in-depth"/>
-    <summary type="text">The Sentry in gVisor mediates every system call from untrusted code, reducing the host attack surface. Learn how interception works and why it matters for</summary>
+    <summary type="text">Corrected 2026-12-29 (The settings in this article do not protect all files of the host): The Sentry in gVisor mediates every system call from untrusted code, reducing the host attack surface. Learn how interception works and why it matters for</summary>
   </entry>
   <entry>
     <id>tag:articles.firstaimovers.com,2026-06-21:2026-06-21-secure-by-design-safe-defaults-for-teams-building-ai-agents-summary-ci</id>

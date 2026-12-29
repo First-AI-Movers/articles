@@ -356,7 +356,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-06-21-how-the-sentry-intercepts-system-calls-to-contain-untrusted-agent-code/article.md
 - Markdown: https://articles.firstaimovers.com/articles/how-the-sentry-intercepts-system-calls-to-contain-untrusted-agent-code/index.md
 - Topics: gvisor, sentry, system-calls, sandboxing, defense-in-depth
-- Summary: The Sentry in gVisor mediates every system call from untrusted code, reducing the host attack surface. Learn how interception works and why it matters for
+- Summary: Corrected 2026-12-29 (The settings in this article do not protect all files of the host): The Sentry in gVisor mediates every system call from untrusted code, reducing the host attack surface. Learn how interception works and why it matters for
 
 ## Secure by Design: Safe Defaults for Teams Building AI Agents
 - Date: 2026-06-21
