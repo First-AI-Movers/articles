@@ -3,6 +3,17 @@
   "generated_from": "articles",
   "nodes": [
     {
+      "folder": "2026-12-26-four-biodius-experiments-plainly-explained",
+      "slug": "four-biodius-experiments-plainly-explained",
+      "title": "Four Biodius Experiments, Plainly Explained: When We Tried to Break Our Own AI-Assisted Biology",
+      "published_date": "2026-12-26",
+      "local_url": "https://articles.firstaimovers.com/articles/four-biodius-experiments-plainly-explained/",
+      "canonical_url": "https://radar.firstaimovers.com/four-biodius-experiments-plainly-explained",
+      "topics": [
+        "Healthcare AI"
+      ]
+    },
+    {
       "folder": "2026-11-28-ai-developer-definition-of-done-2026",
       "slug": "ai-developer-definition-of-done-2026",
       "title": "AI Developer Definition of Done: Evidence Before You Merge",
@@ -30552,12 +30563,39 @@
       "type": "explicit-link",
       "matched_url": "https://radar.firstaimovers.com/ai-cost-first-approach-expensive-sme-2026",
       "anchor_text": "cost optimization before scaling"
+    },
+    {
+      "source_folder": "2026-12-26-four-biodius-experiments-plainly-explained",
+      "target_folder": "2026-09-22-falsification-first-ai-biological-target-assessment",
+      "source_slug": "four-biodius-experiments-plainly-explained",
+      "target_slug": "falsification-first-ai-biological-target-assessment",
+      "type": "explicit-link",
+      "matched_url": "https://radar.firstaimovers.com/falsification-first-ai-biological-target-assessment",
+      "anchor_text": "the technical report"
+    },
+    {
+      "source_folder": "2026-12-26-four-biodius-experiments-plainly-explained",
+      "target_folder": "2026-09-22-not-evaluable-is-a-result",
+      "source_slug": "four-biodius-experiments-plainly-explained",
+      "target_slug": "not-evaluable-is-a-result",
+      "type": "explicit-link",
+      "matched_url": "https://radar.firstaimovers.com/not-evaluable-is-a-result",
+      "anchor_text": "Not Evaluable Is a Result"
+    },
+    {
+      "source_folder": "2026-12-26-four-biodius-experiments-plainly-explained",
+      "target_folder": "2026-09-24-pp4-0992-was-not-replication",
+      "source_slug": "four-biodius-experiments-plainly-explained",
+      "target_slug": "pp4-0992-was-not-replication",
+      "type": "explicit-link",
+      "matched_url": "https://radar.firstaimovers.com/pp4-0992-was-not-replication",
+      "anchor_text": "0.992 Was Not Replication"
     }
   ],
   "stats": {
-    "node_count": 962,
-    "edge_count": 1915,
-    "articles_with_outgoing": 496,
+    "node_count": 963,
+    "edge_count": 1918,
+    "articles_with_outgoing": 497,
     "articles_with_incoming": 441
   }
 }

@@ -3,7 +3,7 @@
   "@context": "https://schema.org",
   "@type": "CreativeWorkSeries",
   "name": "First AI Movers — Article Archive",
-  "description": "The open-access archive of record for corrections and copies of First AI Movers articles: 962 original articles on AI strategy, EU AI Act compliance, AI governance, agentic systems, and responsible AI adoption for European SMEs. Written by Dr. Hernani Costa, PhD.",
+  "description": "The open-access archive of record for corrections and copies of First AI Movers articles: 963 original articles on AI strategy, EU AI Act compliance, AI governance, agentic systems, and responsible AI adoption for European SMEs. Written by Dr. Hernani Costa, PhD.",
   "url": "https://github.com/First-AI-Movers/articles",
   "author": {
     "@type": "Person",
@@ -43,7 +43,7 @@
   ],
   "isAccessibleForFree": true,
   "dateCreated": "2025-02-17",
-  "dateModified": "2026-11-28"
+  "dateModified": "2026-12-26"
 }
 -->
 
@@ -51,13 +51,13 @@
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-blue.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Code License: Apache-2.0](https://img.shields.io/badge/Code_License-Apache--2.0-green.svg)](LICENSE-CODE)
-[![Articles](https://img.shields.io/badge/Articles-962-orange.svg)](#what-is-in-this-archive)
+[![Articles](https://img.shields.io/badge/Articles-963-orange.svg)](#what-is-in-this-archive)
 [![Author](https://img.shields.io/badge/Author-Dr._Hernani_Costa-green.svg)](https://drhernanicosta.com)
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6813--4641-A6CE39.svg)](https://orcid.org/0000-0002-6813-4641)
 [![Tests](https://github.com/First-AI-Movers/articles/actions/workflows/tests.yml/badge.svg)](https://github.com/First-AI-Movers/articles/actions/workflows/tests.yml)
 [![E2E](https://github.com/First-AI-Movers/articles/actions/workflows/e2e.yml/badge.svg)](https://github.com/First-AI-Movers/articles/actions/workflows/e2e.yml)
 
-> The open-access archive of record for corrections and copies of every article published by [First AI Movers](https://firstaimovers.com) — 962 original articles on AI strategy, EU AI Act compliance, AI governance, and responsible AI adoption for European businesses.
+> The open-access archive of record for corrections and copies of every article published by [First AI Movers](https://firstaimovers.com) — 963 original articles on AI strategy, EU AI Act compliance, AI governance, and responsible AI adoption for European businesses.
 
 All articles are written by **[Dr. Hernani Costa](https://drhernanicosta.com)**, PhD in Computational Linguistics, AI strategy consultant with 25+ years in technology, and founder of [First AI Movers](https://firstaimovers.com) and [Core Ventures](https://coreventures.xyz). Published under **[CC BY 4.0](LICENSE)** — free to read, cite, adapt, and redistribute with attribution.
 
@@ -83,7 +83,7 @@ All articles are written by **[Dr. Hernani Costa](https://drhernanicosta.com)**,
 
 ## What Is in This Archive?
 
-This repository contains the full-text, machine-readable versions of 962 original articles spanning February 2025–November 2026. Each article includes:
+This repository contains the full-text, machine-readable versions of 963 original articles spanning February 2025–December 2026. Each article includes:
 
 | File | Contents |
 |---|---|
@@ -208,7 +208,7 @@ articles/
     ├── 2026-04-03-coding-agent-stack-changed-2026/
     │   ├── article.md
     │   └── metadata.json
-    └── ... (962 article folders)
+    └── ... (963 article folders)
 ```
 
 Each article folder is named `YYYY-MM-DD-slug` and contains `article.md` (full text) and `metadata.json` (structured metadata with title, date, tags, canonical URL, and funnel stage).
@@ -281,10 +281,10 @@ The full, machine-readable article index is available at [`index.json`](index.js
 It contains every article's title, publication date, tags, funnel stage (top/middle/bottom), and canonical URL — sorted by most recent first. The index is rebuilt automatically after each batch of new articles.
 
 **Quick stats:**
-- **962** articles indexed
+- **963** articles indexed
 - **103** canonical topics
-- **3 funnel stages:** top (221 articles), middle (597), bottom (11), BOFU (1), MOFU (1), unknown (131)
-- **Date range:** February 17, 2025 – November 28, 2026
+- **3 funnel stages:** top (221 articles), middle (597), bottom (11), BOFU (1), MOFU (1), unknown (132)
+- **Date range:** February 17, 2025 – December 26, 2026
 - **10** translated pages (2 articles × 5 languages: ES, FR, DE, NL, PT)
 - **Cadence:** Multiple articles per week
 

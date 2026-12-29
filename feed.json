@@ -13,6 +13,16 @@
   "language": "en",
   "items": [
     {
+      "id": "tag:articles.firstaimovers.com,2026-12-26:2026-12-26-four-biodius-experiments-plainly-explained",
+      "url": "https://radar.firstaimovers.com/four-biodius-experiments-plainly-explained",
+      "title": "Four Biodius Experiments, Plainly Explained: When We Tried to Break Our Own AI-Assisted Biology",
+      "date_published": "2026-12-26T00:00:00Z",
+      "tags": [
+        "Healthcare AI"
+      ],
+      "content_text": "A short guide to four experiments in the Biodius preprint: a heavier system that did not win, a causal story left open, a signal that did not replicate."
+    },
+    {
       "id": "tag:articles.firstaimovers.com,2026-11-28:2026-11-28-ai-cost-first-approach-expensive-sme-2026",
       "url": "https://www.firstaimovers.com/p/ai-cost-first-approach-expensive-sme-2026",
       "title": "AI Cost Optimization: Review the Workflow Before You Scale",
@@ -586,17 +596,6 @@
         "pre-release-testing"
       ],
       "content_text": "OpenAI's recent research suggests simulation based pre release testing could weaken manual review gates. Engineering leaders must scrutinize these signals."
-    },
-    {
-      "id": "tag:articles.firstaimovers.com,2026-06-18:2026-06-18-owasp-genai-agentic-security-summit-at-infosecurity-europe-summary-owa",
-      "url": "https://radar.firstaimovers.com/owasp-genai-agentic-security-summit-at-infosecurity-europe-summary-owa",
-      "title": "OWASP GenAI Agentic Security Summit Signals Formal Guidance for European CISOs",
-      "date_published": "2026-06-18T00:00:00Z",
-      "tags": [
-        "AI Strategy",
-        "Agentic Workflows"
-      ],
-      "content_text": "Corrected 2026-12-27 (Who must do a conformity assessment, and from when): OWASP GenAI Project hosts a half-day summit on June 4, 2026, in London, covering agentic AI risks and European regulatory strategy for CISOs and AI"
     }
   ]
 }
