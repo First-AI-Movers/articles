@@ -11,6 +11,9 @@ from xml.etree.ElementTree import fromstring
 
 import pytest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ingest_airtable import OWN_BASE_ID  # noqa: E402
+
 class TestAirtableIngestion:
     """Airtable ingestion script, schema, and workflow."""
 
@@ -310,7 +313,7 @@ class TestAirtableIngestion:
     def test_dry_run_flag_is_accepted(self, monkeypatch):
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
-        monkeypatch.setenv("AIRTABLE_BASE_ID", "app_test")
+        monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
         monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
         monkeypatch.setattr(ingest_airtable, "_fetch_records", lambda *a, **k: iter([]))
         code = ingest_airtable.main(["--dry-run"])
@@ -319,7 +322,7 @@ class TestAirtableIngestion:
     def test_default_mode_is_dry_run(self, monkeypatch):
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
-        monkeypatch.setenv("AIRTABLE_BASE_ID", "app_test")
+        monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
         monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
         monkeypatch.setattr(ingest_airtable, "_fetch_records", lambda *a, **k: iter([]))
         code = ingest_airtable.main([])
@@ -328,7 +331,7 @@ class TestAirtableIngestion:
     def test_write_flag_enables_write_mode(self, monkeypatch, tmp_path):
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
-        monkeypatch.setenv("AIRTABLE_BASE_ID", "app_test")
+        monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
         monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         record = {
@@ -355,7 +358,7 @@ class TestAirtableIngestion:
     def test_dry_run_and_write_are_mutually_exclusive(self, monkeypatch, capsys):
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
-        monkeypatch.setenv("AIRTABLE_BASE_ID", "app_test")
+        monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
         monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
         with pytest.raises(SystemExit) as exc_info:
             ingest_airtable.main(["--dry-run", "--write"])
@@ -685,7 +688,7 @@ class TestAirtableFaimStatusGate:
         """End-to-end: under --write, a Ready record must not produce a folder."""
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
-        monkeypatch.setenv("AIRTABLE_BASE_ID", "app_test")
+        monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
         monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         record = {
@@ -712,7 +715,7 @@ class TestAirtableFaimStatusGate:
         """End-to-end: under --write, a Posted record produces an article folder."""
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
-        monkeypatch.setenv("AIRTABLE_BASE_ID", "app_test")
+        monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
         monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         record = {
@@ -817,7 +820,7 @@ class TestAirtableMaxCreated:
         """Five Posted records, --max-created 2 → exactly 2 folders created."""
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
-        monkeypatch.setenv("AIRTABLE_BASE_ID", "app_test")
+        monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
         monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         records = [self._record(i) for i in range(1, 6)]
@@ -835,7 +838,7 @@ class TestAirtableMaxCreated:
         --max-created 2 → 2 created. Skips do NOT consume the budget."""
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
-        monkeypatch.setenv("AIRTABLE_BASE_ID", "app_test")
+        monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
         monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         # Seed an article that will dedupe-skip (same slug+date).
@@ -865,7 +868,7 @@ class TestAirtableMaxCreated:
         could set the variable to 0 as an emergency soft-disable."""
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
-        monkeypatch.setenv("AIRTABLE_BASE_ID", "app_test")
+        monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
         monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         records = [self._record(i) for i in range(1, 4)]
@@ -889,7 +892,7 @@ class TestAirtableMaxCreated:
         """When --max-created is not passed, all eligible records are created."""
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
-        monkeypatch.setenv("AIRTABLE_BASE_ID", "app_test")
+        monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
         monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         records = [self._record(i) for i in range(1, 4)]
@@ -908,7 +911,7 @@ class TestAirtableMaxCreated:
         accurately reflects what write mode would do."""
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
-        monkeypatch.setenv("AIRTABLE_BASE_ID", "app_test")
+        monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
         monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         records = [self._record(i) for i in range(1, 6)]
@@ -1049,7 +1052,7 @@ class TestIngestSummaryFile:
     def _seed(self, monkeypatch, tmp_path, records):
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
-        monkeypatch.setenv("AIRTABLE_BASE_ID", "app_test")
+        monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
         monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         monkeypatch.setattr(ingest_airtable, "SUMMARY_PATH", tmp_path / "ingest-summary.json")
@@ -1581,18 +1584,33 @@ class TestPresenceBeforeReceipt:
             "the present row must not reach the verifier at all")
 
 
-@pytest.mark.parametrize("own", [True, False])
-def test_the_import_says_whether_it_reads_our_own_source_and_shows_no_value(own, monkeypatch, tmp_path, capsys):
+@pytest.mark.parametrize("own_table", [True, False])
+def test_the_import_says_whether_it_reads_our_own_source_and_shows_no_value(own_table, monkeypatch, tmp_path, capsys):
     import ingest_airtable as ing
-    base, table = (ing.OWN_BASE_ID, ing.OWN_TABLE_ID) if own else ("app_other", "Other table")
+    table = ing.OWN_TABLE_ID if own_table else "Other table"
     monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
-    monkeypatch.setenv("AIRTABLE_BASE_ID", base)
+    monkeypatch.setenv("AIRTABLE_BASE_ID", ing.OWN_BASE_ID)
     monkeypatch.setenv("AIRTABLE_TABLE_NAME", table)
     monkeypatch.setattr(ing, "ARTICLES_DIR", tmp_path / "articles")
     monkeypatch.setattr(ing, "SUMMARY_PATH", tmp_path / "ingest-summary.json")
     monkeypatch.setattr(ing, "_fetch_records", lambda *a, **k: iter([]))
     assert ing.main(["--dry-run"]) == 0
     out = "".join(capsys.readouterr())
-    word = "same" if own else "not the same"
-    assert f"own base: {word}; own table by its number: {word}" in out
-    assert base not in out and table not in out
+    word = "same" if own_table else "not the same"
+    assert f"own base: same; own table by its number: {word}" in out
+    assert ing.OWN_BASE_ID not in out and table not in out
+
+
+@pytest.mark.parametrize("args", [["--dry-run"], ["--write"], ["--write", "--record-id", "rec1"]])
+def test_the_import_refuses_another_base_before_anything_is_read(args, monkeypatch, capsys):
+    import ingest_airtable as ing
+    reads = []
+    monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
+    monkeypatch.setenv("AIRTABLE_BASE_ID", "app_another_base")
+    monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+    monkeypatch.setattr(ing, "_fetch_records", lambda *a, **k: reads.append(a) or [])
+    with pytest.raises(SystemExit) as stop:
+        ing.main(args)
+    assert "not the archive's own" in str(stop.value)
+    assert "app_another_base" not in str(stop.value) + "".join(capsys.readouterr())
+    assert reads == []

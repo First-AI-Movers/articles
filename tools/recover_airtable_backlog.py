@@ -36,7 +36,7 @@ and bodies are NEVER printed.
 
 Environment (same as ingest_airtable):
     AIRTABLE_PAT, AIRTABLE_BASE_ID, AIRTABLE_TABLE_NAME, AIRTABLE_VIEW_NAME
-    AIRTABLE_BASE_ID must name the archive's own base (OWN_BASE_ID); any other is refused.
+    AIRTABLE_BASE_ID must name the archive's own base (ingest_airtable.OWN_BASE_ID); any other is refused.
 
 Usage:
     python3 tools/recover_airtable_backlog.py                     # dry-run, batch of 5
@@ -59,18 +59,6 @@ import ingest_airtable as ing  # noqa: E402
 import audit_airtable_reconciliation as recon  # noqa: E402
 
 HARD_MAX_BATCH = 5
-#: The archive's own article base, the only one this tool opens.
-OWN_BASE_ID = ing.OWN_BASE_ID
-
-
-def own_base_id():
-    """``AIRTABLE_BASE_ID`` when it names the archive's own base; any other value stops the run.
-
-    The message never repeats the value.
-    """
-    if ing._env_required("AIRTABLE_BASE_ID") != OWN_BASE_ID:
-        raise SystemExit("AIRTABLE_BASE_ID is not the archive's own article base; nothing was read")
-    return OWN_BASE_ID
 
 
 def find_recoverable(records, archive, schema, *, allow_no_status_gate=False, gate=None, verifier=None):
@@ -225,7 +213,7 @@ def main(argv=None):
 
     schema = ing._load_schema()
     pat = ing._env_required("AIRTABLE_PAT")
-    base_id = own_base_id()
+    base_id = ing.own_base_id()
     table_name = ing._env_required("AIRTABLE_TABLE_NAME")
     view_name = os.environ.get("AIRTABLE_VIEW_NAME", "").strip() or None
 
