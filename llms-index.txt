@@ -13,7 +13,7 @@ Creative Commons Attribution 4.0 International (CC BY 4.0). Reuse and citation e
 - Articles: 963
 - Date range: 2025-02-17 to 2026-12-26
 - Topic count: 103
-- Generated: 2026-12-29
+- Generated: 2026-12-30
 
 ## Companion files
 
@@ -620,7 +620,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-08-pkl-vs-yaml-typed-configuration-enterprise-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/pkl-vs-yaml-typed-configuration-enterprise-2026/index.md
 - Topics: AI DevOps
-- Summary: Pkl is Apple's open-source typed configuration language designed to address YAML's limitations in enterprise environments. It provides compile-time validation, module inheritance, and multi-format output while generating YAML as the final artifact. The…
+- Summary: Corrected 2026-12-30 (A Pkl file can load modules from the network): Pkl is Apple's open-source typed configuration language designed to address YAML's limitations in enterprise environments. It provides compile-time validation, module inheritance, and…
 
 ## Canonical Docs Are the Most Underrated AI Memory System
 - Date: 2026-05-04
@@ -692,7 +692,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-03-github-automation-stack-engineering-teams-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/github-automation-stack-engineering-teams-2026/index.md
 - Topics: Executive AI Literacy
-- Summary: GitHub has evolved from a simple code repository into a comprehensive automation control plane for engineering organizations. The platform now natively handles policy enforcement, merge queues, deployment gates, security scanning, and AI-assisted code review…
+- Summary: Corrected 2026-12-30 (Private repositories: merge queue and required reviewers need GitHub Enterprise): GitHub has evolved from a simple code repository into a comprehensive automation control plane for engineering organizations. The platform now natively…
 
 ## Shadow AI in Engineering Teams: How to Detect It, Measure It, and Decide What to Do About It
 - Date: 2026-05-03
@@ -700,7 +700,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-03-shadow-ai-engineering-teams-detect-measure-decide/article.md
 - Markdown: https://articles.firstaimovers.com/articles/shadow-ai-engineering-teams-detect-measure-decide/index.md
 - Topics: ai-governance, company-tech-strategy, digital-transformation, ai-automation, business-automation
-- Summary: Shadow AI is the use of unapproved AI tools in engineering teams, driven by approval bottlenecks, capability gaps, and perceived low risk. Detection involves DNS logs, expense reports, and anonymous surveys. Risk classifies as High, Medium, or Low based on…
+- Summary: Corrected 2026-12-30 (Monitoring of staff can need the consent of the works council, also for totals): Shadow AI is the use of unapproved AI tools in engineering teams, driven by approval bottlenecks, capability gaps, and perceived low risk. Detection…
 
 ## AI Coding Agent CLIs in April 2026: Claude Code, Codex, Gemini, and Kimi Compared
 - Date: 2026-05-02
@@ -1492,7 +1492,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-17-fractional-cto-ai-transition-roadmap-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/fractional-cto-ai-transition-roadmap-2026/index.md
 - Topics: European SME AI, AI Roadmap, Fractional CTO, AI Governance, GDPR & Data Privacy, AI Strategy
-- Summary: Founder-led companies often fail at AI adoption because no technical decision-maker exists. A six-month fractional CTO engagement provides ownership without full-time cost, typically EUR 2,500-4,500 monthly. The roadmap progresses through audit (months 1-2)…
+- Summary: Corrected 2026-12-30 (Not every AI system in hiring or credit is high-risk, and the rules apply later): Founder-led companies often fail at AI adoption because no technical decision-maker exists. A six-month fractional CTO engagement provides ownership…
 
 ## GPT-4o vs Claude Sonnet 4: A Practical Comparison for European SME Teams in 2026
 - Date: 2026-04-17
@@ -1676,7 +1676,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-16-rtk-query-claude-code-setup-guide-dev-teams-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/rtk-query-claude-code-setup-guide-dev-teams-2026/index.md
 - Topics: Claude Code, GDPR & Data Privacy, AI Governance
-- Summary: This guide shows European dev teams how to set up RTK Query with Claude Code in 2026. It covers API slice initialization, Redux store integration, component-level hooks, cache invalidation patterns, and GDPR-safe cache settings. Claude Code's extended…
+- Summary: Corrected 2026-12-30 (keepUnusedDataFor does not remove data that is in use): This guide shows European dev teams how to set up RTK Query with Claude Code in 2026. It covers API slice initialization, Redux store integration, component-level hooks, cache…
 
 ## Agentic AI for European SME Operators: What Actually Changes in Your Workflows
 - Date: 2026-04-15
@@ -2292,7 +2292,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-10-build-sovereign-ai-product-europe-without-overengineeri/article.md
 - Markdown: https://articles.firstaimovers.com/articles/build-sovereign-ai-product-europe-without-overengineering/index.md
 - Topics: Data Sovereignty, Sovereign AI Infrastructure, European SME AI
-- Summary: A practical guide for European teams building sovereign AI products without cloud theater, premature self-hosting, or overengineered infrastructure.
+- Summary: Corrected 2026-12-30 (Jina AI belongs to Elastic): A practical guide for European teams building sovereign AI products without cloud theater, premature self-hosting, or overengineered infrastructure.
 
 ## Test, Staging, and Production for Lean AI Teams: What to Run Permanently and What to Spin Up Only When Needed
 - Date: 2026-04-10
@@ -4212,7 +4212,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-01-21-makecom-enterprise-automation-economics-2026-guide-dr-h/article.md
 - Markdown: https://articles.firstaimovers.com/articles/makecom-enterprise-automation-economics-2026-guide-dr-hernani-costa-cpige/index.md
 - Topics: Automation Platforms, European SME AI
-- Summary: Enterprise automation platforms show significant cost variations in 2026. The article states that "Make.com processes 10,000 operations for €9 while competitors charge €120+ for equivalent volume."
+- Summary: Corrected 2026-12-30 (The prices of Make and its competitors count different things): Enterprise automation platforms show significant cost variations in 2026. The article states that "Make.com processes 10,000 operations for €9 while competitors charge €120+…
 
 ## Master AI Image Prompts: Creative Superpower 2025
 - Date: 2026-01-21
@@ -4700,7 +4700,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-12-30-smb-automation-platform-comparison-guide-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/smb-automation-platform-comparison-guide-2026/index.md
 - Topics: Automation Platforms, AI Productivity Tools, AI Cost Optimization, AI Workflow Automation
-- Summary: Small businesses face a critical 2026 automation decision: invest in the right platform and multiply productivity while reducing costs; choose poorly and waste resources on underutilized subscriptions delivering minimal ROI. With n8n, Make, Zapier, and Lindy…
+- Summary: Corrected 2026-12-30 (The cost of Zapier in this comparison is far too high): Small businesses face a critical 2026 automation decision: invest in the right platform and multiply productivity while reducing costs; choose poorly and waste resources on…
 
 ## n8n for SMBs in 2026: Self-Hosted vs Cloud, AI Workflows & Choosing the Right Automation Path
 - Date: 2025-12-29
@@ -4708,7 +4708,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-12-29-n8n-smb-automation-guide-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/n8n-smb-automation-guide-2026/index.md
 - Topics: Automation Platforms, AI Workflow Automation, Data Sovereignty, Sovereign AI Infrastructure, European SME AI, AI Governance
-- Summary: n8n represents the technical sophistication tier of workflow automation, offering small businesses unprecedented control through open-source self-hosting alongside managed cloud options. As we approach 2026, n8n's execution-based pricing, AI Workflow Builder…
+- Summary: Corrected 2026-12-30 (Data residency does not always need a server of your own): n8n represents the technical sophistication tier of workflow automation, offering small businesses unprecedented control through open-source self-hosting alongside managed cloud…
 
 ## Why Your AI Supply Chain Healthcare Strategy Is Failing Before It Starts
 - Date: 2025-12-28
@@ -4756,7 +4756,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-12-23-make-com-automation-ai-agents-guide-2025/article.md
 - Markdown: https://articles.firstaimovers.com/articles/make-com-automation-ai-agents-guide-2025/index.md
 - Topics: AI Workflow Automation, European SME AI, AI Agents, Business Process Automation
-- Summary: Make.com is a visual automation platform enabling businesses to build complex workflows without coding through a drag-and-drop interface. With over 3,000 app integrations and AI Agents launched in April 2025, it offers autonomous decision-making capabilities…
+- Summary: Corrected 2026-12-30 (Make counts credits, not operations): Make.com is a visual automation platform enabling businesses to build complex workflows without coding through a drag-and-drop interface. With over 3,000 app integrations and AI Agents launched in…
 
 ## The Complete Guide to Choosing AI Platforms in 2026: ChatGPT, Claude, Gemini, Perplexity, Copilot, DeepSeek, Grok & Mistral Compared
 - Date: 2025-12-22
@@ -4788,7 +4788,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-12-19-lindy-ai-agents-automation-guide-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/lindy-ai-agents-automation-guide-2026/index.md
 - Topics: AI Agents, EU AI Act, AI Governance, European SME AI, AI for Operations, AI Strategy
-- Summary: Lindy AI uses autonomous agents that reason about goals, unlike deterministic platforms like Zapier. It excels in communication automation (email, voice, chat) and offers human-in-the-loop escalation. Compliance with HIPAA, GDPR suits regulated industries…
+- Summary: Corrected 2026-12-30 (HIPAA at Lindy is part of the Enterprise plan only): Lindy AI uses autonomous agents that reason about goals, unlike deterministic platforms like Zapier. It excels in communication automation (email, voice, chat) and offers…
 
 ## AI Literacy Workshop for Customer Service Teams (EU SME Guide)
 - Date: 2025-12-18
@@ -4804,7 +4804,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-12-18-zapier-pricing-platform-comparison-guide-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/zapier-pricing-platform-comparison-guide-2026/index.md
 - Topics: Automation Platforms, France and Benelux AI, European SME AI, AI Workflow Automation, AI Cost Optimization
-- Summary: Zapier remains the accessibility leader in workflow automation with 8,000+ app integrations and unified pricing bundling workflows, tables, and AI tools. However, Make offers 13x better value for high-volume automation, n8n provides self-hosted data…
+- Summary: Corrected 2026-12-30 (How Zapier counts tasks, and what n8n costs): Zapier remains the accessibility leader in workflow automation with 8,000+ app integrations and unified pricing bundling workflows, tables, and AI tools. However, Make offers 13x better value…
 
 ## Microsoft Copilot 2025: Model Options, Smart Routing & Enterprise Integration Guide
 - Date: 2025-12-17
@@ -4868,7 +4868,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-12-11-eu-inc-28th-regime-ai-compliance-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/eu-inc-28th-regime-ai-compliance-2026/index.md
 - Topics: AI Governance, B2B SaaS Growth, AI Investment, AI Regulation
-- Summary: If you zoom out and compare Europe’s homegrown giants to the U.S., the gap is brutal. The U.S. now has more than ten trillion-dollar companies, led by Nvidia, Apple, Microsoft, Alphabet, Amazon, Meta, and others. Europe, by contrast, has zero companies above…
+- Summary: Corrected 2026-12-30 (The proposal for the EU Inc. does not replace national labour and tax law): If you zoom out and compare Europe’s homegrown giants to the U.S., the gap is brutal. The U.S. now has more than ten trillion-dollar companies, led by Nvidia…
 
 ## Talent Shortages in the Dutch Labor Market: Why “Easing” Isn’t Enough and How AI Recruitment Can Help SMEs
 - Date: 2025-12-10
@@ -7492,7 +7492,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-05-19-europe-s-ai-continent-power-play/article.md
 - Markdown: https://articles.firstaimovers.com/articles/europe-s-ai-continent-power-play/index.md
 - Topics: AI Strategy, European SME AI, AI Change Management, Sovereign AI Infrastructure, AI Team Hiring, AI Investment
-- Summary: Good morning and welcome to your end-of-week edition of First AI Movers Pro. The AI landscape in recent days has been _buzzing_ with big moves. Europe just unveiled a sweeping plan to become an “AI continent,” the U.S. is resetting its AI policies, and even…
+- Summary: Corrected 2026-12-30 (The EU AI Act did not fully apply in 2025): Good morning and welcome to your end-of-week edition of First AI Movers Pro. The AI landscape in recent days has been _buzzing_ with big moves. Europe just unveiled a sweeping plan to become an…
 
 ## Navigating the Expanding AI Universe: Adjacent Technological Currents for the Modern Founder
 - Date: 2025-05-19
@@ -7556,7 +7556,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-05-17-databricks-makes-a-1b-ai-move-here-s-why-ecc1/article.md
 - Markdown: https://articles.firstaimovers.com/articles/databricks-makes-a-1b-ai-move-here-s-why-ecc1/index.md
 - Topics: AI Agents, AI Investment
-- Summary: Good morning! It’s Friday, May 16, 2025, and here’s your daily dose of AI news from First AI Movers Pro. Let’s dive into today’s top stories.
+- Summary: Corrected 2026-12-30 (The 80 percent figure is about databases on Neon only): Good morning! It’s Friday, May 16, 2025, and here’s your daily dose of AI news from First AI Movers Pro. Let’s dive into today’s top stories.
 
 ## Gemini Everywhere—Microsoft Sheds 6K
 - Date: 2025-05-15
@@ -7644,7 +7644,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-05-07-europe-hits-snooze-on-ai-rules-as-ibm-shows-off-5-minut/article.md
 - Markdown: https://articles.firstaimovers.com/articles/europe-hits-snooze-on-ai-rules-as-ibm-shows-off-5-minute-agents/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, AI Agents, AI Strategy, Retail AI
-- Summary: Good morning, Movers! ☕️ Today’s feed is a study in contrasts: Brussels stalls on new guardrails just as IBM hands enterprises a “build-your-own agent” kit, and Lowe’s equips 300,000 staff with an AI sidekick. Buckle up for a quick lap around the future.
+- Summary: Corrected 2026-12-30 (The delayed code of practice was about general-purpose AI, not high-risk AI): Good morning, Movers! ☕️ Today’s feed is a study in contrasts: Brussels stalls on new guardrails just as IBM hands enterprises a “build-your-own agent” kit…
 
 ## EU Guardrails & OpenAI’s Sycophant Rollback
 - Date: 2025-05-06
@@ -7652,7 +7652,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-05-06-eu-guardrails-openai-s-sycophant-rollback/article.md
 - Markdown: https://articles.firstaimovers.com/articles/eu-guardrails-openai-s-sycophant-rollback/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, AI Productivity Tools, AI Risk Management
-- Summary: Good morning, Movers! Europe is tightening the screws on general-purpose AI, while OpenAI just yanked back an update that turned ChatGPT into an over-enthusiastic hype-bot. Add a €20 billion plan to build “AI gigafactories” and you’ve got a week that proves…
+- Summary: Corrected 2026-12-30 (Which duties apply to all providers of general-purpose AI models): Good morning, Movers! Europe is tightening the screws on general-purpose AI, while OpenAI just yanked back an update that turned ChatGPT into an over-enthusiastic…
 
 ## AI Learning Revolution: Future of Education Transformed
 - Date: 2025-05-03
@@ -7684,7 +7684,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-03-29-ethical-horizons-in-ai-art-how-adobe-firefly-sets-new-s/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ethical-horizons-in-ai-art-how-adobe-firefly-sets-new-standards-b1b56691969d/index.md
 - Topics: AI Ethics, EU AI Act
-- Summary: In the rapidly evolving landscape of AI-generated art, ethical considerations often take a back seat to technological advancement. However, some companies have proven that innovation and responsibility can go hand in hand. Adobe's Firefly represents one of…
+- Summary: Corrected 2026-12-30 (Adobe protects customers from copyright claims only under conditions): In the rapidly evolving landscape of AI-generated art, ethical considerations often take a back seat to technological advancement. However, some companies have proven…
 
 ## Microsoft’s Majorana 1: Rewriting the Quantum Computing Playbook for the Enterprise Era
 - Date: 2025-02-19
@@ -7708,7 +7708,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-02-18-apples-2025-ai-playbook-privacy-partnerships-and-the-un/article.md
 - Markdown: https://articles.firstaimovers.com/articles/apples-2025-ai-playbook-privacy-partnerships-and-the-unseen-ar-frontier-00113aee1cca/index.md
 - Topics: AI Strategy, GDPR & Data Privacy
-- Summary: Apple's 2025 strategy reveals a calculated blend of privacy-first principles, strategic hardware delays, and quiet bets on augmented reality. For enterprise leaders and developers tracking the $2.8T tech giant's moves, three themes dominate: **on-device AI…
+- Summary: Corrected 2026-12-30 (Alibaba, not DeepSeek, was the partner of Apple in China): Apple's 2025 strategy reveals a calculated blend of privacy-first principles, strategic hardware delays, and quiet bets on augmented reality. For enterprise leaders and…
 
 ## Grok 3 Launch: xAI’s Bold Leap in the AI Race and What It Means for Enterprises
 - Date: 2025-02-18
