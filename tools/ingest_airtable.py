@@ -206,6 +206,21 @@ def _own_source_line(base_id, table_name):
             f"own table by its number: {word[table_name == OWN_TABLE_ID]}")
 
 
+def _names_own_table(pat, base_id, table_name):
+    """Whether the setting is the name of our own table: a record read by the setting is also in the table by its number.
+
+    Airtable's list call looks in the named table only. An empty table answers no.
+    """
+    def first(table, **extra):
+        resp = requests.get(f"{AIRTABLE_API_URL}/{base_id}/{table}?{urlencode({'maxRecords': 1, **extra})}",
+                            headers={"Authorization": f"Bearer {pat}"}, timeout=60)
+        resp.raise_for_status()
+        return next((r["id"] for r in resp.json().get("records", [])), None)
+
+    record = first(table_name)
+    return record is not None and first(OWN_TABLE_ID, filterByFormula=f"RECORD_ID()='{record}'") == record
+
+
 def _env_required(name):
     value = os.environ.get(name, "").strip()
     if not value:
@@ -806,6 +821,12 @@ def main(argv=None):
     print(_own_source_line(base_id, table_name))
 
     try:
+        if table_name != OWN_TABLE_ID:
+            own = _names_own_table(pat, base_id, table_name)
+            print(f"[source] setting is the name of our own table: {'yes' if own else 'no'}", flush=True)
+            if not own:
+                raise SystemExit("AIRTABLE_TABLE_NAME is not the archive's own article table; nothing was imported")
+
         recent = _fetch_records(pat, base_id, table_name, view_name,
                                 args.since_hours, args.record_id, args.limit)
         cap_reached = _ingest_from(
