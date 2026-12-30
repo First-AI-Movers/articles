@@ -26,7 +26,7 @@ def ing(tmp_path, monkeypatch):
     monkeypatch.setattr(m, "ARTICLES_DIR", tmp_path / "articles")
     monkeypatch.setattr(m, "SUMMARY_PATH", tmp_path / "ingest-summary.json")
     monkeypatch.setenv("AIRTABLE_PAT", "patDUMMY")
-    monkeypatch.setenv("AIRTABLE_BASE_ID", "appDUMMY")
+    monkeypatch.setenv("AIRTABLE_BASE_ID", m.OWN_BASE_ID)
     monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Table")
     monkeypatch.delenv("AIRTABLE_VIEW_NAME", raising=False)
     yield m

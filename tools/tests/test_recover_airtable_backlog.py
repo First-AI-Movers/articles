@@ -285,6 +285,6 @@ class TestOwnBaseOnly:
         assert reads == []
 
     def test_the_own_base_is_read(self, mod, monkeypatch, reads):
-        monkeypatch.setenv("AIRTABLE_BASE_ID", mod.OWN_BASE_ID)
+        monkeypatch.setenv("AIRTABLE_BASE_ID", mod.ing.OWN_BASE_ID)
         assert mod.main([]) == 0
-        assert reads == [mod.OWN_BASE_ID]
+        assert reads == [mod.ing.OWN_BASE_ID]

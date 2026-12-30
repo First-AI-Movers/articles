@@ -30,7 +30,7 @@ Configure these in the repository Settings → Secrets and variables → Actions
 | Secret | Description |
 |---|---|
 | `AIRTABLE_PAT` | Airtable Personal Access Token with read access to the base |
-| `AIRTABLE_BASE_ID` | Airtable base ID (e.g. `appXXXXXXXXXXXXXX`) |
+| `AIRTABLE_BASE_ID` | Airtable base ID. The import, the dispatch, the weekly audit and the backlog recovery refuse any base but the archive's own (`OWN_BASE_ID` in `tools/ingest_airtable.py`) |
 | `AIRTABLE_TABLE_NAME` | Table name or ID (e.g. `Articles` or `tblXXXXXXXXXXXXXX`) |
 | `AIRTABLE_VIEW_NAME` | *(Optional)* View name or ID to filter records |
 

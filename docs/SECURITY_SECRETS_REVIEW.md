@@ -30,7 +30,7 @@
 | DEEPL_API_KEY | tools/translate_articles.py | E39c translation generation (optional) | Env var only; never committed; documented in docs/TRANSLATIONS.md | Low | No | Set when resuming E39c; rotate if leaked |
 | INDEXNOW_API_KEY_ARTICLES_FAIM | build-and-deploy.yml, tools/submit_indexnow.py | IndexNow live submission | GitHub secret; public proof-of-host key; redacted in dry-run logs | Low | No | Rotate if compromised |
 | AIRTABLE_PAT | ingest-airtable.yml, ingest-airtable-dispatch.yml | Airtable read access | GitHub secret; scoped to Airtable base | Medium | No | Rotate on schedule or if base is shared |
-| AIRTABLE_BASE_ID | ingest-airtable.yml, ingest-airtable-dispatch.yml | Airtable base selection | GitHub secret | Low | No | Update if base changes |
+| AIRTABLE_BASE_ID | ingest-airtable.yml, ingest-airtable-dispatch.yml | Airtable base selection | GitHub secret | Low | No | Update if base changes, together with `OWN_BASE_ID` in `tools/ingest_airtable.py` |
 | AIRTABLE_TABLE_NAME | ingest-airtable.yml, ingest-airtable-dispatch.yml | Airtable table selection | GitHub secret | Low | No | Update if table changes |
 | AIRTABLE_VIEW_NAME | ingest-airtable.yml, ingest-airtable-dispatch.yml | Optional Airtable view filter | GitHub secret (optional) | Low | No | Update if view changes |
 | INGEST_DRY_RUN | ingest-airtable.yml, ingest-airtable-dispatch.yml | Controls write vs dry-run | GitHub repository variable; defaults to 1 (dry-run) | Low | No | Set to 0 only after controlled single-record test |

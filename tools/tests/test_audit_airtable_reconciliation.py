@@ -368,3 +368,16 @@ class TestIncidentFamilyIsBounded:
             "costs a stale issue, a failed run costs the signal"
         )
         assert "set +e" in run, "the closer must not abort on the first non-zero gh exit"
+
+
+def test_another_base_is_refused_before_anything_is_read(mod, monkeypatch, capsys):
+    reads = []
+    monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
+    monkeypatch.setenv("AIRTABLE_BASE_ID", "app_another_base")
+    monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+    monkeypatch.setattr(mod.ing, "_fetch_records", lambda *a, **k: reads.append(a) or [])
+    with pytest.raises(SystemExit) as stop:
+        mod.main([])
+    assert "not the archive's own" in str(stop.value)
+    assert "app_another_base" not in str(stop.value) + "".join(capsys.readouterr())
+    assert reads == []

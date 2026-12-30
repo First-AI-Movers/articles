@@ -6,7 +6,7 @@ schema, and writes new article folders (article.md + metadata.json).
 
 Environment variables:
     AIRTABLE_PAT          — Personal Access Token (required)
-    AIRTABLE_BASE_ID      — Base ID (required)
+    AIRTABLE_BASE_ID      — Base ID (required; any base but OWN_BASE_ID is refused)
     AIRTABLE_TABLE_NAME   — Table name or ID (required)
     AIRTABLE_VIEW_NAME    — Optional view name or ID
 
@@ -211,6 +211,16 @@ def _env_required(name):
     if not value:
         raise SystemExit(f"Missing required env var: {name}")
     return value
+
+
+def own_base_id():
+    """``AIRTABLE_BASE_ID`` when it names the archive's own base; any other value stops the run.
+
+    The message never repeats the value.
+    """
+    if _env_required("AIRTABLE_BASE_ID") != OWN_BASE_ID:
+        raise SystemExit("AIRTABLE_BASE_ID is not the archive's own article base; nothing was read")
+    return OWN_BASE_ID
 
 
 def _to_list(value):
@@ -785,7 +795,7 @@ def main(argv=None):
     schema = _load_schema()
 
     pat = _env_required("AIRTABLE_PAT")
-    base_id = _env_required("AIRTABLE_BASE_ID")
+    base_id = own_base_id()
     table_name = _env_required("AIRTABLE_TABLE_NAME")
     view_name = os.environ.get("AIRTABLE_VIEW_NAME", "").strip() or None
 

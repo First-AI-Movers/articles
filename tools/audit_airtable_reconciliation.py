@@ -24,6 +24,7 @@ emitted. Missing record ids (already public) are printed only under
 
 Environment (same as ingest_airtable):
     AIRTABLE_PAT, AIRTABLE_BASE_ID, AIRTABLE_TABLE_NAME, AIRTABLE_VIEW_NAME
+    AIRTABLE_BASE_ID must name the archive's own base; any other is refused.
 
 Usage:
     python3 tools/audit_airtable_reconciliation.py            # full-view scan
@@ -223,7 +224,7 @@ def main(argv=None):
 
     schema = ing._load_schema()
     pat = ing._env_required("AIRTABLE_PAT")
-    base_id = ing._env_required("AIRTABLE_BASE_ID")
+    base_id = ing.own_base_id()
     table_name = ing._env_required("AIRTABLE_TABLE_NAME")
     view_name = os.environ.get("AIRTABLE_VIEW_NAME", "").strip() or None
 
