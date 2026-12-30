@@ -12,7 +12,7 @@ from xml.etree.ElementTree import fromstring
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from ingest_airtable import OWN_BASE_ID  # noqa: E402
+from ingest_airtable import OWN_BASE_ID, OWN_TABLE_ID  # noqa: E402
 
 class TestAirtableIngestion:
     """Airtable ingestion script, schema, and workflow."""
@@ -314,7 +314,7 @@ class TestAirtableIngestion:
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
         monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
-        monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+        monkeypatch.setenv("AIRTABLE_TABLE_NAME", OWN_TABLE_ID)
         monkeypatch.setattr(ingest_airtable, "_fetch_records", lambda *a, **k: iter([]))
         code = ingest_airtable.main(["--dry-run"])
         assert code == 0
@@ -323,7 +323,7 @@ class TestAirtableIngestion:
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
         monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
-        monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+        monkeypatch.setenv("AIRTABLE_TABLE_NAME", OWN_TABLE_ID)
         monkeypatch.setattr(ingest_airtable, "_fetch_records", lambda *a, **k: iter([]))
         code = ingest_airtable.main([])
         assert code == 0
@@ -332,7 +332,7 @@ class TestAirtableIngestion:
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
         monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
-        monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+        monkeypatch.setenv("AIRTABLE_TABLE_NAME", OWN_TABLE_ID)
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         record = {
             "id": "recTest",
@@ -359,7 +359,7 @@ class TestAirtableIngestion:
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
         monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
-        monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+        monkeypatch.setenv("AIRTABLE_TABLE_NAME", OWN_TABLE_ID)
         with pytest.raises(SystemExit) as exc_info:
             ingest_airtable.main(["--dry-run", "--write"])
         assert exc_info.value.code == 2
@@ -689,7 +689,7 @@ class TestAirtableFaimStatusGate:
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
         monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
-        monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+        monkeypatch.setenv("AIRTABLE_TABLE_NAME", OWN_TABLE_ID)
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         record = {
             "id": "recReadySkip",
@@ -716,7 +716,7 @@ class TestAirtableFaimStatusGate:
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
         monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
-        monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+        monkeypatch.setenv("AIRTABLE_TABLE_NAME", OWN_TABLE_ID)
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         record = {
             "id": "recPostedAdmit",
@@ -821,7 +821,7 @@ class TestAirtableMaxCreated:
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
         monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
-        monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+        monkeypatch.setenv("AIRTABLE_TABLE_NAME", OWN_TABLE_ID)
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         records = [self._record(i) for i in range(1, 6)]
         monkeypatch.setattr(ingest_airtable, "_fetch_records", lambda *a, **k: iter(records))
@@ -839,7 +839,7 @@ class TestAirtableMaxCreated:
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
         monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
-        monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+        monkeypatch.setenv("AIRTABLE_TABLE_NAME", OWN_TABLE_ID)
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         # Seed an article that will dedupe-skip (same slug+date).
         existing = tmp_path / "articles" / "2026-05-01-article-1"
@@ -869,7 +869,7 @@ class TestAirtableMaxCreated:
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
         monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
-        monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+        monkeypatch.setenv("AIRTABLE_TABLE_NAME", OWN_TABLE_ID)
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         records = [self._record(i) for i in range(1, 4)]
         monkeypatch.setattr(ingest_airtable, "_fetch_records", lambda *a, **k: iter(records))
@@ -893,7 +893,7 @@ class TestAirtableMaxCreated:
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
         monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
-        monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+        monkeypatch.setenv("AIRTABLE_TABLE_NAME", OWN_TABLE_ID)
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         records = [self._record(i) for i in range(1, 4)]
         monkeypatch.setattr(ingest_airtable, "_fetch_records", lambda *a, **k: iter(records))
@@ -912,7 +912,7 @@ class TestAirtableMaxCreated:
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
         monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
-        monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+        monkeypatch.setenv("AIRTABLE_TABLE_NAME", OWN_TABLE_ID)
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         records = [self._record(i) for i in range(1, 6)]
         monkeypatch.setattr(ingest_airtable, "_fetch_records", lambda *a, **k: iter(records))
@@ -1053,7 +1053,7 @@ class TestIngestSummaryFile:
         import ingest_airtable
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
         monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
-        monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+        monkeypatch.setenv("AIRTABLE_TABLE_NAME", OWN_TABLE_ID)
         monkeypatch.setattr(ingest_airtable, "ARTICLES_DIR", tmp_path / "articles")
         monkeypatch.setattr(ingest_airtable, "SUMMARY_PATH", tmp_path / "ingest-summary.json")
         monkeypatch.setattr(ingest_airtable, "_fetch_records", lambda *a, **k: iter(records))
@@ -1584,21 +1584,58 @@ class TestPresenceBeforeReceipt:
             "the present row must not reach the verifier at all")
 
 
-@pytest.mark.parametrize("own_table", [True, False])
-def test_the_import_says_whether_it_reads_our_own_source_and_shows_no_value(own_table, monkeypatch, tmp_path, capsys):
+@pytest.fixture
+def airtable(monkeypatch, tmp_path):
+    """Airtable with two tables; ``calls`` holds every (table, query) asked for."""
+    from types import SimpleNamespace
+    from urllib.parse import parse_qs, urlparse
     import ingest_airtable as ing
-    table = ing.OWN_TABLE_ID if own_table else "Other table"
+    tables = {OWN_TABLE_ID: ["rec1"], "Our table": ["rec1"], "Other table": ["rec9"], "Empty table": []}
+    calls = []
+
+    def get(url, headers=None, timeout=None):
+        parsed = urlparse(url)
+        base, table = parsed.path.split("/")[-2:]
+        query = {k: v[0] for k, v in parse_qs(parsed.query).items()}
+        assert base == OWN_BASE_ID
+        calls.append((table, query))
+        wanted = query.get("filterByFormula")
+        ids = [r for r in tables[table] if not wanted or wanted == f"RECORD_ID()='{r}'"]
+        return SimpleNamespace(raise_for_status=lambda: None,
+                               json=lambda: {"records": [{"id": r, "fields": {}} for r in ids]})
+
     monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
-    monkeypatch.setenv("AIRTABLE_BASE_ID", ing.OWN_BASE_ID)
-    monkeypatch.setenv("AIRTABLE_TABLE_NAME", table)
+    monkeypatch.setenv("AIRTABLE_BASE_ID", OWN_BASE_ID)
+    monkeypatch.delenv("AIRTABLE_VIEW_NAME", raising=False)
     monkeypatch.setattr(ing, "ARTICLES_DIR", tmp_path / "articles")
     monkeypatch.setattr(ing, "SUMMARY_PATH", tmp_path / "ingest-summary.json")
-    monkeypatch.setattr(ing, "_fetch_records", lambda *a, **k: iter([]))
-    assert ing.main(["--dry-run"]) == 0
+    monkeypatch.setattr(ing.requests, "get", get)
+    return SimpleNamespace(ing=ing, calls=calls)
+
+
+@pytest.mark.parametrize("table, line, lists", [
+    (OWN_TABLE_ID, "own table by its number: same", 1),
+    ("Our table", "setting is the name of our own table: yes", 3),
+])
+def test_the_import_reads_our_own_table_and_shows_no_value(table, line, lists, airtable, monkeypatch, capsys):
+    monkeypatch.setenv("AIRTABLE_TABLE_NAME", table)
+    assert airtable.ing.main(["--dry-run"]) == 0
     out = "".join(capsys.readouterr())
-    word = "same" if own_table else "not the same"
-    assert f"own base: same; own table by its number: {word}" in out
-    assert ing.OWN_BASE_ID not in out and table not in out
+    assert "own base: same" in out and line in out
+    assert OWN_BASE_ID not in out and table not in out
+    assert len(airtable.calls) == lists
+
+
+@pytest.mark.parametrize("table", ["Other table", "Empty table"])
+def test_the_import_stops_when_the_setting_is_another_table(table, airtable, monkeypatch, capsys):
+    monkeypatch.setenv("AIRTABLE_TABLE_NAME", table)
+    with pytest.raises(SystemExit) as stop:
+        airtable.ing.main(["--write"])
+    out = str(stop.value) + "".join(capsys.readouterr())
+    assert "setting is the name of our own table: no" in out and "nothing was imported" in out
+    assert table not in out
+    assert all(query["maxRecords"] == "1" for _, query in airtable.calls)
+    assert not airtable.ing.SUMMARY_PATH.exists()
 
 
 @pytest.mark.parametrize("args", [["--dry-run"], ["--write"], ["--write", "--record-id", "rec1"]])
@@ -1607,7 +1644,7 @@ def test_the_import_refuses_another_base_before_anything_is_read(args, monkeypat
     reads = []
     monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
     monkeypatch.setenv("AIRTABLE_BASE_ID", "app_another_base")
-    monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
+    monkeypatch.setenv("AIRTABLE_TABLE_NAME", OWN_TABLE_ID)
     monkeypatch.setattr(ing, "_fetch_records", lambda *a, **k: reads.append(a) or [])
     with pytest.raises(SystemExit) as stop:
         ing.main(args)
