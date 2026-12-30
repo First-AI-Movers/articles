@@ -212,7 +212,7 @@ All should pass with no unexpected changes.
 
 ## Comments
 
-See [`docs/COMMENTS.md`](docs/COMMENTS.md) for the Giscus comments setup, GitHub Discussions requirements, and enable/disable procedure.
+See [`docs/COMMENTS.md`](COMMENTS.md) for the Giscus comments setup, GitHub Discussions requirements, and enable/disable procedure.
 
 ## Analytics
 
@@ -220,23 +220,23 @@ The site counts no visitors. See [`docs/ANALYTICS.md`](ANALYTICS.md).
 
 ## Embedding Index
 
-See [`docs/EMBEDDINGS.md`](docs/EMBEDDINGS.md) for the RAG embedding index: model choice, schema, regeneration commands, sample retrieval, and CI workflow.
+See [`docs/EMBEDDINGS.md`](EMBEDDINGS.md) for the RAG embedding index: model choice, schema, regeneration commands, sample retrieval, and CI workflow.
 
 ## PWA / Offline Reading
 
-See [`docs/PWA.md`](docs/PWA.md) for the Progressive Web App setup: manifest, service worker, offline page, cache strategy, local testing, and rollback procedure.
+See [`docs/PWA.md`](PWA.md) for the Progressive Web App setup: manifest, service worker, offline page, cache strategy, local testing, and rollback procedure.
 
 ## Article Quality CI
 
-See [`docs/ARTICLE_QUALITY_CI.md`](docs/ARTICLE_QUALITY_CI.md) for the style, readability, and dead-link audit layer. Runs on every PR as a soft/non-blocking gate.
+See [`docs/ARTICLE_QUALITY_CI.md`](ARTICLE_QUALITY_CI.md) for the style, readability, and dead-link audit layer. Runs on every PR as a soft/non-blocking gate.
 
 ## Article Series / Learning Paths
 
-See [`docs/SERIES.md`](docs/SERIES.md) for how to propose, validate, and render article series. Series require editorial approval before metadata changes.
+See [`docs/SERIES.md`](SERIES.md) for how to propose, validate, and render article series. Series require editorial approval before metadata changes.
 
 ## Citation Graph
 
-See [`docs/CITATION_GRAPH.md`](docs/CITATION_GRAPH.md) for the article-to-article citation graph: how links are detected, the graph schema, build commands, rendering behavior, and limitations.
+See [`docs/CITATION_GRAPH.md`](CITATION_GRAPH.md) for the article-to-article citation graph: how links are detected, the graph schema, build commands, rendering behavior, and limitations.
 
 To regenerate the graph after adding or editing articles:
 
