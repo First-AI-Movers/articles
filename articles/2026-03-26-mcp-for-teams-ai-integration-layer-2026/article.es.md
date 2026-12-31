@@ -128,7 +128,7 @@ Si de verdad quieres convertirte en una empresa nativa de IA, MCP no es la respu
 ## Lecturas recomendadas
 
 - [Guía de servidores MCP de Claude Desktop 2026](https://radar.firstaimovers.com/claude-desktop-mcp-servers-guide-2026)
-- [Principales puestos técnicos de servidores MCP 2026](https://radar.firstaimovers.com/top-mcp-servers-tech-roles-2026)
+- [Principales servidores MCP para puestos técnicos 2026](https://radar.firstaimovers.com/top-mcp-servers-tech-roles-2026)
 - [Guía del mercado MCP 2026](https://radar.firstaimovers.com/mcp-marketplace-guide-2026)
 - [Guía de configuración de Claude Desktop frente a Terminal](https://radar.firstaimovers.com/claude-desktop-vs-terminal-config-guide)
 - [Escala de madurez de la automatización de flujos de trabajo con IA para pymes](https://radar.firstaimovers.com/ai-workflow-automation-maturity-ladder-smes)

@@ -97,7 +97,7 @@ Das ist jetzt die eigentliche Agenda für CEOs. Keine weiteren Pilotprojekte. Ei
 
 - [Evaluate AI Roadmap Framework 2026](https://radar.firstaimovers.com/evaluate-ai-roadmap-framework-2026)
 - [Roadmap zur KI-Transformation für mittelständische Teams in 90 Tagen](https://radar.firstaimovers.com/ai-transformation-roadmap-mid-market-teams-90-days)
-- [Leitfaden zum Governance-Modell für das EU-KI-Verordnung](https://radar.firstaimovers.com/eu-ai-act-audit-governance-model-guide)
+- [Leitfaden zum Governance-Modell für die EU-KI-Verordnung](https://radar.firstaimovers.com/eu-ai-act-audit-governance-model-guide)
 - [Warum KMU bei KI-Pilotprojekten 2026 stecken bleiben](https://radar.firstaimovers.com/why-smes-stuck-in-ai-pilots-2026)
 
 ---

@@ -1,6 +1,6 @@
 > **TL;DR:** Schritt-für-Schritt-Leitfaden zur Konformitätsbewertung für EU-KMU, die KI-Systeme mit hohem Risiko gemäß Anhang III einsetzen. Behandelt die Unterscheidung zwischen Betreiber und Anbieter, die Dokumentation sowie die Aufsicht.
 
-Die korrekte Durchführung der Konformitätsbewertung gemäß dem EU-KI-Verordnung hängt von einer entscheidenden Unterscheidung ab: Sind Sie das Unternehmen, das das KI-System entwickelt und in Verkehr gebracht hat, oder das Unternehmen, das es in seinen eigenen Betriebsabläufen nutzt? Warum das wichtig ist: Ein tschechisches HR-Tech-Unternehmen mit 25 Mitarbeitern, das ein Tool zur Lebenslauf-Prüfung entwickelt und an Kunden verkauft, trägt die volle Last der Konformitätsbewertung. Das bedeutet technische Dokumentation, ein Qualitätsmanagementsystem, eine Konformitätserklärung und die CE-Kennzeichnung. Ein niederländisches Logistikunternehmen mit 40 Mitarbeitern, das dasselbe Tool lizenziert, ist ein Einsatzbetreiber mit wesentlich geringeren Verpflichtungen. Die richtige Einstufung entscheidet darüber, ob Ihr Compliance-Projekt zwei Wochen oder sechs Monate dauert.
+Die korrekte Durchführung der Konformitätsbewertung gemäß der EU-KI-Verordnung hängt von einer entscheidenden Unterscheidung ab: Sind Sie das Unternehmen, das das KI-System entwickelt und in Verkehr gebracht hat, oder das Unternehmen, das es in seinen eigenen Betriebsabläufen nutzt? Warum das wichtig ist: Ein tschechisches HR-Tech-Unternehmen mit 25 Mitarbeitern, das ein Tool zur Lebenslauf-Prüfung entwickelt und an Kunden verkauft, trägt die volle Last der Konformitätsbewertung. Das bedeutet technische Dokumentation, ein Qualitätsmanagementsystem, eine Konformitätserklärung und die CE-Kennzeichnung. Ein niederländisches Logistikunternehmen mit 40 Mitarbeitern, das dasselbe Tool lizenziert, ist ein Einsatzbetreiber mit wesentlich geringeren Verpflichtungen. Die richtige Einstufung entscheidet darüber, ob Ihr Compliance-Projekt zwei Wochen oder sechs Monate dauert.
 
 Dieser Leitfaden führt Compliance-Beauftragte, technische Teams und Betriebsleiter in wachsenden SaaS-Unternehmen und mittelständischen Softwarefirmen durch das vierstufige Konformitätsverfahren für Betreiber, den vollständigen Dokumentationsumfang, der von Anbietern verlangt wird, und die spezifischen Unterscheidungsmerkmale, die bestimmen, welcher Weg für Ihr Unternehmen gilt.
 
@@ -8,7 +8,7 @@ Dieser Leitfaden führt Compliance-Beauftragte, technische Teams und Betriebslei
 
 ## Wann eine Konformitätsbewertung erforderlich ist
 
-Eine Konformitätsbewertung ist nur für KI-Systeme mit hohem Risiko gemäß Anhang III erforderlich. Nicht jedes KI-Tool, das ein Dienstleistungsunternehmen oder ein wachsendes SaaS-Unternehmen nutzt, fällt darunter. Der EU-KI-Verordnung definiert in Anhang III acht Kategorien von Systemen mit hohem Risiko, die Bereiche wie biometrische Identifizierung, Management kritischer Infrastrukturen, Bildung und Ausbildung, Beschäftigungsentscheidungen, Zugang zu wesentlichen Diensten, Strafverfolgung, Migration und Grenzkontrolle sowie Justizverwaltung abdecken.
+Eine Konformitätsbewertung ist nur für KI-Systeme mit hohem Risiko gemäß Anhang III erforderlich. Nicht jedes KI-Tool, das ein Dienstleistungsunternehmen oder ein wachsendes SaaS-Unternehmen nutzt, fällt darunter. Die EU-KI-Verordnung definiert in Anhang III acht Kategorien von Systemen mit hohem Risiko, die Bereiche wie biometrische Identifizierung, Management kritischer Infrastrukturen, Bildung und Ausbildung, Beschäftigungsentscheidungen, Zugang zu wesentlichen Diensten, Strafverfolgung, Migration und Grenzkontrolle sowie Justizverwaltung abdecken.
 
 Wenn Ihr KI-System nicht unter eine dieser Kategorien fällt, ist keine Konformitätsbewertung erforderlich. Möglicherweise unterliegen Sie dennoch Transparenzpflichten gemäß Artikel 50 und Datenverwaltungspflichten gemäß der DSGVO, aber die vollständigen Konformitätsanforderungen von Anhang III gelten nicht.
 
@@ -56,7 +56,7 @@ Für die meisten KMU ist das relevante Verfahren der Betreiberpfad. Hier ist ein
 
 **Schritt 1: Klassifizieren Sie das System.** Vergewissern Sie sich, dass das von Ihnen eingesetzte KI-System tatsächlich unter Anhang III fällt. Prüfen Sie die spezifische Kategorie, unter die es fallen könnte, und überprüfen Sie, ob eine der Ausnahmen gemäß Artikel 6 zutrifft. Ein KI-System, das für eine eindeutig untergeordnete Funktion genutzt wird (Erstellung interner Berichte, Zusammenfassung von Besprechungsnotizen), wird wahrscheinlich nicht als risikoreich eingestuft, selbst wenn es einen regulierten Bereich berührt. Dokumentieren Sie Ihre Gründe für die Klassifizierung.
 
-**Schritt 2: Beschaffen Sie sich die technische Dokumentation und die Konformitätserklärung des Anbieters.** Bevor Sie ein System gemäß Anhang III bereitstellen, fordern Sie das technische Dokumentationspaket des Anbieters sowie dessen EU-Konformitätserklärung an. Die Konformitätserklärung ist die formelle Erklärung des Anbieters, dass das System die Anforderungen des EU-KI-Verordnunges erfüllt. Kann der Anbieter diese Dokumente nicht vorlegen, kommt er seinen eigenen Verpflichtungen als Anbieter nicht nach, und Sie sollten sein System nicht im Rahmen von Anhang III einsetzen.
+**Schritt 2: Beschaffen Sie sich die technische Dokumentation und die Konformitätserklärung des Anbieters.** Bevor Sie ein System gemäß Anhang III bereitstellen, fordern Sie das technische Dokumentationspaket des Anbieters sowie dessen EU-Konformitätserklärung an. Die Konformitätserklärung ist die formelle Erklärung des Anbieters, dass das System die Anforderungen der EU-KI-Verordnung erfüllt. Kann der Anbieter diese Dokumente nicht vorlegen, kommt er seinen eigenen Verpflichtungen als Anbieter nicht nach, und Sie sollten sein System nicht im Rahmen von Anhang III einsetzen.
 
 **Schritt 3: Setzen Sie die Maßnahmen zur menschlichen Aufsicht gemäß Artikel 14 um.** Entwerfen und dokumentieren Sie Ihren Prozess zur menschlichen Aufsicht auf der Grundlage der Gebrauchsanweisung des Anbieters. Legen Sie fest, wer in Ihrem Betriebsteam für die Aufsicht verantwortlich ist, welche Schulungen diese Person erhalten hat, wie sie in das System eingreifen oder es außer Kraft setzen kann und wie Entscheidungen, die von der KI beeinflusst wurden, überprüft und aufgezeichnet werden.
 
@@ -86,7 +86,7 @@ Als Betreiber sollten Sie alle sechs Komponenten von Ihrem Anbieter erhalten, be
 
 ## FAQ
 
-**Gilt die Konformitätsbewertung nach dem EU-KI-Verordnung auch für KI-Tools, die wir intern nutzen, und nicht nur für Produkte, die wir verkaufen?**
+**Gilt die Konformitätsbewertung nach der EU-KI-Verordnung auch für KI-Tools, die wir intern nutzen, und nicht nur für Produkte, die wir verkaufen?**
 Ja, wenn die interne Nutzung unter eine Kategorie des Anhangs III fällt. Die interne Bereitstellung eines KI-Systems mit hohem Risiko, beispielsweise die Nutzung eines KI-Tools zur Bewertung der Mitarbeiterleistung, löst Verpflichtungen für den Bereitsteller gemäß Artikel 25 aus, auch wenn Sie kein Produkt in Verkehr bringen.
 
 **Wir sind ein wachsendes SaaS-Unternehmen, das eine KI-Funktion als Teil einer umfassenderen Plattform anbietet. Sind wir ein Anbieter?**
@@ -96,14 +96,14 @@ Mit ziemlicher Sicherheit ja, was die KI-Funktionskomponente betrifft. Wenn Sie 
 Die CE-Kennzeichnung belegt, dass der Anbieter die erforderliche Konformitätsbewertung abgeschlossen hat. Als Betreiber können Sie darauf verweisen, um nachzuweisen, dass das von Ihnen eingesetzte System bewertet wurde. Sie deckt jedoch nicht Ihre Verpflichtungen als Betreiber ab. Die Umsetzung der menschlichen Aufsicht gemäß Artikel 14 und Ihre Dokumentation des operativen Einsatzes bleiben in Ihrer Verantwortung.
 
 **Was passiert, wenn wir ein von uns eingesetztes risikoreiches KI-System eines Drittanbieters modifizieren?**
-Eine wesentliche Änderung an einem risikoreichen KI-System kann dazu führen, dass die Organisation, die die Änderung vornimmt, als Anbieter dieser modifizierten Version eingestuft wird. Der EU-KI-Verordnung definiert eine wesentliche Änderung als Änderungen, die den Verwendungszweck des Systems, seine Leistungskennzahlen oder sein Risikoprofil beeinflussen. Wenn Ihr technisches Team Änderungen dieses Ausmaßes an einem lizenzierten System vornimmt, holen Sie rechtlichen Rat ein, bevor Sie die modifizierte Version einsetzen.
+Eine wesentliche Änderung an einem risikoreichen KI-System kann dazu führen, dass die Organisation, die die Änderung vornimmt, als Anbieter dieser modifizierten Version eingestuft wird. Die EU-KI-Verordnung definiert eine wesentliche Änderung als Änderungen, die den Verwendungszweck des Systems, seine Leistungskennzahlen oder sein Risikoprofil beeinflussen. Wenn Ihr technisches Team Änderungen dieses Ausmaßes an einem lizenzierten System vornimmt, holen Sie rechtlichen Rat ein, bevor Sie die modifizierte Version einsetzen.
 
 ---
 
 ## Weiterführende Literatur
 
 - [EU-KI-Verordnung: Hochrisikosysteme – Was EU-KMU prüfen müssen](https://radar.firstaimovers.com/eu-ai-act-high-risk-systems-assessment-european-smes-2026)
-- [Allgemeine KI-Systeme nach dem EU-KI-Verordnung: Checkliste zur Einhaltung der Vorschriften im August 2026](https://radar.firstaimovers.com/eu-ai-act-gp-systems-august-2026-compliance-checklist)
+- [Allgemeine KI-Systeme nach der EU-KI-Verordnung: Checkliste zur Einhaltung der Vorschriften im August 2026](https://radar.firstaimovers.com/eu-ai-act-gp-systems-august-2026-compliance-checklist)
 - [KI-Governance-Rahmenwerk für europäische KMU](https://radar.firstaimovers.com/ai-governance-framework-european-sme-2026)
 
 Wenn Sie sich zum ersten Mal mit der Klassifizierung nach Anhang III und der Konformitätsplanung befassen, bietet die [KI-Bereitschaftsbewertung](https://radar.firstaimovers.com/page/ai-readiness-assessment) eine strukturierte Grundlage, bevor Sie einen Rechtsbeistand hinzuziehen oder mit der Dokumentation beginnen.
