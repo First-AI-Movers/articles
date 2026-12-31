@@ -22,6 +22,72 @@ export interface Theme {
 }
 
 export const THEMES: Theme[] = [
+  // Narrow subjects first: the first article of an earlier theme is shown first.
+  {
+    name: "translating company texts",
+    words: [/\b(?:translat\w+|multilingual)\b/i, /^(?!.*\b(?:jira|tickets?)\b)/i],
+    articles: ["ai-translation-tools-multilingual-european-smes-2026"],
+  },
+  {
+    name: "translating company texts, no tool named",
+    words: [
+      /\btranslat(?:e|es|ed|ing|ions?)\b/i,
+      /\b(?:web ?sites?|web ?shop|manuals?|brochures?|menus?|catalogues?|contracts?|offers?|quotes?|e-?mails?|product \w+|descriptions?|customers?|clients?|guests?|suppliers?|company|business|marketing)\b/i,
+      /^(?!.*\b(?:certified|sworn|birth|marriage|divorce|passport|visa|court|songs?|poems?|tattoos?|lyrics|degree|diploma)\b)/i,
+    ],
+    articles: ["ai-translation-tools-multilingual-european-smes-2026"],
+    clear: true,
+  },
+  {
+    name: "in-house legal work",
+    words: [/\b(?:in.house (?:counsel|lawyers?|legal)|general counsel|legal (?:team|department|operations)|review(?:ing)? (?:\w+ ){0,3}(?:contracts?|ndas?|agreements?)|(?:contracts?|ndas?) review)\b/i],
+    articles: ["ai-tools-for-legal-operations-european-smes-2026", "ai-governance-legal-smes-eu-ai-act-2026"],
+  },
+  {
+    name: "law firms and confidential files",
+    words: [/\b(?:privileged?|law (?:firms?|office|practice)|lawyers?|solicitors?|attorneys?|barristers?|notar(?:y|ies)|paralegals?|(?:bar association|bar council)|professional secrecy|legal (?:work|research|files?|documents?|advice))\b/i],
+    articles: [
+      "ai-governance-legal-smes-eu-ai-act-2026",
+      "shadow-ai-legal-governance-european-smes-2026",
+      "ai-tools-for-legal-operations-european-smes-2026",
+    ],
+  },
+  {
+    name: "text from scans, photos and handwriting",
+    words: [
+      /\b(?:ocr|scan(?:s|ned|ning)?|hand.?writ\w+|digiti[sz]\w+|(?:photos?|pictures?|photographs?) of|photographed|paper (?:files?|forms?|documents?|records?|archives?|notes?))\b/i,
+      /^(?!.*\b(?:invoices?|receipts?|vulnerabilit\w+|security|malware|virus|code|qr|repos?|medical|brain|mri|x.?rays?)\b)/i,
+    ],
+    articles: ["open-source-ocr-dots-ocr-multilingual-automation", "ai-tools-finance-accounting-european-smes-2026"],
+  },
+  {
+    name: "text from scans, no tool named",
+    words: [
+      /\b(?:ocr|scan(?:s|ned|ning)?|hand.?written|(?:photos?|pictures?|photographs?) of|photographed)\b/i,
+      /\b(?:text|data|excel|spreadsheets?|searchable|computer|system|database|digital|ocr)\b/i,
+      /\b(?:read|get(?:ting)?|extract\w*|turn(?:ing)?|convert\w*|pull(?:ing)?|typ(?:e|ing)|cop(?:y|ying)|mak(?:e|ing)|put(?:ting)?|recogni[sz]\w+|ocr)\b/i,
+      /^(?!.*\b(?:invoices?|receipts?|vulnerabilit\w+|security|malware|virus|code|qr|medical|brain|mri|ct|x.?rays?|hospital|doctor|passport|airport)\b)/i,
+    ],
+    articles: ["open-source-ocr-dots-ocr-multilingual-automation", "ai-tools-finance-accounting-european-smes-2026"],
+    clear: true,
+  },
+  {
+    name: "a machine that answers the phone",
+    words: [
+      /\b(?:(?:answer\w*|pick(?:s|ing)? up|handl(?:e|es|ing)) (?:\w+ ){0,3}(?:phones?|telephones?|calls?)|(?:take|takes|taking) (?:(?:our|my|the|incoming|phone|customer) ){0,3}calls?|phone (?:calls?|lines?|agents?|bots?|assistants?|system)|voice (?:ai|agents?|bots?|assistants?)|missed calls?|voicemail|by phone|phone answering|call cent(?:re|er)s?|(?:ai|virtual|digital) receptionists?)\b/i,
+      /^(?!.*\b(?:scam\w*|fake|fraud\w*|notes?|transcri\w+|summar\w+|minutes)\b)/i,
+    ],
+    articles: ["ai-tools-customer-service-helpdesk-european-smes-2026", "lindy-ai-agents-automation-guide-2026"],
+  },
+  {
+    name: "a machine that answers the phone, no tool named",
+    words: [
+      /\b(?:it|robots?|bots?|computers?|machines?|software|system|something|automatic\w*|automated?|virtual|voice (?:agents?|bots?|assistants?))\b(?: \w+){0,4} (?:answer\w*|pick(?:s|ing)? up|handl(?:e|es|ing)|take|takes) (?:(?:our|my|the|incoming|phone|telephone|customer|all) ){0,3}(?:phones?|telephones?|calls?)\b/i,
+      /^(?!.*\b(?:scam\w*|fake|fraud\w*|voicemail|iphone|android|samsung)\b)/i,
+    ],
+    articles: ["ai-tools-customer-service-helpdesk-european-smes-2026", "lindy-ai-agents-automation-guide-2026"],
+    clear: true,
+  },
   {
     name: "customer data in AI tools",
     words: [
@@ -183,7 +249,11 @@ export const THEMES: Theme[] = [
   {
     name: "typing invoices by hand",
     words: [/\b(?:invoices?|receipts?)\b/i, /\b(?:by hand|typ(?:e|ing)|automat\w+|scan\w*|read)\b/i],
-    articles: ["ai-tools-finance-accounting-european-smes-2026", "ai-use-cases-pay-for-themselves-90-days-european-smes-2026"],
+    articles: [
+      "ai-tools-finance-accounting-european-smes-2026",
+      "open-source-ocr-dots-ocr-multilingual-automation",
+      "ai-use-cases-pay-for-themselves-90-days-european-smes-2026",
+    ],
     clear: true,
   },
   {
