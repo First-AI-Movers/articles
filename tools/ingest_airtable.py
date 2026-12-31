@@ -7,7 +7,6 @@ schema, and writes new article folders (article.md + metadata.json).
 Environment variables:
     AIRTABLE_PAT          — Personal Access Token (required)
     AIRTABLE_BASE_ID      — Base ID (required; any base but OWN_BASE_ID is refused)
-    AIRTABLE_TABLE_NAME   — Table name or ID (required)
     AIRTABLE_VIEW_NAME    — Optional view name or ID
 
 Usage:
@@ -194,31 +193,9 @@ def _load_schema():
         return json.load(f)
 
 
-#: The archive's own article base and table (docs/AUTONOMOUS_AIRTABLE_PUBLISHING_PLAN.md).
+#: The archive's own article base and table; every read goes to this table by its number (docs/AUTONOMOUS_AIRTABLE_PUBLISHING_PLAN.md).
 OWN_BASE_ID = "apphbuWvlyV6KM4Hr"
 OWN_TABLE_ID = "tbluKwm5UcUhRmyNq"
-
-
-def _own_source_line(base_id, table_name):
-    """Say whether the settings name our own base and table, without repeating a value."""
-    word = {True: "same", False: "not the same"}
-    return (f"[source] own base: {word[base_id == OWN_BASE_ID]}; "
-            f"own table by its number: {word[table_name == OWN_TABLE_ID]}")
-
-
-def _names_own_table(pat, base_id, table_name):
-    """Whether the setting is the name of our own table: a record read by the setting is also in the table by its number.
-
-    Airtable's list call looks in the named table only. An empty table answers no.
-    """
-    def first(table, **extra):
-        resp = requests.get(f"{AIRTABLE_API_URL}/{base_id}/{table}?{urlencode({'maxRecords': 1, **extra})}",
-                            headers={"Authorization": f"Bearer {pat}"}, timeout=60)
-        resp.raise_for_status()
-        return next((r["id"] for r in resp.json().get("records", [])), None)
-
-    record = first(table_name)
-    return record is not None and first(OWN_TABLE_ID, filterByFormula=f"RECORD_ID()='{record}'") == record
 
 
 def _env_required(name):
@@ -811,23 +788,15 @@ def main(argv=None):
 
     pat = _env_required("AIRTABLE_PAT")
     base_id = own_base_id()
-    table_name = _env_required("AIRTABLE_TABLE_NAME")
     view_name = os.environ.get("AIRTABLE_VIEW_NAME", "").strip() or None
 
     counters = {"seen": 0, "created": 0, "skipped": 0, "invalid": 0}
     gate = eligibility_gate()
     verifier = build_receipt_verifier() if gate == GATE_RECEIPT else None
     print(f"[gate] archive eligibility gate: {gate}")
-    print(_own_source_line(base_id, table_name))
 
     try:
-        if table_name != OWN_TABLE_ID:
-            own = _names_own_table(pat, base_id, table_name)
-            print(f"[source] setting is the name of our own table: {'yes' if own else 'no'}", flush=True)
-            if not own:
-                raise SystemExit("AIRTABLE_TABLE_NAME is not the archive's own article table; nothing was imported")
-
-        recent = _fetch_records(pat, base_id, table_name, view_name,
+        recent = _fetch_records(pat, base_id, OWN_TABLE_ID, view_name,
                                 args.since_hours, args.record_id, args.limit)
         cap_reached = _ingest_from(
             recent, schema, dry_run=dry_run,
@@ -854,7 +823,7 @@ def main(argv=None):
             scope = args.backfill_scan_limit if args.backfill_scan_limit else "full view"
             print(f"[backfill] recent window created {counters['created']}; "
                   f"topping up oldest backlog (up to {remaining} more, scan: {scope})")
-            oldest = _fetch_records(pat, base_id, table_name, view_name,
+            oldest = _fetch_records(pat, base_id, OWN_TABLE_ID, view_name,
                                     since_hours=None, record_id=None,
                                     limit=args.backfill_scan_limit,
                                     sort_direction="asc")

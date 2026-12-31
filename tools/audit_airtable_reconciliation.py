@@ -23,7 +23,7 @@ emitted. Missing record ids (already public) are printed only under
 `--emit-missing-ids`.
 
 Environment (same as ingest_airtable):
-    AIRTABLE_PAT, AIRTABLE_BASE_ID, AIRTABLE_TABLE_NAME, AIRTABLE_VIEW_NAME
+    AIRTABLE_PAT, AIRTABLE_BASE_ID, AIRTABLE_VIEW_NAME
     AIRTABLE_BASE_ID must name the archive's own base; any other is refused.
 
 Usage:
@@ -225,13 +225,12 @@ def main(argv=None):
     schema = ing._load_schema()
     pat = ing._env_required("AIRTABLE_PAT")
     base_id = ing.own_base_id()
-    table_name = ing._env_required("AIRTABLE_TABLE_NAME")
     view_name = os.environ.get("AIRTABLE_VIEW_NAME", "").strip() or None
 
     try:
         records = list(
             ing._fetch_records(
-                pat, base_id, table_name, view_name,
+                pat, base_id, ing.OWN_TABLE_ID, view_name,
                 since_hours=args.since_hours, record_id=None, limit=None,
             )
         )

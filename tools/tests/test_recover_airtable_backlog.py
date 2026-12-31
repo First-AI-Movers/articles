@@ -269,11 +269,11 @@ class TestReceiptGateRecovery:
 class TestOwnBaseOnly:
     @pytest.fixture
     def reads(self, mod, monkeypatch):
-        """Every base the tool would read; nothing goes to the network."""
+        """Every (base, table) the tool would read; nothing goes to the network."""
         seen = []
         monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
-        monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
-        monkeypatch.setattr(mod.ing, "_fetch_records", lambda pat, base, *a, **k: seen.append(base) or [])
+        monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Other table")  # no longer read
+        monkeypatch.setattr(mod.ing, "_fetch_records", lambda pat, base, table, *a, **k: seen.append((base, table)) or [])
         return seen
 
     def test_another_base_is_refused_before_anything_is_read(self, mod, monkeypatch, reads):
@@ -284,7 +284,7 @@ class TestOwnBaseOnly:
         assert "app_another_base" not in str(stop.value)
         assert reads == []
 
-    def test_the_own_base_is_read(self, mod, monkeypatch, reads):
+    def test_the_own_table_is_read_by_its_number(self, mod, monkeypatch, reads):
         monkeypatch.setenv("AIRTABLE_BASE_ID", mod.ing.OWN_BASE_ID)
         assert mod.main([]) == 0
-        assert reads == [mod.ing.OWN_BASE_ID]
+        assert reads == [(mod.ing.OWN_BASE_ID, mod.ing.OWN_TABLE_ID)]

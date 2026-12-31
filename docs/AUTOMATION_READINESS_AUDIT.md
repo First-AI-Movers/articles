@@ -52,7 +52,7 @@ Everything else is either `ready`, `ready but gated` (awaiting credentials/owner
 | **Build & deploy** | `.github/workflows/build-and-deploy.yml`, `tools/rebuild_local.py` | ready | `INDEXNOW_API_KEY_ARTICLES_FAIM` | Push to `main` (filtered paths) + manual | **Medium** | Fix generated-artifact drift (see Section 4) | Pages deploys; site builds |
 | **IndexNow** | `tools/submit_indexnow.py` (called from build-and-deploy) | ready but gated | `INDEXNOW_API_KEY_ARTICLES_FAIM` | After every Pages deploy | Low | Owner approves live switch (remove `--dry-run`) | Dry-run returns 80 URLs |
 | **External ingestion** | `.github/workflows/ingest-article.yml`, `tools/ingest_article.py` | ready | `ARTICLE_INGESTION_PR_TOKEN` (optional) | `repository_dispatch` + manual | Low | Sender token not yet configured; documented in `EXTERNAL_PUBLISHING.md` | Fixture payload tested in CI |
-| **Airtable cron** | `.github/workflows/ingest-airtable.yml`, `tools/ingest_airtable.py` | ready but gated | `AIRTABLE_PAT`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE_NAME`, `AIRTABLE_VIEW_NAME` (optional) | Daily cron + manual | Medium | Controlled write test before enabling `INGEST_DRY_RUN=0` | Dry-run clean (67/67 records) |
+| **Airtable cron** | `.github/workflows/ingest-airtable.yml`, `tools/ingest_airtable.py` | ready but gated | `AIRTABLE_PAT`, `AIRTABLE_BASE_ID`, `AIRTABLE_VIEW_NAME` (optional) | Daily cron + manual | Medium | Controlled write test before enabling `INGEST_DRY_RUN=0` | Dry-run clean (67/67 records) |
 | **Airtable dispatch** | `.github/workflows/ingest-airtable-dispatch.yml` | ready but gated | Same as Airtable cron | `repository_dispatch` + manual | Medium | Same controlled write test as cron | Record ID validation works |
 | **Embeddings** | `.github/workflows/build-embeddings.yml`, `tools/build_embeddings.py` | ready | None | Weekly cron + manual | Low | None | CI green; opens PR if parquet changes |
 | **MCP server** | `.github/workflows/mcp-server.yml`, `mcp-server/` | ready but gated | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | PR (filtered paths) + push + manual | Low | Owner adds both secrets to the `mcp-deploy` environment | Type check, tests, build green |
@@ -177,7 +177,6 @@ Everything else is either `ready`, `ready but gated` (awaiting credentials/owner
 | `INDEXNOW_API_KEY_ARTICLES_FAIM` | `build-and-deploy.yml`, `ingest-airtable.yml`, `ingest-airtable-dispatch.yml`, `ingest-article.yml` | ✅ Configured | `docs/OPERATIONS.md` |
 | `AIRTABLE_PAT` | `ingest-airtable.yml`, `ingest-airtable-dispatch.yml` | ✅ Configured | `docs/OPERATIONS.md` |
 | `AIRTABLE_BASE_ID` | `ingest-airtable.yml`, `ingest-airtable-dispatch.yml` | ✅ Configured | `docs/OPERATIONS.md` |
-| `AIRTABLE_TABLE_NAME` | `ingest-airtable.yml`, `ingest-airtable-dispatch.yml` | ✅ Configured | `docs/OPERATIONS.md` |
 | `AIRTABLE_VIEW_NAME` | `ingest-airtable.yml`, `ingest-airtable-dispatch.yml` | Optional | `docs/OPERATIONS.md` |
 | `ARTICLE_INGESTION_PR_TOKEN` | `ingest-article.yml`, `ingest-airtable-dispatch.yml` | Optional | `docs/OPERATIONS.md`, `EXTERNAL_PUBLISHING.md` |
 | `CLOUDFLARE_API_TOKEN` | `mcp-server.yml` | ❌ Not configured | `docs/MCP_SERVER.md` |

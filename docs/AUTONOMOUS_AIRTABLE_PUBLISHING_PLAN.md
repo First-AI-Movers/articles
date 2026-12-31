@@ -63,7 +63,7 @@ sync the operator-local secret-manager project/config into GitHub repository sec
 |---|---|---|
 | `AIRTABLE_PAT` | _secret_ | Personal Access Token; read-only scope to base `apphbuWvlyV6KM4Hr` |
 | `AIRTABLE_BASE_ID` | `apphbuWvlyV6KM4Hr` | Pubs base |
-| `AIRTABLE_TABLE_NAME` | `tbluKwm5UcUhRmyNq` | Use the table ID rather than the name `beehiiv` for rename resilience |
+| (no setting) | `tbluKwm5UcUhRmyNq` | The table's number stands in the code: `OWN_TABLE_ID` in `tools/ingest_airtable.py` |
 | `AIRTABLE_VIEW_NAME` | _unset_ | View not required; cron's `--since-hours 72` plus folder dedupe is the gate |
 | `INDEXNOW_API_KEY_ARTICLES_FAIM` | _existing_ | Used by `tools/submit_indexnow.py` and `rebuild_local.py` |
 | `DEEPL_API_KEY` | _existing_ | Translation pipeline |
