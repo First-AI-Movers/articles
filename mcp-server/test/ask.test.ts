@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
-import { handleAsk, plainPassageText, supportingResults } from "../src/ask.js";
+import { THEMES } from "../src/themes.js";
+import { handleAsk, plainPassageText, supportingArticles } from "../src/ask.js";
 import { archive } from "../src/archive.js";
 
 describe("handleAsk", () => {
@@ -365,18 +366,47 @@ describe("Ask recall and precision against the real archive (#508)", () => {
     expect(body.citations.length).toBeLessThanOrEqual(3);
   });
 
-  it("a two-term question needs both terms, not one", () => {
-    const result = {
-      title: "Building Apps at Lightning Speed",
-      slug: "not-in-archive",
-      local_url: "/x/",
-      canonical_url: "https://example.com/x",
-      published_date: "2026-01-01",
-      topics: [],
-      excerpt: "Ship faster with speed.",
-      score: 5,
-    } as any;
-    expect(supportingResults("What is the speed of light?", [result])).toEqual([]);
-    expect(supportingResults("What is the speed of light?", [{ ...result, excerpt: "speed of light" }]).length).toBe(1);
+  it("a question outside the archive's subject is not answered on one shared word", () => {
+    expect(supportingArticles("What is the speed of light?")).toEqual([]);
+  });
+
+  const EVERYDAY: Array<[string, string]> = [
+    ["How can a small company govern the use of AI?", "ai-governance-framework-european-sme-2026"],
+    ["can I put customer details into ChatGPT", "ai-use-policy-template-european-employees-2026"],
+    ["My staff are already using free AI tools on their own phones. Should I be worried?", "shadow-ai-detection-governance-european-smes-2026"],
+    ["what are the new EU rules on ai and do they apply to a firm our size", "eu-ai-act-august-2026-what-european-smes-must-do-now"],
+    ["We're only eight people. Where do we even start with AI?", "first-90-days-ai-adoption-checklist-european-smes-2026"],
+    ["how do I stop typing invoices in by hand", "ai-tools-finance-accounting-european-smes-2026"],
+    ["Do I need to tell people when they're chatting with a robot on our website?", "ai-tools-customer-service-helpdesk-european-smes-2026"],
+    ["what does it cost per month for a company of 40 people", "ai-vendor-tco-hidden-costs-european-smes-2026"],
+    ["can I use AI to sort job applications or is that risky", "ai-tools-for-hr-european-smes-2026"],
+  ];
+  for (const [q, slug] of EVERYDAY) {
+    it(`everyday words find the right article: ${q}`, () => {
+      expect(supportingArticles(q).slice(0, 3).map(({ article }) => article.slug)).toContain(slug);
+    });
+  }
+
+  const ELSEWHERE = [
+    "how much does it cost to renew a passport",
+    "how to train for a 5k as a beginner",
+    "How many days of paid holiday do I have to give a part-time worker?",
+    "My landlord wants to raise the rent on our shop. How can I negotiate it down?",
+    "fake voice phone call scam how to protect my business",
+  ];
+  for (const q of ELSEWHERE) {
+    it(`says "not found" when the archive has nothing: ${q}`, () => {
+      expect(supportingArticles(q)).toEqual([]);
+    });
+  }
+
+  it("a named product comes before the general articles", () => {
+    const [first] = supportingArticles("What does Claude Code cost for a team?");
+    expect(first.article.title).toContain("Claude Code");
+  });
+
+  it("every article of a theme is in the archive", () => {
+    const slugs = new Set(archive.articles.map((a) => a.slug));
+    expect(THEMES.flatMap((t) => t.articles).filter((s) => !slugs.has(s))).toEqual([]);
   });
 });

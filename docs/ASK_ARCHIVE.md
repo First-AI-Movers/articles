@@ -61,7 +61,12 @@ Every answer must cite source articles. The response includes:
 - `passage` — quoted summary passage (up to 400 characters, plus a truncation marker)
 - `score` — retrieval relevance score
 
-Search runs on the question's content terms (common words such as "what" and "how" removed), and up to 10 candidates are checked before the citation limit applies. A result must match at least half the question's content terms, and at least two of them when the question has two or more, as whole words in its title, topics, summary or excerpt. If none qualifies, the response abstains and suggests topic hubs. This overlap rule is a relevance heuristic, not proof that an article answers every premise of the question. Material claims still need passage checks.
+Articles are found in two ways, and neither uses a model:
+
+1. **Everyday themes** (`mcp-server/src/themes.ts`). People ask "can I put customer details into ChatGPT", not "AI acceptable use policy". Each theme names the words people use and up to three articles chosen by hand from their opening, section headings and correction notes. Withdrawn articles, and articles whose note says not to rely on them, are not listed. When an article is withdrawn, take its slug out of the theme list; a test fails if a listed article leaves the archive.
+2. **Words** (`mcp-server/src/words.ts`). The question and each article are reduced to the same concepts ("staff" and "team" are one). A result must hold at least half of the question's concepts, weighted by how rare each is in the archive; three quarters when the question names neither AI nor a tool, and 70 percent beside a theme. When the question has two or more concepts, at least two must be in the title or topics.
+
+If nothing qualifies, the response abstains and suggests topic hubs. That is the right answer for a theme the archive does not cover. `score` orders the results of one way only: themes score by their place in the list, words by weight. Both ways are relevance heuristics, not proof that an article answers every premise of the question. Material claims still need passage checks.
 
 ## Request / response format
 

@@ -1,6 +1,7 @@
 import { archive } from "./archive.js";
-import { searchArticles } from "./search.js";
-import type { SearchResult } from "./search.js";
+import type { ArticleRecord } from "./archive.js";
+import { themesOf } from "./themes.js";
+import { concepts, isInField, isSubject } from "./words.js";
 
 export interface AskRequest {
   question: string;
@@ -40,34 +41,34 @@ const MAX_QUESTION_LEN = 500;
 const MIN_QUESTION_LEN = 3;
 const DEFAULT_LIMIT = 5;
 const MAX_LIMIT = 8;
-const MAX_SEARCH_QUERY_LEN = 200;
 const MAX_EXCERPT_CHARS = 800;
 const MAX_PASSAGE_CHARS = 400;
 const MAX_CONTEXT_ARTICLES = 5;
-/** A result supports the question when at least this share of the question's
- * content terms appear as whole words in its title, topics or summary. */
-const MIN_TERM_COVERAGE = 0.5;
-/** A question with two or more content terms needs at least two of them in an
- *  article. At half coverage alone, a two-term question was "supported" by one
- *  stray word ("speed" in "Lightning Speed" answered "What is the speed of light?"). */
-const MIN_TERM_HITS = 2;
-/** Candidates checked for support. This is search's own maximum, so the citation
- *  limit applies after the support rule, not before it (#508 recall). */
-const SEARCH_POOL = 10;
+/** An article supports the question when it holds at least this share of the question's
+ *  concepts, each weighted by how rare it is in the archive. A word no article uses
+ *  ("sourdough") weighs most, so an off-topic question cannot pass on its common words. */
+const MIN_COVERAGE = 0.5;
+/** A question without AI or one of the archive's tools in it is often about something else. */
+const MIN_COVERAGE_OFF_FIELD = 0.75;
+/** Beside the articles of an everyday theme, only a close match is worth a place. */
+const MIN_COVERAGE_BESIDE_THEME = 0.7;
+/** At most this many articles from everyday themes. */
+const MAX_THEME_ARTICLES = 4;
+/** A question that names one of these is about it: articles with the name in their title come first. */
+const PRODUCT =
+  /\b(?:claude code|claude cowork|copilot studio|copilot|codex|cursor|n8n|zapier|make\.com|lindy|perplexity|gemini|mistral|deepseek|grok|lovable|power automate|notebooklm)\b/i;
+/** Sources scoring below this share of the best one are left out. */
+const MIN_SHARE_OF_BEST = 0.5;
+/** A question with two or more concepts needs at least two of them in an article. */
+const MIN_HITS = 2;
+/** Nearly every article is for small companies, so that word says nothing about support. */
+const CONTEXT_CONCEPT = "sme";
+const TITLE_WEIGHT = 3;
+const TOPIC_WEIGHT = 2;
 
 export const ABSTAIN_ANSWER =
   "Not found in the archive. No article supports an answer to that question. " +
   "Try rephrasing it, or browse the topic hubs at /topics/.";
-
-const STOPWORDS = new Set(
-  (
-    "the and for are but not you your with what when where which who whom why how " +
-    "does did doing done can could should would will shall may might must about into " +
-    "from that this these those than then there their them they have has had was were " +
-    "been being its our ours out over under very just also any all some such only own " +
-    "same too more most other like get got make made use used using tell know want need"
-  ).split(" ")
-);
 
 function validateBody(body: unknown): { ok: false; error: string } | { ok: true; data: AskRequest } {
   if (typeof body !== "object" || body === null) {
@@ -98,36 +99,93 @@ function validateBody(body: unknown): { ok: false; error: string } | { ok: true;
   return { ok: true, data: { question, limit } };
 }
 
-/** Content terms of a question: lowercase words longer than two characters
- * that are not stopwords. */
-export function contentTerms(question: string): string[] {
-  const words = question.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-  return Array.from(new Set(words.filter((w) => w.length > 2 && !STOPWORDS.has(w))));
+interface IndexedArticle {
+  article: ArticleRecord;
+  title: Set<string>;
+  topics: Set<string>;
+  all: Set<string>;
 }
 
-function wordSet(text: string): Set<string> {
-  return new Set(text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []);
+function indexArticle(article: ArticleRecord): IndexedArticle {
+  const title = concepts(article.title);
+  const topics = concepts(article.topics.join(" . "));
+  const text = concepts(`${article.summary} . ${article.excerpt}`);
+  return { article, title, topics, all: new Set([...title, ...topics, ...text]) };
+}
+
+// Built once when the Worker starts, as the topic list is.
+const INDEX = archive.articles.map(indexArticle);
+const ARTICLES_WITH = new Map<string, number>();
+for (const { all } of INDEX) {
+  for (const c of all) ARTICLES_WITH.set(c, (ARTICLES_WITH.get(c) ?? 0) + 1);
+}
+
+function rarity(concept: string): number {
+  return Math.log((INDEX.length + 1) / ((ARTICLES_WITH.get(concept) ?? 0) + 0.5));
+}
+
+interface Match {
+  article: ArticleRecord;
+  score: number;
+}
+
+/** Articles that hold enough of the question's words, best first. */
+function wordMatches(question: string, index: IndexedArticle[], minCoverage: number): Match[] {
+  const asked = [...concepts(question)].filter((c) => c !== CONTEXT_CONCEPT);
+  if (asked.length === 0) return [];
+  // Without AI or a tool's name, and only with words like "train" and "start", it is about anything.
+  if (!isInField(question) && !asked.some(isSubject)) return [];
+  const weights = new Map(asked.map((c) => [c, rarity(c)]));
+  const total = asked.reduce((sum, c) => sum + weights.get(c)!, 0);
+
+  const found: Match[] = [];
+  for (const { article, title, topics, all } of index) {
+    const hits = asked.filter((c) => all.has(c));
+    if (hits.length < Math.min(asked.length, MIN_HITS)) continue;
+    if (hits.reduce((sum, c) => sum + weights.get(c)!, 0) / total < minCoverage) continue;
+    // An article that only mentions the words in passing is not about them.
+    const about = hits.filter((c) => title.has(c) || topics.has(c)).length;
+    if (about < Math.min(asked.length, MIN_HITS)) continue;
+    const score = hits.reduce(
+      (sum, c) =>
+        sum + weights.get(c)! * (1 + (title.has(c) ? TITLE_WEIGHT : 0) + (topics.has(c) ? TOPIC_WEIGHT : 0)),
+      0
+    );
+    found.push({ article, score: Math.round(score * 100) / 100 });
+  }
+  found.sort((a, b) => b.score - a.score);
+  return found.filter(({ score }) => score >= found[0].score * MIN_SHARE_OF_BEST);
+}
+
+/** One article of each theme in turn, so that a question with two themes gets both. */
+function themeArticles(question: string, index: IndexedArticle[]): Match[] {
+  const lists = themesOf(question, isInField(question)).map((t) => t.articles);
+  const slugs = new Set<string>();
+  for (let place = 0; place < Math.max(0, ...lists.map((l) => l.length)); place++) {
+    for (const list of lists) if (list[place]) slugs.add(list[place]);
+  }
+  const bySlug = new Map(index.map(({ article }) => [article.slug, article]));
+  return [...slugs]
+    .flatMap((slug) => bySlug.get(slug) ?? [])
+    .slice(0, MAX_THEME_ARTICLES)
+    .map((article, place) => ({ article, score: MAX_THEME_ARTICLES - place }));
 }
 
 /**
- * Abstain rule. Search scores alone cannot separate support from noise: the
- * lexical scorer matches substrings ("car" in "care", "the" everywhere), and
- * semantic cosine scores are always positive. So a result counts only when at
- * least half of the question's content terms appear as whole words in that
- * article's own title, topics or summary. No supporting result means abstain.
+ * The articles that support the question, best first. Empty means abstain. An everyday
+ * question gets the articles chosen by hand for its theme (themes.ts); any other question
+ * gets the articles that hold enough of its words in title, topics, summary or opening text.
  */
-export function supportingResults(question: string, results: SearchResult[]): SearchResult[] {
-  const terms = contentTerms(question);
-  if (terms.length === 0) return [];
-  return results.filter((r) => {
-    if (r.score <= 0) return false;
-    const record = archive.articles.find((a) => a.slug === r.slug);
-    const words = wordSet(
-      [r.title, r.topics.join(" "), record?.summary ?? "", r.excerpt].join(" ")
-    );
-    const hits = terms.filter((t) => words.has(t)).length;
-    return hits >= Math.min(terms.length, MIN_TERM_HITS) && hits / terms.length >= MIN_TERM_COVERAGE;
-  });
+export function supportingArticles(question: string, index: IndexedArticle[] = INDEX): Match[] {
+  const themed = themeArticles(question, index);
+  const enough = isInField(question) ? MIN_COVERAGE : MIN_COVERAGE_OFF_FIELD;
+  const matches = wordMatches(question, index, themed.length > 0 ? MIN_COVERAGE_BESIDE_THEME : enough);
+  const product = PRODUCT.exec(question)?.[0].toLowerCase();
+  const isNamed = ({ article }: Match) => product !== undefined && article.title.toLowerCase().includes(product);
+  const seen = new Set<string>();
+  return [...matches.filter(isNamed), ...themed, ...matches.filter((m) => !isNamed(m))].filter(
+    ({ article }) => !seen.has(article.slug) && seen.add(article.slug)
+  );
 }
 
 /**
@@ -147,22 +205,21 @@ export function plainPassageText(text: string): string {
     .trim();
 }
 
-function passageFor(r: SearchResult): string {
-  const record = archive.articles.find((a) => a.slug === r.slug);
-  const text = plainPassageText(record?.summary || r.excerpt || "");
+function passageFor(article: ArticleRecord): string {
+  const text = plainPassageText(article.summary || article.excerpt || "");
   if (text.length <= MAX_PASSAGE_CHARS) return text;
   return text.slice(0, MAX_PASSAGE_CHARS).replace(/\s+\S*$/, "") + "…";
 }
 
-function toCitations(results: SearchResult[]): Citation[] {
-  return results.map((r) => ({
-    title: r.title,
-    slug: r.slug,
-    local_url: r.local_url,
-    canonical_url: r.canonical_url,
-    published_date: r.published_date,
-    passage: passageFor(r),
-    score: r.score,
+function toCitations(results: ReturnType<typeof supportingArticles>): Citation[] {
+  return results.map(({ article, score }) => ({
+    title: article.title,
+    slug: article.slug,
+    local_url: article.local_url,
+    canonical_url: article.canonical_url,
+    published_date: article.published_date,
+    passage: passageFor(article),
+    score,
   }));
 }
 
@@ -268,19 +325,7 @@ export async function handleAsk(
   const { question, limit } = validated.data;
 
   try {
-    // Search on the question's content terms, not its raw text. The lexical
-    // scorer rewards filler: for "What is RAG?" every top result matched only
-    // "what", so no RAG article was ever a candidate and the answer abstained.
-    // The support rule below is unchanged in strictness; it only sees better
-    // candidates, from a wider pool, before the citation limit is applied.
-    const searchQuery = contentTerms(question).join(" ") || question;
-    const results = await searchArticles(
-      searchQuery.slice(0, MAX_SEARCH_QUERY_LEN),
-      SEARCH_POOL,
-      undefined,
-      env
-    );
-    const citations = toCitations(supportingResults(question, results).slice(0, limit));
+    const citations = toCitations(supportingArticles(question).slice(0, limit));
 
     const { answer, mode } = await generateAnswer(question, citations, env);
 
