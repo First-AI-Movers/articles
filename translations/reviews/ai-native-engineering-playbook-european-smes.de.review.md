@@ -4,7 +4,7 @@
 - **Language:** de
 - **Target language name:** German
 - **Original title:** The AI-Native Engineering Playbook for European SMEs
-- **Translated title:** Das Leitfaden für KI-native Entwicklung für europäische KMU
+- **Translated title:** Der Leitfaden für KI-native Entwicklung für europäische KMU
 - **Source URL:** https://radar.firstaimovers.com/ai-native-engineering-playbook-european-smes
 - **Canonical URL:** https://articles.firstaimovers.com/de/articles/ai-native-engineering-playbook-european-smes/
 - **Model:** deepl
@@ -26,13 +26,13 @@
 
 ## Translated body
 
-# Das Leitfaden für KI-native Entwicklung für europäische KMU
+# Der Leitfaden für KI-native Entwicklung für europäische KMU
 
 ## Wie man KI einführt, ohne dass es zu einer Flut von Tools, einer Abkehr von Richtlinien oder Compliance-Rückständen kommt
 
 Europa braucht kein weiteres KI-Theater. Es braucht Unternehmen, die KI auf eine Weise einsetzen können, die betriebstauglich, geregelt und wirtschaftlich sinnvoll ist.
 
-Das ist jetzt umso wichtiger, da die Regulierungsfrist real ist. Gemäß dem EU-KI-Verordnung gelten die Verbote, Definitionen und Bestimmungen zur KI-Kompetenz seit dem **2. Februar 2025**. Die Vorschriften für Allzweck-KI und die damit verbundenen Governance-Verpflichtungen gelten seit dem **2. August 2025**. Der Großteil der Vorschriften des Gesetzes, einschließlich des Inkrafttretens der meisten Bestimmungen und der Anwendung vieler Transparenzanforderungen, ist für den **2. August 2026** vorgesehen. [lesen](https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act)
+Das ist jetzt umso wichtiger, da die Regulierungsfrist real ist. Gemäß der EU-KI-Verordnung gelten die Verbote, Definitionen und Bestimmungen zur KI-Kompetenz seit dem **2. Februar 2025**. Die Vorschriften für Allzweck-KI und die damit verbundenen Governance-Verpflichtungen gelten seit dem **2. August 2025**. Der Großteil der Vorschriften des Gesetzes, einschließlich des Inkrafttretens der meisten Bestimmungen und der Anwendung vieler Transparenzanforderungen, ist für den **2. August 2026** vorgesehen. [lesen](https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act)
 
 Dies ist also der falsche Zeitpunkt für eine chaotische Einführung.
 
@@ -156,7 +156,7 @@ So wird ein KMU KI-nativ, ohne dabei anfällig zu werden.
 
 ## Weiterführende Literatur
 
-- [Leitfaden zum Governance-Modell für das EU-KI-Verordnung](https://radar.firstaimovers.com/eu-ai-act-audit-governance-model-guide)
+- [Leitfaden zum Governance-Modell für die EU-KI-Verordnung](https://radar.firstaimovers.com/eu-ai-act-audit-governance-model-guide)
 - [Hindernisse bei der KI-Einführung für niederländische KMU im Jahr 2026](https://radar.firstaimovers.com/ai-adoption-bottlenecks-dutch-smes-2026)
 - [Warum die Einführung von KI-Codierung scheitert](https://radar.firstaimovers.com/why-ai-coding-rollouts-fail)
 - [EU-KI-Verordnung: Automatisierungskonformität für KMU (Leitfaden 2026)](https://www.linkedin.com/pulse/eu-ai-act-automation-compliance-smes-2026-guide-dr-hernani-costa-zi3je)

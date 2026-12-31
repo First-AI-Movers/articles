@@ -38,7 +38,7 @@ Mais dès qu’un agent a trop d’éléments à gérer dans une seule instructi
     Claude commence à optimiser plusieurs objectifs à la fois.
 
 1.  **La validation s&#x27;affaiblit**
-    La prompt demande une amélioration mais ne définit pas comment le succès sera prouvé.
+    Le prompt demande une amélioration mais ne définit pas comment le succès sera prouvé.
 
 1.  **Le contexte est pollué**
     L&#x27;agent consacre des tokens à des branches non pertinentes, des cas limites et des abstractions prématurées.
@@ -97,7 +97,7 @@ C&#x27;est là qu&#x27;une invite plus riche devient utile.
 Non pas parce que la complexité est impressionnante.
 Mais parce que le travail comporte désormais plusieurs couches qui doivent rester coordonnées.
 
-Les travaux récents d&#x27;Anthropic sur les workflows Claude de longue durée vont exactement dans ce sens. Leurs recommandations pour un travail soutenu de l&#x27;agent mettent l&#x27;accent sur les fichiers de progression, des règles claires, des oracles de test, des modèles d&#x27;initialisation et des artefacts qui rendent la session suivante plus fiable que la précédente. Leur article technique sur les agents à exécution longue présente également le problème comme une question de conception de l&#x27;armature, et non de décoration de la prompt. [lire](https://www.anthropic.com/research/long-running-tasks)
+Les travaux récents d&#x27;Anthropic sur les workflows Claude de longue durée vont exactement dans ce sens. Leurs recommandations pour un travail soutenu de l&#x27;agent mettent l&#x27;accent sur les fichiers de progression, des règles claires, des oracles de test, des modèles d&#x27;initialisation et des artefacts qui rendent la session suivante plus fiable que la précédente. Leur article technique sur les agents à exécution longue présente également le problème comme une question de conception de l&#x27;armature, et non de décoration du prompt. [lire](https://www.anthropic.com/research/long-running-tasks)
 
 Le bon modèle mental est donc le suivant :
 
@@ -174,11 +174,11 @@ C&#x27;est là le seuil.
 
 Pas la longueur.
 Pas la formalité.
-Pas le fait que la prompt « ait l&#x27;air avancée ».
+Pas le fait que le prompt « ait l&#x27;air avancé ».
 
 ## En résumé
 
-Ce qui fait que Claude fonctionne bien, ce n&#x27;est généralement pas la complexité de la prompt.
+Ce qui fait que Claude fonctionne bien, ce n&#x27;est généralement pas la complexité du prompt.
 
 C&#x27;est la **qualité des instructions**.
 
