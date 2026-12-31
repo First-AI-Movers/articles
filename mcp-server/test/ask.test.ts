@@ -380,6 +380,11 @@ describe("Ask recall and precision against the real archive (#508)", () => {
     ["Do I need to tell people when they're chatting with a robot on our website?", "ai-tools-customer-service-helpdesk-european-smes-2026"],
     ["what does it cost per month for a company of 40 people", "ai-vendor-tco-hidden-costs-european-smes-2026"],
     ["can I use AI to sort job applications or is that risky", "ai-tools-for-hr-european-smes-2026"],
+    ["is AI good enough to translate our brochure into German and French", "ai-translation-tools-multilingual-european-smes-2026"],
+    ["Does it break legal privilege if a lawyer puts a client file into ChatGPT?", "ai-governance-legal-smes-eu-ai-act-2026"],
+    ["how do I get the text out of scanned documents into excel", "open-source-ocr-dots-ocr-multilingual-automation"],
+    ["how to get text out of scanned invoices into excel", "ai-tools-finance-accounting-european-smes-2026"],
+    ["can it answer the phone at night when nobody is on the desk?", "ai-tools-customer-service-helpdesk-european-smes-2026"],
   ];
   for (const [q, slug] of EVERYDAY) {
     it(`everyday words find the right article: ${q}`, () => {
@@ -393,6 +398,10 @@ describe("Ask recall and precision against the real archive (#508)", () => {
     "How many days of paid holiday do I have to give a part-time worker?",
     "My landlord wants to raise the rent on our shop. How can I negotiate it down?",
     "fake voice phone call scam how to protect my business",
+    "where can I get my birth certificate translated for a visa",
+    "do I need a lawyer to sell my house",
+    "how long do I wait for the results of a brain scan",
+    "my phone does not ring when somebody calls",
   ];
   for (const q of ELSEWHERE) {
     it(`says "not found" when the archive has nothing: ${q}`, () => {
