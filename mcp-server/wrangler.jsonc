@@ -6,8 +6,11 @@
   ],
   "compatibility_date": "2025-04-28",
   "compatibility_flags": ["nodejs_compat"],
+  // No log at all: a log line can hold the visitor's IP address. Turning it on again
+  // needs a privacy review (CONTRIBUTING.md) and new words on the Ask page.
   "observability": {
-    "enabled": true
+    "enabled": false,
+    "logs": { "enabled": false, "invocation_logs": false }
   },
   "vars": {
     "ARCHIVE_SITE_URL": "https://articles.firstaimovers.com",

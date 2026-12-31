@@ -151,7 +151,8 @@ export async function searchArticles(
       }
     } catch (e) {
       // Fall back to lexical search
-      const err = e instanceof Error ? e.message : String(e);
+      // The failure class only: a message could hold a part of the question.
+      const err = e instanceof Error ? e.name : "unknown";
       console.warn(`[mcp] Semantic search failed, falling back to lexical: ${err}`);
     }
   }

@@ -175,7 +175,7 @@ python3 tools/rebuild_local.py
 
 ## Safety
 
-Ask accepts public topics only: do not submit private, client or personal information. The handler stores no questions or question history and logs only a model error class on generation failure. Cloudflare request metadata logging remains separate; verify provider retention settings during activation.
+Ask accepts public topics only: do not submit private, client or personal information. The handler stores no questions or question history and writes only the class of an error, never its message. The log of the service is off (`observability` in `mcp-server/wrangler.jsonc`), because a log line can hold the visitor's IP address.
 
 - **No article mutation:** The endpoint is read-only
 - **No secrets in browser:** Endpoint URL is configurable but no API keys are exposed

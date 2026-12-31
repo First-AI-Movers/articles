@@ -662,8 +662,8 @@ def build_ask_sidecar(*, site_base=SITE_BASE):
         "- Programmatic MCP endpoint: `https://articles-api.firstaimovers.com/mcp`",
         "- Do not submit private, client, or personal information. Ask about public topics only.",
         "- The answer service stores no questions and keeps no question history. "
-        "The hosting platform (Cloudflare Workers) keeps its standard request logs, which can include request metadata "
-        "such as time, URL path, status and approximate location.",
+        "We keep no log of single requests. Cloudflare, which runs this service for us, "
+        "processes your IP address to deliver and protect it.",
         "",
         "## Related",
         "",

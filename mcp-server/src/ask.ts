@@ -339,7 +339,8 @@ export async function handleAsk(
       },
     });
   } catch (e) {
-    const err = e instanceof Error ? e.message : String(e);
+    // The failure class only: a message could hold a part of the question.
+    const err = e instanceof Error ? e.name : "unknown";
     console.error(`[ask] Unexpected error: ${err}`);
     return new Response(
       JSON.stringify({ error: "An unexpected error occurred. Please try again." }),
