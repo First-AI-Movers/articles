@@ -460,7 +460,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-05-18-codex-github-connector-automated-pr-review-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/codex-github-connector-automated-pr-review-2026/index.md
 - Topics: developer-tools, ai-automation, company-tech-strategy, ai-governance, digital-transformation
-- Summary: How to set up the Codex GitHub App for automated PR reviews, auto-fix, and AGENTS.md-driven code standards. The setup top engineering teams use in 2026.
+- Summary: Corrected 2026-12-31 (Do not count on Codex as a required reviewer): How to set up the Codex GitHub App for automated PR reviews, auto-fix, and AGENTS.md-driven code standards. The setup top engineering teams use in 2026.
 
 ## OpenCode + MiniMax M2.5: 80% of Claude Code Quality at 1/15th the Cost: An Honest Setup Guide
 - Date: 2026-05-18
@@ -1468,7 +1468,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-17-claude-opus-4-european-teams-guide-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-opus-4-european-teams-guide-2026/index.md
 - Topics: Claude Models, France and Benelux AI, European SME AI, AI Strategy, AI Governance
-- Summary: This guide compares Claude Sonnet ($3/million input tokens) with Claude Opus 4 ($15/million) for European SMEs. Opus 4 excels at complex tasks: legal review, compliance analysis, large code reviews, and multi-step debugging. Sonnet handles daily coding and…
+- Summary: Corrected 2026-12-31 (The prices in this article are those of an older Opus model): This guide compares Claude Sonnet ($3/million input tokens) with Claude Opus 4 ($15/million) for European SMEs. Opus 4 excels at complex tasks: legal review, compliance…
 
 ## EU AI Act August 2026 Deadline: What European SMEs Must Do Now
 - Date: 2026-04-17
@@ -1636,7 +1636,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-16-copilot-studio-vs-power-automate-decision-guide-smes-20/article.md
 - Markdown: https://articles.firstaimovers.com/articles/copilot-studio-vs-power-automate-decision-guide-smes-2026/index.md
 - Topics: GitHub Copilot, Automation Platforms, AI Workflow Automation, European SME AI, AI Governance, EU AI Act
-- Summary: Copilot Studio builds conversational AI agents for variable, unstructured inputs like employee Q&A or customer queries. Power Automate creates triggered workflows for deterministic processes like form submissions or scheduled reports. Choose Copilot Studio…
+- Summary: Corrected 2026-12-31 (Copilot Studio is not in every Microsoft 365 plan, and data can leave the region): Copilot Studio builds conversational AI agents for variable, unstructured inputs like employee Q&A or customer queries. Power Automate creates triggered…
 
 ## First 90 Days of AI Adoption: A Checklist for European SME Leaders
 - Date: 2026-04-16
@@ -1788,7 +1788,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-15-claude-api-guide-european-tech-teams-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/claude-api-guide-european-tech-teams-2026/index.md
 - Topics: Claude Models, GDPR & Data Privacy, AI Governance
-- Summary: How European tech teams integrate the Claude API. Covers GDPR, pricing tiers, rate limits, and integration patterns for mid-sized companies.
+- Summary: Corrected 2026-12-31 (Tokens per minute, retired models, and Claude in the EU): How European tech teams integrate the Claude API. Covers GDPR, pricing tiers, rate limits, and integration patterns for mid-sized companies.
 
 ## Claude Code Skills and Agent Plugins: A European Dev Team Evaluation Guide for 2026
 - Date: 2026-04-15
@@ -2156,7 +2156,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2026-04-14-mcp-vs-custom-api-integrations-2026/article.md
 - Markdown: https://articles.firstaimovers.com/articles/mcp-vs-custom-api-integrations-2026/index.md
 - Topics: Model Context Protocol, European SME AI
-- Summary: MCP servers provide a standardized protocol for connecting AI tools to external data sources, while custom API integrations offer direct, tool-specific connections. Choose MCP when multiple AI tools need access, when teams are large, or when AI…
+- Summary: Corrected 2026-12-31 (Do not write an API key into .mcp.json): MCP servers provide a standardized protocol for connecting AI tools to external data sources, while custom API integrations offer direct, tool-specific connections. Choose MCP when multiple AI…
 
 ## The Monthly AI Governance Review: A 90-Minute Template for European SME Leaders
 - Date: 2026-04-14
@@ -4748,7 +4748,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-12-24-ai-model-comparison-guide-smbs-2026-chatgpt-claude-gemi/article.md
 - Markdown: https://articles.firstaimovers.com/articles/ai-model-comparison-guide-smbs-2026-chatgpt-claude-gemini-part-1/index.md
 - Topics: European SME AI, AI Cost Optimization, Model Selection, France and Benelux AI, AI Strategy, AI Productivity Tools
-- Summary: Navigate the confusing landscape of AI subscriptions and discover which models, providers, and strategies deliver real productivity gains for small businesses worldwide The AI model marketplace in 2026 resembles a crowded bazaar where every vendor promises…
+- Summary: Corrected 2026-12-31 (Claude Pro has limits and is not made for automated support): Navigate the confusing landscape of AI subscriptions and discover which models, providers, and strategies deliver real productivity gains for small businesses worldwide The AI…
 
 ## Make.com 2026: AI Agents, Visual Automation & No-Code Workflow Guide
 - Date: 2025-12-23
@@ -4772,7 +4772,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-12-21-deepseek-ai-models-v32-r1-pricing-2025/article.md
 - Markdown: https://articles.firstaimovers.com/articles/deepseek-ai-models-v32-r1-pricing-2025/index.md
 - Topics: Chinese LLMs, AI Cost Optimization, Frontier Models, GPT Models, European SME AI
-- Summary: DeepSeek emerged as China's most compelling open-source AI challenger in 2025, releasing models that match GPT-5 and Gemini 3 Pro performance at dramatically lower costs. Founded in July 2023 and based in Hangzhou, DeepSeek specializes in large language…
+- Summary: Corrected 2026-12-31 (DeepSeek-V3.2-Speciale cannot call tools): DeepSeek emerged as China's most compelling open-source AI challenger in 2025, releasing models that match GPT-5 and Gemini 3 Pro performance at dramatically lower costs. Founded in July 2023…
 
 ## Grok AI Models 2025: Your Guide to xAI's Truth-Seeking Assistant
 - Date: 2025-12-20
@@ -4812,7 +4812,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-12-17-microsoft-copilot-model-guide-2025/article.md
 - Markdown: https://articles.firstaimovers.com/articles/microsoft-copilot-model-guide-2025/index.md
 - Topics: AI Strategy, AI Productivity Tools, AI Workflow Automation
-- Summary: Microsoft Copilot has evolved from a simple ChatGPT integration into a sophisticated AI orchestration platform that dynamically routes queries across multiple frontier models. In December 2025, Copilot represents Microsoft's strategic answer to enterprise AI…
+- Summary: Corrected 2026-12-31 (Smart mode in the free Copilot used GPT-5): Microsoft Copilot has evolved from a simple ChatGPT integration into a sophisticated AI orchestration platform that dynamically routes queries across multiple frontier models. In December 2025…
 
 ## ChatGPT Models 2025: GPT-5.2, o3, and Which Subscription You Actually Need
 - Date: 2025-12-16
@@ -6076,7 +6076,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-08-14-gpt5-ai-strategy-roi-2025/article.md
 - Markdown: https://articles.firstaimovers.com/articles/gpt5-ai-strategy-roi-2025/index.md
 - Topics: European SME AI, AI Strategy, GPT Models, AI Productivity Tools, Executive AI Literacy
-- Summary: Unlock business impact with GPT-5—essential strategies, benchmarks, and executive workflows for digital leaders and Google-focused enterprises.
+- Summary: Corrected 2026-12-31 (GPT-5 made more errors than this article says): Unlock business impact with GPT-5—essential strategies, benchmarks, and executive workflows for digital leaders and Google-focused enterprises.
 
 ## GPT-5 is Here: What C-Level Executives Need to Know About OpenAI’s Latest AI Breakthrough
 - Date: 2025-08-14
@@ -7676,7 +7676,7 @@ Articles are listed newest-first.
 - Archive: https://articles.firstaimovers.com/articles/2025-04-07-metas-llama-4-empowering-businesses-through-native-mult/article.md
 - Markdown: https://articles.firstaimovers.com/articles/metas-llama-4-empowering-businesses-through-native-multimodality-and-long-context-capabilities-17651c3cf87e/index.md
 - Topics: EU AI Act, AI Governance, European SME AI, Frontier Models, AI Strategy, AI Cost Optimization
-- Summary: Meta's Llama 4 represents a significant advancement in the landscape of large language models, introducing a groundbreaking series characterized by native multimodality, an innovative Mixture-of-Experts (MoE) architecture, and exceptionally long context…
+- Summary: Corrected 2026-12-31 (Llama 4: no licence for companies in the EU, and no audio): Meta's Llama 4 represents a significant advancement in the landscape of large language models, introducing a groundbreaking series characterized by native multimodality, an…
 
 ## Ethical Horizons in AI Art: How Adobe Firefly Sets New Standards
 - Date: 2025-03-29
