@@ -30,8 +30,7 @@ Configure these in the repository Settings → Secrets and variables → Actions
 | Secret | Description |
 |---|---|
 | `AIRTABLE_PAT` | Airtable Personal Access Token with read access to the base |
-| `AIRTABLE_BASE_ID` | Airtable base ID. The import, the dispatch, the weekly audit and the backlog recovery refuse any base but the archive's own (`OWN_BASE_ID` in `tools/ingest_airtable.py`) |
-| `AIRTABLE_TABLE_NAME` | Table name or ID. The import and the dispatch stop when it is not the archive's own table (`OWN_TABLE_ID` in `tools/ingest_airtable.py`) |
+| `AIRTABLE_BASE_ID` | Airtable base ID. The import, the dispatch, the weekly audit and the backlog recovery refuse any base but the archive's own (`OWN_BASE_ID` in `tools/ingest_airtable.py`). The table is no setting: all four read the archive's own table by its number (`OWN_TABLE_ID`) |
 | `AIRTABLE_VIEW_NAME` | *(Optional)* View name or ID to filter records |
 
 ## Airtable field mapping
@@ -203,14 +202,14 @@ python3 tools/ingest_airtable.py --dry-run --since-hours 72
 ### Local dry-run
 
 ```bash
-AIRTABLE_PAT=patXXX AIRTABLE_BASE_ID=appXXX AIRTABLE_TABLE_NAME=Articles \
+AIRTABLE_PAT=patXXX AIRTABLE_BASE_ID=appXXX \
   python3 tools/ingest_airtable.py --dry-run --limit 5
 ```
 
 ### Local write (test only)
 
 ```bash
-AIRTABLE_PAT=patXXX AIRTABLE_BASE_ID=appXXX AIRTABLE_TABLE_NAME=Articles \
+AIRTABLE_PAT=patXXX AIRTABLE_BASE_ID=appXXX \
   python3 tools/ingest_airtable.py --write --since-hours 72
 ```
 
@@ -262,7 +261,7 @@ Test the E20b workflow manually without touching Airtable:
 Local equivalent:
 
 ```bash
-AIRTABLE_PAT=patXXX AIRTABLE_BASE_ID=appXXX AIRTABLE_TABLE_NAME=Articles \
+AIRTABLE_PAT=patXXX AIRTABLE_BASE_ID=appXXX \
   python3 tools/ingest_airtable.py --write --record-id recXXXXXXXXXXXXXX
 ```
 

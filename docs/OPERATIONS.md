@@ -101,7 +101,6 @@ long-lived token. Each mints a short-lived GitHub App installation token
 2. Update:
    - `AIRTABLE_PAT`
    - `AIRTABLE_BASE_ID`
-   - `AIRTABLE_TABLE_NAME`
 3. Run `.github/workflows/ingest-airtable.yml` manually (`workflow_dispatch`) to verify connectivity.
 4. Check the dry-run output before enabling write mode.
 

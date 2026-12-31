@@ -374,10 +374,19 @@ def test_another_base_is_refused_before_anything_is_read(mod, monkeypatch, capsy
     reads = []
     monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
     monkeypatch.setenv("AIRTABLE_BASE_ID", "app_another_base")
-    monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Articles")
     monkeypatch.setattr(mod.ing, "_fetch_records", lambda *a, **k: reads.append(a) or [])
     with pytest.raises(SystemExit) as stop:
         mod.main([])
     assert "not the archive's own" in str(stop.value)
     assert "app_another_base" not in str(stop.value) + "".join(capsys.readouterr())
     assert reads == []
+
+
+def test_the_audit_reads_our_own_table_by_its_number(mod, monkeypatch):
+    reads = []
+    monkeypatch.setenv("AIRTABLE_PAT", "pat_test")
+    monkeypatch.setenv("AIRTABLE_BASE_ID", mod.ing.OWN_BASE_ID)
+    monkeypatch.setenv("AIRTABLE_TABLE_NAME", "Other table")  # no longer read
+    monkeypatch.setattr(mod.ing, "_fetch_records", lambda pat, base, table, *a, **k: reads.append(table) or [])
+    mod.main([])
+    assert reads == [mod.ing.OWN_TABLE_ID]
