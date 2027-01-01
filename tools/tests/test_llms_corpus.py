@@ -401,6 +401,52 @@ class TestBuildLlmsRecent:
 # =========================================================================
 
 
+class TestCorrectionsStandBeforeTheText:
+    """An article.md is never edited, so the corpus must give the correction first."""
+
+    ERRATA = (
+        "# Errata\n\n"
+        "## 2026-04-03 - Do not run this command\n\n"
+        "Type: correction\nStatus: published\nEditor: First AI Movers\n\n"
+        "The command in this article is wrong.\n\n"
+        "## 2026-04-04 - Not yet public\n\n"
+        "Type: correction\nStatus: draft\nEditor: First AI Movers\n\n"
+        "Unpublished words.\n"
+    )
+
+    @pytest.mark.parametrize("builder, name", [
+        ("build_llms_full", "llms-full.txt"), ("build_llms_recent", "llms-recent.txt")])
+    def test_correction_comes_first_and_only_for_its_article(self, monkeypatch, tmp_path, builder, name):
+        import rebuild_local as m
+        monkeypatch.setattr(m, "REPO_ROOT", tmp_path)
+        monkeypatch.setattr(m, "ARTICLES_DIR", tmp_path / "articles")
+        articles = []
+        for folder in ("2026-04-02-wrong", "2026-04-01-right"):
+            d = tmp_path / "articles" / folder
+            d.mkdir(parents=True)
+            (d / "article.md").write_text(f"---\ntitle: x\n---\n# x\n\nText of {folder}.\n")
+            articles.append({"folder": folder, "title": folder, "published_date": folder[:10],
+                             "canonical_url": f"https://radar.firstaimovers.com/{folder}"})
+        (tmp_path / "articles" / "2026-04-02-wrong" / "errata.md").write_text(self.ERRATA)
+
+        getattr(m, builder)({"articles": articles})
+        out = (tmp_path / name).read_text(encoding="utf-8")
+
+        order = [out.index(s) for s in (
+            "# 2026-04-02-wrong", "### Do not run this command", "The command in this article is wrong.",
+            m.ORIGINAL_TEXT_NOTE, "Text of 2026-04-02-wrong.", "# 2026-04-01-right")]
+        assert order == sorted(order)
+        assert out.count(m.ORIGINAL_TEXT_NOTE) == 1
+        assert "Unpublished words." not in out
+
+    def test_every_published_correction_is_in_the_committed_corpus(self):
+        import rebuild_local as m
+        corpus = (REPO_ROOT_FOR_LLMS_TXT / "llms-full.txt").read_text(encoding="utf-8")
+        for errata in sorted(m.ARTICLES_DIR.glob("*/errata.md")):
+            notes = m.machine_view.render_corrections(m._parse_errata_for_article(errata.parent.name))
+            assert notes in corpus, errata.parent.name
+
+
 class TestLlmsFullStability:
     """Prove llms-full.txt is deterministic for fixed input and fixed date."""
 

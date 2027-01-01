@@ -661,6 +661,21 @@ def _strip_leading_h1(text):
     return text[m.end():] if m else text
 
 
+ORIGINAL_TEXT_NOTE = "**The original article text follows, unchanged. Where it differs from the notes above, the notes count.**"
+
+
+def _corrections_before_text(folder):
+    """The published corrections of an article, to stand in front of its full text.
+
+    An article.md is never edited, so its text still holds the error. Somebody who
+    reads one article out of the corpus must meet the correction first. A page can
+    show it after the text, because a note at its top points there; the corpus has
+    no such note.
+    """
+    notes = machine_view.render_corrections(_parse_errata_for_article(folder))
+    return f"{notes}\n{ORIGINAL_TEXT_NOTE}\n\n" if notes else ""
+
+
 def build_llms_full(index):
     """Concatenate every article.md into a single LLM-ingestion file.
 
@@ -693,7 +708,8 @@ def build_llms_full(index):
         f"- Generated: {today_iso}\n\n"
         "Machine-readable catalog: https://articles.firstaimovers.com/index.json  \n"
         "Atom feed (recent only): https://articles.firstaimovers.com/feed.xml\n\n"
-        "Each article below is prefixed with title, date, URL, and topics, separated by `---` lines.\n"
+        "Each article below is prefixed with title, date, URL, and topics, separated by `---` lines. "
+        "Where an article has been corrected, the correction stands before its text.\n"
     )
 
     parts = [header]
@@ -727,7 +743,7 @@ def build_llms_full(index):
             "\n\n---\n\n"
             f"# {a.get('title', 'Untitled')}\n\n"
             + "\n".join(meta_lines) + "\n\n"
-            f"{body.rstrip()}\n"
+            f"{_corrections_before_text(folder)}{body.rstrip()}\n"
         )
         included += 1
 
@@ -924,7 +940,8 @@ def build_llms_recent(index):
         f"- Generated: {today_iso}\n\n"
         "Full corpus (all articles, ~7 MB): https://articles.firstaimovers.com/llms-full.txt  \n"
         "Machine-readable catalog: https://articles.firstaimovers.com/index.json\n\n"
-        "Each article below is prefixed with title, date, URL, and topics, separated by `---` lines.\n"
+        "Each article below is prefixed with title, date, URL, and topics, separated by `---` lines. "
+        "Where an article has been corrected, the correction stands before its text.\n"
     )
 
     parts = [header]
@@ -948,7 +965,7 @@ def build_llms_recent(index):
             f"- **Published:** {a.get('published_date', 'unknown')}\n"
             f"- **URL:** {canonical}\n"
             f"- **Topics:** {topics}\n\n"
-            f"{body.rstrip()}\n"
+            f"{_corrections_before_text(folder)}{body.rstrip()}\n"
         )
         included += 1
 
