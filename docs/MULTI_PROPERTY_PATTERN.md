@@ -23,9 +23,9 @@ Each property gets its own repository, domain, and archive. Reuse the tooling pa
 
 Create a new archive when content differs in any of these dimensions:
 
-- **Different brand** — Vos & Nos, Desapega, Core Ventures, etc.
+- **Different brand** — another brand, Desapega, Core Ventures, etc.
 - **Different audience** — dental professionals vs. AI executives vs. marketplace sellers
-- **Different canonical domain** — `articles.vosenos.nl` vs. `articles.firstaimovers.com`
+- **Different canonical domain** — `articles.example.com` vs. `articles.firstaimovers.com`
 - **Different license or author/publisher** — CC BY vs. proprietary; different ORCID
 - **Different SEO topic cluster** — dental AI vs. SME AI strategy vs. circular economy
 
@@ -140,7 +140,7 @@ Each property is a fork of the archive pattern with its own:
 | Property | Scope | Decision |
 |---|---|---|
 | **First AI Movers** | AI strategy, EU AI Act, SME governance | **Stays here** — this is the archive of record for corrections and copies |
-| **Vos & Nos** | Dental AI, oral health technology | **Separate archive** — different audience, brand, domain |
+| **A health brand** | Dental AI, oral health technology | **Separate archive** — different audience, brand, domain |
 | **Desapega.nl** | Circular economy, marketplace sustainability | **Separate archive** — different industry, brand, domain |
 | **Core Ventures** | Corporate AI investment, venture strategy | **Separate archive** — different content scope and voice |
 | **Radar / Hashnode republications** | Same articles, different platform | **Not a new archive** — each article's main version is the page it names; this archive records its corrections and copies |
