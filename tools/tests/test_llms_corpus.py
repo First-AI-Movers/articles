@@ -439,6 +439,21 @@ class TestCorrectionsStandBeforeTheText:
         assert out.count(m.ORIGINAL_TEXT_NOTE) == 1
         assert "Unpublished words." not in out
 
+    @pytest.mark.parametrize("front", ["---\ntitle: x\n---\n\n", ""])
+    def test_served_text_copy_has_the_correction_after_the_front_matter(self, monkeypatch, tmp_path, front):
+        import rebuild_local as m
+        monkeypatch.setattr(m, "ARTICLES_DIR", tmp_path)
+        for folder in ("wrong", "right"):
+            (tmp_path / folder).mkdir()
+        (tmp_path / "wrong" / "errata.md").write_text(self.ERRATA)
+        body = "# x\n\nFirst part.\n\n---\n\nSecond part.\n"
+
+        assert m._with_corrections_first("right", front + body) == front + body
+        out = m._with_corrections_first("wrong", front + body)
+        assert out.startswith(front + "## Corrections and editorial notes\n")
+        assert out.endswith(f"{m.ORIGINAL_TEXT_NOTE}\n\n{body}")
+        assert "Unpublished words." not in out
+
     def test_every_published_correction_is_in_the_committed_corpus(self):
         import rebuild_local as m
         corpus = (REPO_ROOT_FOR_LLMS_TXT / "llms-full.txt").read_text(encoding="utf-8")

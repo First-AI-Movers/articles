@@ -676,6 +676,22 @@ def _corrections_before_text(folder):
     return f"{notes}\n{ORIGINAL_TEXT_NOTE}\n\n" if notes else ""
 
 
+_FRONT_MATTER_RE = re.compile(r"\A---\n.*?\n---\n\s*", re.DOTALL)
+
+
+def _with_corrections_first(folder, text):
+    """An article's source text as the site serves it: corrections, then the text.
+
+    The front matter, when there is one, stays at the very top, where tools expect it.
+    """
+    notes = _corrections_before_text(folder)
+    if not notes:
+        return text
+    m = _FRONT_MATTER_RE.match(text)
+    end = m.end() if m else 0
+    return text[:end] + notes + text[end:]
+
+
 def build_llms_full(index):
     """Concatenate every article.md into a single LLM-ingestion file.
 
@@ -2080,7 +2096,8 @@ def build_site(index):
     # MCP server's full-text fetch read it. Only the Markdown is served, and only as
     # the archive publishes it (`machine_view.public_markdown`: no third-party
     # pre-signed URL, links resolved), so this route agrees with the page, the
-    # sidecar and the llms corpus. Everything else in the folder stays out:
+    # sidecar and the llms corpus. Published corrections stand before the text, because
+    # this copy has no page around it that could warn. Everything else in the folder stays out:
     # metadata.json carries the internal record id and publication receipt, and
     # translations.json is translation-workflow bookkeeping. Their public fields are
     # already in index.json and each page (agent-toolkit#25746, Integrity layer).
@@ -2092,6 +2109,7 @@ def build_site(index):
             text = (_read_public_article(md_path) if md_path.name == "article.md"
                     else machine_view.public_markdown(md_path.read_text(encoding="utf-8", errors="replace")))
             served_dir.mkdir(parents=True, exist_ok=True)
+            text = _with_corrections_first(source_dir.name, text)
             (served_dir / md_path.name).write_bytes(text.encode("utf-8"))
 
     # Atomic swap: only now do we replace the real site/ dir with the freshly
