@@ -104,7 +104,7 @@ class TestArticlePages:
         assert "<li>Bullet two</li>" in page
         assert '<a href="https://example.com">A link</a>' in page
         assert "<blockquote>" in page
-        assert "<pre>" in page
+        assert '<pre tabindex="0">' in page
         assert "<code" in page
 
     def test_article_page_front_matter_stripped(self, monkeypatch, tmp_path):
@@ -206,11 +206,11 @@ class TestArticlePages:
         import rebuild_local as m
         (tmp_path / "a").mkdir()
         (tmp_path / "a" / "article.md").write_text(
-            "\\## Overview \\*\\*Bold\\*\\* words end in STOP or NOT\\_EVALUABLE, for \\$5 and issue \\#7, in one paragraph that is long enough.\n",
+            "\\## Overview\n\\*\\*Bold\\*\\* words end in STOP or NOT\\_EVALUABLE, for \\$5 and issue \\#7, in one paragraph that is long enough.\n",
             encoding="utf-8")
         monkeypatch.setattr(m, "ARTICLES_DIR", tmp_path)
         assert m._own_summary("a", "T", "2026-01-01") == (
-            "Overview Bold words end in STOP or NOT_EVALUABLE, for $5 and issue #7, in one paragraph that is long enough.")
+            "Bold words end in STOP or NOT_EVALUABLE, for $5 and issue #7, in one paragraph that is long enough.")
 
     # --- Feed stability ----------------------------------------------------
 
@@ -343,8 +343,23 @@ class TestArticlePages:
         assert "<li>Item one</li>" in body
         assert "<blockquote>" in body
         assert '<a href="https://example.com">a link</a>' in body
-        assert "<pre>" in body
+        assert '<pre tabindex="0">' in body
         assert "<code" in body
+
+    def test_keyboard_scrollable_tables_and_code(self, monkeypatch, tmp_path):
+        table = "| A | B |\n|---|---|\n| 1 | 2 |"
+        page = self._run_with_custom_body(
+            monkeypatch, tmp_path, "2026-04-20-scroll",
+            f'{table}\n\n## Overview\n\n### *Tools* & "tiers"\n\n{table}\n\n'
+            '```\n<table>\n```')
+        for label in ("Table", "Tools &amp; &quot;tiers&quot;"):
+            assert (f'<div class="table-scroll" tabindex="0" role="region" '
+                    f'aria-label="{label}"><table>') in page
+        assert page.count("</table></div>") == 2
+        assert '<pre tabindex="0"><code>&lt;table&gt;' in page
+        sidecar = (tmp_path / "site/articles/unsafe/index.md").read_text(encoding="utf-8")
+        assert table in sidecar
+        assert "tabindex" not in sidecar
 
 
 # =========================================================================
@@ -384,6 +399,22 @@ class TestArticleEnhancements:
         assert m._reading_time(text) == 1
         text = "word " * 350  # 350 words = 1.75 min -> rounds to 2
         assert m._reading_time(text) == 2
+
+    def test_empty_article_links_are_removed(self):
+        body, _ = self._mod()._render_article_body(
+            'Before[](<https://example.org/share>)[ ](/share)'
+            '<a href="/blank"><span>&nbsp;</span></a>After', 'Title'
+        )
+        assert body == "<p>BeforeAfter</p>"
+
+    def test_picture_and_named_article_links_stay(self):
+        body, _ = self._mod()._render_article_body(
+            '[![Chart](/chart.png)](/full) [Read](/read) '
+            '<a href="/share" aria-label="Share"></a>', 'Title'
+        )
+        assert '<a href="/full"><img ' in body
+        assert '<a href="/read">Read</a>' in body
+        assert '<a href="/share" aria-label="Share"></a>' in body
 
     # --- One <h1> per article page ----------------------------------------
 
@@ -455,6 +486,14 @@ class TestArticleEnhancements:
         new_html, headings = m._inject_heading_ids(html)
         assert headings[0]["text"] == "Section with code"
         assert 'id="section-with-code"' in new_html
+
+    def test_inject_heading_ids_returns_plain_toc_text(self):
+        m = self._mod()
+        content = "Tools &amp; Platforms &lt; Editor&#x27;s Picks"
+        body, headings = m._inject_heading_ids(f"<h2>{content}</h2>")
+        assert headings[0]["text"] == "Tools & Platforms < Editor's Picks"
+        assert headings[0]["id"] == "tools-platforms-editor-s-picks"
+        assert body == f'<h2 id="tools-platforms-editor-s-picks">{content}</h2>'
 
     def test_inject_heading_ids_decodes_entities_and_folds_accents(self):
         m = self._mod()

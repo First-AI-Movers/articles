@@ -47,6 +47,31 @@ test.describe('Home page', () => {
     await expect(nav.getByRole('link', { name: 'About' })).toBeVisible();
   });
 
+  test('primary links fit and have separate tap targets at 360px', async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    const links = page.getByRole('navigation', { name: 'Primary' }).getByRole('link');
+    await expect(links).toHaveText(['Home', 'Topics', 'About', 'Ask', 'Assess', 'Demos', 'Feed']);
+    await page.evaluate(() => document.fonts.ready);
+    await testInfo.attach('header-360.png', {
+      body: await page.locator('header.site').screenshot(),
+      contentType: 'image/png',
+    });
+
+    const boxes = await links.evaluateAll(elements => elements.map(link => {
+      const { left, right, top, bottom, height } = link.getBoundingClientRect();
+      return { name: link.textContent, left, right, top, bottom, height };
+    }));
+    for (const [i, box] of boxes.entries()) {
+      expect(box.height, box.name ?? '').toBeGreaterThanOrEqual(24);
+      for (const other of boxes.slice(0, i)) {
+        const overlaps = box.left < other.right && other.left < box.right &&
+          box.top < other.bottom && other.top < box.bottom;
+        expect(overlaps, `${box.name} overlaps ${other.name}`).toBe(false);
+      }
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  });
+
   test('search box exists with accessible label', async ({ page }) => {
     const search = page.getByRole('searchbox', { name: /Search articles/i });
     await expect(search).toBeVisible();

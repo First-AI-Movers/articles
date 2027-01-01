@@ -9,12 +9,11 @@
   var resultsEl = document.getElementById('search-results');
   if (!input || !resultsEl) return;
 
-  var depth = (window.location.pathname.match(/\//g) || []).length - 1;
-  var prefix = depth > 0 ? new Array(depth + 1).join('../') : '';
-  var indexUrl = prefix + 'index.json';
+  var indexUrl = '/index.json';
 
-  var articles = [];
-  var indexLoaded = false;
+  var articles = null;
+  var loadFailed = false;
+  var pageSize = 25;
 
   function normalize(s) {
     return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -57,50 +56,77 @@
         if (hay.indexOf(terms[j]) === -1) { match = false; break; }
       }
       if (match) out.push(a);
-      if (out.length >= 25) break;
     }
     return out;
   }
 
-  function render(results) {
-    if (!results.length) {
-      resultsEl.innerHTML = '<p class="search-empty">No articles found.</p>';
+  function append(parent, tag, className) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    return parent.appendChild(el);
+  }
+
+  function appendResult(list, a) {
+    var article = append(list, 'article', 'search-result');
+    var link = append(append(article, 'h3'), 'a');
+    link.href = '/articles/' + (a.slug || a.folder || '') + '/';
+    link.textContent = a.title || 'Untitled';
+    var topics = (a.topics || []).slice(0, 3).join(', ');
+    append(article, 'p', 'search-meta').textContent = (a.published_date || '') +
+      (topics ? ' · ' + topics : '') + ' · ' + hostLabel(a.canonical_url || '');
+  }
+
+  function render() {
+    resultsEl.textContent = '';
+    if (!input.value.trim()) return;
+    if (!articles) {
+      append(resultsEl, 'p', 'search-empty').textContent =
+        loadFailed ? 'Search unavailable.' : 'Loading...';
       return;
     }
-    var html = '';
-    for (var i = 0; i < results.length; i++) {
-      var a = results[i];
-      var slug = a.slug || a.folder || '';
-      var localPath = prefix + 'articles/' + slug + '/';
-      var topics = (a.topics || []).slice(0, 3).join(', ');
-      html += '<article class="search-result">' +
-        '<h3><a href="' + localPath + '">' + (a.title || 'Untitled') + '</a></h3>' +
-        '<p class="search-meta">' + (a.published_date || '') +
-        (topics ? ' · ' + topics : '') +
-        ' · ' + hostLabel(a.canonical_url || '') + '</p>' +
-        '</article>';
+
+    var results = search(input.value);
+    if (!results.length) {
+      append(resultsEl, 'p', 'search-empty').textContent = 'No articles found.';
+      return;
     }
-    resultsEl.innerHTML = html;
+
+    var count = append(resultsEl, 'p', 'search-meta');
+    var list = append(resultsEl, 'div');
+    var shown = 0;
+    var more;
+    function showNext() {
+      var end = Math.min(shown + pageSize, results.length);
+      for (; shown < end; shown++) appendResult(list, results[shown]);
+      count.textContent = shown + ' of ' + results.length + ' shown';
+      if (more && shown === results.length) more.remove();
+    }
+
+    showNext();
+    if (shown < results.length) {
+      more = append(resultsEl, 'button');
+      more.type = 'button';
+      more.textContent = 'Show more';
+      more.addEventListener('click', showNext);
+    }
   }
 
   var debounce;
   input.addEventListener('input', function() {
     clearTimeout(debounce);
-    debounce = setTimeout(function() {
-      render(search(input.value));
-    }, 150);
+    if (!input.value.trim() || !articles) render();
+    else debounce = setTimeout(render, 150);
   });
 
   fetch(indexUrl)
     .then(function(r) { return r.json(); })
     .then(function(data) {
       articles = data.articles || [];
-      indexLoaded = true;
-      // Answer a query typed while the index was still loading.
-      if (input.value) render(search(input.value));
+      render();
     })
     .catch(function(e) {
       console.error('[search] Failed to load index.json', e);
-      resultsEl.innerHTML = '<p class="search-empty">Search unavailable.</p>';
+      loadFailed = true;
+      render();
     });
 })();

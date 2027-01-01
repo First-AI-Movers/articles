@@ -82,8 +82,16 @@
 {% endif %}
 
 <h2 class="articles-heading">Articles ({{ articles|length }})</h2>
-{% for article in articles %}
+{% for article in visible_articles %}
   {% include "partials/article_card.html.j2" %}
+{% endfor %}
+{% for year, older_articles in older_by_year.items() %}
+<details class="topic-year">
+  <summary>{{ year }}: {{ older_articles|length }} article{% if older_articles|length != 1 %}s{% endif %}</summary>
+  {% for article in older_articles %}
+    {% include "partials/article_card.html.j2" %}
+  {% endfor %}
+</details>
 {% endfor %}
 
 {% if series_in_topic %}

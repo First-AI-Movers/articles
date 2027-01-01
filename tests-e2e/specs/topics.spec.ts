@@ -1,5 +1,26 @@
 import { test, expect } from '@playwright/test';
 
+test.describe('Topic archive without JavaScript', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
+
+  test('keyboard opens and closes a year of older articles', async ({ page }) => {
+    await page.goto('/topics/ai-strategy/');
+    await expect(page.locator('article.card:visible')).toHaveCount(30);
+    const year = page.locator('details.topic-year').first();
+    const summary = year.locator('summary');
+    const cards = year.locator('article.card');
+    const count = await cards.count();
+    expect(count).toBeGreaterThan(0);
+    await expect(summary).toHaveText(new RegExp(`^[0-9]{4}: ${count} articles?$`));
+    await expect(cards.first()).toBeHidden();
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await expect(cards.first()).toBeVisible();
+    await page.keyboard.press('Space');
+    await expect(cards.first()).toBeHidden();
+  });
+});
+
 test.describe('Topics', () => {
   test('topics index loads and shows All Topics heading', async ({ page }) => {
     await page.goto('/topics/');

@@ -21,7 +21,7 @@ Please preserve article titles, canonical URLs, publication dates, and attributi
 - Window: 2026-11-26 to 2026-12-26
 - Generated: 2027-01-01
 
-Full corpus (all articles, ~7 MB): https://articles.firstaimovers.com/llms-full.txt  
+Full corpus (all articles, ~13 MB): https://articles.firstaimovers.com/llms-full.txt  
 Machine-readable catalog: https://articles.firstaimovers.com/index.json
 
 Each article below is prefixed with title, date, URL, and topics, separated by `---` lines. Where an article has been corrected, the correction stands before its text.

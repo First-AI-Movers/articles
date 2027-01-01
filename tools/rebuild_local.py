@@ -479,7 +479,7 @@ def _mark_corrected(folder, text):
 
 def _extract_summary(folder, title, published_date):
     """The feed and card summary of an article, marked when it is corrected."""
-    summary = _mark_corrected(folder, _own_summary(folder, title, published_date))
+    summary = _mark_corrected(folder, _source_summary(folder, title, published_date))
     return _truncate(summary, SUMMARY_MAX_CHARS)
 
 
@@ -489,14 +489,23 @@ _ESCAPED_MARKS_RE = re.compile(r"(?:\\#)#*\s+|(?:\\\*){2}")
 _ESCAPED_CHAR_RE = re.compile(r"\\([\\`*_{}\[\]()#+.!|<>~$-])")
 
 
-def _own_summary(folder, title, published_date):
-    """The article's own summary as plain text, without the source's Markdown escapes."""
-    summary = _source_summary(folder, title, published_date)
-    return _ESCAPED_CHAR_RE.sub(r"\1", _ESCAPED_MARKS_RE.sub("", summary)).strip()
+def _plain_summary(text):
+    """Resolve inline Markdown before truncation can split a link or emphasis."""
+    text = _ESCAPED_CHAR_RE.sub(r"\1", _ESCAPED_MARKS_RE.sub("", text))
+    if re.search(r"[*_`]|\]\(", text):
+        import markdown
+
+        text = html.unescape(re.sub(r"<[^>]+>", "", markdown.markdown(text)))
+    return " ".join(text.split())
 
 
 def _source_summary(folder, title, published_date):
-    """Return a ≤SUMMARY_MAX_CHARS plain-text summary from the article itself.
+    """Return a ≤SUMMARY_MAX_CHARS plain-text summary from the article itself."""
+    return _truncate(_own_summary(folder, title, published_date), SUMMARY_MAX_CHARS)
+
+
+def _own_summary(folder, title, published_date):
+    """The article's own plain text, before correction marks and truncation.
 
     Priority: TL;DR blockquote → TL;DR heading → first prose paragraph →
     title-based fallback. Missing article.md triggers the fallback.
@@ -504,26 +513,28 @@ def _source_summary(folder, title, published_date):
     md = ARTICLES_DIR / folder / "article.md"
     fallback = f"{title} — by Dr. Hernani Costa, First AI Movers ({published_date})."
     if not md.exists():
-        return fallback
+        return _plain_summary(fallback)
     text = _strip_front_matter(_read_public_article(md))
 
     m = TLDR_BLOCKQUOTE_RE.search(text)
     if m:
-        return _truncate(" ".join(m.group(1).split()), SUMMARY_MAX_CHARS)
+        return _plain_summary(m.group(1))
 
     m = TLDR_HEADING_RE.search(text)
     if m:
         body = re.sub(r"^>\s*", "", m.group(1), flags=re.MULTILINE)
-        return _truncate(" ".join(body.split()), SUMMARY_MAX_CHARS)
+        return _plain_summary(body)
 
     for block in re.split(r"\n\n+", text):
+        # Imported text can follow its heading without an empty line.
+        block = re.sub(r"\A\s*(?:#{1,6}[ \t].*\n)+", "", block)
+        if re.match(r"[\W_]*(?:Author:|By Dr\.? Hernani Costa\b)", block):  # a byline says nothing about the article
+            continue
         if _looks_like_prose(block):
             cleaned = re.sub(r"\[\s*\]\(<[^>]+>\)", "", block).strip()
-            # A summary is plain text: keep a link's text, drop its destination.
-            cleaned = re.sub(r"\[([^\[\]]+)\]\((?:<[^<>]*>|[^()\s]*)\)", r"\1", cleaned)
-            return _truncate(" ".join(cleaned.split()), SUMMARY_MAX_CHARS)
+            return _plain_summary(cleaned)
 
-    return fallback
+    return _plain_summary(fallback)
 
 
 def _feed_link_for(article):
@@ -781,7 +792,7 @@ def build_llms_index(index):
     """Emit `llms-index.txt`: a complete, compact corpus catalog.
 
     Sits between the tiny `llms.txt` discovery file (~3 KB, just pointers)
-    and the huge `llms-full.txt` corpus (~9 MB / ~2.3M tokens) so an LLM
+    and the huge `llms-full.txt` corpus (~13 MB) so an LLM
     can read the entire catalog in a medium-context window and choose
     which specific articles to fetch via `index.json`, the public site,
     or `llms-full.txt`.
@@ -954,7 +965,7 @@ def build_llms_recent(index):
         f"- Articles in window: {len(recent)}\n"
         f"- Window: {cutoff.isoformat()} to {newest.isoformat()}\n"
         f"- Generated: {today_iso}\n\n"
-        "Full corpus (all articles, ~7 MB): https://articles.firstaimovers.com/llms-full.txt  \n"
+        "Full corpus (all articles, ~13 MB): https://articles.firstaimovers.com/llms-full.txt  \n"
         "Machine-readable catalog: https://articles.firstaimovers.com/index.json\n\n"
         "Each article below is prefixed with title, date, URL, and topics, separated by `---` lines. "
         "Where an article has been corrected, the correction stands before its text.\n"
@@ -1452,7 +1463,9 @@ def _render_markdown(md_text):
         import markdown
     except ImportError:
         return "<p><em>Markdown renderer not available.</em></p>"
-    body = _strip_front_matter(md_text).lstrip()
+    body = _strip_front_matter(md_text)
+    restored = machine_view.restore_imported_markdown(body)
+    body = body.lstrip() if restored == body else restored.lstrip("\n")
     if not body:
         return ""
     raw_html = markdown.markdown(body, extensions=["extra"])
@@ -1526,6 +1539,28 @@ def _single_page_h1(body_html, title):
     return _BODY_H1_RE.sub(lambda m: f"<h2{m.group(1) or ''}>{m.group(2)}</h2>", body_html)
 
 
+def _keyboard_scroll_blocks(body_html):
+    """Make the article's horizontal scroll containers reachable by keyboard."""
+    label = "Table"
+
+    def replace(match):
+        nonlocal label
+        tag = match.group(0)
+        if match.group(1):
+            plain = html.unescape(re.sub(r"<[^>]+>", "", match.group(2))).strip()
+            label = html.escape(plain) or "Table"
+            return tag
+        if tag == "</table>":
+            return tag + "</div>"
+        if tag.startswith("<pre"):
+            return tag.replace("<pre", '<pre tabindex="0"', 1)
+        return (f'<div class="table-scroll" tabindex="0" role="region" '
+                f'aria-label="{label}">{tag}')
+
+    return re.sub(r"<(h[1-6])\b[^>]*>(.*?)</\1>|<table\b[^>]*>|</table>|<pre\b[^>]*>",
+                  replace, body_html, flags=re.DOTALL)
+
+
 def _inject_heading_ids(body_html):
     """Add id attributes to h2/h3 tags and return (modified_html, headings_list).
 
@@ -1564,7 +1599,7 @@ def _inject_heading_ids(body_html):
         else:
             hid = _slugify_id(plain)
             attrs = f' id="{hid}"{attrs}'
-        headings.append({"level": int(tag[1]), "text": plain, "id": hid})
+        headings.append({"level": int(tag[1]), "text": html.unescape(plain), "id": hid})
         return f'<{tag}{attrs}>{content}</{tag}>'
 
     new_html = _HEADING_RE.sub(_replace, body_html)
@@ -1606,6 +1641,56 @@ def _repair_fragment_links(body_html, headings):
         return f'href="#{matches.pop()}"'
 
     return _FRAGMENT_HREF_RE.sub(_replace, body_html)
+
+
+class _EmptyLinks(HTMLParser):
+    """Locate imported empty share links without reserializing the article."""
+
+    def __init__(self):
+        super().__init__()
+        self.start = None
+        self.ranges = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            attrs = dict(attrs)
+            labelled = any((attrs.get(k) or "").strip()
+                           for k in ("aria-label", "aria-labelledby", "title"))
+            self.start = self.getpos() if "href" in attrs and not labelled else None
+        elif tag in ("img", "picture", "svg"):
+            self.start = None
+
+    def handle_data(self, data):
+        if data.strip():
+            self.start = None
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.start is not None:
+            self.ranges.append((self.start, self.getpos()))
+            self.start = None
+
+
+def _remove_empty_links(body_html):
+    parser = _EmptyLinks()
+    parser.feed(body_html)
+    parser.close()
+    if not parser.ranges:
+        return body_html
+
+    # HTMLParser reports one-based lines and zero-based columns.
+    offsets = [0] + [m.end() for m in re.finditer("\n", body_html)]
+    for (line, col), (end_line, end_col) in reversed(parser.ranges):
+        start = offsets[line - 1] + col
+        end = body_html.index(">", offsets[end_line - 1] + end_col) + 1
+        body_html = body_html[:start] + body_html[end:]
+    return body_html
+
+
+def _render_article_body(md_text, title):
+    body_html = _remove_empty_links(_render_markdown(md_text))
+    body_html = _single_page_h1(body_html, title)
+    body_html, headings = _inject_heading_ids(body_html)
+    return _keyboard_scroll_blocks(_repair_fragment_links(body_html, headings)), headings
 
 
 def _related_articles_for_article(target, all_articles, limit=3):
@@ -1714,6 +1799,16 @@ def _enrich_articles(articles):
     return enriched
 
 
+def _split_topic_articles(articles):
+    """Keep the newest cards visible and group older cards in input order."""
+    if len(articles) <= 60:
+        return articles, {}
+    years = {}
+    for article in articles[30:]:
+        years.setdefault(article["published_date"][:4], []).append(article)
+    return articles[:30], years
+
+
 def _related_topics_for(topic, articles_in_topic, all_topic_counts, limit):
     """Topics that co-occur most often with this topic across its articles."""
     co = {}
@@ -1819,8 +1914,7 @@ def build_site(index):
 
     def _render(template_name, output_relpath, **ctx):
         tmpl = env.get_template(template_name)
-        depth = output_relpath.count("/")
-        rel_root = "../" * depth if depth else ""
+        rel_root = ctx.pop("rel_root", "../" * output_relpath.count("/"))
         page_path = "/" + output_relpath.replace("index.html", "") if output_relpath != "index.html" else "/"
         html = tmpl.render(rel_root=rel_root, page_path=page_path,
                            picture_hosts=_picture_hosts(ctx.get("body_html")), **shared, **ctx)
@@ -1863,8 +1957,10 @@ def build_site(index):
             for a in topic_articles if a.get("tldr")
         ][:QUICK_READS_MAX]
         series_in_topic = _series_for_topic(topic, articles, series_registry)
+        visible_articles, older_by_year = _split_topic_articles(topic_articles)
         _render("topic.html.j2", f"topics/{slug}/index.html",
                 topic=topic, articles=topic_articles, related_topics=related,
+                visible_articles=visible_articles, older_by_year=older_by_year,
                 topic_intro=intro, quick_reads=quick_reads,
                 series_in_topic=series_in_topic,
                 markdown_url=machine_view.topic_url_for(slug, SITE_BASE) + "index.md")
@@ -1925,9 +2021,7 @@ def build_site(index):
             print(f"[site] warning: missing article.md for {a.get('folder')}; skipping local page", file=sys.stderr)
             continue
         md_text = _read_public_article(md_path)
-        body_html = _single_page_h1(_render_markdown(md_text), a["title"])
-        body_html, toc_headings = _inject_heading_ids(body_html)
-        body_html = _repair_fragment_links(body_html, toc_headings)
+        body_html, toc_headings = _render_article_body(md_text, a["title"])
         reading_time = _reading_time(md_text)
         related = _related_articles_for_article(a, articles, limit=3)
         local_path = a.get("local_path", _article_local_path(a))
@@ -1998,9 +2092,7 @@ def build_site(index):
                 print(f"[site] warning: missing {tmd_path.name} for {a.get('folder')}; skipping {lang_code} page", file=sys.stderr)
                 continue
             tmd_text = _read_public_article(tmd_path)
-            tbody_html = _single_page_h1(_render_markdown(tmd_text), tinfo.get("title", a["title"]))
-            tbody_html, ttoc_headings = _inject_heading_ids(tbody_html)
-            tbody_html = _repair_fragment_links(tbody_html, ttoc_headings)
+            tbody_html, ttoc_headings = _render_article_body(tmd_text, tinfo.get("title", a["title"]))
             treading_time = _reading_time(tmd_text)
             toutput_relpath = f"{lang_code}/articles/{slug}/index.html"
             # Machine view of the translation: <lang>/articles/<slug>/index.md.
@@ -2051,8 +2143,8 @@ def build_site(index):
                     translations=a.get("translations"))
             article_pages += 1
 
-    # 404
-    _render("404.html.j2", "404.html")
+    # GitHub Pages serves this document at the missing URL, at any depth.
+    _render("404.html.j2", "404.html", rel_root="/")
 
     # Static assets (recursive, including subdirectories like fonts/)
     shutil.copytree(STATIC_DIR, staging, dirs_exist_ok=True)
