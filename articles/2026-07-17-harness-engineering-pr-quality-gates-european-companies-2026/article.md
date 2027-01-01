@@ -9,6 +9,8 @@ canonical_url: "https://radar.firstaimovers.com/harness-engineering-pr-quality-g
 published_date: "2026-07-17"
 license: "CC BY 4.0"
 ---
+> **This article has a published correction. Do not run its commands before you have read [errata.md](errata.md) in this folder.**
+
 
 Your developers are using AI coding agents. The code is flowing faster than ever. But faster without governance means faster bugs, faster security holes, and faster compliance failures reaching production. Independent testing shows the stakes: [Veracode's 2025 study](https://www.veracode.com/resources/analyst-reports/2025-genai-code-security-report/) of more than 100 large language models found that 45% of AI-generated code samples introduced known security vulnerabilities (S4). Harness engineering is the discipline that solves this, it is the work of building everything around an AI model that makes it a reliable, auditable, governed contributor to your codebase. Not a loose cannon that happens to write good code most of the time.
 

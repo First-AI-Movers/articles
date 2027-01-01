@@ -9,6 +9,8 @@ canonical_url: "https://radar.firstaimovers.com/claude-code-devops-cicd-pipeline
 published_date: "2026-04-17"
 license: "CC BY 4.0"
 ---
+> **This article has a published correction. Do not run its commands before you have read [errata.md](errata.md) in this folder.**
+
 > **TL;DR:** How DevOps engineers and infrastructure leads in European tech companies use Claude Code to automate CI/CD pipelines and IaC.
 
 DevOps engineers at small software companies spend a disproportionate share of their week on pipeline plumbing: writing GitHub Actions YAML, debugging Dockerfile layer caching failures, and translating manual runbooks into Terraform. Why this matters: Claude Code changes the economics of that work by acting as a terminal-native coding assistant that reads your actual repo structure, not just a code snippet you paste into a chat window.

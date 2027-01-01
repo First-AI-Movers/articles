@@ -9,6 +9,8 @@ canonical_url: "https://radar.firstaimovers.com/opencode-minimax-m25-claude-code
 published_date: "2026-05-18"
 license: "CC BY 4.0"
 ---
+> **This article has a published correction. Do not run its commands before you have read [errata.md](errata.md) in this folder.**
+
 
 If you are running two Claude Max subscriptions at $200-400 per month and wondering whether there is a cheaper way to get comparable coding agent performance, the answer as of May 2026 is yes, with caveats. OpenCode paired with MiniMax M2.5 (and Qwen3-Coder for fast execution) delivers 70-90% of Claude Code Opus 4.7's output quality for big-repo agentic work at roughly 1/8th to 1/15th the cost. This is not theoretical, developers who have made the switch report being net happier due to speed, cost, and looser rate limits. But the gap is real on the hardest 5-10% of tasks, and you should know where it is before you switch.
 

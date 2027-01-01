@@ -9,6 +9,8 @@ canonical_url: "https://radar.firstaimovers.com/claude-desktop-mcp-servers-guide
 published_date: "2026-02-22"
 license: "CC BY 4.0"
 ---
+> **This article has a published correction. Do not run its commands before you have read [errata.md](errata.md) in this folder.**
+
 # 10 MCP Servers to 10x Your Claude Desktop Workflow
 
 ## A Practical Guide to Installing and Configuring Essential Local AI Tools

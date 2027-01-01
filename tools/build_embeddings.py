@@ -15,6 +15,8 @@ import re
 import sys
 from pathlib import Path
 
+from source_sign import without_sign
+
 # Optional dependencies: fastembed, pyarrow, numpy
 # If missing, the script fails with a clear message.
 try:
@@ -106,7 +108,7 @@ def _load_index() -> dict:
 def _read_article(folder: str) -> tuple[str, str]:
     """Return (raw_text, body_without_front_matter) for an article folder."""
     path = ARTICLES_DIR / folder / "article.md"
-    raw = path.read_text(encoding="utf-8")
+    raw = without_sign(path.read_text(encoding="utf-8"))
     body = _strip_front_matter(raw)
     return raw, body
 

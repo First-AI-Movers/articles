@@ -9,6 +9,8 @@ canonical_url: "https://radar.firstaimovers.com/rtk-preflight-checklist-claude-c
 published_date: "2026-03-23"
 license: "CC BY 4.0"
 ---
+> **This article has a published correction. Do not run its commands before you have read [errata.md](errata.md) in this folder.**
+
 # RTK Preflight Checklist: What to Inspect Before `rtk init -g`
 
 ## RTK is interesting for one reason: it goes after a real pain point.

@@ -9,6 +9,8 @@ canonical_url: "https://radar.firstaimovers.com/claude-code-hooks-mcp-integratio
 published_date: "2026-04-14"
 license: "CC BY 4.0"
 ---
+> **This article has a published correction. Do not run its commands before you have read [errata.md](errata.md) in this folder.**
+
 > **TL;DR:** A practical guide to Claude Code hooks and MCP server integrations for engineering leads at 10-20 person software teams looking to automate dev steps.
 
 If your engineering team spends time manually triggering linters, switching between tools to check ticket status, or re-running formatters after every AI edit, Claude Code's hooks system and MCP integrations address exactly that problem. For a growing software team of 10 to 20 developers with limited DevOps capacity, these two features can eliminate entire categories of context-switching without requiring a dedicated platform engineer. This article explains what both systems are, how they connect, and where to start.

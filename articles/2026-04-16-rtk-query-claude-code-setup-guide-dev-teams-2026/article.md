@@ -9,6 +9,8 @@ canonical_url: "https://radar.firstaimovers.com/rtk-query-claude-code-setup-guid
 published_date: "2026-04-16"
 license: "CC BY 4.0"
 ---
+> **This article has a published correction. Do not run its commands before you have read [errata.md](errata.md) in this folder.**
+
 > **TL;DR:** How to set up and optimize RTK Query with Claude Code for European dev teams. Practical patterns for reducers, caching, and API integration in 2026.
 
 RTK Query and Claude Code are two tools that European development teams are increasingly using together. The combination works well because Claude Code understands Redux patterns deeply and can generate correct RTK Query endpoints, slice reducers, and cache invalidation logic without the usual copy-paste errors. If your team is already on the `should-you-standardize-rtk` question, this guide covers the practical setup path.

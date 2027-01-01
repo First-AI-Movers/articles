@@ -18,6 +18,8 @@ import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+
+from source_sign import without_sign
 from typing import Callable, Optional
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -144,7 +146,7 @@ def _read_article_body(folder):
     md_path = ARTICLES_DIR / folder / "article.md"
     if not md_path.exists():
         return ""
-    text = md_path.read_text(encoding="utf-8", errors="replace")
+    text = without_sign(md_path.read_text(encoding="utf-8", errors="replace"))
     # Strip front matter
     if text.startswith("---"):
         parts = text.split("---", 2)

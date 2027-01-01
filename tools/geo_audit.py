@@ -17,6 +17,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from source_sign import without_sign
+
 # Internal domains whose links do not count as outbound sources
 INTERNAL_DOMAINS = {
     "articles.firstaimovers.com",
@@ -406,7 +408,7 @@ def main(argv=None) -> int:
         meta_path = folder / "metadata.json"
         if not article_path.exists() or not meta_path.exists():
             continue
-        body = _strip_front_matter(article_path.read_text(encoding="utf-8"))
+        body = _strip_front_matter(without_sign(article_path.read_text(encoding="utf-8")))
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         results.append(_score_article(folder, body, meta))
 

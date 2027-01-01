@@ -17,6 +17,8 @@ import re
 import sys
 from pathlib import Path
 
+from source_sign import without_sign
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_DIR = REPO_ROOT / "articles"
 INDEX_PATH = REPO_ROOT / "index.json"
@@ -52,7 +54,7 @@ def _find_source_article(slug: str):
             folder = article.get("folder", "")
             md_path = ARTICLES_DIR / folder / "article.md"
             if md_path.exists():
-                text = md_path.read_text(encoding="utf-8", errors="replace")
+                text = without_sign(md_path.read_text(encoding="utf-8", errors="replace"))
                 # Strip front matter
                 if text.startswith("---"):
                     parts = text.split("---", 2)

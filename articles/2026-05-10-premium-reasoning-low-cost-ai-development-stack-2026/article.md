@@ -9,6 +9,8 @@ canonical_url: "https://radar.firstaimovers.com/premium-reasoning-low-cost-ai-de
 published_date: "2026-05-10"
 license: "CC BY 4.0"
 ---
+> **This article has a published correction. Do not run its commands before you have read [errata.md](errata.md) in this folder.**
+
 
 > **TL;DR:** Learn to split your AI stack into a premium reasoning lane and a low-cost execution lane. Practical guide for European scale-ups.
 

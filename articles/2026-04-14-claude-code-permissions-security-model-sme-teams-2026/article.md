@@ -9,6 +9,8 @@ canonical_url: "https://radar.firstaimovers.com/claude-code-permissions-security
 published_date: "2026-04-14"
 license: "CC BY 4.0"
 ---
+> **This article has a published correction. Do not run its commands before you have read [errata.md](errata.md) in this folder.**
+
 > **TL;DR:** Before rolling out Claude Code to your team, understand the permission tiers, data flows, and GDPR considerations for European teams.
 
 Before you roll out Claude Code across a 10-20 person engineering team, you need to understand exactly what the tool can read, write, and execute: and what it sends to Anthropic's servers. Getting this wrong is not a theoretical risk. A misconfigured Claude Code session can expose secrets stored in local config files, run shell commands outside the intended scope, or send file contents containing personal data to an external API. This article gives technical leads at small software companies the security model overview they need to make a confident rollout decision.

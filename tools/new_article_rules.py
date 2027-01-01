@@ -36,6 +36,8 @@ from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
+from source_sign import without_sign
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_DIR = REPO_ROOT / "articles"
 RULES_FROM = "2027-01-01"
@@ -223,7 +225,7 @@ def archive_problems(articles_dir=ARTICLES_DIR):
         if meta_path.parent.name < RULES_FROM:
             continue
         payload = json.loads(meta_path.read_text(encoding="utf-8"))
-        body = (meta_path.parent / "article.md").read_text(encoding="utf-8")
+        body = without_sign((meta_path.parent / "article.md").read_text(encoding="utf-8"))
         payload["article_markdown"] = re.sub(r"\A---\n.*?\n---\n", "", body, flags=re.S)
         if found := problems(payload):
             out[meta_path.parent.name] = found

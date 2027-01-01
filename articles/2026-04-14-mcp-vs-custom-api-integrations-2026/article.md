@@ -9,6 +9,8 @@ canonical_url: "https://radar.firstaimovers.com/mcp-vs-custom-api-integrations-2
 published_date: "2026-04-14"
 license: "CC BY 4.0"
 ---
+> **This article has a published correction. Do not run its commands before you have read [errata.md](errata.md) in this folder.**
+
 > **TL;DR:** MCP servers and custom API integrations both connect AI tools to your data and systems. Here is the decision framework for choosing the right approach for…
 
 The Model Context Protocol (MCP) has become the standard way to connect AI tools like Claude to external data sources and services. But "standard" does not mean "always right." Understanding when MCP servers are the better choice and when a direct API integration is simpler and faster is a practical decision that engineering teams and technical leaders face right now.
