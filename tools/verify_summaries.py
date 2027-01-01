@@ -67,6 +67,7 @@ from typing import Any, Callable, Optional
 
 # tools/ is on sys.path via tools/tests/conftest.py and via Python's
 # automatic same-dir resolution when this module is executed directly.
+from source_sign import without_sign
 from summary_quality import GateResult, GateStatus, check_summaries
 
 
@@ -286,7 +287,7 @@ def load_article_body(
     md_path = articles_dir / folder / "article.md"
     if not md_path.exists():
         return ""
-    text = md_path.read_text(encoding="utf-8", errors="replace")
+    text = without_sign(md_path.read_text(encoding="utf-8", errors="replace"))
     if text.startswith("---"):
         parts = text.split("---", 2)
         if len(parts) >= 3:

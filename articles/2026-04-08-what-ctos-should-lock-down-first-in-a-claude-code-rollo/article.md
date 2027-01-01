@@ -9,6 +9,8 @@ canonical_url: "https://radar.firstaimovers.com/what-ctos-should-lock-down-first
 published_date: "2026-04-08"
 license: "CC BY 4.0"
 ---
+> **This article has a published correction. Do not run its commands before you have read [errata.md](errata.md) in this folder.**
+
 > **TL;DR:** A practical Claude Code rollout checklist for CTOs, covering managed settings, hooks, MCP, plugins, permissions, and network controls.
 
 Most Claude Code rollouts start with the wrong question: “Which developers should get access first?”

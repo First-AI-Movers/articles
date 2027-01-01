@@ -21,6 +21,8 @@ import json
 import re
 from pathlib import Path
 
+from source_sign import without_sign
+
 MEDIUM_COUNTER = re.compile(r"^!\[[^\]\n]*\]\(<?https://medium\.com/_/stat\b[^\n]*\)[ \t]*(?:\n|\Z)", re.M)
 LIST_PATH = Path(__file__).resolve().parent / "removed_passages.json"
 
@@ -51,6 +53,7 @@ def leave_out(folder, md_text, articles=None):
     A passage with a ``notice`` leaves that line in its place, so the reader sees
     that something was removed. An article that is not listed comes back unchanged.
     """
+    md_text = without_sign(md_text)
     passages = (load_list() if articles is None else articles).get(folder)
     if not passages:
         return plain_links(without_counter(md_text))

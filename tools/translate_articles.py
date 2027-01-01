@@ -23,6 +23,8 @@ from pathlib import Path
 
 import requests
 
+from source_sign import without_sign
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_DIR = REPO_ROOT / "articles"
 INDEX_PATH = REPO_ROOT / "index.json"
@@ -98,7 +100,7 @@ def _read_article_body(folder):
     md_path = ARTICLES_DIR / folder / "article.md"
     if not md_path.exists():
         return ""
-    text = md_path.read_text(encoding="utf-8", errors="replace")
+    text = without_sign(md_path.read_text(encoding="utf-8", errors="replace"))
     # Strip front matter
     if text.startswith("---"):
         parts = text.split("---", 2)

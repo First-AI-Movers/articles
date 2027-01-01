@@ -9,6 +9,8 @@ canonical_url: "https://radar.firstaimovers.com/claude-code-security-data-privac
 published_date: "2026-04-17"
 license: "CC BY 4.0"
 ---
+> **This article has a published correction. Do not run its commands before you have read [errata.md](errata.md) in this folder.**
+
 > **TL;DR:** What data leaves your environment, how to sign the DPA, set up audit logging, and configure Claude Code safely for EU compliance.
 
 Your engineering team has started using Claude Code, or your CTO is about to approve the rollout. The productivity case is clear. But before any code from your systems travels to an external API, you need to answer three questions your data protection officer will eventually ask: what leaves your environment, under what legal basis, and what controls are in place?

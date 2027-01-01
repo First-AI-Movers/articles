@@ -18,6 +18,8 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
+from source_sign import without_sign
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_DIR = REPO_ROOT / "articles"
 DEFAULT_OUT = REPO_ROOT / "citation_graph.json"
@@ -214,7 +216,7 @@ def _extract_links_from_article(folder, lookup, slug_map):
     self_slug = meta.get("slug", "")
 
     try:
-        text = md_path.read_text(encoding="utf-8", errors="replace")
+        text = without_sign(md_path.read_text(encoding="utf-8", errors="replace"))
     except OSError:
         return []
 

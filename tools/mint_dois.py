@@ -16,6 +16,8 @@ import sys
 import time
 from pathlib import Path
 
+from source_sign import without_sign
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_DIR = REPO_ROOT / "articles"
 INDEX_PATH = REPO_ROOT / "index.json"
@@ -81,7 +83,7 @@ def _article_snapshot_content(article):
     folder = article.get("folder", "")
     md_path = ARTICLES_DIR / folder / "article.md"
     if md_path.exists():
-        body = md_path.read_text(encoding="utf-8", errors="replace")
+        body = without_sign(md_path.read_text(encoding="utf-8", errors="replace"))
     else:
         body = ""
     return header + body

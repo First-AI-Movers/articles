@@ -17,6 +17,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from source_sign import without_sign
+
 
 def _strip_front_matter(text: str) -> str:
     """Remove YAML front matter from markdown text."""
@@ -280,7 +282,7 @@ def main(argv=None) -> int:
         meta_path = folder / "metadata.json"
         if not article_path.exists() or not meta_path.exists():
             continue
-        body = article_path.read_text(encoding="utf-8")
+        body = without_sign(article_path.read_text(encoding="utf-8"))
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         results.append(_score_article(folder, body, meta))
 

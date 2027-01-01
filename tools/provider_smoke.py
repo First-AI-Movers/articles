@@ -49,6 +49,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
+from source_sign import without_sign
 from provider_smoke_models import (
     BATCH_001_002_003_FOLDERS,
     BUCKET_MIN_HITS,
@@ -246,7 +247,7 @@ def stratified_sample(
     for art in candidates:
         body_path = articles_dir / art["folder"] / "article.md"
         try:
-            body = body_path.read_text(encoding="utf-8")
+            body = without_sign(body_path.read_text(encoding="utf-8"))
         except OSError:
             continue
         bucket = classify_article(body)
@@ -1077,7 +1078,7 @@ def _run_benchmark(
         for art in selected:
             body_path = articles_dir / art["folder"] / "article.md"
             try:
-                article_body = body_path.read_text(encoding="utf-8")
+                article_body = without_sign(body_path.read_text(encoding="utf-8"))
             except OSError as e:
                 print(f"[provider_smoke] WARN: cannot read {body_path}: {e}", file=sys.stderr)
                 continue

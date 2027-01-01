@@ -9,6 +9,8 @@ canonical_url: "https://radar.firstaimovers.com/how-the-sentry-intercepts-system
 published_date: "2026-06-21"
 license: "CC BY 4.0"
 ---
+> **This article has a published correction. Do not run its commands before you have read [errata.md](errata.md) in this folder.**
+
 
 > **TL;DR:** The Sentry in gVisor mediates every system call from untrusted code, reducing the host attack surface. Learn how interception works and why it matters for
 

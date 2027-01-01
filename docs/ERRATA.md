@@ -8,7 +8,7 @@ Increase trust, scholarly posture, and editorial accountability. Readers can see
 
 ## Immutable article-body principle
 
-Article Markdown files (`articles/*/article.md`) are **never edited after publication**, with the one exception below. This is a core archive invariant (see `CONTRIBUTING.md`). Errata live in a separate file per article and are rendered as an aside on the article page.
+Article Markdown files (`articles/*/article.md`) are **never edited after publication**, with the one exception below. A sign can stand above the text (see below). This is a core archive invariant (see `CONTRIBUTING.md`). Errata live in a separate file per article and are rendered as an aside on the article page.
 
 ### The one exception: a privacy removal
 
@@ -21,6 +21,14 @@ Decided by the archive maintainers on 28 December 2026 (#423). GitHub shows ever
 - The Git history is not rewritten. Older versions still carry the lines, so a privacy removal is not an erasure (see section 4 of [`INCIDENT_RESPONSE_RUNBOOK.md`](INCIDENT_RESPONSE_RUNBOOK.md)).
 
 A correction, a better wording or a commercial reason is never a privacy removal.
+
+### A sign above the source text
+
+GitHub shows `article.md` without its corrections. Where a published correction is about something that a reader may copy from the article (a command, a program to install, a setting or a key), one line stands directly after the front matter of `article.md` and points to `errata.md`. The line is a sign beside the article, not a change of its text:
+
+- Its wording is fixed in `tools/source_sign.py`. Nothing else is added, and no word of the article changes.
+- Programs that read the text take the line out first. The website, its text copies and the full-text files show the corrections themselves, so they never show the sign.
+- `tools/tests/test_source_sign.py` names the articles that carry it. Add the article there in the same pull request.
 
 ## When to issue an erratum
 

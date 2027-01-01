@@ -9,6 +9,8 @@ canonical_url: "https://insights.firstaimovers.com/automating-garmin-data-integr
 published_date: "2025-05-12"
 license: "CC BY 4.0"
 ---
+> **This article has a published correction. Do not run its commands before you have read [errata.md](errata.md) in this folder.**
+
 # Automating Garmin Data Integration with ChatGPT Using Scheduled Data Feeds
 
 ---

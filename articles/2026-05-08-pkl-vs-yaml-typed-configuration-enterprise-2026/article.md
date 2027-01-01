@@ -9,6 +9,8 @@ canonical_url: "https://radar.firstaimovers.com/pkl-vs-yaml-typed-configuration-
 published_date: "2026-05-08"
 license: "CC BY 4.0"
 ---
+> **This article has a published correction. Do not run its commands before you have read [errata.md](errata.md) in this folder.**
+
 
 > **TL;DR:** YAML works for simple files, but enterprise teams need validation and reuse. Here is when Pkl makes sense, and how to migrate safely.
 
