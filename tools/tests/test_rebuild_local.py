@@ -581,6 +581,30 @@ class TestBuildSite:
         page = (site / "404.html").read_text(encoding="utf-8")
         assert 'name="robots" content="noindex"' in page
 
+    def test_404_links_and_search_at_any_depth(self, monkeypatch, tmp_path):
+        from html.parser import HTMLParser
+        from urllib.parse import urlsplit
+
+        site = self._run(monkeypatch, tmp_path, self._synthetic_index({}))
+        page = (site / "404.html").read_text(encoding="utf-8")
+        urls = []
+
+        class Links(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                for name, value in attrs:
+                    if name in ("href", "src"):
+                        urls.append(value or "")
+
+        Links().feed(page)
+        for url in urls:
+            if url == "#main-content":  # Skip link stays on the missing URL.
+                continue
+            parsed = urlsplit(url)
+            assert url.startswith("/") or (parsed.scheme in ("http", "https") and parsed.netloc), url
+        assert {"/", "/topics/", "/style.css", "/search.js"} <= set(urls)
+        assert 'id="archive-search"' in page
+        assert 'id="search-results"' in page
+
     def test_stylesheet_copied(self, monkeypatch, tmp_path):
         site = self._run(monkeypatch, tmp_path,
                          self._synthetic_index({"AI Strategy": 6}))

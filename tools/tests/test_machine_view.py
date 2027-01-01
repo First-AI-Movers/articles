@@ -630,14 +630,22 @@ class TestRealArchive:
         for page in pages:
             assert len(re.findall(r"<h1[\s>]", page.read_text(encoding="utf-8"))) == 1, page
 
+    def test_article_body_links_have_clean_destinations(self, real_site):
+        site, _ = real_site
+        pages = list(site.glob("articles/*/index.html")) + list(site.glob("*/articles/*/index.html"))
+        assert len(pages) > 900
+        for page in pages:
+            body = _Collector("article-body")
+            body.feed(page.read_text(encoding="utf-8"))
+            assert not [h for h in body.hrefs if re.search(r"[\[\]<\s]", h)], page
+
     def test_internal_links_of_the_built_site_resolve(self, real_site):
         """Every internal href or src in a built page leads to a file the site has.
 
-        Three links in two old article bodies are malformed in the source text and
-        need an editorial correction; they are the only ones allowed to stay broken.
+        One malformed CrewAI address remains in the source.
         """
         site, _ = real_site
-        known_malformed = {"<a href=", "httpshttps://docs.crewai.com/en/introduction"}
+        known_malformed = {"httpshttps://docs.crewai.com/en/introduction"}
         broken = {}
         for page in site.rglob("*.html"):
             text = page.read_text(encoding="utf-8", errors="replace")
@@ -816,6 +824,43 @@ class TestHelpers:
         assert out[1] == "Escaped on purpose: &amp;lt; and &amp;#x27; and &lt;tag&gt; and &nbsp;."
         assert out[2] == "Inline `&#x27;` stays, the rest of this line is decoded: \"."
         assert out[4] == "&#x27;code&#x27; &amp; more"
+
+    @pytest.mark.parametrize(("source", "expected"), [
+        ('<a href="<https://example.org/media>"><https://example.org/media></a>',
+         '<https://example.org/media>'),
+        ("[Insights](http://[example.org](http://example.org))", "[Insights](http://example.org)"),
+        ("[year](https://example.org/a[2025](https://other.org/)-b)\n[ref](https://example.org/a2025-b)",
+         "[year](https://example.org/a2025-b)\n[ref](https://example.org/a2025-b)"),
+        ("([9](https://example.org/9[3](https://other.org/)CH))", "(9)"),
+        ("[words](http://[example.org](javascript:bad))", "words"),
+        ("[words](https://example.org/bad path)", "words"),
+        ("(\\[words]\\(<http://Some> other words, and more))", "(words)"),
+    ])
+    def test_broken_article_destinations(self, source, expected):
+        out = mv.public_markdown(source)
+        assert out == expected
+        assert mv.public_markdown(out) == out
+        body = _Collector()
+        body.feed(_rebuild_module()._render_markdown(out))
+        assert not any(re.search(r"[\[\]<\s]", href) for href in body.hrefs)
+        assert len(body.hrefs) == expected.count("://")
+
+    def test_converted_markers_in_prose_only(self):
+        prose = r"\### A heading" + "\n" + r"Some \*\*important\*\* words."
+        code = "\n\n" + r"`\*\*literal\*\*`" + "\n~~~\n" + prose + "\n~~~"
+        assert mv.public_markdown(prose + code) == "### A heading\nSome **important** words." + code
+
+    def test_an_imported_article_is_repaired_as_a_whole(self):
+        """Headings, bold, lists and quotes together, and the front matter stays."""
+        front = "---\ntitle: \"\\\\# T\"\n---\n"
+        text = front + "\\# T\n\n\\- \\*\\*One\\*\\*\n\\- Two\n\n1\\. First\n\n\\> Quote\n"
+        out = mv.public_markdown(text)
+        assert out == front + "# T\n\n- **One**  \n- Two\n\n1. First\n\n> Quote\n"
+        assert mv.public_markdown(out) == out
+
+    def test_an_address_as_link_text_makes_one_link(self):
+        out = mv.public_markdown("From [<https://example.org/a>](<https://example.org/a>).")
+        assert _rebuild_module()._render_markdown(out).count("<a ") == 1
 
     def test_backslash_escaped_links_become_links_again(self):
         text = ("answers from \\[ChatGPT]\\(<https://www.firstaimovers.com/archive?tags=OpenAI&utm=x>), "

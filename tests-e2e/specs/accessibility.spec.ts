@@ -51,6 +51,23 @@ test.describe('Accessibility semantics', () => {
     expect(bodyWidth).toBeLessThanOrEqual(viewportWidth + 1); // allow 1px rounding
   });
 
+  test('a narrow article table scrolls with the keyboard', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/articles/ai-acceptable-use-policy-engineering-teams/');
+    const region = page.getByRole('region', { name: '1. Approved Tools and Model Tiers' });
+    await expect(region).toHaveAttribute('tabindex', '0');
+    await expect(region.getByRole('table')).toBeVisible();
+    await region.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(region).toBeFocused();
+    await expect(region).toHaveCSS('outline-style', 'solid');
+
+    const start = await region.evaluate(el => el.scrollLeft);
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => region.evaluate(el => el.scrollLeft)).toBeGreaterThan(start);
+  });
+
   test('article page headings are in logical order', async ({ page }) => {
     await page.goto('/topics/ai-strategy/');
     await page.locator('article h3 a').first().click();

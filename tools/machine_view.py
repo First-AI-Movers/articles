@@ -134,7 +134,45 @@ def public_markdown(md_text, canonical_url=""):
     """
     from scrub_presigned_urls import scrub_text
     text = keep_literal_list_lines(strip_conversion_residue(scrub_text(md_text)))
-    return resolve_links(decode_quote_entities(text), canonical_url)
+    text = resolve_links(decode_quote_entities(text), canonical_url)
+    front = _FRONT_MATTER_RE.match(text)
+    start = front.end() if front else 0
+    return text[:start] + restore_imported_markdown(text[start:])
+
+
+_FRONT_MATTER_RE = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
+_IMPORT_MARKER = re.compile(r"^\\#|\\\*\\\*", re.MULTILINE)
+_ARTICLE_CODE = re.compile(
+    r"^(?P<fence>`{3,}|~{3,})[^\n]*\n[\s\S]*?^(?P=fence)[ \t]*$"
+    # Indentation continuing a list item is prose. Code starts a new block.
+    r"|(?:\A|(?<=\n\n))(?: {4}|\t).*(?:\n(?: {4}|\t).*)*"
+    r"|(?<!\\)(?P<ticks>`+)[\s\S]*?(?P=ticks)(?!`)"
+    r"|<(?P<tag>pre|code)\b[^>]*>[\s\S]*?</(?P=tag)>",
+    re.MULTILINE | re.IGNORECASE,
+)
+_IMPORT_ESCAPE = re.compile(
+    r"\\(?=[#*\[>])|(?<=\])\\(?=\()|^\\(?=-\s)|(?<=\d)\\(?=\.\s)", re.MULTILINE
+)
+
+
+def restore_imported_markdown(body):
+    """Markdown signs that an import escaped (`\\##`, `\\*\\*`, `\\-`, `1\\.`) work again.
+
+    Only an article with an escaped heading or bold sign outside code is repaired, and
+    only as a whole: a partial repair would take away the sign that marks it.
+    """
+    if not _IMPORT_MARKER.search(body):
+        return body
+    parts = []
+    start = 0
+    for code in _ARTICLE_CODE.finditer(body):
+        parts.extend((body[start:code.start()], code[0]))
+        start = code.end()
+    parts.append(body[start:])
+    if not any(_IMPORT_MARKER.search(text) for text in parts[::2]):
+        return body
+    parts[::2] = [_IMPORT_ESCAPE.sub("", text) for text in parts[::2]]
+    return "".join(parts)
 
 
 # The tail of an image tag whose start was lost when the article was converted:
@@ -241,6 +279,37 @@ _ESCAPED_LINK_RE = re.compile(
 _ESCAPED_EMPTY_LINK_RE = re.compile(r"\\\[(?P<text>[^\[\]\n]+?)\\?\]\\\(\)")
 
 
+# Conversion sometimes put an autolink inside an HTML anchor, or a second
+# Markdown link inside the destination of the first.
+_WRAPPED_AUTOLINK_RE = re.compile(r'<a href="(<https?://[^<>\s"]+>)">\1</a>')
+_NESTED_DEST_RE = re.compile(
+    r"(?<!!)\[([^\[\]]+)\]\((https?://[^\s()\[\]<>]*)"
+    r"\[([^\[\]]+)\]\(([^()]*)\)([^\s()\[\]<>]*)\)")
+_WEB_URL_RE = re.compile(r"""https?://[^\s<>()\[\]"']+""")
+_SPACED_DEST_RE = re.compile(
+    r"""(?<!!)\\?\[([^\[\]]+?)\\?\]\\?\(<?https?://[^()"']*\s+[^()"'\s][^()"']*\)""")
+# An autolink as the text of a link would put one link inside another.
+_AUTOLINK_TEXT_RE = re.compile(r"\[<(https?://[^<>\s]+)>\]\(")
+
+
+def _repair_converted_prose(text, article):
+    def nested(match):
+        label, prefix, word, inner, suffix = match.groups()
+        if prefix in ("http://", "https://") and not suffix and _WEB_URL_RE.fullmatch(inner):
+            return f"[{label}]({inner})"
+        # A citation can interrupt a different URL. Only use the outer
+        # address if a complete link elsewhere in this article confirms it.
+        target = prefix + word + suffix
+        if _WEB_URL_RE.fullmatch(target) and f"]({target})" in article:
+            return f"[{label}]({target})"
+        return label
+
+    text = _WRAPPED_AUTOLINK_RE.sub(r"\1", text)
+    text = _NESTED_DEST_RE.sub(nested, text)
+    text = _SPACED_DEST_RE.sub(r"\1", text)
+    return _AUTOLINK_TEXT_RE.sub(r"[\1](", text)
+
+
 def _origin(url):
     parts = urlsplit(url or "")
     return f"https://{parts.netloc}" if parts.scheme == "https" and parts.netloc else ""
@@ -289,6 +358,10 @@ def resolve_links(md_text, canonical_url):
         if _FENCE_RE.match(line.lstrip()):
             fenced = not fenced
         elif not fenced:
+            if "http" in line:
+                line = "".join(
+                    part if part.startswith("`") else _repair_converted_prose(part, md_text)
+                    for part in _CODE_SPAN_RE.split(line))
             if "\\[" in line:
                 line = _ESCAPED_LINK_RE.sub(_restore_escaped_link, line)
                 line = _ESCAPED_EMPTY_LINK_RE.sub(lambda m: m.group("text").replace("\\_", "_"), line)

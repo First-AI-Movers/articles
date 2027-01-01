@@ -51,8 +51,64 @@ test.describe('Search while the index is still loading', () => {
     await page.route('**/index.json', async (route) => { await held; await route.continue(); });
     await page.goto('/');
     await page.getByRole('searchbox', { name: /Search articles/i }).fill('governance');
-    await page.waitForTimeout(400);
-    release();
+    try {
+      await expect(page.locator('#search-results')).toHaveText('Loading...');
+    } finally {
+      release();
+    }
     await expect(page.locator('#search-results .search-result').first()).toBeVisible({ timeout: 5000 });
+  });
+});
+
+test.describe('Search results', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  for (const path of ['/', '/topics/']) {
+    test(`clearing search empties the results on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const search = page.getByRole('searchbox', { name: /Search articles/i });
+      const results = page.locator('#search-results');
+      await search.fill('ai');
+      await expect(results.locator('.search-result').first()).toBeVisible();
+      await search.clear();
+      await expect(results).toBeEmpty();
+      await search.fill('   ');
+      await page.waitForTimeout(300); // allow the input debounce to finish
+      await expect(results).toBeEmpty();
+    });
+
+    test(`shows all matches in batches on ${path}`, async ({ page }) => {
+      const articles = Array.from({ length: 53 }, (_, i) => ({
+        title: `AI GDPR ${i + 1}`, slug: `article-${i + 1}`,
+      }));
+      await page.route('**/index.json', route => route.fulfill({ json: { articles } }));
+      await page.goto(path);
+      const search = page.getByRole('searchbox', { name: /Search articles/i });
+      const results = page.locator('#search-results');
+      const more = results.getByRole('button', { name: /show more/i });
+      await search.fill('gdpr');
+      for (const shown of [25, 50, 53]) {
+        if (shown > 25) await more.click();
+        await expect(results.getByText(`${shown} of 53 shown`, { exact: true })).toBeVisible();
+        await expect(results.locator('.search-result')).toHaveCount(shown);
+        await expect(results.getByRole('link').last()).toHaveText(`AI GDPR ${shown}`);
+      }
+      await expect(more).toHaveCount(0);
+      await search.fill('ai');
+      await expect(results.locator('.search-result')).toHaveCount(25);
+    });
+  }
+
+  test('displays markup in a title as literal text', async ({ page }) => {
+    const title = 'Claude <em>notes</em> &amp; examples';
+    await page.route('**/index.json', route => route.fulfill({
+      json: { articles: [{ title, slug: 'notes' }] },
+    }));
+    await page.goto('/');
+    await page.getByRole('searchbox', { name: /Search articles/i }).fill('claude');
+    const results = page.locator('#search-results');
+    await expect(results.getByRole('link')).toHaveText(title);
+    await expect(results.locator('em')).toHaveCount(0);
+    await expect(results.getByText('1 of 1 shown')).toBeVisible();
   });
 });
